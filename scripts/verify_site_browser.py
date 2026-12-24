@@ -3,6 +3,7 @@
 import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from verify_yarvin_focus_p10 import check_reader_focus
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
 out=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'site-ui-check'
 out.mkdir(parents=True,exist_ok=True)
@@ -531,7 +532,53 @@ try:
      resume.click()
      page.wait_for_function("document.activeElement.closest('#source-ledger-section')!==null",timeout=5000)
      assert page.evaluate('location.hash')=='#source-ledger-section',(path,'resume did not navigate')
-     interaction='P11 search modal focus, live result counts, repeated deep links + P10 opt-in resume'
+     # P13: direct deep links open their native disclosure, focus summary and
+     # make original Chinese/Spanish text available to keyboard readers.
+     assert page.locator('#passageReviewList .passage-review__details').count()==3
+     labels=page.locator('#passageReviewList .passage-review__details summary').all_inner_texts()
+     assert len(set(labels))==3,(path,'P13 indistinguishable quote disclosure labels',labels)
+     for region,hint in (('.compare-table','neocameralismTableHint'),('.tri-layer__table','triLayerTableHint')):
+      assert page.locator(region).get_attribute('aria-describedby')==hint,(path,'P13 table hint disconnected',region)
+      assert page.locator('#'+hint).is_visible() if region=='.compare-table' else page.locator('#'+hint).count()==1
+     page.goto(base+path+'#passage-details-ch7',wait_until='domcontentloaded')
+     page.wait_for_function("""() => {
+       const el=document.getElementById('passage-details-ch7');
+       return el?.open && document.activeElement===el.querySelector(':scope > summary');
+     }""",timeout=5000)
+     assert page.locator('#passage-details-ch7 blockquote').is_visible(),(path,'P13 deep-linked quotation remained collapsed')
+     page.evaluate("location.hash='#p7-preface-3'")
+     page.wait_for_function("""() => {
+       const el=document.getElementById('p7-preface-3');
+       return el?.open && document.activeElement===el.querySelector(':scope > summary');
+     }""",timeout=5000)
+     assert page.locator('#p7-preface-3 .preface-editorial__zh-draft').is_visible(),(path,'P13 pending preface deep link remained hidden')
+     page.evaluate("location.hash='#triLayerHeadings'")
+     page.wait_for_function("""() => {
+       const el=document.getElementById('triLayerHeadings');
+       return el?.open && document.activeElement===el.querySelector(':scope > summary');
+     }""",timeout=5000)
+     if width==390:
+      for region in ('.tri-layer__table','.compare-table'):
+       table=page.locator(region)
+       table.scroll_into_view_if_needed()
+       table.evaluate("(el)=>el.scrollLeft=0")
+       table.focus()
+       page.keyboard.press('ArrowRight')
+       page.wait_for_timeout(260)
+       geometry=table.evaluate("""el=>({left:el.scrollLeft,scrollWidth:el.scrollWidth,clientWidth:el.clientWidth,
+        tableWidth:Math.round(el.querySelector('table').getBoundingClientRect().width),
+        tableMinWidth:getComputedStyle(el.querySelector('table')).minWidth})""")
+       assert geometry['scrollWidth']>geometry['clientWidth'],(path,'P13 table not overflowed despite guidance',region,geometry)
+       assert geometry['left']>0,(path,'P13 ArrowRight did not scroll focused table',region,geometry)
+       page.keyboard.press('End')
+       page.wait_for_timeout(60)
+       final=table.evaluate("(el)=>el.scrollLeft")
+       assert final>=geometry['left'],(path,'P13 End did not advance table',region,geometry,final)
+       page.keyboard.press('Home')
+       page.wait_for_timeout(60)
+       assert table.evaluate("(el)=>el.scrollLeft")==0,(path,'P13 Home failed to reset table',region)
+     interaction='P13 unique disclosure labels + 3 direct hash expansions + scrollable research tables'
+     interaction+=' + P11 search modal focus, live result counts, repeated deep links + P10 opt-in resume'
      if width==390:
       # 320 CSS px is equivalent to a 400%-zoomed 1280px browser layout.
       old_viewport=page.viewport_size.copy()
@@ -629,6 +676,9 @@ try:
      page.screenshot(path=str(out/f'yarvin-source-ledger-{width}.png'),full_page=False)
      page.locator('#cathedral-section').scroll_into_view_if_needed()
      page.screenshot(path=str(out/f'yarvin-diagram-{width}.png'),full_page=False)
+     page.locator('#passage-details-ch7').evaluate("(el)=>el.open=true")
+     page.locator('#passage-details-ch7').scroll_into_view_if_needed()
+     page.screenshot(path=str(out/f'yarvin-p13-expanded-source-{width}.png'),full_page=False)
      page.locator('#sources-section').scroll_into_view_if_needed()
      page.screenshot(path=str(out/f'yarvin-sources-{width}.png'),full_page=False)
     if path in ('/posts/site-design-evidence-layers.html','/projects/site-design-lab/','/content-index/','/projects/site-design-lab/shuge-evidence-exhibition/','/projects/site-design-lab/shuge-source-register/','/projects/site-design-lab/shuge-source-crosswalk/','/projects/site-design-lab/shuge-source-crosswalk/primary-catalog/','/projects/site-design-lab/shuge-source-crosswalk/scan-locator/','/projects/yarvin-moldbug-cn/'):
@@ -638,6 +688,10 @@ try:
      page.screenshot(path=str(out/f'{i}-{width}.png'),full_page=False)
     results.append({'path':path,'viewport':width,'http':response.status,'title':page.title(),'metrics':metrics,'interaction':interaction,'script_errors':errors})
     page.close()
+  # Keyboard dialogs, destination focus and native history of the Yarvin reader (from PR #41).
+  for width in (1440,390):
+   check_reader_focus(browser,base,width,out)
+  print('YARVIN_FOCUS_SCENARIOS PASS')
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
   overflow=[]

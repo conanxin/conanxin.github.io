@@ -72,6 +72,10 @@ class EngelbartReaderTest(unittest.TestCase):
         self.assertEqual(runs, heads)
         self.assertEqual(self.html.count('由本页撰写，不是原文'), 13)
 
+    def test_parts_are_named_consistently(self):
+        body = re.sub(r'“第II节”“第二章”', '', self.html)
+        self.assertEqual(re.findall('第[一二三四五六IV]+[章节]|本章', body), [])
+
 
 if __name__ == '__main__':
     unittest.main()

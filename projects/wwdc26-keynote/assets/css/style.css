@@ -843,7 +843,7 @@ img { max-width: 100%; height: auto; display: block; }
   .nav-links { display: none; }
   .overview-grid, .announce-grid, .ai-apps-grid { grid-template-columns: 1fr; }
   .glass-demo-cards { grid-template-columns: 1fr; }
-  .av-form { flex-direction: column; }
+  .av-form { flex-flow: column nowrap; align-items: stretch; }
   .av-field { min-width: 100%; }
   .hero-tags { gap: 6px; }
   .tag { font-size: 12px; padding: 5px 12px; }
@@ -952,7 +952,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* --- Availability form mobile ---- */
 @media (max-width: 480px) {
-  .av-form { flex-direction: column; }
+  .av-form { flex-flow: column nowrap; align-items: stretch; }
   .av-field { min-width: 100%; }
   .av-form .btn { width: 100%; }
 }
@@ -1689,3 +1689,7 @@ noscript .ai-apps-grid-static { display: grid; gap: 12px; }
   .glass-param-value { font-size: 12px; }
   .arch-reading-guide { font-size: 11px; padding: 8px 10px; }
 }
+
+/* Long source URLs wrap on phones. */
+.source-item > div { min-width: 0; }
+.source-item a { overflow-wrap: anywhere; }

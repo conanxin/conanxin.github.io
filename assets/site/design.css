@@ -136,3 +136,12 @@ body[data-site-theme="project-native"] > .site-breadcrumb{position:relative;z-in
 
 /* Homepage: generated project rows sit directly above the portals. */
 .home-rows+.home-portals{margin-top:28px}
+
+/* Phones: long URLs, IDs and file names wrap instead of widening the page. */
+@media(max-width:560px){
+  body.site-unified{overflow-wrap:anywhere}
+  body.site-unified .site-table-scroll :is(th,td){overflow-wrap:break-word}
+}
+
+/* Older posts wrap code-block lines in <p>; article text colour made them dark on dark. */
+body.site-unified .post-content pre :is(p,li,em,strong){margin:0!important;color:inherit!important;font:inherit!important;white-space:inherit}

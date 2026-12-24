@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the reader interface and public profile without submitting account forms."""
-import json, os, shutil, subprocess, sys, tempfile, time
+import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
@@ -638,6 +638,20 @@ try:
      page.screenshot(path=str(out/f'{i}-{width}.png'),full_page=False)
     results.append({'path':path,'viewport':width,'http':response.status,'title':page.title(),'metrics':metrics,'interaction':interaction,'script_errors':errors})
     page.close()
+  # Every page in the sitemap must fit a phone screen. PR checks fail on this;
+  # a production deploy only reports it, so a cosmetic issue cannot block publishing.
+  overflow=[]
+  listed=re.findall(r'<loc>https://conanxin\.github\.io([^<]*)</loc>',(root/'sitemap.xml').read_text(encoding='utf-8'))
+  page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
+  page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  for path in listed:
+   page.goto(base+path,wait_until='domcontentloaded',timeout=25000)
+   page.wait_for_timeout(120)
+   scroll=page.evaluate('document.documentElement.scrollWidth')
+   if scroll>395:overflow.append((path,scroll))
+  page.close()
+  print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none')
+  if os.environ.get('STRICT_PHONE_WIDTH')=='true':assert not overflow,('phone horizontal overflow',overflow)
   browser.close()
 finally:server.terminate()
 report={'checked':len(results),'checks':'PASS','browser':'Chromium / Playwright','external_requests':'blocked for local render checks','remote_account_actions':0,'results':results}

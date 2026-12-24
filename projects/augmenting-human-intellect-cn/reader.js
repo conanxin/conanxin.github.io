@@ -138,7 +138,7 @@ function pressed(list,b){list.forEach(function(x){x.setAttribute('aria-pressed',
   function go(i){step=i;t.textContent='第 '+r+' 轮，'+T[i];draw()}
   $('#loop-b').addEventListener('click',function(){var n=(step+1)%4;if(step===3)r++;go(n)});
   $('#loop-x').addEventListener('click',function(){step=-1;r=1;t.textContent='从更好的器物开始：它先改进人能执行的过程。多数人只看到这“一次性”的改进。';draw()});
-  ns.forEach(function(n,i){n.addEventListener('click',function(){go(i)})});$('#loop-x').click()})();
+  ns.forEach(function(n,i){n.addEventListener('click',function(){go(i)});n.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go(i)}})});$('#loop-x').click()})();
 
 /* 针式分选 */
 (function(){var v=$('#card-v');if(!v)return;var K=['显示','语言','费用','待查'],C=[['屏幕上能放多少字？',[0,3]],['缩写能省多少击键',[1]],['显示器报价',[0,2]],['概念先于词，还是词先于概念？',[1,3]],['每字符存储单价',[2]],['光笔与键组的配合',[0]],['回头核对这条出处',[3]],['术语表的初稿',[1]]],on=-1;

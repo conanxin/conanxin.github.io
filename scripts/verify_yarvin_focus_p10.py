@@ -72,7 +72,12 @@ def check_reader_focus(browser,base,width,out=None,collect_failures=False):
     run('search_enter_and_repeated_same_fragment',search_target)
     def reload_target(p):
         near="Math.abs(document.getElementById('tri-layer-section').getBoundingClientRect().top)<300"
-        focused(p,'tri-layer-section');p.wait_for_function(near)  # let the smooth scroll arrive first
+        focused(p,'tri-layer-section');p.wait_for_function(near)
+        last=None  # refresh only after the smooth scroll has fully stopped, or a mid-scroll position is restored
+        for _ in range(40):
+            now=p.evaluate('scrollY')
+            if now==last:break
+            last=now;p.wait_for_timeout(250)
         p.reload(wait_until='networkidle');focused(p,'tri-layer-section');p.wait_for_function(near)
         assert p.evaluate('location.hash')=='#tri-layer-section'
         assert p.locator('#tri-layer-section').evaluate('el=>Math.abs(el.getBoundingClientRect().top)')<300

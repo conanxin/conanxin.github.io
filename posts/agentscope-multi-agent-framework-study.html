@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgentScope 多智能体框架深度研究 | Xin Conan</title>
-    <meta name="description" content="AgentScope 多智能体框架深度研究  > **来源**: https://github.com/agentscope-ai/agentscope   > **开发方**: 阿里巴巴 (Alibaba)   > **研究日期**: 2025-04-09   > **核心主题**: 面向开发者的...">
+    <meta name="description" content="来源: https://github.com/agentscope-ai/agentscope 开发方: 阿里巴巴 (Alibaba) 研究日期: 2025-04-09 核心主题: 面向开发者的...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">AgentScope 多智能体框架深度研究</h1>
-                <p class="post-subtitle">AgentScope 多智能体框架深度研究  > **来源**: https://github.com/agentscope-ai/agentscope   > **开发方**: 阿里巴巴 (Alibaba)   > **研究日期**: 2025-04-09   > **核心主题**: 面向开发者的...</p>
+                <p class="post-subtitle">来源: https://github.com/agentscope-ai/agentscope 开发方: 阿里巴巴 (Alibaba) 研究日期: 2025-04-09 核心主题: 面向开发者的...</p>
             </header>
 
             <div class="post-content">
@@ -103,7 +103,56 @@
 
 <h3>1.1 基本信息</h3>
 
-<p>| 属性 | 详情 | |-----|------| | <strong>项目名称</strong> | AgentScope | | <strong>开发团队</strong> | 阿里巴巴 (Alibaba) | | <strong>GitHub Stars</strong> | 22,043+ | | <strong>Forks</strong> | 2,189+ | | <strong>Issues</strong> | 142+ | | <strong>主要语言</strong> | Python | | <strong>Python 要求</strong> | 3.10+ | | <strong>创建时间</strong> | 2024-01-12 | | <strong>最后更新</strong> | 2026-03-29 | | <strong>许可证</strong> | Apache 2.0 |</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>详情</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>项目名称</strong></td>
+<td>AgentScope</td>
+</tr>
+<tr>
+<td><strong>开发团队</strong></td>
+<td>阿里巴巴 (Alibaba)</td>
+</tr>
+<tr>
+<td><strong>GitHub Stars</strong></td>
+<td>22,043+</td>
+</tr>
+<tr>
+<td><strong>Forks</strong></td>
+<td>2,189+</td>
+</tr>
+<tr>
+<td><strong>Issues</strong></td>
+<td>142+</td>
+</tr>
+<tr>
+<td><strong>主要语言</strong></td>
+<td>Python</td>
+</tr>
+<tr>
+<td><strong>Python 要求</strong></td>
+<td>3.10+</td>
+</tr>
+<tr>
+<td><strong>创建时间</strong></td>
+<td>2024-01-12</td>
+</tr>
+<tr>
+<td><strong>最后更新</strong></td>
+<td>2026-03-29</td>
+</tr>
+<tr>
+<td><strong>许可证</strong></td>
+<td>Apache 2.0</td>
+</tr>
+</tbody>
+</table>
 
 <h3>1.2 核心理念</h3>
 
@@ -135,7 +184,32 @@
 
 <h3>2.1 三大核心优势</h3>
 
-<p>| 优势 | 说明 | 具体功能 | |-----|------|---------| | <strong>简单 (Simple)</strong> | 5 分钟快速开始 | 内置 ReAct Agent、工具、技能、人机协同、记忆、规划、实时语音、评估、模型微调 | | <strong>可扩展 (Extensible)</strong> | 丰富的生态系统集成 | 工具、内存、可观测性；内置 MCP 和 A2A 支持；MsgHub 灵活的多智能体编排 | | <strong>生产就绪 (Production-ready)</strong> | 多种部署方式 | 本地部署、无服务器云部署、K8s 集群；内置 OTel 支持 |</p>
+<table>
+<thead>
+<tr>
+<th>优势</th>
+<th>说明</th>
+<th>具体功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>简单 (Simple)</strong></td>
+<td>5 分钟快速开始</td>
+<td>内置 ReAct Agent、工具、技能、人机协同、记忆、规划、实时语音、评估、模型微调</td>
+</tr>
+<tr>
+<td><strong>可扩展 (Extensible)</strong></td>
+<td>丰富的生态系统集成</td>
+<td>工具、内存、可观测性；内置 MCP 和 A2A 支持；MsgHub 灵活的多智能体编排</td>
+</tr>
+<tr>
+<td><strong>生产就绪 (Production-ready)</strong></td>
+<td>多种部署方式</td>
+<td>本地部署、无服务器云部署、K8s 集群；内置 OTel 支持</td>
+</tr>
+</tbody>
+</table>
 
 <h3>2.2 关键特性详解</h3>
 
@@ -144,12 +218,17 @@
 <p>AgentScope 提供开箱即用的 ReAct (Reasoning + Acting) 智能体：</p>
 
 <pre><code class="language-python">from agentscope.agent import ReActAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit
 
-<p>from agentscope.model import DashScopeChatModel from agentscope.memory import InMemoryMemory from agentscope.tool import Toolkit</p>
-
-<p>agent = ReActAgent(     name=&quot;Friday&quot;,     sys_prompt=&quot;You&#x27;re a helpful assistant named Friday.&quot;,     model=DashScopeChatModel(model_name=&quot;qwen-max&quot;),     memory=InMemoryMemory(),     toolkit=toolkit,  # 注册工具 )</p>
-
-</code></pre>
+agent = ReActAgent(
+    name="Friday",
+    sys_prompt="You're a helpful assistant named Friday.",
+    model=DashScopeChatModel(model_name="qwen-max"),
+    memory=InMemoryMemory(),
+    toolkit=toolkit,  # 注册工具
+)</code></pre>
 
 <h4>实时语音交互</h4>
 
@@ -183,7 +262,42 @@
 
 <p>无缝集成强化学习训练智能体应用：</p>
 
-<p>| 示例项目 | 描述 | 模型 | 训练结果 | |---------|------|------|---------| | Math Agent | 数学解题智能体 | Qwen3-0.6B | 准确率: 75% → 85% | | Frozen Lake | 导航环境 | Qwen2.5-3B | 成功率: 15% → 86% | | Learn to Ask | LLM-as-judge 自动反馈 | Qwen2.5-7B | 准确率: 47% → 92% | | Werewolf Game | 多智能体战略游戏 | Qwen2.5-7B | 胜率: 50% → 80% |</p>
+<table>
+<thead>
+<tr>
+<th>示例项目</th>
+<th>描述</th>
+<th>模型</th>
+<th>训练结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Math Agent</td>
+<td>数学解题智能体</td>
+<td>Qwen3-0.6B</td>
+<td>准确率: 75% → 85%</td>
+</tr>
+<tr>
+<td>Frozen Lake</td>
+<td>导航环境</td>
+<td>Qwen2.5-3B</td>
+<td>成功率: 15% → 86%</td>
+</tr>
+<tr>
+<td>Learn to Ask</td>
+<td>LLM-as-judge 自动反馈</td>
+<td>Qwen2.5-7B</td>
+<td>准确率: 47% → 92%</td>
+</tr>
+<tr>
+<td>Werewolf Game</td>
+<td>多智能体战略游戏</td>
+<td>Qwen2.5-7B</td>
+<td>胜率: 50% → 80%</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -198,10 +312,46 @@
 <h3>3.1 整体架构</h3>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
-
-<p>│                     AgentScope Ecosystem                         │ ├─────────────────────────────────────────────────────────────────┤ │                                                                  │ │  ┌─────────────────────────────────────────────────────────────┐│ │  │                    Application Layer                        ││ │  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐   ││ │  │  │ ReAct    │ │ Voice    │ │ Browser  │ │ Deep Research│   ││ │  │  │ Agent    │ │ Agent    │ │ Agent    │ │ Agent        │   ││ │  │  └──────────┘ └──────────┘ └──────────┘ └──────────────┘   ││ │  └─────────────────────────────────────────────────────────────┘│ │                              │                                   │ │  ┌───────────────────────────┴─────────────────────────────────┐│ │  │                  AgentScope Core Framework                   ││ │  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   ││ │  │  │   Agent      │  │   Memory     │  │      Tool        │   ││ │  │  │   智能体     │  │   记忆系统   │  │      工具        │   ││ │  │  └──────────────┘  └──────────────┘  └──────────────────┘   ││ │  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   ││ │  │  │   Model      │  │   Pipeline   │  │      MsgHub      │   ││ │  │  │   模型接口   │  │   工作流     │  │   消息中心       │   ││ │  │  └──────────────┘  └──────────────┘  └──────────────────┘   ││ │  └─────────────────────────────────────────────────────────────┘│ │                              │                                   │ │  ┌───────────────────────────┴─────────────────────────────────┐│ │  │                    Integration Layer                         ││ │  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──────────┐  ││ │  │  │    MCP     │ │    A2A     │ │   RAG      │ │   RL     │  ││ │  │  │ 协议支持   │ │ 协议支持   │ │ 检索增强   │ │ 强化学习 │  ││ │  │  └────────────┘ └────────────┘ └────────────┘ └──────────┘  ││ │  └─────────────────────────────────────────────────────────────┘│ │                              │                                   │ │  ┌───────────────────────────┴─────────────────────────────────┐│ │  │                  Infrastructure Layer                        ││ │  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──────────┐  ││ │  │  │  DashScope │ │  OpenAI    │ │  Ollama    │ │ Others   │  ││ │  │  │  通义千问  │ │  GPT-4     │ │  本地模型  │ │ ...      │  ││ │  │  └────────────┘ └────────────┘ └────────────┘ └──────────┘  ││ │  └─────────────────────────────────────────────────────────────┘│ │                                                                  │ └─────────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+│                     AgentScope Ecosystem                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  ┌─────────────────────────────────────────────────────────────┐│
+│  │                    Application Layer                        ││
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────────┐   ││
+│  │  │ ReAct    │ │ Voice    │ │ Browser  │ │ Deep Research│   ││
+│  │  │ Agent    │ │ Agent    │ │ Agent    │ │ Agent        │   ││
+│  │  └──────────┘ └──────────┘ └──────────┘ └──────────────┘   ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                              │                                   │
+│  ┌───────────────────────────┴─────────────────────────────────┐│
+│  │                  AgentScope Core Framework                   ││
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   ││
+│  │  │   Agent      │  │   Memory     │  │      Tool        │   ││
+│  │  │   智能体     │  │   记忆系统   │  │      工具        │   ││
+│  │  └──────────────┘  └──────────────┘  └──────────────────┘   ││
+│  │  ┌──────────────┐  ┌──────────────┐  ┌──────────────────┐   ││
+│  │  │   Model      │  │   Pipeline   │  │      MsgHub      │   ││
+│  │  │   模型接口   │  │   工作流     │  │   消息中心       │   ││
+│  │  └──────────────┘  └──────────────┘  └──────────────────┘   ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                              │                                   │
+│  ┌───────────────────────────┴─────────────────────────────────┐│
+│  │                    Integration Layer                         ││
+│  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──────────┐  ││
+│  │  │    MCP     │ │    A2A     │ │   RAG      │ │   RL     │  ││
+│  │  │ 协议支持   │ │ 协议支持   │ │ 检索增强   │ │ 强化学习 │  ││
+│  │  └────────────┘ └────────────┘ └────────────┘ └──────────┘  ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                              │                                   │
+│  ┌───────────────────────────┴─────────────────────────────────┐│
+│  │                  Infrastructure Layer                        ││
+│  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──────────┐  ││
+│  │  │  DashScope │ │  OpenAI    │ │  Ollama    │ │ Others   │  ││
+│  │  │  通义千问  │ │  GPT-4     │ │  本地模型  │ │ ...      │  ││
+│  │  └────────────┘ └────────────┘ └────────────┘ └──────────┘  ││
+│  └─────────────────────────────────────────────────────────────┘│
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘</code></pre>
 
 <h3>3.2 核心组件详解</h3>
 
@@ -227,23 +377,24 @@
 
 <pre><code class="language-python">from agentscope.memory import InMemoryMemory, ReMe
 
-<p>&lt;h1&gt;短期记忆&lt;/h1&gt; short_term = InMemoryMemory()</p>
+# 短期记忆
+short_term = InMemoryMemory()
 
-<p>&lt;h1&gt;长期记忆 (ReMe)&lt;/h1&gt; long_term = ReMe(     embedding_model=&quot;text-embedding-v2&quot;,     storage_path=&quot;~/.agentscope/memory&quot; )</p>
-
-</code></pre>
+# 长期记忆 (ReMe)
+long_term = ReMe(
+    embedding_model="text-embedding-v2",
+    storage_path="~/.agentscope/memory"
+)</code></pre>
 
 <h4>Tool（工具系统）</h4>
 
 <p>灵活的工具注册和使用：</p>
 
 <pre><code class="language-python">from agentscope.tool import Toolkit
+from agentscope.tool.tools import execute_python_code
 
-<p>from agentscope.tool.tools import execute_python_code</p>
-
-<p>toolkit = Toolkit() toolkit.register_tool_function(execute_python_code)</p>
-
-</code></pre>
+toolkit = Toolkit()
+toolkit.register_tool_function(execute_python_code)</code></pre>
 
 <h4>MsgHub（消息中心）</h4>
 
@@ -251,9 +402,11 @@
 
 <pre><code class="language-python">from agentscope.pipeline import MsgHub, sequential_pipeline
 
-<p>async with MsgHub(     participants=[agent1, agent2, agent3],     announcement=Msg(&quot;Host&quot;, &quot;Introduce yourselves.&quot;) ) as hub:     await sequential_pipeline([agent1, agent2, agent3])</p>
-
-</code></pre>
+async with MsgHub(
+    participants=[agent1, agent2, agent3],
+    announcement=Msg("Host", "Introduce yourselves.")
+) as hub:
+    await sequential_pipeline([agent1, agent2, agent3])</code></pre>
 
 <hr>
 
@@ -267,51 +420,84 @@
 
 <h3>4.1 安装</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;从 PyPI 安装&lt;/h1&gt;
+<pre><code class="language-bash"># 从 PyPI 安装
+pip install agentscope
 
-<p>pip install agentscope</p>
+# 或使用 uv
+uv pip install agentscope
 
-<p>&lt;h1&gt;或使用 uv&lt;/h1&gt; uv pip install agentscope</p>
-
-<p>&lt;h1&gt;从源码安装&lt;/h1&gt; git clone -b main https://github.com/agentscope-ai/agentscope.git cd agentscope pip install -e .</p>
-
-</code></pre>
+# 从源码安装
+git clone -b main https://github.com/agentscope-ai/agentscope.git
+cd agentscope
+pip install -e .</code></pre>
 
 <h3>4.2 Hello AgentScope!</h3>
 
 <pre><code class="language-python">from agentscope.agent import ReActAgent, UserAgent
+from agentscope.model import DashScopeChatModel
+from agentscope.formatter import DashScopeChatFormatter
+from agentscope.memory import InMemoryMemory
+from agentscope.tool import Toolkit, execute_python_code
+import os, asyncio
 
-<p>from agentscope.model import DashScopeChatModel from agentscope.formatter import DashScopeChatFormatter from agentscope.memory import InMemoryMemory from agentscope.tool import Toolkit, execute_python_code import os, asyncio</p>
 
-<p>async def main():     # 创建工具集     toolkit = Toolkit()     toolkit.register_tool_function(execute_python_code)</p>
+async def main():
+    # 创建工具集
+    toolkit = Toolkit()
+    toolkit.register_tool_function(execute_python_code)
 
-<p>    # 创建 ReAct 智能体     agent = ReActAgent(         name=&quot;Friday&quot;,         sys_prompt=&quot;You&#x27;re a helpful assistant named Friday.&quot;,         model=DashScopeChatModel(             model_name=&quot;qwen-max&quot;,             api_key=os.environ[&quot;DASHSCOPE_API_KEY&quot;],             stream=True,         ),         memory=InMemoryMemory(),         formatter=DashScopeChatFormatter(),         toolkit=toolkit,     )</p>
+    # 创建 ReAct 智能体
+    agent = ReActAgent(
+        name="Friday",
+        sys_prompt="You're a helpful assistant named Friday.",
+        model=DashScopeChatModel(
+            model_name="qwen-max",
+            api_key=os.environ["DASHSCOPE_API_KEY"],
+            stream=True,
+        ),
+        memory=InMemoryMemory(),
+        formatter=DashScopeChatFormatter(),
+        toolkit=toolkit,
+    )
 
-<p>    # 创建用户代理     user = UserAgent(name=&quot;user&quot;)</p>
+    # 创建用户代理
+    user = UserAgent(name="user")
 
-<p>    # 对话循环     msg = None     while True:         msg = await agent(msg)  # 智能体回复         msg = await user(msg)   # 用户输入         if msg.get_text_content() == &quot;exit&quot;:             break</p>
+    # 对话循环
+    msg = None
+    while True:
+        msg = await agent(msg)  # 智能体回复
+        msg = await user(msg)   # 用户输入
+        if msg.get_text_content() == "exit":
+            break
 
-<p>asyncio.run(main())</p>
-
-</code></pre>
+asyncio.run(main())</code></pre>
 
 <h3>4.3 MCP 工具使用</h3>
 
 <p>AgentScope 支持灵活的 MCP (Model Context Protocol) 工具使用：</p>
 
 <pre><code class="language-python">from agentscope.mcp import HttpStatelessClient
+from agentscope.tool import Toolkit
+import os
 
-<p>from agentscope.tool import Toolkit import os</p>
+async def mcp_example():
+    # 初始化 MCP 客户端
+    client = HttpStatelessClient(
+        name="gaode_mcp",
+        transport="streamable_http",
+        url=f"https://mcp.amap.com/mcp?key={os.environ['GAODE_API_KEY']}",
+    )
 
-<p>async def mcp_example():     # 初始化 MCP 客户端     client = HttpStatelessClient(         name=&quot;gaode_mcp&quot;,         transport=&quot;streamable_http&quot;,         url=f&quot;https://mcp.amap.com/mcp?key={os.environ[&#x27;GAODE_API_KEY&#x27;]}&quot;,     )</p>
+    # 获取 MCP 工具作为本地可调用函数
+    func = await client.get_callable_function(func_name="maps_geo")
 
-<p>    # 获取 MCP 工具作为本地可调用函数     func = await client.get_callable_function(func_name=&quot;maps_geo&quot;)</p>
+    # 选项 1: 直接调用
+    await func(address="天安门广场", city="北京")
 
-<p>    # 选项 1: 直接调用     await func(address=&quot;天安门广场&quot;, city=&quot;北京&quot;)</p>
-
-<p>    # 选项 2: 作为智能体工具     toolkit = Toolkit()     toolkit.register_tool_function(func)</p>
-
-</code></pre>
+    # 选项 2: 作为智能体工具
+    toolkit = Toolkit()
+    toolkit.register_tool_function(func)</code></pre>
 
 <hr>
 
@@ -325,11 +511,101 @@
 
 <h3>5.1 功能示例</h3>
 
-<p>| 类别 | 示例 | 描述 | |-----|------|------| | <strong>MCP</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/mcp" target="_blank">MCP 示例</a> | Model Context Protocol 使用 | | <strong>Agent Skill</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/agent_skill" target="_blank">Anthropic Agent Skill</a> | 智能体技能扩展 | | <strong>规划</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/plan" target="_blank">Plan</a> | 任务规划与执行 | | <strong>结构化输出</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/structured_output" target="_blank">Structured Output</a> | 结构化数据输出 | | <strong>RAG</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/rag" target="_blank">RAG 示例</a> | 检索增强生成 | | <strong>长期记忆</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/long_term_memory" target="_blank">Long-Term Memory</a> | ReMe 长期记忆 | | <strong>TTS</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/tts" target="_blank">TTS 示例</a> | 语音合成 |</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>示例</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MCP</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/mcp">MCP 示例</a></td>
+<td>Model Context Protocol 使用</td>
+</tr>
+<tr>
+<td><strong>Agent Skill</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/agent_skill">Anthropic Agent Skill</a></td>
+<td>智能体技能扩展</td>
+</tr>
+<tr>
+<td><strong>规划</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/plan">Plan</a></td>
+<td>任务规划与执行</td>
+</tr>
+<tr>
+<td><strong>结构化输出</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/structured_output">Structured Output</a></td>
+<td>结构化数据输出</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/rag">RAG 示例</a></td>
+<td>检索增强生成</td>
+</tr>
+<tr>
+<td><strong>长期记忆</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/long_term_memory">Long-Term Memory</a></td>
+<td>ReMe 长期记忆</td>
+</tr>
+<tr>
+<td><strong>TTS</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/functionality/tts">TTS 示例</a></td>
+<td>语音合成</td>
+</tr>
+</tbody>
+</table>
 
 <h3>5.2 智能体示例</h3>
 
-<p>| 智能体类型 | 链接 | 特点 | |-----------|------|------| | <strong>ReAct Agent</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/react_agent" target="_blank">示例</a> | 推理+行动基础智能体 | | <strong>Voice Agent</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/voice_agent" target="_blank">示例</a> | 语音交互智能体 | | <strong>Browser Agent</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/browser_agent" target="_blank">示例</a> | 浏览器自动化 | | <strong>Deep Research</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/deep_research_agent" target="_blank">示例</a> | 深度研究智能体 | | <strong>Meta Planner</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/meta_planner_agent" target="_blank">示例</a> | 元规划智能体 | | <strong>A2A Agent</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/a2a_agent" target="_blank">示例</a> | Agent-to-Agent 协议 | | <strong>Realtime Voice</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/realtime_voice_agent" target="_blank">示例</a> | 实时语音智能体 |</p>
+<table>
+<thead>
+<tr>
+<th>智能体类型</th>
+<th>链接</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ReAct Agent</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/react_agent">示例</a></td>
+<td>推理+行动基础智能体</td>
+</tr>
+<tr>
+<td><strong>Voice Agent</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/voice_agent">示例</a></td>
+<td>语音交互智能体</td>
+</tr>
+<tr>
+<td><strong>Browser Agent</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/browser_agent">示例</a></td>
+<td>浏览器自动化</td>
+</tr>
+<tr>
+<td><strong>Deep Research</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/deep_research_agent">示例</a></td>
+<td>深度研究智能体</td>
+</tr>
+<tr>
+<td><strong>Meta Planner</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/meta_planner_agent">示例</a></td>
+<td>元规划智能体</td>
+</tr>
+<tr>
+<td><strong>A2A Agent</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/a2a_agent">示例</a></td>
+<td>Agent-to-Agent 协议</td>
+</tr>
+<tr>
+<td><strong>Realtime Voice</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/agent/realtime_voice_agent">示例</a></td>
+<td>实时语音智能体</td>
+</tr>
+</tbody>
+</table>
 
 <h3>5.3 游戏示例</h3>
 
@@ -343,7 +619,37 @@
 
 <h3>5.4 工作流示例</h3>
 
-<p>| 工作流 | 链接 | 描述 | |-------|------|------| | <strong>多智能体辩论</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_debate" target="_blank">示例</a> | 观点辩论与碰撞 | | <strong>多智能体对话</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_conversation" target="_blank">示例</a> | 群组讨论 | | <strong>并行执行</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_concurrent" target="_blank">示例</a> | 并发处理 | | <strong>实时对话</strong> | <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_realtime" target="_blank">示例</a> | 实时语音群组 |</p>
+<table>
+<thead>
+<tr>
+<th>工作流</th>
+<th>链接</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>多智能体辩论</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_debate">示例</a></td>
+<td>观点辩论与碰撞</td>
+</tr>
+<tr>
+<td><strong>多智能体对话</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_conversation">示例</a></td>
+<td>群组讨论</td>
+</tr>
+<tr>
+<td><strong>并行执行</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_concurrent">示例</a></td>
+<td>并发处理</td>
+</tr>
+<tr>
+<td><strong>实时对话</strong></td>
+<td><a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/workflows/multiagent_realtime">示例</a></td>
+<td>实时语音群组</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -407,7 +713,96 @@
 
 <h3>7.1 多智能体框架对比</h3>
 
-<p>| 特性 | AgentScope | AutoGen | LangGraph | CrewAI | |-----|-----------|---------|-----------|--------| | <strong>开发方</strong> | 阿里巴巴 | 微软 | LangChain | 独立 | | <strong>Stars</strong> | 22k+ | 50k+ | 30k+ | 25k+ | | <strong>主要语言</strong> | Python | Python | Python | Python | | <strong>设计理念</strong> | 面向开发者 | 对话编程 | 图结构 | 角色扮演 | | <strong>实时语音</strong> | ✅ | ✅ | ❌ | ❌ | | <strong>Agentic RL</strong> | ✅ | ❌ | ❌ | ❌ | | <strong>生产部署</strong> | ✅ 内置 | 需要配置 | 需要配置 | 需要配置 | | <strong>MCP 支持</strong> | ✅ | ❌ | ❌ | ❌ | | <strong>A2A 支持</strong> | ✅ | ❌ | ❌ | ❌ | | <strong>人机协同</strong> | ✅ 实时打断 | 基础支持 | 基础支持 | 基础支持 | | <strong>中文支持</strong> | ✅ 优秀 | 一般 | 一般 | 一般 |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>AgentScope</th>
+<th>AutoGen</th>
+<th>LangGraph</th>
+<th>CrewAI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>开发方</strong></td>
+<td>阿里巴巴</td>
+<td>微软</td>
+<td>LangChain</td>
+<td>独立</td>
+</tr>
+<tr>
+<td><strong>Stars</strong></td>
+<td>22k+</td>
+<td>50k+</td>
+<td>30k+</td>
+<td>25k+</td>
+</tr>
+<tr>
+<td><strong>主要语言</strong></td>
+<td>Python</td>
+<td>Python</td>
+<td>Python</td>
+<td>Python</td>
+</tr>
+<tr>
+<td><strong>设计理念</strong></td>
+<td>面向开发者</td>
+<td>对话编程</td>
+<td>图结构</td>
+<td>角色扮演</td>
+</tr>
+<tr>
+<td><strong>实时语音</strong></td>
+<td>✅</td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Agentic RL</strong></td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>生产部署</strong></td>
+<td>✅ 内置</td>
+<td>需要配置</td>
+<td>需要配置</td>
+<td>需要配置</td>
+</tr>
+<tr>
+<td><strong>MCP 支持</strong></td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>A2A 支持</strong></td>
+<td>✅</td>
+<td>❌</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>人机协同</strong></td>
+<td>✅ 实时打断</td>
+<td>基础支持</td>
+<td>基础支持</td>
+<td>基础支持</td>
+</tr>
+<tr>
+<td><strong>中文支持</strong></td>
+<td>✅ 优秀</td>
+<td>一般</td>
+<td>一般</td>
+<td>一般</td>
+</tr>
+</tbody>
+</table>
 
 <h3>7.2 AgentScope 的独特优势</h3>
 
@@ -538,14 +933,21 @@
 <h3>9.2 学习路径</h3>
 
 <pre><code class="language-text">阶段 1: 基础 (1-2 天)
+├── 安装和 Hello World
+├── 理解 ReAct Agent
+└── 基础工具使用
 
-<p>├── 安装和 Hello World ├── 理解 ReAct Agent └── 基础工具使用</p>
+阶段 2: 进阶 (1 周)
+├── 多智能体对话
+├── 记忆系统
+├── MCP 工具集成
+└── 工作流编排
 
-<p>阶段 2: 进阶 (1 周) ├── 多智能体对话 ├── 记忆系统 ├── MCP 工具集成 └── 工作流编排</p>
-
-<p>阶段 3: 高级 (2-4 周) ├── 实时语音智能体 ├── Agentic RL 训练 ├── 生产部署 └── 自定义扩展</p>
-
-</code></pre>
+阶段 3: 高级 (2-4 周)
+├── 实时语音智能体
+├── Agentic RL 训练
+├── 生产部署
+└── 自定义扩展</code></pre>
 
 <h3>9.3 快速开始清单</h3>
 

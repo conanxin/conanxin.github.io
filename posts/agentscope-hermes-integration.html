@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AgentScope × Hermes 系统集成分析 | Xin Conan</title>
-    <meta name="description" content="AgentScope × Hermes 系统集成分析   一、架构对比  | 维度 | Hermes Agent | AgentScope | |------|-------------|-----------| | **核心架构** | 同步循环 + 工具编排 | Ray-based Actor ...">
+    <meta name="description" content="一、架构对比 维度 Hermes Agent AgentScope ，核心架构 同步循环 + 工具编排 Ray-based Actor ...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">AgentScope × Hermes 系统集成分析</h1>
-                <p class="post-subtitle">AgentScope × Hermes 系统集成分析   一、架构对比  | 维度 | Hermes Agent | AgentScope | |------|-------------|-----------| | **核心架构** | 同步循环 + 工具编排 | Ray-based Actor ...</p>
+                <p class="post-subtitle">一、架构对比 维度 Hermes Agent AgentScope ，核心架构 同步循环 + 工具编排 Ray-based Actor ...</p>
             </header>
 
             <div class="post-content">
@@ -91,7 +91,57 @@
             
 <h2>一、架构对比</h2>
 
-<p>| 维度 | Hermes Agent | AgentScope | |------|-------------|-----------| | <strong>核心架构</strong> | 同步循环 + 工具编排 | Ray-based Actor 模型 | | <strong>并发模型</strong> | 单线程（异步工具） | 原生分布式异步 | | <strong>Agent 粒度</strong> | 单一 Agent + 子代理委派 | 多 Agent 协同网络 | | <strong>状态管理</strong> | SQLite + memory 工具 | Actor 状态 + 消息传递 | | <strong>可视化</strong> | CLI 界面 + 平台网关 | Studio 可视化工作流 | | <strong>扩展机制</strong> | Skills + Tools 注册表 | Agents + Services | | <strong>记忆系统</strong> | 持久化 memory + trajectory | 可配置的 Memory 组件 | | <strong>协议支持</strong> | MCP (Model Context Protocol) | A2A (Agent-to-Agent) |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Hermes Agent</th>
+<th>AgentScope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心架构</strong></td>
+<td>同步循环 + 工具编排</td>
+<td>Ray-based Actor 模型</td>
+</tr>
+<tr>
+<td><strong>并发模型</strong></td>
+<td>单线程（异步工具）</td>
+<td>原生分布式异步</td>
+</tr>
+<tr>
+<td><strong>Agent 粒度</strong></td>
+<td>单一 Agent + 子代理委派</td>
+<td>多 Agent 协同网络</td>
+</tr>
+<tr>
+<td><strong>状态管理</strong></td>
+<td>SQLite + memory 工具</td>
+<td>Actor 状态 + 消息传递</td>
+</tr>
+<tr>
+<td><strong>可视化</strong></td>
+<td>CLI 界面 + 平台网关</td>
+<td>Studio 可视化工作流</td>
+</tr>
+<tr>
+<td><strong>扩展机制</strong></td>
+<td>Skills + Tools 注册表</td>
+<td>Agents + Services</td>
+</tr>
+<tr>
+<td><strong>记忆系统</strong></td>
+<td>持久化 memory + trajectory</td>
+<td>可配置的 Memory 组件</td>
+</tr>
+<tr>
+<td><strong>协议支持</strong></td>
+<td>MCP (Model Context Protocol)</td>
+<td>A2A (Agent-to-Agent)</td>
+</tr>
+</tbody>
+</table>
 
 
                 <div class="section-header">
@@ -103,23 +153,29 @@
 
 <h3>1. 工具生态互通</h3>
 
-<pre><code class="language-text">Hermes Tools ←→ AgentScope Services
-
-</code></pre>
+<pre><code class="language-text">Hermes Tools ←→ AgentScope Services</code></pre>
 
 <strong>场景</strong>：将 Hermes 的 20+ 工具暴露给 AgentScope 的 Agent 网络
 
-<pre><code class="language-python">&lt;h1&gt;agentscope-service-wrapper.py&lt;/h1&gt;
+<pre><code class="language-python"># agentscope-service-wrapper.py
+from agentscope.service import ServiceToolkit
+import hermes_agent_sdk
 
-<p>from agentscope.service import ServiceToolkit import hermes_agent_sdk</p>
+# 包装 Hermes 工具为 AgentScope Service
+hermes_tools = ServiceToolkit()
 
-<p>&lt;h1&gt;包装 Hermes 工具为 AgentScope Service&lt;/h1&gt; hermes_tools = ServiceToolkit()</p>
+for tool_name, tool_schema in hermes_agent_sdk.list_tools():
+    @hermes_tools.register(tool_name, **tool_schema)
+    def wrapped_tool(**params):
+        # 通过 subprocess/MCP 调用 Hermes 工具
+        return hermes_agent_sdk.execute(tool_name, params)
 
-<p>for tool_name, tool_schema in hermes_agent_sdk.list_tools():     @hermes_tools.register(tool_name, **tool_schema)     def wrapped_tool(**params):         # 通过 subprocess/MCP 调用 Hermes 工具         return hermes_agent_sdk.execute(tool_name, params)</p>
-
-<p>&lt;h1&gt;AgentScope Agent 可以直接使用&lt;/h1&gt; agent = DialogAgent(     name=&quot;HermesBridge&quot;,     model_config={...},     service_toolkit=hermes_tools )</p>
-
-</code></pre>
+# AgentScope Agent 可以直接使用
+agent = DialogAgent(
+    name="HermesBridge",
+    model_config={...},
+    service_toolkit=hermes_tools
+)</code></pre>
 
 <strong>可用工具映射</strong>：
 
@@ -143,35 +199,96 @@
 
 <strong>AgentScope 补充</strong>：复杂多 Agent 协作流程
 
-<pre><code class="language-python">&lt;h1&gt;使用 AgentScope 编排 Hermes 工作流&lt;/h1&gt;
+<pre><code class="language-python"># 使用 AgentScope 编排 Hermes 工作流
+import agentscope
+from agentscope.agents import UserAgent, DialogAgent
+from agentscope.pipelines import sequentialpipeline
 
-<p>import agentscope from agentscope.agents import UserAgent, DialogAgent from agentscope.pipelines import sequentialpipeline</p>
+# 初始化多个 Hermes-backed Agent
+planner = DialogAgent(
+    name="Planner",
+    sys_prompt="你是一个任务规划专家...",
+    model_config=hermes_model_config  # 使用 Hermes 的模型路由
+)
 
-<p>&lt;h1&gt;初始化多个 Hermes-backed Agent&lt;/h1&gt; planner = DialogAgent(     name=&quot;Planner&quot;,     sys_prompt=&quot;你是一个任务规划专家...&quot;,     model_config=hermes_model_config  # 使用 Hermes 的模型路由 )</p>
+coder = DialogAgent(
+    name="Coder",
+    sys_prompt="你是一个代码专家...",
+    model_config=hermes_model_config
+)
 
-<p>coder = DialogAgent(     name=&quot;Coder&quot;,     sys_prompt=&quot;你是一个代码专家...&quot;,     model_config=hermes_model_config )</p>
+reviewer = DialogAgent(
+    name="Reviewer",
+    sys_prompt="你是一个代码审查专家...",
+    model_config=hermes_model_config
+)
 
-<p>reviewer = DialogAgent(     name=&quot;Reviewer&quot;,     sys_prompt=&quot;你是一个代码审查专家...&quot;,     model_config=hermes_model_config )</p>
-
-<p>&lt;h1&gt;定义工作流&lt;/h1&gt; with sequentialpipeline() as pipeline:     user_input = UserAgent().input()     plan = planner(user_input)     code = coder(plan)     review = reviewer(code)     UserAgent().display(review)</p>
-
-</code></pre>
+# 定义工作流
+with sequentialpipeline() as pipeline:
+    user_input = UserAgent().input()
+    plan = planner(user_input)
+    code = coder(plan)
+    review = reviewer(code)
+    UserAgent().display(review)</code></pre>
 
 <h3>3. 记忆系统互补</h3>
 
-<p>| 层级 | Hermes | AgentScope | 结合方案 | |-----|--------|-----------|---------| | L1 短期记忆 | Context window | DialogueManager | 统一 context 压缩策略 | | L2 会话记忆 | SQLite SessionDB | MemoryBase | 双向同步 | | L3 长期记忆 | <code>memory</code> 工具 | VectorStore | 共享向量存储 | | L4 轨迹记录 | <code>trajectory</code> | Logger | 统一格式导出 |</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>Hermes</th>
+<th>AgentScope</th>
+<th>结合方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1 短期记忆</td>
+<td>Context window</td>
+<td>DialogueManager</td>
+<td>统一 context 压缩策略</td>
+</tr>
+<tr>
+<td>L2 会话记忆</td>
+<td>SQLite SessionDB</td>
+<td>MemoryBase</td>
+<td>双向同步</td>
+</tr>
+<tr>
+<td>L3 长期记忆</td>
+<td><code>memory</code> 工具</td>
+<td>VectorStore</td>
+<td>共享向量存储</td>
+</tr>
+<tr>
+<td>L4 轨迹记录</td>
+<td><code>trajectory</code></td>
+<td>Logger</td>
+<td>统一格式导出</td>
+</tr>
+</tbody>
+</table>
 
-<pre><code class="language-python">&lt;h1&gt;memory-bridge.py&lt;/h1&gt;
+<pre><code class="language-python"># memory-bridge.py
+class HermesAgentScopeMemory(MemoryBase):
+    """桥接 Hermes 的 memory 工具到 AgentScope"""
 
-<p>class HermesAgentScopeMemory(MemoryBase):     &quot;&quot;&quot;桥接 Hermes 的 memory 工具到 AgentScope&quot;&quot;&quot;</p>
+    def __init__(self, hermes_session_id: str):
+        self.session_id = hermes_session_id
 
-<p>    def __init__(self, hermes_session_id: str):         self.session_id = hermes_session_id</p>
+    def add(self, msg: Message) -&gt; None:
+        # 写入 Hermes 的 memory 系统
+        hermes_api.memory_add(
+            target="memory",
+            content=msg.content,
+            tags=["agentscope", self.session_id]
+        )
 
-<p>    def add(self, msg: Message) -&gt; None:         # 写入 Hermes 的 memory 系统         hermes_api.memory_add(             target=&quot;memory&quot;,             content=msg.content,             tags=[&quot;agentscope&quot;, self.session_id]         )</p>
-
-<p>    def get_memory(self, query: str, top_k: int = 5) -&gt; List[Message]:         # 从 Hermes memory 检索         results = hermes_api.memory_search(query, limit=top_k)         return [Message(r[&quot;content&quot;]) for r in results]</p>
-
-</code></pre>
+    def get_memory(self, query: str, top_k: int = 5) -&gt; List[Message]:
+        # 从 Hermes memory 检索
+        results = hermes_api.memory_search(query, limit=top_k)
+        return [Message(r["content"]) for r in results]</code></pre>
 
 <h3>4. RAG 能力增强</h3>
 
@@ -189,39 +306,55 @@
 
 <strong>结合方案</strong>：
 
-<pre><code class="language-python">&lt;h1&gt;hermes-rag-agent.py&lt;/h1&gt;
+<pre><code class="language-python"># hermes-rag-agent.py
+from agentscope.rag import KnowledgeBank
+from hermes_agent import AIAgent
 
-<p>from agentscope.rag import KnowledgeBank from hermes_agent import AIAgent</p>
+# AgentScope 负责 RAG
+knowledge = KnowledgeBank(
+    configs=[{
+        "knowledge_id": "hermes_docs",
+        "emb_model_config": "qwen_emb_config",
+        "chunk_size": 500,
+    }]
+)
+knowledge.add_folder("path/to/docs")
 
-<p>&lt;h1&gt;AgentScope 负责 RAG&lt;/h1&gt; knowledge = KnowledgeBank(     configs=[{         &quot;knowledge_id&quot;: &quot;hermes_docs&quot;,         &quot;emb_model_config&quot;: &quot;qwen_emb_config&quot;,         &quot;chunk_size&quot;: 500,     }] ) knowledge.add_folder(&quot;path/to/docs&quot;)</p>
+# Hermes 负责工具执行和决策
+hermes = AIAgent(model="claude-sonnet-4")
 
-<p>&lt;h1&gt;Hermes 负责工具执行和决策&lt;/h1&gt; hermes = AIAgent(model=&quot;claude-sonnet-4&quot;)</p>
+class RAGAgent(AgentBase):
+    def reply(self, x: dict) -&gt; dict:
+        # 1. AgentScope 检索相关知识
+        retrieved = knowledge.retrieve(x["content"], top_k=3)
 
-<p>class RAGAgent(AgentBase):     def reply(self, x: dict) -&gt; dict:         # 1. AgentScope 检索相关知识         retrieved = knowledge.retrieve(x[&quot;content&quot;], top_k=3)</p>
+        # 2. Hermes 生成回答（使用检索内容）
+        context = "\n".join([r.text for r in retrieved])
+        response = hermes.chat(
+            f"基于以下文档回答问题：\n{context}\n\n问题：{x['content']}"
+        )
 
-<p>        # 2. Hermes 生成回答（使用检索内容）         context = &quot;\n&quot;.join([r.text for r in retrieved])         response = hermes.chat(             f&quot;基于以下文档回答问题：\n{context}\n\n问题：{x[&#x27;content&#x27;]}&quot;         )</p>
-
-<p>        return {&quot;content&quot;: response}</p>
-
-</code></pre>
+        return {"content": response}</code></pre>
 
 <h3>5. 可视化 Studio 集成</h3>
 
 <strong>AgentScope Studio</strong> 可以可视化监控 Hermes Agent 的执行：
 
-<pre><code class="language-python">&lt;h1&gt;studio-integration.py&lt;/h1&gt;
+<pre><code class="language-python"># studio-integration.py
+from agentscope.studio import init_studio
 
-<p>from agentscope.studio import init_studio</p>
+# 启动 Studio 服务器
+init_studio(port=8080)
 
-<p>&lt;h1&gt;启动 Studio 服务器&lt;/h1&gt; init_studio(port=8080)</p>
+# 包装 Hermes Agent 使其可被监控
+@agentscope.monitor()
+def hermes_workflow(task: str):
+    agent = AIAgent(save_trajectories=True)
 
-<p>&lt;h1&gt;包装 Hermes Agent 使其可被监控&lt;/h1&gt; @agentscope.monitor() def hermes_workflow(task: str):     agent = AIAgent(save_trajectories=True)</p>
+    # 每个步骤都会被记录到 Studio
+    result = agent.run_conversation(task)
 
-<p>    # 每个步骤都会被记录到 Studio     result = agent.run_conversation(task)</p>
-
-<p>    return result</p>
-
-</code></pre>
+    return result</code></pre>
 
 <strong>可视化内容</strong>：
 
@@ -251,21 +384,41 @@
 
 <strong>桥接实现</strong>：
 
-<pre><code class="language-python">&lt;h1&gt;protocol-bridge.py&lt;/h1&gt;
+<pre><code class="language-python"># protocol-bridge.py
+class MCP2A2ABridge:
+    """将 Hermes MCP 工具暴露为 A2A Agent"""
 
-<p>class MCP2A2ABridge:     &quot;&quot;&quot;将 Hermes MCP 工具暴露为 A2A Agent&quot;&quot;&quot;</p>
+    def __init__(self, hermes_tools: list):
+        self.tools = hermes_tools
 
-<p>    def __init__(self, hermes_tools: list):         self.tools = hermes_tools</p>
+    def to_a2a_agent(self) -&gt; AgentCard:
+        """生成 A2A AgentCard"""
+        return AgentCard(
+            name="HermesToolAgent",
+            skills=[
+                Skill(
+                    name=tool.name,
+                    description=tool.description
+                )
+                for tool in self.tools
+            ]
+        )
 
-<p>    def to_a2a_agent(self) -&gt; AgentCard:         &quot;&quot;&quot;生成 A2A AgentCard&quot;&quot;&quot;         return AgentCard(             name=&quot;HermesToolAgent&quot;,             skills=[                 Skill(                     name=tool.name,                     description=tool.description                 )                 for tool in self.tools             ]         )</p>
+    async def handle_a2a_task(self, task: Task) -&gt; Task:
+        """处理 A2A 任务，转换为 MCP 调用"""
+        # 解析 A2A 任务为 MCP 格式
+        tool_name = task.metadata["tool"]
+        params = task.message.parts[0].data
 
-<p>    async def handle_a2a_task(self, task: Task) -&gt; Task:         &quot;&quot;&quot;处理 A2A 任务，转换为 MCP 调用&quot;&quot;&quot;         # 解析 A2A 任务为 MCP 格式         tool_name = task.metadata[&quot;tool&quot;]         params = task.message.parts[0].data</p>
+        # 调用 Hermes MCP 工具
+        result = await self.call_mcp_tool(tool_name, params)
 
-<p>        # 调用 Hermes MCP 工具         result = await self.call_mcp_tool(tool_name, params)</p>
-
-<p>        # 包装为 A2A 响应         return Task(             id=task.id,             status=TaskStatus.COMPLETED,             artifacts=[Artifact(data=result)]         )</p>
-
-</code></pre>
+        # 包装为 A2A 响应
+        return Task(
+            id=task.id,
+            status=TaskStatus.COMPLETED,
+            artifacts=[Artifact(data=result)]
+        )</code></pre>
 
 
                 <div class="section-header">
@@ -284,10 +437,14 @@
 <strong>核心价值</strong>：Hermes 获得 AgentScope 的多 Agent 能力
 
 <pre><code class="language-text">用户输入
-
-<p>   ↓ AgentScope Orchestrator (规划 Agent)    ↓ Hermes Agent (执行 Agent) ← 复用现有工具    ↓ 工具执行结果    ↓ AgentScope 汇总输出</p>
-
-</code></pre>
+   ↓
+AgentScope Orchestrator (规划 Agent)
+   ↓
+Hermes Agent (执行 Agent) ← 复用现有工具
+   ↓
+工具执行结果
+   ↓
+AgentScope 汇总输出</code></pre>
 
 <strong>实现步骤</strong>：
 
@@ -312,10 +469,16 @@
 <strong>核心价值</strong>：用户可以在任何平台（Telegram/Discord/Slack）触发多 Agent 工作流
 
 <pre><code class="language-text">[Telegram用户]
-
-<p>      ↓ Hermes Gateway       ↓ AgentScope RPC API       ↓ Agent Network (多 Agent 协作)       ↓ Hermes Gateway       ↓ [返回用户]</p>
-
-</code></pre>
+      ↓
+Hermes Gateway
+      ↓
+AgentScope RPC API
+      ↓
+Agent Network (多 Agent 协作)
+      ↓
+Hermes Gateway
+      ↓
+[返回用户]</code></pre>
 
 <strong>关键组件</strong>：
 
@@ -337,17 +500,26 @@
 
 <strong>核心价值</strong>：单一代码库，兼具两者优势
 
-<pre><code class="language-python">&lt;h1&gt;统一 Agent 基类&lt;/h1&gt;
+<pre><code class="language-python"># 统一 Agent 基类
+class UnifiedAgent:
+    def __init__(self):
+        # Hermes 特性
+        self.tools = ToolRegistry()
+        self.memory = MemorySystem()
+        self.platform = PlatformAdapter()
 
-<p>class UnifiedAgent:     def __init__(self):         # Hermes 特性         self.tools = ToolRegistry()         self.memory = MemorySystem()         self.platform = PlatformAdapter()</p>
+        # AgentScope 特性
+        self.ray_actor = None
+        self.pipeline = None
+        self.studio_monitor = None
 
-<p>        # AgentScope 特性         self.ray_actor = None         self.pipeline = None         self.studio_monitor = None</p>
+    async def run(self, task: Task) -&gt; Result:
+        # 使用 AgentScope 的分布式能力
+        if self.pipeline:
+            return await self.pipeline.run(task)
 
-<p>    async def run(self, task: Task) -&gt; Result:         # 使用 AgentScope 的分布式能力         if self.pipeline:             return await self.pipeline.run(task)</p>
-
-<p>        # 回退到 Hermes 的单 Agent 模式         return self._hermes_run(task)</p>
-
-</code></pre>
+        # 回退到 Hermes 的单 Agent 模式
+        return self._hermes_run(task)</code></pre>
 
 
                 <div class="section-header">
@@ -357,47 +529,100 @@
             
 <h2>四、代码示例：最小可行集成</h2>
 
-<pre><code class="language-python">&lt;h1&gt;examples/hello_agentscope_hermes.py&lt;/h1&gt;
+<pre><code class="language-python"># examples/hello_agentscope_hermes.py
+"""
+最小集成示例：使用 AgentScope 编排多个 Hermes Agent
+"""
 
-<p>&quot;&quot;&quot; 最小集成示例：使用 AgentScope 编排多个 Hermes Agent &quot;&quot;&quot;</p>
+import agentscope
+from agentscope.agents import AgentBase
+from agentscope.pipelines import sequentialpipeline
 
-<p>import agentscope from agentscope.agents import AgentBase from agentscope.pipelines import sequentialpipeline</p>
+# 假设已安装 hermes-agent 包
+from hermes_agent import AIAgent
+from hermes_cli.config import load_config
 
-<p>&lt;h1&gt;假设已安装 hermes-agent 包&lt;/h1&gt; from hermes_agent import AIAgent from hermes_cli.config import load_config</p>
+class HermesAgentWrapper(AgentBase):
+    """包装 Hermes AIAgent 为 AgentScope Agent"""
 
-<p>class HermesAgentWrapper(AgentBase):     &quot;&quot;&quot;包装 Hermes AIAgent 为 AgentScope Agent&quot;&quot;&quot;</p>
+    def __init__(
+        self,
+        name: str,
+        system_prompt: str,
+        model: str = "claude-sonnet-4",
+        **kwargs
+    ):
+        super().__init__(name=name, sys_prompt=system_prompt)
 
-<p>    def __init__(         self,         name: str,         system_prompt: str,         model: str = &quot;claude-sonnet-4&quot;,         **kwargs     ):         super().__init__(name=name, sys_prompt=system_prompt)</p>
+        # 初始化 Hermes Agent
+        config = load_config()
+        self.hermes = AIAgent(
+            model=model,
+            platform="agentscope",
+            enabled_toolsets=["core", "web", "file"],
+            save_trajectories=True
+        )
 
-<p>        # 初始化 Hermes Agent         config = load_config()         self.hermes = AIAgent(             model=model,             platform=&quot;agentscope&quot;,             enabled_toolsets=[&quot;core&quot;, &quot;web&quot;, &quot;file&quot;],             save_trajectories=True         )</p>
+    def reply(self, x: dict = None) -&gt; dict:
+        """AgentScope 调用的接口"""
+        user_input = x.get("content", "") if x else ""
 
-<p>    def reply(self, x: dict = None) -&gt; dict:         &quot;&quot;&quot;AgentScope 调用的接口&quot;&quot;&quot;         user_input = x.get(&quot;content&quot;, &quot;&quot;) if x else &quot;&quot;</p>
+        # 使用 Hermes 处理
+        response = self.hermes.chat(user_input)
 
-<p>        # 使用 Hermes 处理         response = self.hermes.chat(user_input)</p>
+        return {"content": response}
 
-<p>        return {&quot;content&quot;: response}</p>
 
-<p>&lt;h1&gt;============ 使用示例 ============&lt;/h1&gt;</p>
+# ============ 使用示例 ============
 
-<p>if __name__ == &quot;__main__&quot;:     # 初始化 AgentScope（自动启动 Studio）     agentscope.init(         model_configs=[...],  # 可选：使用 AgentScope 的模型         use_monitor=True,         studio_port=8080     )</p>
+if __name__ == "__main__":
+    # 初始化 AgentScope（自动启动 Studio）
+    agentscope.init(
+        model_configs=[...],  # 可选：使用 AgentScope 的模型
+        use_monitor=True,
+        studio_port=8080
+    )
 
-<p>    # 创建多个 Hermes-backed Agent     planner = HermesAgentWrapper(         name=&quot;规划师&quot;,         system_prompt=&quot;你是一个任务规划专家...&quot;,         model=&quot;claude-opus-4.6&quot;     )</p>
+    # 创建多个 Hermes-backed Agent
+    planner = HermesAgentWrapper(
+        name="规划师",
+        system_prompt="你是一个任务规划专家...",
+        model="claude-opus-4.6"
+    )
 
-<p>    researcher = HermesAgentWrapper(         name=&quot;研究员&quot;,         system_prompt=&quot;你是一个研究专家，擅长搜索和分析...&quot;,         model=&quot;claude-sonnet-4&quot;     )</p>
+    researcher = HermesAgentWrapper(
+        name="研究员",
+        system_prompt="你是一个研究专家，擅长搜索和分析...",
+        model="claude-sonnet-4"
+    )
 
-<p>    writer = HermesAgentWrapper(         name=&quot;写手&quot;,         system_prompt=&quot;你是一个专业写作者...&quot;,         model=&quot;claude-sonnet-4&quot;     )</p>
+    writer = HermesAgentWrapper(
+        name="写手",
+        system_prompt="你是一个专业写作者...",
+        model="claude-sonnet-4"
+    )
 
-<p>    # 定义顺序工作流     with sequentialpipeline() as workflow:         task = input(&quot;请输入写作任务：&quot;)</p>
+    # 定义顺序工作流
+    with sequentialpipeline() as workflow:
+        task = input("请输入写作任务：")
 
-<p>        # Step 1: 规划         plan = planner({&quot;content&quot;: f&quot;请为以下任务制定执行计划：{task}&quot;})         print(f&quot;📋 计划：{plan[&#x27;content&#x27;]}&quot;)</p>
+        # Step 1: 规划
+        plan = planner({"content": f"请为以下任务制定执行计划：{task}"})
+        print(f"📋 计划：{plan['content']}")
 
-<p>        # Step 2: 研究         research = researcher({             &quot;content&quot;: f&quot;根据计划收集资料：{plan[&#x27;content&#x27;]}&quot;         })         print(f&quot;🔍 研究结果：{research[&#x27;content&#x27;]}&quot;)</p>
+        # Step 2: 研究
+        research = researcher({
+            "content": f"根据计划收集资料：{plan['content']}"
+        })
+        print(f"🔍 研究结果：{research['content']}")
 
-<p>        # Step 3: 写作         article = writer({             &quot;content&quot;: f&quot;基于研究资料写作：{research[&#x27;content&#x27;]}&quot;         })         print(f&quot;✍️ 文章：{article[&#x27;content&#x27;]}&quot;)</p>
+        # Step 3: 写作
+        article = writer({
+            "content": f"基于研究资料写作：{research['content']}"
+        })
+        print(f"✍️ 文章：{article['content']}")
 
-<p>    print(&quot;\n✅ 工作流完成！访问 http://localhost:8080 查看可视化&quot;)</p>
-
-</code></pre>
+    print("\n✅ 工作流完成！访问 http://localhost:8080 查看可视化")</code></pre>
 
 
                 <div class="section-header">
@@ -463,7 +688,36 @@
             
 <h2>六、潜在挑战与对策</h2>
 
-<p>| 挑战 | 对策 | |-----|------| | <strong>状态一致性</strong> | 使用共享 SQLite 或 Redis 作为状态存储 | | <strong>消息格式差异</strong> | 创建统一的 Message 转换层 | | <strong>错误传播</strong> | 定义统一的错误码和重试策略 | | <strong>模型路由冲突</strong> | Hermes 作为主路由，AgentScope 内部路由透明化 | | <strong>性能开销</strong> | 本地 Ray 集群，避免网络延迟 |</p>
+<table>
+<thead>
+<tr>
+<th>挑战</th>
+<th>对策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>状态一致性</strong></td>
+<td>使用共享 SQLite 或 Redis 作为状态存储</td>
+</tr>
+<tr>
+<td><strong>消息格式差异</strong></td>
+<td>创建统一的 Message 转换层</td>
+</tr>
+<tr>
+<td><strong>错误传播</strong></td>
+<td>定义统一的错误码和重试策略</td>
+</tr>
+<tr>
+<td><strong>模型路由冲突</strong></td>
+<td>Hermes 作为主路由，AgentScope 内部路由透明化</td>
+</tr>
+<tr>
+<td><strong>性能开销</strong></td>
+<td>本地 Ray 集群，避免网络延迟</td>
+</tr>
+</tbody>
+</table>
 
 
                 <div class="section-header">

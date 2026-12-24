@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vibing — AI-Native 语音输入系统研究 | Xin Conan</title>
-    <meta name="description" content="Vibing — AI-Native 语音输入系统研究  **研究日期**: 2026-03-30   **项目链接**: https://vibingjustspeakit.github.io/Vibing/   **GitHub**: https://github.com/VibingJustS...">
+    <meta name="description" content="研究日期: 2026-03-30 项目链接: https://vibingjustspeakit.github.io/Vibing/ GitHub: https://github.com/VibingJustS...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Vibing — AI-Native 语音输入系统研究</h1>
-                <p class="post-subtitle">Vibing — AI-Native 语音输入系统研究  **研究日期**: 2026-03-30   **项目链接**: https://vibingjustspeakit.github.io/Vibing/   **GitHub**: https://github.com/VibingJustS...</p>
+                <p class="post-subtitle">研究日期: 2026-03-30 项目链接: https://vibingjustspeakit.github.io/Vibing/ GitHub: https://github.com/VibingJustS...</p>
             </header>
 
             <div class="post-content">
@@ -115,7 +115,40 @@
 
 <blockquote>"More than your intelligent voice input method, but also your intention expression assistant, and your interface to the AI-native world."</blockquote>
 
-<p>| 属性 | 内容 | |------|------| | 核心技术 | Microsoft VibeVoice | | 发布版本 | v0.1.0 (2026-03-28) | | 支持平台 | macOS, Windows | | 开发语言 | 推测为 Python/Electron | | GitHub Stars | 58 | | Forks | 3 |</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心技术</td>
+<td>Microsoft VibeVoice</td>
+</tr>
+<tr>
+<td>发布版本</td>
+<td>v0.1.0 (2026-03-28)</td>
+</tr>
+<tr>
+<td>支持平台</td>
+<td>macOS, Windows</td>
+</tr>
+<tr>
+<td>开发语言</td>
+<td>推测为 Python/Electron</td>
+</tr>
+<tr>
+<td>GitHub Stars</td>
+<td>58</td>
+</tr>
+<tr>
+<td>Forks</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -141,7 +174,52 @@
 
 <h3>2. 高级特性矩阵</h3>
 
-<p>| 特性 | 描述 | 技术价值 | |------|------|----------| | <strong>Long-Form Voice</strong> | 5+ 分钟连续语音 | 打破传统语音助手短指令限制 | | <strong>Personalized Hotwords</strong> | 自定义词汇（人名、术语） | 垂直场景适配 | | <strong>Context-Aware Intent</strong> | 理解意图而非字面 | LLM 语义理解层 | | <strong>Multilingual</strong> | 50+ 语言自动检测 | 全球化基础 | | <strong>Mixed-Language</strong> | 单句内自由切换语言 | 双语用户痛点解决 | | <strong>LLM Rewriting</strong> | AI 润色成上下文适配文本 | 从识别到生成的跃迁 | | <strong>Translation</strong> | 实时语音翻译 | 跨语言沟通桥梁 |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>描述</th>
+<th>技术价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Long-Form Voice</strong></td>
+<td>5+ 分钟连续语音</td>
+<td>打破传统语音助手短指令限制</td>
+</tr>
+<tr>
+<td><strong>Personalized Hotwords</strong></td>
+<td>自定义词汇（人名、术语）</td>
+<td>垂直场景适配</td>
+</tr>
+<tr>
+<td><strong>Context-Aware Intent</strong></td>
+<td>理解意图而非字面</td>
+<td>LLM 语义理解层</td>
+</tr>
+<tr>
+<td><strong>Multilingual</strong></td>
+<td>50+ 语言自动检测</td>
+<td>全球化基础</td>
+</tr>
+<tr>
+<td><strong>Mixed-Language</strong></td>
+<td>单句内自由切换语言</td>
+<td>双语用户痛点解决</td>
+</tr>
+<tr>
+<td><strong>LLM Rewriting</strong></td>
+<td>AI 润色成上下文适配文本</td>
+<td>从识别到生成的跃迁</td>
+</tr>
+<tr>
+<td><strong>Translation</strong></td>
+<td>实时语音翻译</td>
+<td>跨语言沟通桥梁</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -154,10 +232,33 @@
 <h2>技术架构推测</h2>
 
 <pre><code class="language-text">┌─────────────────────────────────────────┐
-
-<p>│           Vibing Application            │ │  ┌──────────┐  ┌──────────────────┐    │ │  │  Hotkey  │  │  Audio Recorder  │    │ │  │ Listener │  │  (5+ min buffer) │    │ │  └────┬─────┘  └────────┬─────────┘    │ │       │                 │              │ │       └────────┬────────┘              │ │                ▼                        │ │  ┌──────────────────────────────┐      │ │  │   VibeVoice (Microsoft)      │      │ │  │   - Speech-to-Text           │      │ │  │   - Language Detection       │      │ │  └──────────────┬───────────────┘      │ │                 │                       │ │                 ▼                       │ │  ┌──────────────────────────────┐      │ │  │   LLM Processing Layer       │      │ │  │   - Intent Understanding     │      │ │  │   - Context Rewriting        │      │ │  │   - Translation              │      │ │  └──────────────┬───────────────┘      │ │                 │                       │ │                 ▼                       │ │  ┌──────────────────────────────┐      │ │  │   Clipboard Integration      │      │ │  └──────────────────────────────┘      │ └─────────────────────────────────────────┘</p>
-
-</code></pre>
+│           Vibing Application            │
+│  ┌──────────┐  ┌──────────────────┐    │
+│  │  Hotkey  │  │  Audio Recorder  │    │
+│  │ Listener │  │  (5+ min buffer) │    │
+│  └────┬─────┘  └────────┬─────────┘    │
+│       │                 │              │
+│       └────────┬────────┘              │
+│                ▼                        │
+│  ┌──────────────────────────────┐      │
+│  │   VibeVoice (Microsoft)      │      │
+│  │   - Speech-to-Text           │      │
+│  │   - Language Detection       │      │
+│  └──────────────┬───────────────┘      │
+│                 │                       │
+│                 ▼                       │
+│  ┌──────────────────────────────┐      │
+│  │   LLM Processing Layer       │      │
+│  │   - Intent Understanding     │      │
+│  │   - Context Rewriting        │      │
+│  │   - Translation              │      │
+│  └──────────────┬───────────────┘      │
+│                 │                       │
+│                 ▼                       │
+│  ┌──────────────────────────────┐      │
+│  │   Clipboard Integration      │      │
+│  └──────────────────────────────┘      │
+└─────────────────────────────────────────┘</code></pre>
 
 <hr>
 
@@ -229,7 +330,28 @@
 
 <h3>1. 理念共鸣</h3>
 
-<p>| Vibing | Hermes | |--------|--------| | "AI-Native Interface" | "Cognitive Partner" | | 语音作为意图表达 | 多模态观测系统 | | 上下文感知重写 | Trajectory Learning |</p>
+<table>
+<thead>
+<tr>
+<th>Vibing</th>
+<th>Hermes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"AI-Native Interface"</td>
+<td>"Cognitive Partner"</td>
+</tr>
+<tr>
+<td>语音作为意图表达</td>
+<td>多模态观测系统</td>
+</tr>
+<tr>
+<td>上下文感知重写</td>
+<td>Trajectory Learning</td>
+</tr>
+</tbody>
+</table>
 
 <h3>2. 技术启发</h3>
 
@@ -259,11 +381,14 @@
 
 <h3>3. 技能整合可能</h3>
 
-<pre><code class="language-yaml">&lt;h1&gt;潜在 skill: voice-intent-bridge&lt;/h1&gt;
-
-<p>skills:   voice-intent:     input: audio_stream     pipeline:       - stt: vibevoice_compatible       - intent: llm_classifier       - action: hermes_skill_router</p>
-
-</code></pre>
+<pre><code class="language-yaml"># 潜在 skill: voice-intent-bridge
+skills:
+  voice-intent:
+    input: audio_stream
+    pipeline:
+      - stt: vibevoice_compatible
+      - intent: llm_classifier
+      - action: hermes_skill_router</code></pre>
 
 <hr>
 
@@ -275,7 +400,47 @@
             
 <h2>与 OpenClaw 架构的对比</h2>
 
-<p>| 维度 | Vibing | OpenClaw/Hermes | |------|--------|-----------------| | <strong>交互层</strong> | 全局热键 + 语音 | Chat Interface | | <strong>输入模态</strong> | 语音优先 | 文本 + 文件上传 | | <strong>输出处理</strong> | 剪贴板集成 | 对话流 | | <strong>意图理解</strong> | 内置 LLM 层 | 依赖模型推理 | | <strong>扩展性</strong> | 桌面应用 | Agent 技能系统 | | <strong>AI-Native</strong> | 主张明确 | 演进中 |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Vibing</th>
+<th>OpenClaw/Hermes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>交互层</strong></td>
+<td>全局热键 + 语音</td>
+<td>Chat Interface</td>
+</tr>
+<tr>
+<td><strong>输入模态</strong></td>
+<td>语音优先</td>
+<td>文本 + 文件上传</td>
+</tr>
+<tr>
+<td><strong>输出处理</strong></td>
+<td>剪贴板集成</td>
+<td>对话流</td>
+</tr>
+<tr>
+<td><strong>意图理解</strong></td>
+<td>内置 LLM 层</td>
+<td>依赖模型推理</td>
+</tr>
+<tr>
+<td><strong>扩展性</strong></td>
+<td>桌面应用</td>
+<td>Agent 技能系统</td>
+</tr>
+<tr>
+<td><strong>AI-Native</strong></td>
+<td>主张明确</td>
+<td>演进中</td>
+</tr>
+</tbody>
+</table>
 
 <strong>关键差距</strong>: Vibing 的"即说即用"模式比对话式更直接，但 OpenClaw 的 skill 系统更具扩展性。
 
@@ -303,7 +468,32 @@
 
 <h3>竞争优势</h3>
 
-<p>| 传统语音输入 | Vibing | |-------------|--------| | 短指令（<30秒） | 长文本（5+分钟） | | 字面识别 | 意图理解 + 重写 | | 单一语言 | 50+语言 + 混输 | | 封闭生态 | AI-Native 开放接口 |</p>
+<table>
+<thead>
+<tr>
+<th>传统语音输入</th>
+<th>Vibing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>短指令（&lt;30秒）</td>
+<td>长文本（5+分钟）</td>
+</tr>
+<tr>
+<td>字面识别</td>
+<td>意图理解 + 重写</td>
+</tr>
+<tr>
+<td>单一语言</td>
+<td>50+语言 + 混输</td>
+</tr>
+<tr>
+<td>封闭生态</td>
+<td>AI-Native 开放接口</td>
+</tr>
+</tbody>
+</table>
 
 <h3>潜在挑战</h3>
 
@@ -334,10 +524,8 @@
 <h3>2. 交互范式演进</h3>
 
 <pre><code class="language-text">CLI → GUI → NLI (Natural Language Interface)
-
-<p>       ↑         ↑     鼠标点击   语音/意图</p>
-
-</code></pre>
+       ↑         ↑
+    鼠标点击   语音/意图</code></pre>
 
 <h3>3. 技术栈启示</h3>
 

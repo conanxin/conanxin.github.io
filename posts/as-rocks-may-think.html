@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>As Rocks May Think | Xin Conan</title>
-    <meta name="description" content="As Rocks May Think  **作者**: Eric Jang   **发布时间**: 2026年2月4日   **原文链接**: https://evjang.com/2026/02/04/rocks.html   **引用**: Vannevar Bush, "As We May T...">
+    <meta name="description" content="作者: Eric Jang 发布时间: 2026年2月4日 原文链接: https://evjang.com/2026/02/04/rocks.html 引用: Vannevar Bush,"As We May T...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">As Rocks May Think</h1>
-                <p class="post-subtitle">As Rocks May Think  **作者**: Eric Jang   **发布时间**: 2026年2月4日   **原文链接**: https://evjang.com/2026/02/04/rocks.html   **引用**: Vannevar Bush, "As We May T...</p>
+                <p class="post-subtitle">作者: Eric Jang 发布时间: 2026年2月4日 原文链接: https://evjang.com/2026/02/04/rocks.html 引用: Vannevar Bush, "As We May T...</p>
             </header>
 
             <div class="post-content">
@@ -178,18 +178,9 @@
 <p>Jang 创建了一个 Claude 命令 <code>/experiment</code>，标准化 AlphaGo 研究环境中的"动作"：</p>
 
 <pre><code class="language-text">1. 创建自包含的实验文件夹（带时间戳前缀和描述性 slug）
-
-<ol>
-
-  <li>将实验程序写入单文件 Python 并执行</li>
-
-  <li>中间产物和数据保存到 data/ 和 figures/ 子目录</li>
-
-  <li>观察结果，得出结论，建议还有哪些未知和已知</li>
-
-</ol>
-
-</code></pre>
+2. 将实验程序写入单文件 Python 并执行
+3. 中间产物和数据保存到 data/ 和 figures/ 子目录
+4. 观察结果，得出结论，建议还有哪些未知和已知</code></pre>
 
 <strong>实验输出</strong>: <code>report.md</code> markdown 文件，总结对世界的最新观察 (<a href="http://evjang.com/assets/rocks/example_report.pdf" target="_blank">示例 PDF</a>)
 
@@ -227,7 +218,32 @@
 
 <p>软件工程只是开始。现在我们拥有通用的思维机器，可以使用计算机并解决几乎任何短期数字问题：</p>
 
-<p>| 任务 | 可行性 | |------|--------| | 运行一系列研究实验来改进模型架构 | ✅ 没问题 | | 从零实现整个 Web 浏览器 | ✅ 需要一段时间，但可行 (<a href="https://cursor.com/blog/scaling-agents" target="_blank">Cursor Blog</a>) | | 证明未解决的数学问题 | ✅ 甚至不要求成为合著者 (<a href="https://arxiv.org/abs/2601.07222" target="_blank">arXiv</a>) | | 让 AI 代理加速自己的 CUDA 内核 | ✅ 可怕，但可行 (<a href="https://github.com/NVlabs/vibetensor/tree/main/vibe_kernels" target="_blank">VibeTensor</a>) |</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>可行性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行一系列研究实验来改进模型架构</td>
+<td>✅ 没问题</td>
+</tr>
+<tr>
+<td>从零实现整个 Web 浏览器</td>
+<td>✅ 需要一段时间，但可行 (<a href="https://cursor.com/blog/scaling-agents">Cursor Blog</a>)</td>
+</tr>
+<tr>
+<td>证明未解决的数学问题</td>
+<td>✅ 甚至不要求成为合著者 (<a href="https://arxiv.org/abs/2601.07222">arXiv</a>)</td>
+</tr>
+<tr>
+<td>让 AI 代理加速自己的 CUDA 内核</td>
+<td>✅ 可怕，但可行 (<a href="https://github.com/NVlabs/vibetensor/tree/main/vibe_kernels">VibeTensor</a>)</td>
+</tr>
+</tbody>
+</table>
 
 <h3>计算复杂度的重新评估</h3>
 
@@ -373,7 +389,7 @@
 
 <ol>
 
-  <li><strong>格式化奖励</strong> —— 确保推理发生在 <code><think></think></code> 标签内，并遵循与提示相同的语言</li>
+  <li><strong>格式化奖励</strong> —— 确保推理发生在 <code>&lt;think&gt;&lt;/think&gt;</code> 标签内，并遵循与提示相同的语言</li>
 
 </ol>
 

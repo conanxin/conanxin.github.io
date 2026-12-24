@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Microsoft BitNet 深度研究报告 | Xin Conan</title>
-    <meta name="description" content="Microsoft BitNet 深度研究报告   📊 执行摘要  **BitNet 是 LLM 推理的范式转变**，不是简单的量化优化，而是重新定义了神经网络的计算方式。通过将模型权重压缩到 **1.58-bit**，在保持全精度性能的同时，实现了前所未有的效率。   核心突破  | 指标 | 传...">
+    <meta name="description" content="📊 执行摘要 BitNet 是 LLM 推理的范式转变，不是简单的量化优化，而是重新定义了神经网络的计算方式。通过将模型权重压缩到 1.58-bit，在保持全精度性能的同时，实现了前所未有的效率。 核心突破 | 指标 | 传...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Microsoft BitNet 深度研究报告</h1>
-                <p class="post-subtitle">Microsoft BitNet 深度研究报告   📊 执行摘要  **BitNet 是 LLM 推理的范式转变**，不是简单的量化优化，而是重新定义了神经网络的计算方式。通过将模型权重压缩到 **1.58-bit**，在保持全精度性能的同时，实现了前所未有的效率。   核心突破  | 指标 | 传...</p>
+                <p class="post-subtitle">📊 执行摘要 BitNet 是 LLM 推理的范式转变，不是简单的量化优化，而是重新定义了神经网络的计算方式。通过将模型权重压缩到 1.58-bit，在保持全精度性能的同时，实现了前所未有的效率。 核心突破 | 指标 | 传...</p>
             </header>
 
             <div class="post-content">
@@ -95,7 +95,48 @@
 
 <h3>核心突破</h3>
 
-<p>| 指标 | 传统 LLM | BitNet b1.58 | 改进 | |------|---------|--------------|------| | 权重精度 | FP16/BF16 (16-bit) | 1.58-bit | <strong>10x 压缩</strong> | | 100B 模型推理 | 需多 GPU | <strong>单 CPU 可跑</strong> | 硬件民主化 | | ARM CPU 加速 | 基准 | <strong>1.37x - 5.07x</strong> | 边缘可用 | | x86 CPU 加速 | 基准 | <strong>2.37x - 6.17x</strong> | 超越 GPU | | 能耗降低 | 基准 | <strong>55% - 82%</strong> | 绿色 AI |</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>传统 LLM</th>
+<th>BitNet b1.58</th>
+<th>改进</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权重精度</td>
+<td>FP16/BF16 (16-bit)</td>
+<td>1.58-bit</td>
+<td><strong>10x 压缩</strong></td>
+</tr>
+<tr>
+<td>100B 模型推理</td>
+<td>需多 GPU</td>
+<td><strong>单 CPU 可跑</strong></td>
+<td>硬件民主化</td>
+</tr>
+<tr>
+<td>ARM CPU 加速</td>
+<td>基准</td>
+<td><strong>1.37x - 5.07x</strong></td>
+<td>边缘可用</td>
+</tr>
+<tr>
+<td>x86 CPU 加速</td>
+<td>基准</td>
+<td><strong>2.37x - 6.17x</strong></td>
+<td>超越 GPU</td>
+</tr>
+<tr>
+<td>能耗降低</td>
+<td>基准</td>
+<td><strong>55% - 82%</strong></td>
+<td>绿色 AI</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -112,58 +153,46 @@
 <p>BitNet 的核心创新：权重只取三个值 <strong>{-1, 0, +1}</strong></p>
 
 <pre><code class="language-text">传统量化:  w ∈ ℝ  (连续值)
+BitNet:     w ∈ {-1, 0, +1}  (三元值)
 
-<p>BitNet:     w ∈ {-1, 0, +1}  (三元值)</p>
-
-<p>信息熵计算: H = -Σ p(x) log₂ p(x) 对于均匀分布的三元值: H ≈ 1.58 bits → 这就是 &quot;b1.58&quot; 名称的由来</p>
-
-</code></pre>
+信息熵计算:
+H = -Σ p(x) log₂ p(x)
+对于均匀分布的三元值: H ≈ 1.58 bits
+→ 这就是 "b1.58" 名称的由来</code></pre>
 
 <h3>2. AbsMean 量化</h3>
 
 <p>不同于传统的对称或均匀量化，BitNet 使用基于绝对均值的非线性量化：</p>
 
-<pre><code class="language-python">&lt;h1&gt;量化函数&lt;/h1&gt;
+<pre><code class="language-python"># 量化函数
+Q(w) = round(clamp(w / γ, -1, 1))
+其中 γ = (1/n) Σ|w_i|  # 绝对均值
 
-<p>Q(w) = round(clamp(w / γ, -1, 1)) 其中 γ = (1/n) Σ|w_i|  # 绝对均值</p>
-
-<p>&lt;h1&gt;实际存储&lt;/h1&gt; 存储值 = {0: 0, +1: 1, -1: 2}  # 2-bit 表示</p>
-
-</code></pre>
+# 实际存储
+存储值 = {0: 0, +1: 1, -1: 2}  # 2-bit 表示</code></pre>
 
 <h3>3. 查找表优化 (LUT-based Computation)</h3>
 
 <p>关键洞察：<strong>1.58-bit 矩阵乘法可以用查找表实现</strong></p>
 
 <pre><code class="language-text">传统矩阵乘法:  C = A × W  (浮点乘法)
+BitNet 计算:   C = A × Q(W)  (查表+累加)
 
-<p>BitNet 计算:   C = A × Q(W)  (查表+累加)</p>
+由于 W 只有 3 个可能值:
+- W = -1:  C -= A
+- W = 0:   C += 0  
+- W = +1:  C += A
 
-<p>由于 W 只有 3 个可能值:</p>
-
-<ul>
-
-  <li>W = -1:  C -= A</li>
-
-  <li>W = 0:   C += 0  </li>
-
-  <li>W = +1:  C += A</li>
-
-</ul>
-
-<p>→ 乘法变成加法/减法！ → 配合 SIMD 指令极度高效</p>
-
-</code></pre>
+→ 乘法变成加法/减法！
+→ 配合 SIMD 指令极度高效</code></pre>
 
 <h3>4. 量化感知训练 (QAT)</h3>
 
 <p>BitNet 从训练开始就使用低精度权重，而非后量化：</p>
 
 <pre><code class="language-text">前向传播:  使用量化权重 Q(W)
-
-<p>反向传播:  使用直通估计器 (Straight-Through Estimator) 优化器:    在原始权重上更新，但前向使用量化值</p>
-
-</code></pre>
+反向传播:  使用直通估计器 (Straight-Through Estimator)
+优化器:    在原始权重上更新，但前向使用量化值</code></pre>
 
 <hr>
 
@@ -175,7 +204,47 @@
             
 <h2>📚 论文演进时间线</h2>
 
-<p>| 时间 | 论文 | 核心贡献 | |------|------|---------| | 2023-10 | <a href="https://arxiv.org/abs/2310.11453" target="_blank">BitNet</a> | 首次提出 1-bit Transformer，仅权重二值化 | | 2024-02 | <a href="https://arxiv.org/abs/2402.17764" target="_blank">The Era of 1-bit LLMs</a> | <strong>里程碑</strong>: b1.58 三元量化，激活值也量化 | | 2024-10 | <a href="https://arxiv.org/abs/2410.16144" target="_blank">1-bit AI Infra</a> | bitnet.cpp 推理框架，CPU 优化内核 | | 2024-11 | <a href="https://arxiv.org/abs/2411.04965" target="_blank">BitNet a4.8</a> | 激活值 4-bit，进一步压缩 | | 2025-02 | Bitnet.cpp Edge | 边缘设备优化 | | 2025-04 | BitNet-b1.58-2B-4T | 官方 2B 参数模型发布 |</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>论文</th>
+<th>核心贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023-10</td>
+<td><a href="https://arxiv.org/abs/2310.11453">BitNet</a></td>
+<td>首次提出 1-bit Transformer，仅权重二值化</td>
+</tr>
+<tr>
+<td>2024-02</td>
+<td><a href="https://arxiv.org/abs/2402.17764">The Era of 1-bit LLMs</a></td>
+<td><strong>里程碑</strong>: b1.58 三元量化，激活值也量化</td>
+</tr>
+<tr>
+<td>2024-10</td>
+<td><a href="https://arxiv.org/abs/2410.16144">1-bit AI Infra</a></td>
+<td>bitnet.cpp 推理框架，CPU 优化内核</td>
+</tr>
+<tr>
+<td>2024-11</td>
+<td><a href="https://arxiv.org/abs/2411.04965">BitNet a4.8</a></td>
+<td>激活值 4-bit，进一步压缩</td>
+</tr>
+<tr>
+<td>2025-02</td>
+<td>Bitnet.cpp Edge</td>
+<td>边缘设备优化</td>
+</tr>
+<tr>
+<td>2025-04</td>
+<td>BitNet-b1.58-2B-4T</td>
+<td>官方 2B 参数模型发布</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -190,18 +259,97 @@
 <h3>架构</h3>
 
 <pre><code class="language-text">bitnet.cpp/
-
-<p>├── src/ │   ├── bitnet_ops.cpp      # 核心三元运算 │   ├── bitnet kernels/     # SIMD 优化内核 │   │   ├── I2_S           # int2 存储格式 │   │   ├── TL1            # 查找表版本1 │   │   └── TL2            # 查找表版本2 (最快) │   └── ggml-bitnet.c      # llama.cpp 集成 ├── gpu/                    # GPU 内核 (CUDA) └── setup.py               # Python 绑定</p>
-
-</code></pre>
+├── src/
+│   ├── bitnet_ops.cpp      # 核心三元运算
+│   ├── bitnet kernels/     # SIMD 优化内核
+│   │   ├── I2_S           # int2 存储格式
+│   │   ├── TL1            # 查找表版本1
+│   │   └── TL2            # 查找表版本2 (最快)
+│   └── ggml-bitnet.c      # llama.cpp 集成
+├── gpu/                    # GPU 内核 (CUDA)
+└── setup.py               # Python 绑定</code></pre>
 
 <h3>支持的模型</h3>
 
-<p>| 模型 | 参数 | 来源 | 状态 | |------|------|------|------| | <strong>BitNet-b1.58-2B-4T</strong> | 2.4B | Microsoft 官方 | ✅ 推荐 | | bitnet_b1_58-large | 0.7B | 1bitLLM | ✅ 可用 | | bitnet_b1_58-3B | 3.3B | 1bitLLM | ✅ 可用 | | Llama3-8B-1.58 | 8.0B | HF1BitLLM | ✅ 可用 | | Falcon3 Family | 1B-10B | TII | ✅ 可用 |</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>参数</th>
+<th>来源</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BitNet-b1.58-2B-4T</strong></td>
+<td>2.4B</td>
+<td>Microsoft 官方</td>
+<td>✅ 推荐</td>
+</tr>
+<tr>
+<td>bitnet_b1_58-large</td>
+<td>0.7B</td>
+<td>1bitLLM</td>
+<td>✅ 可用</td>
+</tr>
+<tr>
+<td>bitnet_b1_58-3B</td>
+<td>3.3B</td>
+<td>1bitLLM</td>
+<td>✅ 可用</td>
+</tr>
+<tr>
+<td>Llama3-8B-1.58</td>
+<td>8.0B</td>
+<td>HF1BitLLM</td>
+<td>✅ 可用</td>
+</tr>
+<tr>
+<td>Falcon3 Family</td>
+<td>1B-10B</td>
+<td>TII</td>
+<td>✅ 可用</td>
+</tr>
+</tbody>
+</table>
 
 <h3>内核类型</h3>
 
-<p>| 内核 | 存储格式 | x86 | ARM | 特点 | |------|---------|-----|-----|------| | I2_S | int2 | ✅ | ✅ | 通用，兼容性好 | | TL1 | int2 + LUT | ❌ | ✅ | ARM 优化 | | TL2 | int2 + LUT | ✅ | ❌ | <strong>最快</strong>，x86 专用 |</p>
+<table>
+<thead>
+<tr>
+<th>内核</th>
+<th>存储格式</th>
+<th>x86</th>
+<th>ARM</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I2_S</td>
+<td>int2</td>
+<td>✅</td>
+<td>✅</td>
+<td>通用，兼容性好</td>
+</tr>
+<tr>
+<td>TL1</td>
+<td>int2 + LUT</td>
+<td>❌</td>
+<td>✅</td>
+<td>ARM 优化</td>
+</tr>
+<tr>
+<td>TL2</td>
+<td>int2 + LUT</td>
+<td>✅</td>
+<td>❌</td>
+<td><strong>最快</strong>，x86 专用</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -215,11 +363,61 @@
 
 <h3>CPU 推理速度 (tokens/sec)</h3>
 
-<p>| 模型 | 设备 | 传统 FP16 | BitNet | 加速比 | |------|------|-----------|--------|--------| | 3B | Apple M2 | ~2 | 8-12 | <strong>4-6x</strong> | | 2B | Intel i9 | ~1 | 5-7 | <strong>5x</strong> | | 100B | 单 CPU | 不可行 | 5-7 | <strong>人类阅读速度</strong> |</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>设备</th>
+<th>传统 FP16</th>
+<th>BitNet</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3B</td>
+<td>Apple M2</td>
+<td>~2</td>
+<td>8-12</td>
+<td><strong>4-6x</strong></td>
+</tr>
+<tr>
+<td>2B</td>
+<td>Intel i9</td>
+<td>~1</td>
+<td>5-7</td>
+<td><strong>5x</strong></td>
+</tr>
+<tr>
+<td>100B</td>
+<td>单 CPU</td>
+<td>不可行</td>
+<td>5-7</td>
+<td><strong>人类阅读速度</strong></td>
+</tr>
+</tbody>
+</table>
 
 <h3>能耗对比</h3>
 
-<p>| 平台 | 能耗降低 | |------|---------| | ARM (移动/边缘) | 55.4% - 70.0% | | x86 (桌面/服务器) | 71.9% - 82.2% |</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>能耗降低</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARM (移动/边缘)</td>
+<td>55.4% - 70.0%</td>
+</tr>
+<tr>
+<td>x86 (桌面/服务器)</td>
+<td>71.9% - 82.2%</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -233,37 +431,42 @@
 
 <h3>安装</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;1. 克隆仓库&lt;/h1&gt;
+<pre><code class="language-bash"># 1. 克隆仓库
+git clone --recursive https://github.com/microsoft/BitNet.git
+cd BitNet
 
-<p>git clone --recursive https://github.com/microsoft/BitNet.git cd BitNet</p>
+# 2. 创建环境 (推荐 conda)
+conda create -n bitnet python=3.9
+conda activate bitnet
 
-<p>&lt;h1&gt;2. 创建环境 (推荐 conda)&lt;/h1&gt; conda create -n bitnet python=3.9 conda activate bitnet</p>
+# 3. 安装依赖
+pip install -r requirements.txt
 
-<p>&lt;h1&gt;3. 安装依赖&lt;/h1&gt; pip install -r requirements.txt</p>
-
-<p>&lt;h1&gt;4. 构建 (自动下载模型并转换)&lt;/h1&gt; python setup_env.py --hf-repo microsoft/BitNet-b1.58-2B-4T</p>
-
-</code></pre>
+# 4. 构建 (自动下载模型并转换)
+python setup_env.py --hf-repo microsoft/BitNet-b1.58-2B-4T</code></pre>
 
 <h3>推理示例</h3>
 
 <pre><code class="language-python">from bitnet import BitNet
 
-<p>&lt;h1&gt;加载模型&lt;/h1&gt; model = BitNet.from_pretrained(&quot;microsoft/BitNet-b1.58-2B-4T&quot;)</p>
+# 加载模型
+model = BitNet.from_pretrained("microsoft/BitNet-b1.58-2B-4T")
 
-<p>&lt;h1&gt;生成&lt;/h1&gt; text = model.generate(     &quot;The future of AI is&quot;,     max_tokens=100,     temperature=0.8 ) print(text)</p>
-
-</code></pre>
+# 生成
+text = model.generate(
+    "The future of AI is",
+    max_tokens=100,
+    temperature=0.8
+)
+print(text)</code></pre>
 
 <h3>CLI 使用</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;交互式对话&lt;/h1&gt;
+<pre><code class="language-bash"># 交互式对话
+python run_inference.py -m models/BitNet-b1.58-2B-4T -i
 
-<p>python run_inference.py -m models/BitNet-b1.58-2B-4T -i</p>
-
-<p>&lt;h1&gt;单次生成&lt;/h1&gt; python run_inference.py -m models/BitNet-b1.58-2B-4T     -p &quot;Explain quantum computing&quot;</p>
-
-</code></pre>
+# 单次生成
+python run_inference.py -m models/BitNet-b1.58-2B-4T     -p "Explain quantum computing"</code></pre>
 
 <hr>
 
@@ -277,11 +480,61 @@
 
 <h3>✅ 推荐使用</h3>
 
-<p>| 场景 | 原因 | |------|------| | <strong>边缘设备部署</strong> | 低功耗、无 GPU | | <strong>隐私敏感应用</strong> | 本地运行，不上云 | | <strong>高并发服务</strong> | 低内存、低成本 | | <strong>实时交互</strong> | 低延迟、响应快 | | <strong>资源受限环境</strong> | 嵌入式、IoT |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>边缘设备部署</strong></td>
+<td>低功耗、无 GPU</td>
+</tr>
+<tr>
+<td><strong>隐私敏感应用</strong></td>
+<td>本地运行，不上云</td>
+</tr>
+<tr>
+<td><strong>高并发服务</strong></td>
+<td>低内存、低成本</td>
+</tr>
+<tr>
+<td><strong>实时交互</strong></td>
+<td>低延迟、响应快</td>
+</tr>
+<tr>
+<td><strong>资源受限环境</strong></td>
+<td>嵌入式、IoT</td>
+</tr>
+</tbody>
+</table>
 
 <h3>❌ 不推荐</h3>
 
-<p>| 场景 | 原因 | |------|------| | 追求最高精度 | 1.58-bit 有微小损失 | | 需要复杂推理 | 小模型能力有限 | | GPU 已充足 | 优势不明显 |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追求最高精度</td>
+<td>1.58-bit 有微小损失</td>
+</tr>
+<tr>
+<td>需要复杂推理</td>
+<td>小模型能力有限</td>
+</tr>
+<tr>
+<td>GPU 已充足</td>
+<td>优势不明显</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -293,7 +546,60 @@
             
 <h2>🔬 与其他量化方案对比</h2>
 
-<p>| 方案 | 权重精度 | 激活精度 | 速度提升 | 精度损失 | 特点 | |------|---------|---------|---------|---------|------| | <strong>BitNet</strong> | 1.58-bit | 8-bit | <strong>5-6x</strong> | ~1% | 原生设计，最佳 | | GPTQ | 4-bit | 16-bit | 2-3x | ~1-2% | 后量化，通用 | | AWQ | 4-bit | 16-bit | 2-3x | ~1% | 激活感知，质量好 | | GGUF Q4_K_M | 4-bit | 16-bit | 2-3x | ~1-2% | llama.cpp 标准 | | SmoothQuant | 8-bit | 8-bit | 1.5-2x | ~0.5% | 保守方案 |</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>权重精度</th>
+<th>激活精度</th>
+<th>速度提升</th>
+<th>精度损失</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BitNet</strong></td>
+<td>1.58-bit</td>
+<td>8-bit</td>
+<td><strong>5-6x</strong></td>
+<td>~1%</td>
+<td>原生设计，最佳</td>
+</tr>
+<tr>
+<td>GPTQ</td>
+<td>4-bit</td>
+<td>16-bit</td>
+<td>2-3x</td>
+<td>~1-2%</td>
+<td>后量化，通用</td>
+</tr>
+<tr>
+<td>AWQ</td>
+<td>4-bit</td>
+<td>16-bit</td>
+<td>2-3x</td>
+<td>~1%</td>
+<td>激活感知，质量好</td>
+</tr>
+<tr>
+<td>GGUF Q4_K_M</td>
+<td>4-bit</td>
+<td>16-bit</td>
+<td>2-3x</td>
+<td>~1-2%</td>
+<td>llama.cpp 标准</td>
+</tr>
+<tr>
+<td>SmoothQuant</td>
+<td>8-bit</td>
+<td>8-bit</td>
+<td>1.5-2x</td>
+<td>~0.5%</td>
+<td>保守方案</td>
+</tr>
+</tbody>
+</table>
 
 <strong>关键区别</strong>: BitNet 是从训练开始就设计的 1.58-bit，而非后量化。
 

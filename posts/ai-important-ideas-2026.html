@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI 最重要的五个思想 (2026年4月) | Xin Conan</title>
-    <meta name="description" content="AI 最重要的五个思想 (2026年4月)  **作者**: Daniel Miessler   **原文**: https://danielmiessler.com/blog/the-most-important-ideas-in-ai   **发布时间**: 2026年3月28日  ---   ...">
+    <meta name="description" content="作者: Daniel Miessler 原文: https://danielmiessler.com/blog/the-most-important-ideas-in-ai 发布时间: 2026年3月28日 ...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">AI 最重要的五个思想 (2026年4月)</h1>
-                <p class="post-subtitle">AI 最重要的五个思想 (2026年4月)  **作者**: Daniel Miessler   **原文**: https://danielmiessler.com/blog/the-most-important-ideas-in-ai   **发布时间**: 2026年3月28日  ---   ...</p>
+                <p class="post-subtitle">作者: Daniel Miessler 原文: https://danielmiessler.com/blog/the-most-important-ideas-in-ai 发布时间: 2026年3月28日 ...</p>
             </header>
 
             <div class="post-content">
@@ -182,10 +182,24 @@
 <p>这将成为每个公司、组织、政府和个人的<strong>标准操作模式</strong>：</p>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
-
-<p>│                     通用改进循环                                 │ ├─────────────────────────────────────────────────────────────────┤ │                                                                 │ │  1. 映射目标      Map your goals                                │ │       ↓                                                         │ │  2. Agent 执行    Execute with agents                           │ │       ↓                                                         │ │  3. 记录一切      Log everything                                │ │       ↓                                                         │ │  4. 收集失败      Collect failures                              │ │       ↓                                                         │ │  5. 自主改进      Improve autonomously                          │ │       ↓                                                         │ │  6. 更新 SOPs     Update the SOPs                               │ │       ↓                                                         │ │  7. 重复          Repeat — faster each time                     │ │                                                                 │ └─────────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+│                     通用改进循环                                 │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  1. 映射目标      Map your goals                                │
+│       ↓                                                         │
+│  2. Agent 执行    Execute with agents                           │
+│       ↓                                                         │
+│  3. 记录一切      Log everything                                │
+│       ↓                                                         │
+│  4. 收集失败      Collect failures                              │
+│       ↓                                                         │
+│  5. 自主改进      Improve autonomously                          │
+│       ↓                                                         │
+│  6. 更新 SOPs     Update the SOPs                               │
+│       ↓                                                         │
+│  7. 重复          Repeat — faster each time                     │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</code></pre>
 
 <strong>详细流程</strong>：
 
@@ -249,7 +263,32 @@
 
 <h3>意图工程 = 意图 + 验证</h3>
 
-<p>| 传统工程 | 意图驱动工程 | |----------|--------------| | 关注实现细节 | 关注意图表达 | | 人工编写代码 | AI 生成代码 | | 难以验证 | 通过 evals 验证 | | 一次构建 | 持续优化 |</p>
+<table>
+<thead>
+<tr>
+<th>传统工程</th>
+<th>意图驱动工程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关注实现细节</td>
+<td>关注意图表达</td>
+</tr>
+<tr>
+<td>人工编写代码</td>
+<td>AI 生成代码</td>
+</tr>
+<tr>
+<td>难以验证</td>
+<td>通过 evals 验证</td>
+</tr>
+<tr>
+<td>一次构建</td>
+<td>持续优化</td>
+</tr>
+</tbody>
+</table>
 
 <h3>关键洞察</h3>
 
@@ -294,22 +333,31 @@
 <h3>传统不透明系统</h3>
 
 <pre><code class="language-text">黑盒系统
+    │
+    ├── 输入
+    │
+    ├── [ ??? 不可见的过程 ??? ]
+    │
+    └── 输出
 
-<p>    │     ├── 输入     │     ├── [ ??? 不可见的过程 ??? ]     │     └── 输出</p>
-
-<p>问题: 无法改进、无法验证、无法学习</p>
-
-</code></pre>
+问题: 无法改进、无法验证、无法学习</code></pre>
 
 <h3>透明系统</h3>
 
 <pre><code class="language-text">透明系统
+    │
+    ├── 输入
+    │
+    ├── 过程 (可观察、可记录)
+    │   ├── 每一步操作
+    │   ├── 每次决策
+    │   └── 中间结果
+    │
+    ├── 输出
+    │
+    └── 完整日志 (用于分析和改进)
 
-<p>    │     ├── 输入     │     ├── 过程 (可观察、可记录)     │   ├── 每一步操作     │   ├── 每次决策     │   └── 中间结果     │     ├── 输出     │     └── 完整日志 (用于分析和改进)</p>
-
-<p>优势: 可测量、可改进、可验证、可学习</p>
-
-</code></pre>
+优势: 可测量、可改进、可验证、可学习</code></pre>
 
 <h3>实践意义</h3>
 
@@ -341,7 +389,36 @@
 
 <h3>什么是脚手架工作？</h3>
 
-<p>| 脚手架工作 | 真正价值工作 | |------------|--------------| | 繁琐的环境配置 | 创造性问题解决 | | 重复性代码编写 | 架构设计 | | 参数微调 | 核心算法创新 | | 文档格式调整 | 内容创作本身 | | 会议协调 | 决策制定 |</p>
+<table>
+<thead>
+<tr>
+<th>脚手架工作</th>
+<th>真正价值工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>繁琐的环境配置</td>
+<td>创造性问题解决</td>
+</tr>
+<tr>
+<td>重复性代码编写</td>
+<td>架构设计</td>
+</tr>
+<tr>
+<td>参数微调</td>
+<td>核心算法创新</td>
+</tr>
+<tr>
+<td>文档格式调整</td>
+<td>内容创作本身</td>
+</tr>
+<tr>
+<td>会议协调</td>
+<td>决策制定</td>
+</tr>
+</tbody>
+</table>
 
 <h3>AI 时代的转变</h3>
 
@@ -396,10 +473,17 @@
 <p>专业知识正在被 AI <strong>解构并扩散</strong>到公共领域：</p>
 
 <pre><code class="language-text">传统知识传递              AI 时代的知识
-
-<p>    │                          │     ▼                          ▼ ┌──────────┐            ┌──────────────┐ │ 专家     │            │ 公共知识库    │ │ (稀缺)   │            │ (可访问)      │ └────┬─────┘            └──────┬───────┘      │                          │      ▼                          ▼   多年学习                   即时查询   师徒传承                   AI 辅助理解   高价咨询                   普惠获取</p>
-
-</code></pre>
+    │                          │
+    ▼                          ▼
+┌──────────┐            ┌──────────────┐
+│ 专家     │            │ 公共知识库    │
+│ (稀缺)   │            │ (可访问)      │
+└────┬─────┘            └──────┬───────┘
+     │                          │
+     ▼                          ▼
+  多年学习                   即时查询
+  师徒传承                   AI 辅助理解
+  高价咨询                   普惠获取</code></pre>
 
 <h3>实际影响</h3>
 
@@ -442,10 +526,31 @@
 <h2>综合思考：五个思想的关联</h2>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
-
-<p>│                    AI 时代的核心能力                             │ ├─────────────────────────────────────────────────────────────────┤ │                                                                 │ │  ┌─────────────────────────────────────────────────────────┐   │ │  │ 意图驱动工程 (2)                                         │   │ │  │ • 清晰表达&quot;好&quot;的标准                                      │   │ │  │ • 定义理想状态                                           │   │ │  └─────────────────────────┬───────────────────────────────┘   │ │                            │                                    │ │                            ▼                                    │ │  ┌─────────────────────────────────────────────────────────┐   │ │  │ 透明系统 (3) + 自主优化 (1)                              │   │ │  │ • 记录一切                                               │   │ │  │ • 自动爬坡优化                                           │   │ │  │ • 持续改进循环                                           │   │ │  └─────────────────────────┬───────────────────────────────┘   │ │                            │                                    │ │                            ▼                                    │ │  ┌─────────────────────────────────────────────────────────┐   │ │  │ 剥离脚手架 (4) + 专业知识扩散 (5)                        │   │ │  │ • 专注于真正价值工作                                      │   │ │  │ • 利用公共知识                                           │   │ │  └─────────────────────────────────────────────────────────┘   │ │                                                                 │ └─────────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+│                    AI 时代的核心能力                             │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │ 意图驱动工程 (2)                                         │   │
+│  │ • 清晰表达"好"的标准                                      │   │
+│  │ • 定义理想状态                                           │   │
+│  └─────────────────────────┬───────────────────────────────┘   │
+│                            │                                    │
+│                            ▼                                    │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │ 透明系统 (3) + 自主优化 (1)                              │   │
+│  │ • 记录一切                                               │   │
+│  │ • 自动爬坡优化                                           │   │
+│  │ • 持续改进循环                                           │   │
+│  └─────────────────────────┬───────────────────────────────┘   │
+│                            │                                    │
+│                            ▼                                    │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │ 剥离脚手架 (4) + 专业知识扩散 (5)                        │   │
+│  │ • 专注于真正价值工作                                      │   │
+│  │ • 利用公共知识                                           │   │
+│  └─────────────────────────────────────────────────────────┘   │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘</code></pre>
 
 <h3>关键洞察总结</h3>
 
@@ -475,19 +580,27 @@
 
 <h3>1. 实现通用改进循环</h3>
 
-<pre><code class="language-python">&lt;h1&gt;概念设计&lt;/h1&gt;
+<pre><code class="language-python"># 概念设计
+class SelfImprovementLoop:
+    """
+    通用改进循环实现
+    """
 
-<p>class SelfImprovementLoop:     &quot;&quot;&quot;     通用改进循环实现     &quot;&quot;&quot;</p>
+    def execute(self):
+        # 1. 记录执行
+        logs = self.log_everything()
 
-<p>    def execute(self):         # 1. 记录执行         logs = self.log_everything()</p>
+        # 2. 收集问题
+        problems = self.collect_failures(logs)
 
-<p>        # 2. 收集问题         problems = self.collect_failures(logs)</p>
+        # 3. 自主改进
+        for problem in problems:
+            solution = self.autoresearch(problem)
+            if self.validate(solution):
+                self.update_sops(solution)
 
-<p>        # 3. 自主改进         for problem in problems:             solution = self.autoresearch(problem)             if self.validate(solution):                 self.update_sops(solution)</p>
-
-<p>        # 4. 重复         self.repeat_faster()</p>
-
-</code></pre>
+        # 4. 重复
+        self.repeat_faster()</code></pre>
 
 <h3>2. 强化意图理解</h3>
 

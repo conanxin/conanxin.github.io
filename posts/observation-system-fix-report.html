@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hermes 观测系统修复报告 | Xin Conan</title>
-    <meta name="description" content="Hermes 观测系统修复报告   📋 问题概述   发现的问题  1. **3/23 后观测停止** - 3/23 后没有新的观测记录 2. **Pending 状态积压** - 171/174 条记录处于 pending 状态 (98.3%) 3. **Response length 记录异常*...">
+    <meta name="description" content="📋 问题概述 发现的问题 1. 3/23 后观测停止 - 3/23 后没有新的观测记录 2. Pending 状态积压 - 171/174 条记录处于 pending 状态 (98.3%) 3. Response length 记录异常*...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Hermes 观测系统修复报告</h1>
-                <p class="post-subtitle">Hermes 观测系统修复报告   📋 问题概述   发现的问题  1. **3/23 后观测停止** - 3/23 后没有新的观测记录 2. **Pending 状态积压** - 171/174 条记录处于 pending 状态 (98.3%) 3. **Response length 记录异常*...</p>
+                <p class="post-subtitle">📋 问题概述 发现的问题 1. 3/23 后观测停止 - 3/23 后没有新的观测记录 2. Pending 状态积压 - 171/174 条记录处于 pending 状态 (98.3%) 3. Response length 记录异常*...</p>
             </header>
 
             <div class="post-content">
@@ -106,10 +106,12 @@
 <h3>根本原因分析</h3>
 
 <pre><code class="language-text">问题根源: run_conversation() 方法中有 15+ 个提前返回点
-
-<p>         ↓ _save_multimodal_observation() 只在方法末尾调用一次          ↓ 任何提前返回都会导致观测记录无法更新          ↓ Pending 记录积压，response_length 始终为 0</p>
-
-</code></pre>
+         ↓
+_save_multimodal_observation() 只在方法末尾调用一次
+         ↓
+任何提前返回都会导致观测记录无法更新
+         ↓
+Pending 记录积压，response_length 始终为 0</code></pre>
 
 <hr>
 
@@ -138,10 +140,7 @@
 <strong>结果</strong>:
 
 <pre><code class="language-text">修复前: 171 pending, 3 completed
-
-<p>修复后: 0 pending, 3 completed, 171 timeout</p>
-
-</code></pre>
+修复后: 0 pending, 3 completed, 171 timeout</code></pre>
 
 <h3>修复 2: 代码修复（已应用）</h3>
 
@@ -155,13 +154,11 @@
 
 </ol>
 
-<pre><code class="language-python">&lt;h1&gt;PHASE 3 FIX: Track if observation was recorded and ensure it&#x27;s always updated&lt;/h1&gt;
+<pre><code class="language-python"># PHASE 3 FIX: Track if observation was recorded and ensure it's always updated
+_observation_recorded = bool(self._last_observation_id)
 
-<p>_observation_recorded = bool(self._last_observation_id)</p>
-
-<p>try:     while api_call_count &lt; self.max_iterations and self.iteration_budget.remaining &gt; 0:</p>
-
-</code></pre>
+try:
+    while api_call_count &lt; self.max_iterations and self.iteration_budget.remaining &gt; 0:</code></pre>
 
 <ol>
 
@@ -170,10 +167,14 @@
 </ol>
 
 <pre><code class="language-python">finally:
-
-<p>    # PHASE 3 FIX: Ensure observation is always updated on exit     if _observation_recorded:         _obs_latency_ms = int((time.time() - _obs_start_time) * 1000)         self._save_multimodal_observation(             api_call_count=api_call_count,             latency_ms=_obs_latency_ms,             final_response=final_response or &quot;&quot;         )</p>
-
-</code></pre>
+    # PHASE 3 FIX: Ensure observation is always updated on exit
+    if _observation_recorded:
+        _obs_latency_ms = int((time.time() - _obs_start_time) * 1000)
+        self._save_multimodal_observation(
+            api_call_count=api_call_count,
+            latency_ms=_obs_latency_ms,
+            final_response=final_response or ""
+        )</code></pre>
 
 <ol>
 
@@ -193,47 +194,71 @@
 
 <h3>当前状态</h3>
 
-<p>| 指标 | 修复前 | 修复后 | 状态 | |------|--------|--------|------| | Pending 记录 | 171 (98.3%) | 0 (0%) | ✅ 已清理 | | Completed 记录 | 3 (1.7%) | 3 (1.7%) | ✅ 正常 | | Timeout 记录 | 0 | 171 (98.3%) | ✅ 已标记 | | Response length 非零 | 3 | 3 | ⚠️ 需观察 | | 最新记录时间 | 3/23 | 3/23 | ⚠️ 需测试 |</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>修复前</th>
+<th>修复后</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pending 记录</td>
+<td>171 (98.3%)</td>
+<td>0 (0%)</td>
+<td>✅ 已清理</td>
+</tr>
+<tr>
+<td>Completed 记录</td>
+<td>3 (1.7%)</td>
+<td>3 (1.7%)</td>
+<td>✅ 正常</td>
+</tr>
+<tr>
+<td>Timeout 记录</td>
+<td>0</td>
+<td>171 (98.3%)</td>
+<td>✅ 已标记</td>
+</tr>
+<tr>
+<td>Response length 非零</td>
+<td>3</td>
+<td>3</td>
+<td>⚠️ 需观察</td>
+</tr>
+<tr>
+<td>最新记录时间</td>
+<td>3/23</td>
+<td>3/23</td>
+<td>⚠️ 需测试</td>
+</tr>
+</tbody>
+</table>
 
 <h3>验证结果</h3>
 
 <pre><code class="language-text">======================================================================
+🔍 观测系统修复验证报告
+======================================================================
 
-<p>🔍 观测系统修复验证报告 ======================================================================</p>
+1. Pending 记录检查:
+   当前 pending 数量: 0
+   ✅ 通过: 没有 pending 记录积压
 
-<ol>
+2. 观测状态分布:
+   completed: 3
+   timeout: 171
 
-  <li>Pending 记录检查:</li>
+3. Response Length 记录:
+   平均长度: 4
+   最大长度: 300
+   非零记录: 3 / 174
 
-</ol>
-
-<p>   当前 pending 数量: 0    ✅ 通过: 没有 pending 记录积压</p>
-
-<ol>
-
-  <li>观测状态分布:</li>
-
-</ol>
-
-<p>   completed: 3    timeout: 171</p>
-
-<ol>
-
-  <li>Response Length 记录:</li>
-
-</ol>
-
-<p>   平均长度: 4    最大长度: 300    非零记录: 3 / 174</p>
-
-<ol>
-
-  <li>最新记录时间: 2026-03-23 22:05:53</li>
-
-</ol>
-
-<p>   ⚠️ 警告: 最新记录是 165.1 小时前 ======================================================================</p>
-
-</code></pre>
+4. 最新记录时间: 2026-03-23 22:05:53
+   ⚠️ 警告: 最新记录是 165.1 小时前
+======================================================================</code></pre>
 
 <hr>
 
@@ -253,11 +278,9 @@
 
 </ol>
 
-   <pre><code class="language-bash">   hermes restart
-
-<p>   # 或    python cli.py</p>
-
-   </code></pre>
+   <pre><code class="language-bash">hermes restart
+# 或
+python cli.py</code></pre>
 
 <ol>
 
@@ -265,9 +288,7 @@
 
 </ol>
 
-   <pre><code class="language-text">   用户: 你好，这是一个测试消息
-
-   </code></pre>
+   <pre><code class="language-text">用户: 你好，这是一个测试消息</code></pre>
 
 <ol>
 
@@ -275,9 +296,7 @@
 
 </ol>
 
-   <pre><code class="language-bash">   python ~/hermes-agent/verify_observation_fix.py
-
-   </code></pre>
+   <pre><code class="language-bash">python ~/hermes-agent/verify_observation_fix.py</code></pre>
 
 <ol>
 
@@ -285,9 +304,7 @@
 
 </ol>
 
-   <pre><code class="language-bash">   sqlite3 ~/.hermes/state.db &quot;SELECT * FROM interaction_observations ORDER BY timestamp DESC LIMIT 5;&quot;
-
-   </code></pre>
+   <pre><code class="language-bash">sqlite3 ~/.hermes/state.db "SELECT * FROM interaction_observations ORDER BY timestamp DESC LIMIT 5;"</code></pre>
 
 <h3>预期结果</h3>
 
@@ -319,25 +336,30 @@
 
 <strong>原代码问题</strong>:
 
-<pre><code class="language-python">&lt;h1&gt;run_conversation() 方法中有 15+ 个提前返回点&lt;/h1&gt;
+<pre><code class="language-python"># run_conversation() 方法中有 15+ 个提前返回点
+if some_error:
+    return {"error": "..."}  # 观测记录不会更新!
 
-<p>if some_error:     return {&quot;error&quot;: &quot;...&quot;}  # 观测记录不会更新!</p>
+if max_retries_exceeded:
+    return {"error": "..."}  # 观测记录不会更新!
 
-<p>if max_retries_exceeded:     return {&quot;error&quot;: &quot;...&quot;}  # 观测记录不会更新!</p>
+# ... 更多提前返回 ...
 
-<p>&lt;h1&gt;... 更多提前返回 ...&lt;/h1&gt;</p>
-
-<p>&lt;h1&gt;只有这里调用更新，但可能永远不会执行到&lt;/h1&gt; _save_multimodal_observation(...)</p>
-
-</code></pre>
+# 只有这里调用更新，但可能永远不会执行到
+_save_multimodal_observation(...)</code></pre>
 
 <strong>修复后代码</strong>:
 
 <pre><code class="language-python">_observation_recorded = bool(self._last_observation_id)
 
-<p>try:     while ...:         # ... 主循环 ...         if some_error:             return {&quot;error&quot;: &quot;...&quot;}  # finally 块仍会执行! finally:     if _observation_recorded:         _save_multimodal_observation(...)  # 确保总是更新!</p>
-
-</code></pre>
+try:
+    while ...:
+        # ... 主循环 ...
+        if some_error:
+            return {"error": "..."}  # finally 块仍会执行!
+finally:
+    if _observation_recorded:
+        _save_multimodal_observation(...)  # 确保总是更新!</code></pre>
 
 <hr>
 
@@ -377,11 +399,12 @@
 
 </ol>
 
-   <pre><code class="language-python">   # /health/observations
-
-<p>   {        &quot;status&quot;: &quot;healthy&quot;,        &quot;pending_count&quot;: 0,        &quot;last_record_time&quot;: &quot;2026-03-30T19:00:00Z&quot;    }</p>
-
-   </code></pre>
+   <pre><code class="language-python"># /health/observations
+{
+    "status": "healthy",
+    "pending_count": 0,
+    "last_record_time": "2026-03-30T19:00:00Z"
+}</code></pre>
 
 <ol>
 
@@ -419,7 +442,36 @@
             
 <h2>📁 相关文件</h2>
 
-<p>| 文件 | 描述 | |------|------| | <code>~/hermes-agent/run_agent.py</code> | 主修复文件 | | <code>~/hermes-agent/fix_observation_issues.py</code> | 数据修复脚本 | | <code>~/hermes-agent/verify_observation_fix.py</code> | 验证脚本 | | <code>~/.hermes/state.db</code> | SQLite 数据库 | | <code>~/.hermes/state.db.backup.*</code> | 数据库备份 |</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/hermes-agent/run_agent.py</code></td>
+<td>主修复文件</td>
+</tr>
+<tr>
+<td><code>~/hermes-agent/fix_observation_issues.py</code></td>
+<td>数据修复脚本</td>
+</tr>
+<tr>
+<td><code>~/hermes-agent/verify_observation_fix.py</code></td>
+<td>验证脚本</td>
+</tr>
+<tr>
+<td><code>~/.hermes/state.db</code></td>
+<td>SQLite 数据库</td>
+</tr>
+<tr>
+<td><code>~/.hermes/state.db.backup.*</code></td>
+<td>数据库备份</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 

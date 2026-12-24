@@ -1,0 +1,60 @@
+"""Regression tests: restored projects, native themes, web fonts, 404 and sitemap."""
+from pathlib import Path
+import json
+import sys
+import tempfile
+import unittest
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / 'scripts'))
+from build_site import NATIVE_PROJECTS, classify, transform
+from personalize_site import public_route, write_sitemap
+
+PAGE = ('<!doctype html><html><head><title>T</title>'
+        '<link rel="preconnect" href="https://fonts.gstatic.com">'
+        '<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">'
+        '<link rel="stylesheet" href="own.css"></head><body><main><h1>T</h1></main></body></html>')
+
+
+class SiteOptimizationTests(unittest.TestCase):
+    def test_catalog_projects_are_not_placeholders(self):
+        for row in json.loads((REPO / 'projects/data.json').read_text(encoding='utf-8')):
+            url = row['entry_url'].replace('./', '/projects/', 1) if row['entry_url'].startswith('./') else row['entry_url']
+            if not url.startswith('/') or not url.endswith('/'):
+                continue
+            html = (REPO / url.strip('/') / 'index.html').read_text(encoding='utf-8')
+            self.assertNotIn('RESTORED ENTRY', html, url)
+
+    def test_native_projects_keep_palette_and_fonts(self):
+        for slug in NATIVE_PROJECTS:
+            path = f'projects/{slug}/index.html'
+            self.assertEqual(classify(path), 'special')
+            built, _ = transform(PAGE, path)
+            self.assertIn('data-site-theme="project-native"', built)
+            self.assertIn('fonts.googleapis.com', built)
+            self.assertIn('id="site-main-start"', built)
+
+    def test_unified_pages_drop_remote_fonts_only(self):
+        built, _ = transform(PAGE, 'posts/x.html')
+        self.assertNotIn('fonts.googleapis.com', built)
+        self.assertNotIn('fonts.gstatic.com', built)
+        self.assertIn('href="own.css"', built)
+
+    def test_404_exists_and_stays_out_of_directory(self):
+        self.assertTrue((REPO / '404.html').is_file())
+        self.assertFalse(public_route('404.html'))
+
+    def test_sitemap_lists_public_pages_and_skips_noindex(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'posts').mkdir()
+            (root / 'posts/a.html').write_text(PAGE, encoding='utf-8')
+            (root / 'posts/b.html').write_text(PAGE.replace('<head>', '<head><meta name="robots" content="noindex">'), encoding='utf-8')
+            write_sitemap(root, {'文章': [{'path': 'posts/a.html'}, {'path': 'posts/b.html'}]})
+            xml = (root / 'sitemap.xml').read_text(encoding='utf-8')
+        self.assertIn('/posts/a.html</loc>', xml)
+        self.assertNotIn('/posts/b.html', xml)
+
+
+if __name__ == '__main__':
+    unittest.main()

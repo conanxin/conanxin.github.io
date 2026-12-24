@@ -640,7 +640,7 @@
     "title": "SpaceX 如何以及为什么要殖民火星",
     "subtitle": "Wait But Why 长文中文版 · 人类、太空、火星与文明备份",
     "slug": "wbw-spacex-mars-cn",
-    "category": "Translation",
+    "category": "translation",
     "type": "INTERACTIVE PAGE",
     "status": "新上线",
     "status_color": "#c1440e",
@@ -708,6 +708,155 @@
       "创意",
       "灯具",
       "产品交互"
+    ]
+  },
+  {
+    "title": "One Page Gallery｜单页设计馆",
+    "subtitle": "以单个网页完整呈现一个主题",
+    "slug": "one-page-gallery",
+    "category": "creative",
+    "type": "DESIGN GALLERY",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-07-19",
+    "summary": "One Page Gallery：收集以单个网页完整呈现一个主题的中文编辑设计实验。",
+    "entry_url": "/projects/one-page-gallery/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "网页设计",
+      "编辑设计",
+      "单页"
+    ]
+  },
+  {
+    "title": "译文馆｜The Translation Library",
+    "subtitle": "单篇文章中文译本的长篇阅读项目",
+    "slug": "translation-library",
+    "category": "translation",
+    "type": "TRANSLATION READER",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-07-19",
+    "summary": "译文馆是一个收录优秀单篇文章中文译本的长篇阅读项目。每篇文章保留原文结构、图片位置与访谈节奏。",
+    "entry_url": "/projects/translation-library/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "全文翻译",
+      "长文阅读"
+    ]
+  },
+  {
+    "title": "《Calvin and Hobbes》与完整性的代价",
+    "subtitle": "Bill Watterson 的创作伦理与 1990 年 Kenyon 演讲",
+    "slug": "calvin-hobbes-integrity-cn",
+    "category": "translation",
+    "type": "TRANSLATION READER",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-06-19",
+    "summary": "中文专题页面：《Calvin and Hobbes and the Price of Integrity》全文中文译本 + Bill Watterson 1990 年 Kenyon College 毕业演讲全文中文译本，附背景资料、时间线与导读。",
+    "entry_url": "/projects/calvin-hobbes-integrity-cn/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "Bill Watterson",
+      "全文翻译",
+      "中文音频"
+    ]
+  },
+  {
+    "title": "现代 AI 机器人中文译读",
+    "subtitle": "Interlatent Primer 两篇完整译读",
+    "slug": "interlatent-robotics-cn",
+    "category": "translation",
+    "type": "TRANSLATION READER",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-06-19",
+    "summary": "Interlatent 官方 Primer 系列两篇正典文章的中文完整译读：机器人硬件入门指南 + 从第一性原理看现代 AI 机器人。保留原文结构、图示位置、术语译名表与背景资料链接。",
+    "entry_url": "/projects/interlatent-robotics-cn/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "机器人",
+      "VLA",
+      "全文翻译"
+    ]
+  },
+  {
+    "title": "如何成为优秀的研究者：研究能力栈",
+    "subtitle": "八层研究能力的中文交互式梳理",
+    "slug": "research-skill-stack",
+    "category": "translation",
+    "type": "TRANSLATION READER",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-06-15",
+    "summary": "@itsreallyvivek 2026-06-10 帖《how to be good at research》完整中文翻译 + 研究能力栈 8 层 + 资料卡 + 实验日志模板 + 7 天训练计划。",
+    "entry_url": "/projects/research-skill-stack/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "研究方法",
+      "学习"
+    ]
+  },
+  {
+    "title": "数字花园设计工程与证据记录",
+    "subtitle": "规范、模板、测试与发布证据",
+    "slug": "site-design-lab",
+    "category": "systems",
+    "type": "ENGINEERING RECORD",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-10-13",
+    "summary": "Conan Xin 数字花园的真实设计工程档案：规范、模板、专题隔离、测试与 GitHub Pages 发布证据。",
+    "entry_url": "/projects/site-design-lab/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "网站设计",
+      "GitHub Pages"
+    ]
+  },
+  {
+    "title": "SHUGE 数字人文展览",
+    "subtitle": "从古籍目录与扫描图像走向历史证据",
+    "slug": "shuge-exhibition-v1.0",
+    "category": "research",
+    "type": "DIGITAL EXHIBITION",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-10-11",
+    "summary": "SHUGE 数字人文展览：从古籍目录、扫描图像与文字识读，走向可追溯的历史研究。浏览五个展厅、五项研究案例与《水经注》研究文章。",
+    "entry_url": "/projects/shuge-exhibition-v1.0/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "古籍",
+      "数字人文",
+      "水经注"
+    ]
+  },
+  {
+    "title": "SHUGE 数字人文研究",
+    "subtitle": "《水经注》、历史地理与文献证据",
+    "slug": "shuge",
+    "category": "research",
+    "type": "RESEARCH PORTAL",
+    "status": "已上线",
+    "status_color": "#426a5a",
+    "updated": "2026-10-11",
+    "summary": "SHUGE 数字人文研究：从《水经注》等古籍出发，探索文献证据、历史地理与数字校勘。阅读易水研究文章，浏览数字语料和史料档案。",
+    "entry_url": "/projects/shuge/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "古籍",
+      "历史地理",
+      "水经注"
     ]
   }
 ]

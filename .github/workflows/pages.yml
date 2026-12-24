@@ -31,6 +31,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Block accidental mass deletion
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ALLOW_DELETE: ${{ contains(github.event.pull_request.title, '[allow-delete]') }}
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python3 scripts/check_mass_deletion.py --base "$BASE_SHA"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -79,6 +88,16 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # A direct push to main must not take pages offline either (2026-06-14 incident).
+      - name: Block accidental mass deletion
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          ALLOW_DELETE: ${{ contains(github.event.head_commit.message, '[allow-delete]') }}
+        if: github.event_name == 'push' && !github.event.forced
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python3 scripts/check_mass_deletion.py --base "$BASE_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5

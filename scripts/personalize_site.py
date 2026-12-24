@@ -138,6 +138,8 @@ def apply(root: Path) -> dict:
         group = '预览与创作档案' if path.startswith('drafts/') else section_for(path)[0]
         groups[group].append(row)
     write_sitemap(root, groups)
+    from latest import publish_latest
+    latest = publish_latest(root)
     from content_index import publish_index
     catalog = publish_index(root, manifest)
     from build_site import transform, route
@@ -167,7 +169,7 @@ def apply(root: Path) -> dict:
     manifest['content_index'] = catalog
     manifest['identity_html_changed'] = changed
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
-    summary = {'identity': IDENTITY, 'html_updated': changed, 'directory_entries': manifest['reader_directory_entries'], 'internal_targets_checked': len(checked), 'missing_internal_targets': sorted(missing), 'research_data_rewritten': False, 'content_index_total': catalog['total']}
+    summary = {'identity': IDENTITY, 'html_updated': changed, 'directory_entries': manifest['reader_directory_entries'], 'internal_targets_checked': len(checked), 'missing_internal_targets': sorted(missing), 'research_data_rewritten': False, 'content_index_total': catalog['total'], 'latest': latest}
     print(json.dumps(summary, ensure_ascii=False), flush=True)
     if missing: raise AssertionError('Broken reader navigation: '+', '.join(sorted(missing)))
     return summary

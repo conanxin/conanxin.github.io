@@ -50,6 +50,16 @@ class EngelbartReaderTest(unittest.TestCase):
         self.assertEqual(re.findall('操纵(?!杆)', body), [])
         self.assertIn('操纵杆', self.html)
 
+    def test_layered_sample_is_complete_and_labelled(self):
+        section = self.html.split('<h4 id="s-3b6">')[1].split('</section>')[0]
+        paragraphs = re.findall(r'data-id="(3b6\w+)"', section)
+        gists = re.findall(r'<button type="button" class="ahi-gist" aria-expanded="false" hidden>([^<]+)</button>', section)
+        self.assertEqual((len(paragraphs), len(gists)), (28, 28))
+        self.assertLessEqual(max(map(len, gists)), 50)
+        self.assertIn('由本页撰写，不是原文', section)
+        # 无脚本时大意保持隐藏，译文照常显示
+        self.assertNotRegex(section, r'class="ahi-g[^"]*(layered|open)')
+
 
 if __name__ == '__main__':
     unittest.main()

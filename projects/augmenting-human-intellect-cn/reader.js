@@ -19,7 +19,7 @@ function original(g,open){
   b.setAttribute('aria-expanded',open?'true':'false');
 }
 $$('.ahi-id').forEach(function(b){b.addEventListener('click',function(){
-  var g=b.parentNode;original(g,b.getAttribute('aria-expanded')!=='true');
+  var g=b.parentNode,shut=g.classList.contains('layered')&&!g.classList.contains('open');openGist(g,true);original(g,shut||b.getAttribute('aria-expanded')!=='true');
   try{history.replaceState(null,'','#'+g.id)}catch(e){}
 })});
 function anchorTop(){var gs=groups;for(var i=0;i<gs.length;i++){var r=gs[i].getBoundingClientRect();if(r.bottom>90)return {g:gs[i],y:r.top}}return null}
@@ -57,6 +57,7 @@ menu.addEventListener('click',function(e){e.stopPropagation();var o=toc.classLis
 document.addEventListener('click',function(e){if(toc.classList.contains('open')&&(!toc.contains(e.target)||e.target.closest('a')))closeToc()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(toc.classList.contains('open')){closeToc();menu.focus()}hidePop()}});
 function jump(id){var t=document.getElementById(id)||document.getElementById('p-'+id)||document.getElementById('s-'+id);if(!t)return false;
+  if(t.classList.contains('ahi-g'))openGist(t,true);
   t.scrollIntoView({behavior:'instant',block:'start'});if(t.classList.contains('ahi-g')){t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit')}return true}
 var saved=store.get('pos'),res=$('#ahi-resume');
 if(saved&&document.getElementById(saved)&&saved!=='p-1a1'){res.hidden=false;res.addEventListener('click',function(e){e.preventDefault();jump(saved)})}
@@ -182,6 +183,17 @@ function pressed(list,b){list.forEach(function(x){x.setAttribute('aria-pressed',
   bs.forEach(function(b){b.addEventListener('click',function(){pressed(bs,b);var k=b.dataset.b,i=L.filter(function(x){return x[1]===k}),o=L.filter(function(x){return x[0]===k}),f=function(a,n){return a.map(function(x){return x[n]+'（'+x[2]+'）'}).join('、')};
     var rel=i.map(function(x){return x[0]}).concat(o.map(function(x){return x[1]}));bs.forEach(function(x){x.classList.toggle('rel',x!==b&&rel.indexOf(x.dataset.b)>=0);x.classList.toggle('off',x!==b&&rel.indexOf(x.dataset.b)<0)});
     $('#plan-t').textContent=k+'：'+(i.length?'来自 '+f(i,0):'图中没有输入')+'；'+(o.length?'送往 '+f(o,1):'图中没有输出')+'。'+(k==='A2'?'A2 的成果还以虚线回到自身，这就是自举。':'')})})})();
+
+/* ---- 三层阅读：结论、大意、全文（样章 3b6） ---- */
+function openGist(g,o){var b=$('.ahi-gist',g);if(!b||!g.classList.contains('layered'))return;g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+  $$('[data-with="'+g.id+'"]').forEach(function(n){n.hidden=!o})}
+$$('.ahi-layer').forEach(function(L){var sec=L.closest('section'),gs=$$('.ahi-g',sec),bs=$$('.ahi-mode button',L),key='layer-'+L.dataset.layer;
+  function set(m){var full=m==='full';bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});
+    gs.forEach(function(g){$('.ahi-gist',g).hidden=full;g.classList.toggle('layered',!full);g.classList.remove('open');$('.ahi-gist',g).setAttribute('aria-expanded','false')});
+    $$('[data-with]',sec).forEach(function(n){n.hidden=!full})}
+  bs.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.mode);store.set(key,b.dataset.mode)})});
+  gs.forEach(function(g){$('.ahi-gist',g).addEventListener('click',function(){openGist(g,!g.classList.contains('open'));onScroll()})});
+  $('.ahi-mode',L).hidden=false;set(store.get(key)==='full'?'full':'gist')});
 
 onScroll();if(location.hash)setTimeout(fromHash,60);setTimeout(function(){ready=true},800);
 })();

@@ -50,6 +50,28 @@ class EngelbartReaderTest(unittest.TestCase):
         self.assertEqual(re.findall('操纵(?!杆)', body), [])
         self.assertIn('操纵杆', self.html)
 
+    def test_layered_reading_covers_the_whole_report(self):
+        groups = re.findall(r'<div class="ahi-g" id="p-(\w+)"[^>]*>(.*?)</div>', self.html, re.S)
+        for name, inner in groups:
+            gist = re.search(r'<button type="button" class="ahi-gist" aria-expanded="false" hidden>([^<]+)</button>', inner)
+            if gist:
+                self.assertLessEqual(len(gist.group(1)), 60, name)
+            else:  # 短段直接显示译文
+                text = re.sub(r'<button type="button" class="ahi-id".*?</button>|<[^>]+>', '', inner, flags=re.S)
+                self.assertLessEqual(len(text.strip()), 90, name)
+        # 无脚本时大意保持隐藏，译文照常显示
+        self.assertNotRegex(self.html, r'class="ahi-g (layered|open)')
+
+    def test_thirteen_sessions_partition_the_text(self):
+        heads = [int(n) for n in re.findall(r'<div class="ahi-ses" id="ses-\d+" data-s="(\d+)"', self.html)]
+        recaps = [int(n) for n in re.findall(r'<div class="ahi-recap" data-s="(\d+)"', self.html)]
+        self.assertEqual(sorted(heads), list(range(1, 14)))
+        self.assertEqual(heads, recaps)
+        order = [int(n) for n in re.findall(r'<section data-s="(\d+)"', self.html)]
+        runs = [n for i, n in enumerate(order) if i == 0 or order[i - 1] != n]
+        self.assertEqual(runs, heads)
+        self.assertEqual(self.html.count('由本页撰写，不是原文'), 13)
+
 
 if __name__ == '__main__':
     unittest.main()

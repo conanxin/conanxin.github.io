@@ -19,7 +19,7 @@ function original(g,open){
   b.setAttribute('aria-expanded',open?'true':'false');
 }
 $$('.ahi-id').forEach(function(b){b.addEventListener('click',function(){
-  var g=b.parentNode;original(g,b.getAttribute('aria-expanded')!=='true');
+  var g=b.parentNode,shut=g.classList.contains('layered')&&!g.classList.contains('open');openGist(g,true);original(g,shut||b.getAttribute('aria-expanded')!=='true');
   try{history.replaceState(null,'','#'+g.id)}catch(e){}
 })});
 function anchorTop(){var gs=groups;for(var i=0;i<gs.length;i++){var r=gs[i].getBoundingClientRect();if(r.bottom>90)return {g:gs[i],y:r.top}}return null}
@@ -41,12 +41,12 @@ var toc=$('.ahi-toc'),links=$$('a',toc),heads=links.map(function(a){return docum
 var now=$('.ahi-bar .now'),bar=$('.ahi-bar i'),text=$('.ahi-text'),cur=-1,tick=false,ready=false;
 function onScroll(){
   tick=false;var i,k=-1;
-  for(i=0;i<heads.length;i++){if(heads[i]&&heads[i].getBoundingClientRect().top<120)k=i;else break}
+  for(i=0;i<heads.length;i++){if(!heads[i]||!heads[i].offsetParent)continue;if(heads[i].getBoundingClientRect().top<120)k=i;else break}
   var r=text.getBoundingClientRect(),p=Math.max(0,Math.min(1,(80-r.top)/(r.height-window.innerHeight+80)));
   bar.style.setProperty('--p',p.toFixed(4));
   if(k!==cur){if(cur>=0)links[cur].removeAttribute('aria-current');cur=k;
     if(k>=0){links[k].setAttribute('aria-current','location');var a=links[k];if(toc.offsetParent!==null&&!toc.classList.contains('open')){var t=a.offsetTop;if(t<toc.scrollTop+40||t>toc.scrollTop+toc.clientHeight-60)toc.scrollTop=t-toc.clientHeight/2}}}
-  now.textContent=k>=0?links[k].textContent+'　'+Math.round(p*100)+'%':'共六部分，约 '+root.dataset.min+' 分钟';
+  now.textContent=ses?'第 '+ses+' 次，共 13 次：'+names[ses]+'　'+Math.round(p*100)+'%':k>=0?links[k].textContent+'　'+Math.round(p*100)+'%':'共六部分，约 '+root.dataset.min+' 分钟';
   if(ready&&p>0.005){var g=anchorTop();if(g)store.set('pos',g.g.id)}
 }
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
@@ -57,22 +57,28 @@ menu.addEventListener('click',function(e){e.stopPropagation();var o=toc.classLis
 document.addEventListener('click',function(e){if(toc.classList.contains('open')&&(!toc.contains(e.target)||e.target.closest('a')))closeToc()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(toc.classList.contains('open')){closeToc();menu.focus()}hidePop()}});
 function jump(id){var t=document.getElementById(id)||document.getElementById('p-'+id)||document.getElementById('s-'+id);if(!t)return false;
+  if(/^ses-/.test(t.id)){openSes(t.dataset.s);return true}
+  reveal(t);if(t.classList.contains('ahi-g'))openGist(t,true);
   t.scrollIntoView({behavior:'instant',block:'start'});if(t.classList.contains('ahi-g')){t.classList.remove('hit');void t.offsetWidth;t.classList.add('hit')}return true}
 var saved=store.get('pos'),res=$('#ahi-resume');
-if(saved&&document.getElementById(saved)&&saved!=='p-1a1'){res.hidden=false;res.addEventListener('click',function(e){e.preventDefault();jump(saved)})}
-function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(/^[1-6][a-z0-9]*$/.test(h)||/^p-/.test(h))jump(h)}
+if(saved&&document.getElementById(saved)&&saved!=='p-1a1'){res.hidden=false;res.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(saved);reveal(t);t.scrollIntoView({behavior:'instant',block:'start'})})}
+function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h){if(ses)focusOn(0);return}if(/^[1-6][a-z0-9]*$/.test(h)||/^(p|ses)-/.test(h)||(ses&&document.getElementById(h)))jump(h)}
 window.addEventListener('hashchange',fromHash);
 
 /* ---- 术语 ---- */
 var pop=null,popFor=null;
 function hidePop(){if(pop){pop.remove();pop=null;if(popFor)popFor.removeAttribute('aria-describedby');popFor=null}}
 function showPop(b){hidePop();var t=TERMS[b.dataset.t];if(!t)return;pop=document.createElement('div');pop.className='ahi-pop';pop.id='ahi-pop';pop.setAttribute('role','tooltip');
-  var s=document.createElement('strong');s.textContent=t[0];var m=document.createElement('em');m.textContent=t[1];pop.appendChild(s);pop.appendChild(m);pop.appendChild(document.createTextNode(t[2]));
+  var s=document.createElement('strong');s.textContent=t[0];var m=document.createElement('em');m.textContent=t[1];pop.appendChild(s);pop.appendChild(m);pop.appendChild(document.createTextNode(t[2]));place(b)}
+function place(b){
   root.appendChild(pop);root.style.position='relative';var r=b.getBoundingClientRect(),o=root.getBoundingClientRect(),w=pop.offsetWidth;
   var x=Math.min(Math.max(r.left,16),window.innerWidth-w-16);pop.style.left=(x-o.left)+'px';
   var below=r.bottom+pop.offsetHeight+14<window.innerHeight;pop.style.top=((below?r.bottom+8:r.top-pop.offsetHeight-8)-o.top)+'px';
   b.setAttribute('aria-describedby','ahi-pop');popFor=b}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.ahi-term');if(b){popFor===b?hidePop():showPop(b)}else if(pop&&!pop.contains(e.target))hidePop()});
+function showRef(b){var li=document.getElementById(b.getAttribute('href').slice(1));hidePop();if(!li)return;pop=document.createElement('div');pop.className='ahi-pop';pop.id='ahi-pop';pop.setAttribute('role','tooltip');
+  var c=li.cloneNode(true);while(c.firstChild)pop.appendChild(c.firstChild);place(b)}
+document.addEventListener('click',function(e){var f=e.target.closest&&e.target.closest('.ahi-text a.ahi-ref');if(f&&!e.ctrlKey&&!e.metaKey){e.preventDefault();popFor===f?hidePop():showRef(f);return}
+  var b=e.target.closest&&e.target.closest('.ahi-term');if(b){popFor===b?hidePop():showPop(b)}else if(pop&&!pop.contains(e.target))hidePop()});
 
 /* ---- 检索 ---- */
 var dlg=$('#ahi-search'),q=$('#ahi-q'),out=$('#ahi-r'),msg=$('#ahi-m'),index=null;
@@ -182,6 +188,38 @@ function pressed(list,b){list.forEach(function(x){x.setAttribute('aria-pressed',
   bs.forEach(function(b){b.addEventListener('click',function(){pressed(bs,b);var k=b.dataset.b,i=L.filter(function(x){return x[1]===k}),o=L.filter(function(x){return x[0]===k}),f=function(a,n){return a.map(function(x){return x[n]+'（'+x[2]+'）'}).join('、')};
     var rel=i.map(function(x){return x[0]}).concat(o.map(function(x){return x[1]}));bs.forEach(function(x){x.classList.toggle('rel',x!==b&&rel.indexOf(x.dataset.b)>=0);x.classList.toggle('off',x!==b&&rel.indexOf(x.dataset.b)<0)});
     $('#plan-t').textContent=k+'：'+(i.length?'来自 '+f(i,0):'图中没有输入')+'；'+(o.length?'送往 '+f(o,1):'图中没有输出')+'。'+(k==='A2'?'A2 的成果还以虚线回到自身，这就是自举。':'')})})})();
+
+/* ---- 三层阅读：每段先给一句大意，点开才显示译文 ---- */
+var brief=$('#ahi-brief'),mode='gist';
+function openGist(g,o){var b=$('.ahi-gist',g);if(!b||!g.classList.contains('layered'))return;g.classList.toggle('open',o);b.setAttribute('aria-expanded',o);
+  $$('[data-with="'+g.id+'"]').forEach(function(n){n.hidden=!o})}
+function setMode(m){mode=m;var full=m==='full';brief.setAttribute('aria-pressed',!full);
+  $$('.ahi-mode [data-mode]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m)});
+  groups.forEach(function(g){var b=$('.ahi-gist',g);if(!b)return;b.hidden=full;b.setAttribute('aria-expanded','false');g.classList.toggle('layered',!full);g.classList.remove('open')});
+  $$('[data-with]').forEach(function(n){var g=document.getElementById(n.dataset.with);n.hidden=!full&&!!g&&g.classList.contains('layered')})}
+function keep(node,fn){var y=node?node.getBoundingClientRect().top:0;fn();if(node)window.scrollBy({top:node.getBoundingClientRect().top-y,behavior:'instant'});onScroll()}
+brief.addEventListener('click',function(){var a=anchorTop(),m=mode==='gist'?'full':'gist';keep(a&&window.scrollY>300?a.g:null,function(){setMode(m)});store.set('mode',m)});
+$$('.ahi-mode [data-mode]').forEach(function(b){b.addEventListener('click',function(){keep(b,function(){setMode(b.dataset.mode)});store.set('mode',b.dataset.mode)})});
+groups.forEach(function(g){var b=$('.ahi-gist',g);if(b)b.addEventListener('click',function(){openGist(g,!g.classList.contains('open'));onScroll()})});
+
+/* ---- 13 次短读：只显示这一次，读完打勾 ---- */
+var ses=0,names={},exit=$('#ahi-exit'),start=$('#ahi-start');
+$$('.ahi-ses').forEach(function(h){names[h.dataset.s]=$('.t',h).textContent});
+function focusOn(n){ses=+n;root.classList.toggle('focus',!!ses);exit.hidden=!ses;
+  $$('.ahi-text > *').forEach(function(e){e.classList.toggle('out',!!ses&&e.dataset.s!==String(ses))});
+  $$('.ahi-mode .fo').forEach(function(b){b.setAttribute('aria-pressed',!!ses);b.textContent=ses?'显示全书':'只显示这一次'});hidePop()}
+function reveal(t){if(!ses||!t.closest('.out,.ahi-hero,.ahi-plan13,.ahi-paths'))return;var h=t.closest('[data-s]');focusOn(h&&h.closest('.ahi-text')?h.dataset.s:0)}
+$$('.ahi-mode .fo').forEach(function(b){b.addEventListener('click',function(){var h=b.closest('.ahi-ses');keep(b,function(){focusOn(ses?0:h.dataset.s)})})});
+exit.addEventListener('click',function(){var a=anchorTop();keep(a?a.g:null,function(){focusOn(0)})});
+function done(){try{return JSON.parse(store.get('done'))||[]}catch(e){return []}}
+function drawDone(){var d=done(),i,nx=0;$$('.ahi-plan13 li').forEach(function(l){var y=d.indexOf(+l.dataset.s)>=0;l.classList.toggle('done',y);var a=$('a',l);if(y)a.setAttribute('aria-label',a.textContent+'，已读完');else a.removeAttribute('aria-label')});
+  for(i=1;i<14&&!nx;i++)if(d.indexOf(i)<0)nx=i;nx=nx||1;start.href='#ses-'+nx;start.textContent=(d.length&&d.length<13?'继续第 ':'开始第 ')+nx+' 次短读'}
+function openSes(n){focusOn(n);var h=$('#ses-'+n);h.scrollIntoView({behavior:'instant',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true});onScroll()}
+root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;var id=a.getAttribute('href').slice(1),t;
+  if(a.dataset.done){var d=done(),n=+a.dataset.done;if(d.indexOf(n)<0)d.push(n);store.set('done',JSON.stringify(d));drawDone()}
+  if(/^ses-/.test(id)){e.preventDefault();try{history.pushState(null,'','#'+id)}catch(x){}openSes(id.slice(4));return}
+  if(ses&&(t=document.getElementById(id))&&!a.classList.contains('ahi-ref')&&a.id!=='ahi-resume'&&!a.closest('dialog')){e.preventDefault();try{history.pushState(null,'','#'+id)}catch(x){}jump(id)}});
+setMode(store.get('mode')==='full'?'full':'gist');brief.hidden=false;$$('.ahi-mode').forEach(function(m){m.hidden=false});drawDone();
 
 onScroll();if(location.hash)setTimeout(fromHash,60);setTimeout(function(){ready=true},800);
 })();

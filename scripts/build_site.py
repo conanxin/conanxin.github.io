@@ -257,6 +257,15 @@ def transform(html, path):
     assert all(after[i]>=v for i,v in before.items()),f'An original ID was lost: {path}'
     return out,{'path':path,'title':title,'kind':kind,'status':'themed','old_script_count':len(inline_scripts(html)),'scripts_unchanged':True,'controls_unchanged':True,'original_id_count':sum(before.values()),'hidden_chrome':len(hidden)}
 
+# Repository-only material: old copies, tests, tooling, session notes and draft backups.
+PRIVATE_DIRS = {'src', 'tests', 'scripts', 'tools', 'docs', 'reports'}
+
+def is_publishable(rel):
+    parts = Path(rel).parts
+    if len(parts) == 1: return parts[0] in {'robots.txt', '.nojekyll'} or Path(rel).suffix in {'.html', '.xml'}
+    if parts[0] in PRIVATE_DIRS or Path(rel).suffix == '.pyc': return False
+    return not (parts[0] in {'drafts', 'projects'} and any(p == 'backups' or '.bak.' in p for p in parts[1:]))
+
 def get_files(root):
     try:
         listed=subprocess.check_output(['git','ls-files','-z'],cwd=root,stderr=subprocess.DEVNULL).decode().split('\0')
@@ -272,7 +281,7 @@ def build(root,output):
     for p in files:
         rel=p.relative_to(root)
         if p.is_symlink() or any(x in {'.git','.github','.cursor','.site-build','node_modules','__pycache__','templates'} for x in rel.parts) or output in p.parents:continue
-        if rel.as_posix() in {'scripts/build_site.py','scripts/verify_site_browser.py','scripts/content_index.py'}:continue
+        if not is_publishable(rel):continue
         dest=output/rel
         if not output.exists(): output.mkdir(parents=True, exist_ok=True)
         dest.parent.mkdir(parents=True, exist_ok=True)

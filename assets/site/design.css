@@ -133,3 +133,6 @@ body.site-unified .post-content :not(pre)>code{white-space:normal}
 
 /* Restored projects with their own palette keep a readable breadcrumb. */
 body[data-site-theme="project-native"] > .site-breadcrumb{position:relative;z-index:1}
+
+/* Homepage: generated project rows sit directly above the portals. */
+.home-rows+.home-portals{margin-top:28px}

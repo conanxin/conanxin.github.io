@@ -47,6 +47,12 @@ push main 或 workflow_dispatch(main) → deploy:
 
 ---
 
+- **登记即发布**：首页“文章与思考”“项目”最新列表、文章计数和 `feed.xml` 由 `scripts/latest.py` 在构建时生成，来源只有 `posts/index.html`（文章）和 `projects/data.json`（项目）。新增文章或项目必须登记，否则 `tests/test_publish_guards.py` 失败。`sitemap.xml` 由 `personalize_site.py` 生成；仓库里的 `feed.xml`、`sitemap.xml` 会被构建结果覆盖，不要手改。
+- **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。
+- **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
+
+---
+
 ## 3. 文档维护规则
 
 - `assets/site/design.css` 的 `:root` token 名与 `.site-*` 共享组件类一旦写入,**禁止改名 / 删除**;只允许追加新工具类。命名空间保留作未来扩展。

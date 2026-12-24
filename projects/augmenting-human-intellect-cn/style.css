@@ -153,7 +153,7 @@ body.site-unified .ahi .ahi-g.layered>button.ahi-id{top:.62em}
 @media(max-width:860px){.ahi-plan13 ol{grid-template-columns:1fr}.ahi-paths{grid-template-columns:1fr}.ahi-ses{padding:18px;margin-inline:-8px}.ahi-ses .t{font-size:23px}body.site-unified .ahi .ahi-g.layered:not(.open)>button.ahi-id{display:none}}
 @media(min-width:861px) and (max-width:1080px){.ahi-plan13 ol{grid-template-columns:1fr 1fr}}
 @media print{.ahi-mode,button.ahi-gist,.ahi-plan13,.ahi-recap .site-button{display:none!important}.ahi-g.layered:not(.open)>p,.ahi .out,.ahi .ahi-tn[hidden]{display:block!important}}
-/* 样章（第 2、3 次）：认词与回想 */
+/* 认词与回想 */
 .ahi-ses .ahi-recall{font:15px/1.8 var(--site-sans);border-top:1px solid #cfd8cc;margin-top:16px;padding-top:12px}.ahi-recall b{color:var(--site-green);margin-right:.8em}.ahi-recall a{margin-left:.8em;display:inline-block}
 .ahi-ses .recalled{margin:8px 0 0;padding-left:1.4em;font:15px/1.8 var(--site-sans);outline:0}
 .ahi-prep{margin:0 0 44px}.ahi-prep .t{font:600 20px/1.6 var(--site-serif);margin:0}.ahi-prep p{font:15px/1.8 var(--site-sans);color:#56645c;margin:0 0 10px}.ahi-prep .t{color:var(--site-ink)}

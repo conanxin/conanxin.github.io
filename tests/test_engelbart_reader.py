@@ -82,7 +82,8 @@ class EngelbartReaderTest(unittest.TestCase):
         for number in re.findall(r'data-recall="(\d+)"', self.html):
             self.assertEqual(recaps[number].split('<ol>')[1].count('<li>'), 3)
         self.assertNotIn('<ol hidden', self.html)
-        self.assertEqual(self.html.count('class="ahi-think"'), 2)
+        self.assertEqual(self.html.count('class="ahi-think"'), 13)
+        self.assertEqual(self.html.count('data-recall='), 12)
         self.assertEqual(self.html.count('<dt>'), 5)
 
 

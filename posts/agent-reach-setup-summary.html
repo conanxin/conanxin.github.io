@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agent Reach 集成完成总结 | Xin Conan</title>
-    <meta name="description" content="Agent Reach 集成完成总结  **日期**: 2026-03-31   **Agent Reach 版本**: v1.3.0   **状态**: ✅ 基础功能就绪，可选平台待配置  ---   ✅ 已完成的工作   1. 安装 Agent Reach - ✅ 从 GitHub 源码安装 v...">
+    <meta name="description" content="日期: 2026-03-31 Agent Reach 版本: v1.3.0 状态: ✅ 基础功能就绪，可选平台待配置 ✅ 已完成的工作 1. 安装 Agent Reach - ✅ 从 GitHub 源码安装 v...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Agent Reach 集成完成总结</h1>
-                <p class="post-subtitle">Agent Reach 集成完成总结  **日期**: 2026-03-31   **Agent Reach 版本**: v1.3.0   **状态**: ✅ 基础功能就绪，可选平台待配置  ---   ✅ 已完成的工作   1. 安装 Agent Reach - ✅ 从 GitHub 源码安装 v...</p>
+                <p class="post-subtitle">日期: 2026-03-31 Agent Reach 版本: v1.3.0 状态: ✅ 基础功能就绪，可选平台待配置 ✅ 已完成的工作 1. 安装 Agent Reach - ✅ 从 GitHub 源码安装 v...</p>
             </header>
 
             <div class="post-content">
@@ -149,11 +149,118 @@
 
 <h3>零配置可用 (6个平台)</h3>
 
-<p>| 平台 | 命令 | 状态 | 示例 | |------|------|------|------| | 网页 | <code>ar-bridge web <url></code> | ✅ | <code>ar-bridge web https://example.com</code> | | YouTube | <code>ar-bridge youtube <url></code> | ✅ | <code>ar-bridge youtube "https://youtube.com/watch?v=..."</code> | | Bilibili | <code>ar-bridge bilibili <url></code> | ✅ | <code>ar-bridge bilibili "https://bilibili.com/..."</code> | | GitHub | <code>ar-bridge github <repo></code> | ✅ | <code>ar-bridge github "torvalds/linux"</code> | | RSS | <code>ar-bridge rss <url></code> | ✅ | <code>ar-bridge rss "https://hnrss.org/frontpage"</code> | | V2EX | (内置) | ✅ | 通过网页读取 |</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>命令</th>
+<th>状态</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网页</td>
+<td><code>ar-bridge web &lt;url&gt;</code></td>
+<td>✅</td>
+<td><code>ar-bridge web https://example.com</code></td>
+</tr>
+<tr>
+<td>YouTube</td>
+<td><code>ar-bridge youtube &lt;url&gt;</code></td>
+<td>✅</td>
+<td><code>ar-bridge youtube "https://youtube.com/watch?v=..."</code></td>
+</tr>
+<tr>
+<td>Bilibili</td>
+<td><code>ar-bridge bilibili &lt;url&gt;</code></td>
+<td>✅</td>
+<td><code>ar-bridge bilibili "https://bilibili.com/..."</code></td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><code>ar-bridge github &lt;repo&gt;</code></td>
+<td>✅</td>
+<td><code>ar-bridge github "torvalds/linux"</code></td>
+</tr>
+<tr>
+<td>RSS</td>
+<td><code>ar-bridge rss &lt;url&gt;</code></td>
+<td>✅</td>
+<td><code>ar-bridge rss "https://hnrss.org/frontpage"</code></td>
+</tr>
+<tr>
+<td>V2EX</td>
+<td>(内置)</td>
+<td>✅</td>
+<td>通过网页读取</td>
+</tr>
+</tbody>
+</table>
 
 <h3>需要配置 (10个平台)</h3>
 
-<p>| 平台 | 状态 | 配置需求 | |------|------|----------| | Twitter/X | ⚠️ | Cookie (AUTH_TOKEN, CT0) | | Reddit | ⚠️ | 代理 (服务器IP被封锁) | | 小红书 | ⚠️ | Docker + Cookie | | 抖音 | ⚠️ | MCP 服务 | | 微博 | ⚠️ | MCP 服务 | | 雪球 | ⚠️ | Cookie | | LinkedIn | ⚠️ | MCP 服务 | | 小宇宙播客 | ⚠️ | ffmpeg | | 全网搜索 | ⚠️ | Exa MCP | | 微信公众号 | ⚠️ | 专用工具 |</p>
+<table>
+<thead>
+<tr>
+<th>平台</th>
+<th>状态</th>
+<th>配置需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twitter/X</td>
+<td>⚠️</td>
+<td>Cookie (AUTH_TOKEN, CT0)</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>⚠️</td>
+<td>代理 (服务器IP被封锁)</td>
+</tr>
+<tr>
+<td>小红书</td>
+<td>⚠️</td>
+<td>Docker + Cookie</td>
+</tr>
+<tr>
+<td>抖音</td>
+<td>⚠️</td>
+<td>MCP 服务</td>
+</tr>
+<tr>
+<td>微博</td>
+<td>⚠️</td>
+<td>MCP 服务</td>
+</tr>
+<tr>
+<td>雪球</td>
+<td>⚠️</td>
+<td>Cookie</td>
+</tr>
+<tr>
+<td>LinkedIn</td>
+<td>⚠️</td>
+<td>MCP 服务</td>
+</tr>
+<tr>
+<td>小宇宙播客</td>
+<td>⚠️</td>
+<td>ffmpeg</td>
+</tr>
+<tr>
+<td>全网搜索</td>
+<td>⚠️</td>
+<td>Exa MCP</td>
+</tr>
+<tr>
+<td>微信公众号</td>
+<td>⚠️</td>
+<td>专用工具</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -167,41 +274,37 @@
 
 <h3>1. 技术调研 - YouTube 视频分析</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;提取视频字幕&lt;/h1&gt;
+<pre><code class="language-bash"># 提取视频字幕
+ar-bridge youtube "https://www.youtube.com/watch?v=VIDEO_ID"
 
-<p>ar-bridge youtube &quot;https://www.youtube.com/watch?v=VIDEO_ID&quot;</p>
-
-<p>&lt;h1&gt;输出:&lt;/h1&gt; &lt;h1&gt;标题: Video Title&lt;/h1&gt; &lt;h1&gt;作者: Channel Name&lt;/h1&gt; &lt;h1&gt;时长: 10分30秒&lt;/h1&gt; &lt;h1&gt;可用字幕: en, zh-CN&lt;/h1&gt;</p>
-
-</code></pre>
+# 输出:
+# 标题: Video Title
+# 作者: Channel Name
+# 时长: 10分30秒
+# 可用字幕: en, zh-CN</code></pre>
 
 <h3>2. 网页内容提取</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;读取任意网页 (自动转换为 Markdown)&lt;/h1&gt;
+<pre><code class="language-bash"># 读取任意网页 (自动转换为 Markdown)
+ar-bridge web https://news.ycombinator.com
 
-<p>ar-bridge web https://news.ycombinator.com</p>
-
-<p>&lt;h1&gt;适合: 新闻阅读、文档提取、内容分析&lt;/h1&gt;</p>
-
-</code></pre>
+# 适合: 新闻阅读、文档提取、内容分析</code></pre>
 
 <h3>3. GitHub 仓库快速查看</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;获取仓库信息&lt;/h1&gt;
+<pre><code class="language-bash"># 获取仓库信息
+ar-bridge github "Panniantong/Agent-Reach"
 
-<p>ar-bridge github &quot;Panniantong/Agent-Reach&quot;</p>
-
-<p>&lt;h1&gt;输出:&lt;/h1&gt; &lt;h1&gt;仓库: Panniantong/Agent-Reach&lt;/h1&gt; &lt;h1&gt;描述: Give your AI agent eyes to see the entire internet&lt;/h1&gt; &lt;h1&gt;⭐ Stars: 13944&lt;/h1&gt; &lt;h1&gt;语言: Python&lt;/h1&gt;</p>
-
-</code></pre>
+# 输出:
+# 仓库: Panniantong/Agent-Reach
+# 描述: Give your AI agent eyes to see the entire internet
+# ⭐ Stars: 13944
+# 语言: Python</code></pre>
 
 <h3>4. RSS 订阅监控</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;读取 Hacker News 热门&lt;/h1&gt;
-
-<p>ar-bridge rss &quot;https://hnrss.org/frontpage&quot; 10</p>
-
-</code></pre>
+<pre><code class="language-bash"># 读取 Hacker News 热门
+ar-bridge rss "https://hnrss.org/frontpage" 10</code></pre>
 
 <hr>
 
@@ -229,11 +332,8 @@
 
 </ol>
 
-   <pre><code class="language-bash">   export AUTH_TOKEN=&quot;你的token&quot;
-
-<p>   export CT0=&quot;你的ct0&quot;</p>
-
-   </code></pre>
+   <pre><code class="language-bash">export AUTH_TOKEN="你的token"
+export CT0="你的ct0"</code></pre>
 
 <ol>
 
@@ -255,23 +355,22 @@
 
 </ol>
 
-   <pre><code class="language-bash">   agent-reach configure proxy &quot;http://user:pass@host:port&quot;
-
-   </code></pre>
+   <pre><code class="language-bash">agent-reach configure proxy "http://user:pass@host:port"</code></pre>
 
 <h3>配置小红书（需要 Docker）</h3>
 
 <strong>步骤</strong>:
 
-<pre><code class="language-bash">&lt;h1&gt;1. 安装 Docker&lt;/h1&gt;
+<pre><code class="language-bash"># 1. 安装 Docker
+sudo apt install docker.io
 
-<p>sudo apt install docker.io</p>
+# 2. 运行小红书 MCP
+docker run -d --name xiaohongshu-mcp \
+  -p 18060:18060 \
+  xpzouying/xiaohongshu-mcp
 
-<p>&lt;h1&gt;2. 运行小红书 MCP&lt;/h1&gt; docker run -d --name xiaohongshu-mcp \   -p 18060:18060 \   xpzouying/xiaohongshu-mcp</p>
-
-<p>&lt;h1&gt;3. 配置 mcporter&lt;/h1&gt; mcporter config add xiaohongshu http://localhost:18060/mcp</p>
-
-</code></pre>
+# 3. 配置 mcporter
+mcporter config add xiaohongshu http://localhost:18060/mcp</code></pre>
 
 <hr>
 
@@ -284,16 +383,23 @@
 <h2>📁 文件清单</h2>
 
 <pre><code class="language-text">~/.hermes/skills/agent-reach-bridge/
+├── SKILL.md              # Skill 文档 (使用方法)
+├── CONFIGURATION.md      # 配置指南
+└── scripts/
+    └── ar-bridge         # 主命令工具
 
-<p>├── SKILL.md              # Skill 文档 (使用方法) ├── CONFIGURATION.md      # 配置指南 └── scripts/     └── ar-bridge         # 主命令工具</p>
+~/.local/bin/
+└── ar-bridge             # 系统快捷方式
 
-<p>~/.local/bin/ └── ar-bridge             # 系统快捷方式</p>
+~/hermes-agent/scripts/
+├── install-agent-reach.sh   # 安装脚本
+└── update-agent-reach.sh    # 更新脚本
 
-<p>~/hermes-agent/scripts/ ├── install-agent-reach.sh   # 安装脚本 └── update-agent-reach.sh    # 更新脚本</p>
-
-<p>~/research/ ├── agent-reach-analysis.md           # 项目分析 ├── hermes-agent-reach-integration.md # 集成方案 ├── agent-reach-test-report.md        # 测试报告 └── agent-reach-setup-summary.md      # 本文件</p>
-
-</code></pre>
+~/research/
+├── agent-reach-analysis.md           # 项目分析
+├── hermes-agent-reach-integration.md # 集成方案
+├── agent-reach-test-report.md        # 测试报告
+└── agent-reach-setup-summary.md      # 本文件</code></pre>
 
 <hr>
 
@@ -307,27 +413,21 @@
 
 <h3>场景 1: 技术学习</h3>
 
-<pre><code class="language-text">用户: &quot;帮我看看这个 YouTube 教程讲了什么&quot;
-
-<p>Hermes: 执行 ar-bridge youtube &quot;URL&quot;        提取字幕 → 总结要点 → 输出关键信息</p>
-
-</code></pre>
+<pre><code class="language-text">用户: "帮我看看这个 YouTube 教程讲了什么"
+Hermes: 执行 ar-bridge youtube "URL"
+       提取字幕 → 总结要点 → 输出关键信息</code></pre>
 
 <h3>场景 2: 竞品调研</h3>
 
-<pre><code class="language-text">用户: &quot;分析一下这个产品的 GitHub 仓库&quot;
-
-<p>Hermes: 执行 ar-bridge github &quot;owner/repo&quot;        获取星数、语言、最近更新 → 生成分析报告</p>
-
-</code></pre>
+<pre><code class="language-text">用户: "分析一下这个产品的 GitHub 仓库"
+Hermes: 执行 ar-bridge github "owner/repo"
+       获取星数、语言、最近更新 → 生成分析报告</code></pre>
 
 <h3>场景 3: 资讯监控</h3>
 
-<pre><code class="language-text">用户: &quot;看看 Hacker News 今天的头条&quot;
-
-<p>Hermes: 执行 ar-bridge rss &quot;https://hnrss.org/frontpage&quot; 5        提取标题 → 总结热点 → 输出列表</p>
-
-</code></pre>
+<pre><code class="language-text">用户: "看看 Hacker News 今天的头条"
+Hermes: 执行 ar-bridge rss "https://hnrss.org/frontpage" 5
+       提取标题 → 总结热点 → 输出列表</code></pre>
 
 <hr>
 
@@ -425,17 +525,17 @@
             
 <h2>📞 故障排除</h2>
 
-<pre><code class="language-bash">&lt;h1&gt;查看诊断&lt;/h1&gt;
+<pre><code class="language-bash"># 查看诊断
+ar-bridge doctor
 
-<p>ar-bridge doctor</p>
+# 查看工具状态
+ar-bridge status
 
-<p>&lt;h1&gt;查看工具状态&lt;/h1&gt; ar-bridge status</p>
+# 查看帮助
+ar-bridge help
 
-<p>&lt;h1&gt;查看帮助&lt;/h1&gt; ar-bridge help</p>
-
-<p>&lt;h1&gt;更新 Agent Reach&lt;/h1&gt; bash ~/hermes-agent/scripts/update-agent-reach.sh</p>
-
-</code></pre>
+# 更新 Agent Reach
+bash ~/hermes-agent/scripts/update-agent-reach.sh</code></pre>
 
 <hr>
 

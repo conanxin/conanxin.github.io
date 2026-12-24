@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nano Banana Pro 提示词库深度研究 | Xin Conan</title>
-    <meta name="description" content="Nano Banana Pro 提示词库深度研究  > **研究日期**: 2026-03-30   > **来源**: https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts   > **研究目标**: 理解 Nano ...">
+    <meta name="description" content="研究日期: 2026-03-30 来源: https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts 研究目标: 理解 Nano ...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Nano Banana Pro 提示词库深度研究</h1>
-                <p class="post-subtitle">Nano Banana Pro 提示词库深度研究  > **研究日期**: 2026-03-30   > **来源**: https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts   > **研究目标**: 理解 Nano ...</p>
+                <p class="post-subtitle">研究日期: 2026-03-30 来源: https://github.com/YouMind-OpenLab/awesome-nano-banana-pro-prompts 研究目标: 理解 Nano ...</p>
             </header>
 
             <div class="post-content">
@@ -101,7 +101,56 @@
 
 <h3>1.1 基本信息</h3>
 
-<p>| 属性 | 详情 | |-----|------| | <strong>项目名称</strong> | Awesome Nano Banana Pro Prompts | | <strong>组织</strong> | YouMind-OpenLab | | <strong>GitHub Stars</strong> | 10,050+ | | <strong>Forks</strong> | 1,039+ | | <strong>总提示词数</strong> | 12,027+ | | <strong>Featured 提示词</strong> | 9 | | <strong>支持语言</strong> | 16 种 | | <strong>技术栈</strong> | TypeScript | | <strong>创建时间</strong> | 2025-11-23 | | <strong>最后更新</strong> | 2026-03-29 |</p>
+<table>
+<thead>
+<tr>
+<th>属性</th>
+<th>详情</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>项目名称</strong></td>
+<td>Awesome Nano Banana Pro Prompts</td>
+</tr>
+<tr>
+<td><strong>组织</strong></td>
+<td>YouMind-OpenLab</td>
+</tr>
+<tr>
+<td><strong>GitHub Stars</strong></td>
+<td>10,050+</td>
+</tr>
+<tr>
+<td><strong>Forks</strong></td>
+<td>1,039+</td>
+</tr>
+<tr>
+<td><strong>总提示词数</strong></td>
+<td>12,027+</td>
+</tr>
+<tr>
+<td><strong>Featured 提示词</strong></td>
+<td>9</td>
+</tr>
+<tr>
+<td><strong>支持语言</strong></td>
+<td>16 种</td>
+</tr>
+<tr>
+<td><strong>技术栈</strong></td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td><strong>创建时间</strong></td>
+<td>2025-11-23</td>
+</tr>
+<tr>
+<td><strong>最后更新</strong></td>
+<td>2026-03-29</td>
+</tr>
+</tbody>
+</table>
 
 <h3>1.2 核心定位</h3>
 
@@ -123,19 +172,93 @@
 
 <strong>Nano Banana Pro</strong> 是 Google 最新的多模态 AI 模型，具有以下特性：
 
-<p>| 特性 | 描述 | |-----|------| | 🎯 <strong>多模态理解</strong> | 处理文本、图像和视频 | | 🎨 <strong>高质量生成</strong> | 从照片级真实到艺术风格 | | ⚡ <strong>快速迭代</strong> | 快速编辑和变体生成 | | 🌈 <strong>多样风格</strong> | 从像素艺术到油画 | | 🔧 <strong>精确控制</strong> | 详细的构图和光照控制 | | 📐 <strong>复杂场景</strong> | 多对象、多角色渲染 |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎯 <strong>多模态理解</strong></td>
+<td>处理文本、图像和视频</td>
+</tr>
+<tr>
+<td>🎨 <strong>高质量生成</strong></td>
+<td>从照片级真实到艺术风格</td>
+</tr>
+<tr>
+<td>⚡ <strong>快速迭代</strong></td>
+<td>快速编辑和变体生成</td>
+</tr>
+<tr>
+<td>🌈 <strong>多样风格</strong></td>
+<td>从像素艺术到油画</td>
+</tr>
+<tr>
+<td>🔧 <strong>精确控制</strong></td>
+<td>详细的构图和光照控制</td>
+</tr>
+<tr>
+<td>📐 <strong>复杂场景</strong></td>
+<td>多对象、多角色渲染</td>
+</tr>
+</tbody>
+</table>
 
 <h3>2.2 技术定位</h3>
 
 <pre><code class="language-text">AI 图像生成模型谱系:
-
-<p>┌────────────────────────────────────────────────────────────┐ │ DALL-E 3        Midjourney        Stable Diffusion          │ │ (OpenAI)        (Midjourney)      (Stability AI)           │ │     │                │                  │                   │ │     └────────────────┴──────────────────┘                   │ │                      │                                      │ │              通用图像生成模型                               │ │                      │                                      │ │              ┌───────┴───────┐                             │ │              │               │                             │ │        Gemini Pro     Nano Banana Pro                     │ │        (Google)       (Google)                            │ │              │               │                             │ │         多模态大模型    图像生成特化模型                    │ └────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+┌────────────────────────────────────────────────────────────┐
+│ DALL-E 3        Midjourney        Stable Diffusion          │
+│ (OpenAI)        (Midjourney)      (Stability AI)           │
+│     │                │                  │                   │
+│     └────────────────┴──────────────────┘                   │
+│                      │                                      │
+│              通用图像生成模型                               │
+│                      │                                      │
+│              ┌───────┴───────┐                             │
+│              │               │                             │
+│        Gemini Pro     Nano Banana Pro                     │
+│        (Google)       (Google)                            │
+│              │               │                             │
+│         多模态大模型    图像生成特化模型                    │
+└────────────────────────────────────────────────────────────┘</code></pre>
 
 <h3>2.3 与其他模型的对比</h3>
 
-<p>| 模型 | 优势 | 适用场景 | |-----|------|---------| | <strong>Nano Banana Pro</strong> | 快速迭代、多样风格、精确控制 | 设计原型、社交媒体内容、电商图片 | | <strong>Midjourney</strong> | 艺术性强、美学质量高 | 艺术创作、概念设计 | | <strong>DALL-E 3</strong> | 语义理解强、与 ChatGPT 集成 | 内容创作、教育材料 | | <strong>Stable Diffusion</strong> | 开源、可定制、本地运行 | 专业设计、定制化需求 |</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>优势</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nano Banana Pro</strong></td>
+<td>快速迭代、多样风格、精确控制</td>
+<td>设计原型、社交媒体内容、电商图片</td>
+</tr>
+<tr>
+<td><strong>Midjourney</strong></td>
+<td>艺术性强、美学质量高</td>
+<td>艺术创作、概念设计</td>
+</tr>
+<tr>
+<td><strong>DALL-E 3</strong></td>
+<td>语义理解强、与 ChatGPT 集成</td>
+<td>内容创作、教育材料</td>
+</tr>
+<tr>
+<td><strong>Stable Diffusion</strong></td>
+<td>开源、可定制、本地运行</td>
+<td>专业设计、定制化需求</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -151,11 +274,144 @@
 
 <h4>按用途分类 (Use Cases)</h4>
 
-<p>| 分类 | 说明 | 示例场景 | |-----|------|---------| | <strong>Profile / Avatar</strong> | 头像/个人形象 | 社交媒体头像、虚拟形象 | | <strong>Social Media Post</strong> | 社交媒体帖子 | Instagram、Twitter 内容 | | <strong>Infographic / Edu Visual</strong> | 信息图/教育视觉 | 数据可视化、教程图解 | | <strong>YouTube Thumbnail</strong> | YouTube 缩略图 | 视频封面、点击诱饵设计 | | <strong>Comic / Storyboard</strong> | 漫画/故事板 | 叙事视觉、分镜设计 | | <strong>Product Marketing</strong> | 产品营销 | 广告图、营销材料 | | <strong>E-commerce Main Image</strong> | 电商主图 | 商品展示、详情页 | | <strong>Game Asset</strong> | 游戏素材 | 角色设计、道具图标 | | <strong>Poster / Flyer</strong> | 海报/传单 | 活动宣传、公告 | | <strong>App / Web Design</strong> | 应用/网页设计 | UI 设计、界面原型 |</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>说明</th>
+<th>示例场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Profile / Avatar</strong></td>
+<td>头像/个人形象</td>
+<td>社交媒体头像、虚拟形象</td>
+</tr>
+<tr>
+<td><strong>Social Media Post</strong></td>
+<td>社交媒体帖子</td>
+<td>Instagram、Twitter 内容</td>
+</tr>
+<tr>
+<td><strong>Infographic / Edu Visual</strong></td>
+<td>信息图/教育视觉</td>
+<td>数据可视化、教程图解</td>
+</tr>
+<tr>
+<td><strong>YouTube Thumbnail</strong></td>
+<td>YouTube 缩略图</td>
+<td>视频封面、点击诱饵设计</td>
+</tr>
+<tr>
+<td><strong>Comic / Storyboard</strong></td>
+<td>漫画/故事板</td>
+<td>叙事视觉、分镜设计</td>
+</tr>
+<tr>
+<td><strong>Product Marketing</strong></td>
+<td>产品营销</td>
+<td>广告图、营销材料</td>
+</tr>
+<tr>
+<td><strong>E-commerce Main Image</strong></td>
+<td>电商主图</td>
+<td>商品展示、详情页</td>
+</tr>
+<tr>
+<td><strong>Game Asset</strong></td>
+<td>游戏素材</td>
+<td>角色设计、道具图标</td>
+</tr>
+<tr>
+<td><strong>Poster / Flyer</strong></td>
+<td>海报/传单</td>
+<td>活动宣传、公告</td>
+</tr>
+<tr>
+<td><strong>App / Web Design</strong></td>
+<td>应用/网页设计</td>
+<td>UI 设计、界面原型</td>
+</tr>
+</tbody>
+</table>
 
 <h4>按风格分类 (Style)</h4>
 
-<p>| 风格 | 特点 | |-----|------| | <strong>Photography</strong> | 照片级真实 | | <strong>Cinematic / Film Still</strong> | 电影感/剧照风格 | | <strong>Anime / Manga</strong> | 动漫/漫画 | | <strong>Illustration</strong> | 插画 | | <strong>Sketch / Line Art</strong> | 素描/线稿 | | <strong>Comic / Graphic Novel</strong> | 漫画/图像小说 | | <strong>3D Render</strong> | 3D 渲染 | | <strong>Chibi / Q-Style</strong> | 萌系/Q版 | | <strong>Isometric</strong> | 等距视角 | | <strong>Pixel Art</strong> | 像素艺术 | | <strong>Oil Painting</strong> | 油画 | | <strong>Watercolor</strong> | 水彩 | | <strong>Ink / Chinese Style</strong> | 水墨/中国风 | | <strong>Retro / Vintage</strong> | 复古风格 | | <strong>Cyberpunk / Sci-Fi</strong> | 赛博朋克/科幻 | | <strong>Minimalism</strong> | 极简主义 |</p>
+<table>
+<thead>
+<tr>
+<th>风格</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Photography</strong></td>
+<td>照片级真实</td>
+</tr>
+<tr>
+<td><strong>Cinematic / Film Still</strong></td>
+<td>电影感/剧照风格</td>
+</tr>
+<tr>
+<td><strong>Anime / Manga</strong></td>
+<td>动漫/漫画</td>
+</tr>
+<tr>
+<td><strong>Illustration</strong></td>
+<td>插画</td>
+</tr>
+<tr>
+<td><strong>Sketch / Line Art</strong></td>
+<td>素描/线稿</td>
+</tr>
+<tr>
+<td><strong>Comic / Graphic Novel</strong></td>
+<td>漫画/图像小说</td>
+</tr>
+<tr>
+<td><strong>3D Render</strong></td>
+<td>3D 渲染</td>
+</tr>
+<tr>
+<td><strong>Chibi / Q-Style</strong></td>
+<td>萌系/Q版</td>
+</tr>
+<tr>
+<td><strong>Isometric</strong></td>
+<td>等距视角</td>
+</tr>
+<tr>
+<td><strong>Pixel Art</strong></td>
+<td>像素艺术</td>
+</tr>
+<tr>
+<td><strong>Oil Painting</strong></td>
+<td>油画</td>
+</tr>
+<tr>
+<td><strong>Watercolor</strong></td>
+<td>水彩</td>
+</tr>
+<tr>
+<td><strong>Ink / Chinese Style</strong></td>
+<td>水墨/中国风</td>
+</tr>
+<tr>
+<td><strong>Retro / Vintage</strong></td>
+<td>复古风格</td>
+</tr>
+<tr>
+<td><strong>Cyberpunk / Sci-Fi</strong></td>
+<td>赛博朋克/科幻</td>
+</tr>
+<tr>
+<td><strong>Minimalism</strong></td>
+<td>极简主义</td>
+</tr>
+</tbody>
+</table>
 
 <h4>按主题分类 (Subjects)</h4>
 
@@ -199,19 +455,17 @@
 
 <pre><code class="language-text">[主题描述] + [风格定义] + [技术参数] + [构图指导] + [光照/氛围]
 
-<p>示例: &quot;A young Japanese woman in her 20s, close-up portrait,  white background, straight long black hair,  soft natural lighting, photorealistic, 8k resolution&quot;</p>
-
-</code></pre>
+示例:
+"A young Japanese woman in her 20s, close-up portrait, 
+white background, straight long black hair, 
+soft natural lighting, photorealistic, 8k resolution"</code></pre>
 
 <h4>Raycast 动态参数</h4>
 
 <p>部分提示词支持 <strong>Raycast Snippets</strong> 动态参数：</p>
 
-<pre><code class="language-text">A quote card with &quot;{argument name=&quot;quote&quot; default=&quot;Stay hungry, stay foolish&quot;}&quot;
-
-<p>by {argument name=&quot;author&quot; default=&quot;Steve Jobs&quot;}</p>
-
-</code></pre>
+<pre><code class="language-text">A quote card with "{argument name="quote" default="Stay hungry, stay foolish"}"
+by {argument name="author" default="Steve Jobs"}</code></pre>
 
 <strong>应用场景</strong>:
 
@@ -240,10 +494,12 @@
 <strong>提示词</strong>:
 
 <pre><code class="language-text">A wide quote card featuring a famous person, with a brown background 
-
-<p>and a light-gold serif font for the quote: &quot;{famous_quote}&quot;  and smaller text: &quot;—{author}.&quot; There is a large, subtle quotation mark  before the text. The portrait of the person is on the left,  the text on the right. The text occupies two-thirds of the image  and the portrait one-third, with a slight gradient transition effect  on the portrait.</p>
-
-</code></pre>
+and a light-gold serif font for the quote: "{famous_quote}" 
+and smaller text: "—{author}." There is a large, subtle quotation mark 
+before the text. The portrait of the person is on the left, 
+the text on the right. The text occupies two-thirds of the image 
+and the portrait one-third, with a slight gradient transition effect 
+on the portrait.</code></pre>
 
 <strong>成功要素</strong>:
 
@@ -264,12 +520,16 @@
 <strong>提示词结构</strong>:
 
 <pre><code class="language-text">Input Variable: [insert product name]
+Language: [insert language]
 
-<p>Language: [insert language]</p>
-
-<p>System Instruction: Create an image of premium liquid glass Bento grid product infographic  with 8 modules (card 2 to 8 show text titles only). 1) Product Analysis: → Identify product&#x27;s dominant natural color → &quot;hero color&quot; → Identify category: FOOD / MEDICINE / TECH 2) Color Palette (derived from hero): ...</p>
-
-</code></pre>
+System Instruction:
+Create an image of premium liquid glass Bento grid product infographic 
+with 8 modules (card 2 to 8 show text titles only).
+1) Product Analysis:
+→ Identify product's dominant natural color → "hero color"
+→ Identify category: FOOD / MEDICINE / TECH
+2) Color Palette (derived from hero):
+...</code></pre>
 
 <strong>成功要素</strong>:
 
@@ -330,52 +590,79 @@
 <h4>原则 2: 层次化描述</h4>
 
 <pre><code class="language-text">Level 1: 主题（What）
+  → "A product infographic"
 
-<p>  → &quot;A product infographic&quot;</p>
+Level 2: 风格（How）
+  → "Bento grid layout, liquid glass style"
 
-<p>Level 2: 风格（How）   → &quot;Bento grid layout, liquid glass style&quot;</p>
+Level 3: 细节（Specs）
+  → "8 modules, premium quality, minimalist color palette"
 
-<p>Level 3: 细节（Specs）   → &quot;8 modules, premium quality, minimalist color palette&quot;</p>
-
-<p>Level 4: 技术（Tech）   → &quot;8k resolution, photorealistic, soft shadows&quot;</p>
-
-</code></pre>
+Level 4: 技术（Tech）
+  → "8k resolution, photorealistic, soft shadows"</code></pre>
 
 <h4>原则 3: 使用参数化模板</h4>
 
-<pre><code class="language-text">{product_name} + {category} + {color_scheme} + {layout} + {style}
-
-</code></pre>
+<pre><code class="language-text">{product_name} + {category} + {color_scheme} + {layout} + {style}</code></pre>
 
 <h3>5.2 常见提示词模式</h3>
 
 <h4>模式 1: 角色设计</h4>
 
 <pre><code class="language-text">[角色类型], [年龄/性别], [外貌特征], 
-
-<p>[服装/道具], [表情/姿势],  [背景环境], [艺术风格], [光照条件]</p>
-
-</code></pre>
+[服装/道具], [表情/姿势], 
+[背景环境], [艺术风格], [光照条件]</code></pre>
 
 <h4>模式 2: 产品设计</h4>
 
 <pre><code class="language-text">[产品类型], [材质/质感], [颜色方案], 
-
-<p>[展示角度], [背景风格],  [光影效果], [渲染质量]</p>
-
-</code></pre>
+[展示角度], [背景风格], 
+[光影效果], [渲染质量]</code></pre>
 
 <h4>模式 3: 场景设计</h4>
 
 <pre><code class="language-text">[场景类型], [环境元素], [时间/天气], 
-
-<p>[构图视角], [氛围情绪],  [艺术风格], [技术规格]</p>
-
-</code></pre>
+[构图视角], [氛围情绪], 
+[艺术风格], [技术规格]</code></pre>
 
 <h3>5.3 避免的常见错误</h3>
 
-<p>| 错误类型 | 示例 | 改进建议 | |---------|------|---------| | <strong>过于宽泛</strong> | "A nice image" | 使用具体形容词 | | <strong>矛盾描述</strong> | "Photorealistic anime" | 明确风格优先级 | | <strong>忽视技术参数</strong> | 缺少分辨率/比例 | 添加 technical specs | | <strong>文化不敏感</strong> | 刻板印象描述 | 研究文化背景 | | <strong>版权问题</strong> | 直接使用品牌/IP | 使用原创或开源 |</p>
+<table>
+<thead>
+<tr>
+<th>错误类型</th>
+<th>示例</th>
+<th>改进建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>过于宽泛</strong></td>
+<td>"A nice image"</td>
+<td>使用具体形容词</td>
+</tr>
+<tr>
+<td><strong>矛盾描述</strong></td>
+<td>"Photorealistic anime"</td>
+<td>明确风格优先级</td>
+</tr>
+<tr>
+<td><strong>忽视技术参数</strong></td>
+<td>缺少分辨率/比例</td>
+<td>添加 technical specs</td>
+</tr>
+<tr>
+<td><strong>文化不敏感</strong></td>
+<td>刻板印象描述</td>
+<td>研究文化背景</td>
+</tr>
+<tr>
+<td><strong>版权问题</strong></td>
+<td>直接使用品牌/IP</td>
+<td>使用原创或开源</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -390,10 +677,7 @@
 <h3>6.1 贡献流程</h3>
 
 <pre><code class="language-text">用户提交 → GitHub Issue → 团队审核 → 添加 approved 标签 
-
-<p>→ 自动同步到 CMS → README 更新（4小时内）</p>
-
-</code></pre>
+→ 自动同步到 CMS → README 更新（4小时内）</code></pre>
 
 <h3>6.2 质量控制机制</h3>
 
@@ -489,7 +773,42 @@
 
 <h3>7.2 GitHub vs Web Gallery 对比</h3>
 
-<p>| 功能 | GitHub README | youmind.com Gallery | |-----|--------------|---------------------| | 🎨 视觉布局 | 线性列表 | 美观的瀑布流网格 | | 🔍 搜索 | 仅 Ctrl+F | 全文搜索 + 筛选器 | | 🤖 AI 生成 | - | 一键 AI 生成 | | 📱 移动端 | 基础适配 | 完全响应式 | | 🏷️ 分类浏览 | - | 按分类浏览 |</p>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>GitHub README</th>
+<th>youmind.com Gallery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎨 视觉布局</td>
+<td>线性列表</td>
+<td>美观的瀑布流网格</td>
+</tr>
+<tr>
+<td>🔍 搜索</td>
+<td>仅 Ctrl+F</td>
+<td>全文搜索 + 筛选器</td>
+</tr>
+<tr>
+<td>🤖 AI 生成</td>
+<td>-</td>
+<td>一键 AI 生成</td>
+</tr>
+<tr>
+<td>📱 移动端</td>
+<td>基础适配</td>
+<td>完全响应式</td>
+</tr>
+<tr>
+<td>🏷️ 分类浏览</td>
+<td>-</td>
+<td>按分类浏览</td>
+</tr>
+</tbody>
+</table>
 
 <h3>7.3 商业模式推测</h3>
 
@@ -520,10 +839,14 @@
 <h3>8.1 项目结构</h3>
 
 <pre><code class="language-text">awesome-nano-banana-pro-prompts/
-
-<p>├── .github/              # GitHub Actions 工作流 │   └── workflows/        # 自动化脚本 ├── docs/                 # 文档 │   └── CONTRIBUTING.md   # 贡献指南 ├── public/images/        # 封面图片 ├── scripts/              # 数据处理脚本 ├── README.md             # 主文档（7217 行） └── .env.example          # 环境变量示例</p>
-
-</code></pre>
+├── .github/              # GitHub Actions 工作流
+│   └── workflows/        # 自动化脚本
+├── docs/                 # 文档
+│   └── CONTRIBUTING.md   # 贡献指南
+├── public/images/        # 封面图片
+├── scripts/              # 数据处理脚本
+├── README.md             # 主文档（7217 行）
+└── .env.example          # 环境变量示例</code></pre>
 
 <h3>8.2 自动化流程</h3>
 
@@ -581,15 +904,90 @@
 
 <h3>9.1 对 AI 创作者的价值</h3>
 
-<p>| 应用场景 | 学习点 | |---------|--------| | <strong>提示词设计</strong> | 学习如何构建结构化提示词 | | <strong>风格探索</strong> | 了解不同艺术风格的描述方式 | | <strong>创意灵感</strong> | 获取跨界融合的创意点子 | | <strong>工作流优化</strong> | Raycast 动态参数提升效率 |</p>
+<table>
+<thead>
+<tr>
+<th>应用场景</th>
+<th>学习点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>提示词设计</strong></td>
+<td>学习如何构建结构化提示词</td>
+</tr>
+<tr>
+<td><strong>风格探索</strong></td>
+<td>了解不同艺术风格的描述方式</td>
+</tr>
+<tr>
+<td><strong>创意灵感</strong></td>
+<td>获取跨界融合的创意点子</td>
+</tr>
+<tr>
+<td><strong>工作流优化</strong></td>
+<td>Raycast 动态参数提升效率</td>
+</tr>
+</tbody>
+</table>
 
 <h3>9.2 对开发者的价值</h3>
 
-<p>| 应用场景 | 学习点 | |---------|--------| | <strong>社区建设</strong> | 如何构建开源社区和贡献流程 | | <strong>自动化</strong> | GitHub Actions 工作流设计 | | <strong>内容管理</strong> | 大规模内容库的组织和更新 | | <strong>多语言支持</strong> | 国际化和本地化实践 |</p>
+<table>
+<thead>
+<tr>
+<th>应用场景</th>
+<th>学习点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>社区建设</strong></td>
+<td>如何构建开源社区和贡献流程</td>
+</tr>
+<tr>
+<td><strong>自动化</strong></td>
+<td>GitHub Actions 工作流设计</td>
+</tr>
+<tr>
+<td><strong>内容管理</strong></td>
+<td>大规模内容库的组织和更新</td>
+</tr>
+<tr>
+<td><strong>多语言支持</strong></td>
+<td>国际化和本地化实践</td>
+</tr>
+</tbody>
+</table>
 
 <h3>9.3 对产品经理的价值</h3>
 
-<p>| 应用场景 | 学习点 | |---------|--------| | <strong>内容策略</strong> | 如何构建和维护内容库 | | <strong>用户体验</strong> | 从 GitHub 到 Web Gallery 的产品演进 | | <strong>社区运营</strong> | 激励社区贡献的机制设计 | | <strong>平台生态</strong> | 开源项目与商业产品的结合 |</p>
+<table>
+<thead>
+<tr>
+<th>应用场景</th>
+<th>学习点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>内容策略</strong></td>
+<td>如何构建和维护内容库</td>
+</tr>
+<tr>
+<td><strong>用户体验</strong></td>
+<td>从 GitHub 到 Web Gallery 的产品演进</td>
+</tr>
+<tr>
+<td><strong>社区运营</strong></td>
+<td>激励社区贡献的机制设计</td>
+</tr>
+<tr>
+<td><strong>平台生态</strong></td>
+<td>开源项目与商业产品的结合</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -801,7 +1199,32 @@
 
 <h3>12.2 未来趋势预测</h3>
 
-<p>| 时间线 | 预测 | |-------|------| | <strong>2026</strong> | 提示词库继续增长，专业化分类更细 | | <strong>2027</strong> | AI 模型开始理解自然语言描述，提示词简化 | | <strong>2028</strong> | 提示词 → 意图理解，用户直接描述需求 | | <strong>2030</strong> | 提示词工程成为历史，AI 完全理解人类意图 |</p>
+<table>
+<thead>
+<tr>
+<th>时间线</th>
+<th>预测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026</strong></td>
+<td>提示词库继续增长，专业化分类更细</td>
+</tr>
+<tr>
+<td><strong>2027</strong></td>
+<td>AI 模型开始理解自然语言描述，提示词简化</td>
+</tr>
+<tr>
+<td><strong>2028</strong></td>
+<td>提示词 → 意图理解，用户直接描述需求</td>
+</tr>
+<tr>
+<td><strong>2030</strong></td>
+<td>提示词工程成为历史，AI 完全理解人类意图</td>
+</tr>
+</tbody>
+</table>
 
 <h3>12.3 学习路径建议</h3>
 

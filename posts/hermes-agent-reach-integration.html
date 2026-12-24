@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hermes Agent × Agent Reach 集成方案 | Xin Conan</title>
-    <meta name="description" content="Hermes Agent × Agent Reach 集成方案  **版本**: 1.0   **日期**: 2026-03-31   **状态**: 设计方案，待实施  ---   1. 集成目标   1.1 现状分析  **Hermes 当前能力**: - ✅ Web 搜索 (DuckDuckG...">
+    <meta name="description" content="版本: 1.0 日期: 2026-03-31 状态: 设计方案，待实施 1. 集成目标 1.1 现状分析 Hermes 当前能力: - ✅ Web 搜索 (DuckDuckG...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Hermes Agent × Agent Reach 集成方案</h1>
-                <p class="post-subtitle">Hermes Agent × Agent Reach 集成方案  **版本**: 1.0   **日期**: 2026-03-31   **状态**: 设计方案，待实施  ---   1. 集成目标   1.1 现状分析  **Hermes 当前能力**: - ✅ Web 搜索 (DuckDuckG...</p>
+                <p class="post-subtitle">版本: 1.0 日期: 2026-03-31 状态: 设计方案，待实施 1. 集成目标 1.1 现状分析 Hermes 当前能力: - ✅ Web 搜索 (DuckDuckG...</p>
             </header>
 
             <div class="post-content">
@@ -145,7 +145,42 @@
 
 <h3>1.2 集成价值</h3>
 
-<p>| 场景 | 当前方案 | Agent Reach 方案 | 收益 | |------|---------|------------------|------| | 分析竞品口碑 | 无法直接获取 | 小红书 + 微博搜索 | 新增能力 | | 技术调研 | 仅能搜网页 | YouTube 教程字幕 | 视频内容 | | 社媒监控 | 不支持 | Twitter/Reddit 搜索 | 新增能力 | | 故障排查 | 手动检查 | <code>doctor</code> 自动诊断 | 效率提升 |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>当前方案</th>
+<th>Agent Reach 方案</th>
+<th>收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析竞品口碑</td>
+<td>无法直接获取</td>
+<td>小红书 + 微博搜索</td>
+<td>新增能力</td>
+</tr>
+<tr>
+<td>技术调研</td>
+<td>仅能搜网页</td>
+<td>YouTube 教程字幕</td>
+<td>视频内容</td>
+</tr>
+<tr>
+<td>社媒监控</td>
+<td>不支持</td>
+<td>Twitter/Reddit 搜索</td>
+<td>新增能力</td>
+</tr>
+<tr>
+<td>故障排查</td>
+<td>手动检查</td>
+<td><code>doctor</code> 自动诊断</td>
+<td>效率提升</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -162,26 +197,20 @@
 <strong>方案 A: 直接调用 Agent Reach CLI</strong> (推荐)
 
 <pre><code class="language-text">User Request → Hermes → agent-reach &lt;command&gt; → Result
-
-<p>                ↓          复用现有工具调用机制</p>
-
-</code></pre>
+                ↓
+         复用现有工具调用机制</code></pre>
 
 <strong>方案 B: Python 库调用</strong>
 
 <pre><code class="language-text">User Request → Hermes → from agent_reach import ... → Result
-
-<p>                ↓          需要修改 Hermes 代码</p>
-
-</code></pre>
+                ↓
+         需要修改 Hermes 代码</code></pre>
 
 <strong>方案 C: MCP Server 集成</strong>
 
 <pre><code class="language-text">User Request → Hermes → MCP Client → Agent Reach MCP Server → Result
-
-<p>                ↓          需要配置 MCP</p>
-
-</code></pre>
+                ↓
+         需要配置 MCP</code></pre>
 
 <strong>决策</strong>: 采用 <strong>方案 A (CLI)</strong> + <strong>方案 C (MCP 可选)</strong>
 
@@ -196,10 +225,28 @@
 <h3>2.2 集成架构</h3>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
-
-<p>│                    Hermes Agent                             │ ├─────────────────────────────────────────────────────────────┤ │  Skills Layer                                               │ │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │ │  │ web-search  │  │  web-extract│  │  agent-reach-bridge │ │ ← 新增 │  │  (existing) │  │  (existing) │  │     (new skill)     │ │ │  └─────────────┘  └─────────────┘  └─────────────────────┘ │ │                                                              │ │  ┌─────────────────────────────────────────────────────────┐│ │  │           Agent Reach Integration Layer                 ││ │  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   ││ │  │  │  Twitter │ │ YouTube  │ │  XiaoHong│ │  Doctor  │   ││ │  │  │  Channel │ │  Channel │ │  Channel │ │  Tool    │   ││ │  │  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘   ││ │  └───────┼────────────┼────────────┼────────────┼──────────┘│ └──────────┼────────────┼────────────┼────────────┼───────────┘            │            │            │            │            ▼            ▼            ▼            ▼      ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐      │  bird    │ │ yt-dlp   │ │ internal │ │ agent-   │      │  CLI     │ │  CLI     │ │ parser   │ │  reach   │      └──────────┘ └──────────┘ └──────────┘ └──────────┘</p>
-
-</code></pre>
+│                    Hermes Agent                             │
+├─────────────────────────────────────────────────────────────┤
+│  Skills Layer                                               │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
+│  │ web-search  │  │  web-extract│  │  agent-reach-bridge │ │ ← 新增
+│  │  (existing) │  │  (existing) │  │     (new skill)     │ │
+│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+│                                                              │
+│  ┌─────────────────────────────────────────────────────────┐│
+│  │           Agent Reach Integration Layer                 ││
+│  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐   ││
+│  │  │  Twitter │ │ YouTube  │ │  XiaoHong│ │  Doctor  │   ││
+│  │  │  Channel │ │  Channel │ │  Channel │ │  Tool    │   ││
+│  │  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘   ││
+│  └───────┼────────────┼────────────┼────────────┼──────────┘│
+└──────────┼────────────┼────────────┼────────────┼───────────┘
+           │            │            │            │
+           ▼            ▼            ▼            ▼
+     ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+     │  bird    │ │ yt-dlp   │ │ internal │ │ agent-   │
+     │  CLI     │ │  CLI     │ │ parser   │ │  reach   │
+     └──────────┘ └──────────┘ └──────────┘ └──────────┘</code></pre>
 
 <hr>
 
@@ -215,23 +262,21 @@
 
 <strong>目标</strong>: 安装 Agent Reach，验证基础功能
 
-<pre><code class="language-bash">&lt;h1&gt;Step 1: 安装 Agent Reach&lt;/h1&gt;
+<pre><code class="language-bash"># Step 1: 安装 Agent Reach
+pip install agent-reach
 
-<p>pip install agent-reach</p>
+# Step 2: 运行诊断
+agent-reach doctor
 
-<p>&lt;h1&gt;Step 2: 运行诊断&lt;/h1&gt; agent-reach doctor</p>
-
-<p>&lt;h1&gt;Step 3: 验证关键平台&lt;/h1&gt; agent-reach channels list</p>
-
-</code></pre>
+# Step 3: 验证关键平台
+agent-reach channels list</code></pre>
 
 <strong>预期输出</strong>:
 
 <pre><code class="language-text">✅ Web (Jina Reader)
-
-<p>✅ YouTube (yt-dlp) ⚠️  Twitter (bird) — 未配置认证 ⚠️  Reddit — 需要代理</p>
-
-</code></pre>
+✅ YouTube (yt-dlp)
+⚠️  Twitter (bird) — 未配置认证
+⚠️  Reddit — 需要代理</code></pre>
 
 <hr>
 
@@ -241,161 +286,338 @@
 
 <strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/SKILL.md</code>
 
-<pre><code class="language-markdown">&lt;h1&gt;Agent Reach Bridge&lt;/h1&gt;
+<pre><code class="language-markdown"># Agent Reach Bridge
 
-<p>让 Hermes Agent 具备互联网全平台访问能力。</p>
+让 Hermes Agent 具备互联网全平台访问能力。
 
-<p>&lt;h2&gt;可用工具&lt;/h2&gt;</p>
+## 可用工具
 
-<p>&lt;h3&gt;社交媒体&lt;/h3&gt;</p>
+### 社交媒体
+- `ar-twitter-read &lt;url&gt;` — 读取推文内容
+- `ar-twitter-search &lt;query&gt;` — 搜索推文
+- `ar-reddit-search &lt;query&gt;` — 搜索 Reddit
+- `ar-weibo-search &lt;query&gt;` — 搜索微博
+- `ar-xhs-search &lt;query&gt;` — 搜索小红书
 
-<ul>
+### 视频平台
+- `ar-youtube-subs &lt;url&gt;` — 提取 YouTube 字幕
+- `ar-bilibili-subs &lt;url&gt;` — 提取 Bilibili 字幕
 
-  <li><code>ar-twitter-read &lt;url&gt;</code> — 读取推文内容</li>
+### 内容平台
+- `ar-web-read &lt;url&gt;` — 读取任意网页 (Jina Reader)
+- `ar-rss &lt;url&gt;` — 读取 RSS 订阅
+- `ar-github-repo &lt;owner/repo&gt;` — 查看仓库信息
 
-  <li><code>ar-twitter-search &lt;query&gt;</code> — 搜索推文</li>
+### 诊断
+- `ar-doctor` — 检查所有平台状态
+- `ar-config &lt;platform&gt;` — 配置指定平台
 
-  <li><code>ar-reddit-search &lt;query&gt;</code> — 搜索 Reddit</li>
+## 使用示例
 
-  <li><code>ar-weibo-search &lt;query&gt;</code> — 搜索微博</li>
+用户: "帮我看看这个 YouTube 视频讲了什么"
+→ 执行: `ar-youtube-subs "https://youtube.com/watch?v=xxx"`
 
-  <li><code>ar-xhs-search &lt;query&gt;</code> — 搜索小红书</li>
-
-</ul>
-
-<p>&lt;h3&gt;视频平台&lt;/h3&gt;</p>
-
-<ul>
-
-  <li><code>ar-youtube-subs &lt;url&gt;</code> — 提取 YouTube 字幕</li>
-
-  <li><code>ar-bilibili-subs &lt;url&gt;</code> — 提取 Bilibili 字幕</li>
-
-</ul>
-
-<p>&lt;h3&gt;内容平台&lt;/h3&gt;</p>
-
-<ul>
-
-  <li><code>ar-web-read &lt;url&gt;</code> — 读取任意网页 (Jina Reader)</li>
-
-  <li><code>ar-rss &lt;url&gt;</code> — 读取 RSS 订阅</li>
-
-  <li><code>ar-github-repo &lt;owner/repo&gt;</code> — 查看仓库信息</li>
-
-</ul>
-
-<p>&lt;h3&gt;诊断&lt;/h3&gt;</p>
-
-<ul>
-
-  <li><code>ar-doctor</code> — 检查所有平台状态</li>
-
-  <li><code>ar-config &lt;platform&gt;</code> — 配置指定平台</li>
-
-</ul>
-
-<p>&lt;h2&gt;使用示例&lt;/h2&gt;</p>
-
-<p>用户: &quot;帮我看看这个 YouTube 视频讲了什么&quot; → 执行: <code>ar-youtube-subs &quot;https://youtube.com/watch?v=xxx&quot;</code></p>
-
-<p>用户: &quot;小红书上大家怎么评价 iPhone 16&quot; → 执行: <code>ar-xhs-search &quot;iPhone 16 评测&quot;</code></p>
-
-</code></pre>
+用户: "小红书上大家怎么评价 iPhone 16"
+→ 执行: `ar-xhs-search "iPhone 16 评测"`</code></pre>
 
 <h4>2.2 创建工具脚本</h4>
 
 <strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar-bridge.py</code>
 
 <pre><code class="language-python">#!/usr/bin/env python3
+"""Agent Reach Bridge — Unified interface for Hermes Agent."""
 
-<p>&quot;&quot;&quot;Agent Reach Bridge — Unified interface for Hermes Agent.&quot;&quot;&quot;</p>
+import argparse
+import subprocess
+import json
+import sys
+from typing import Optional
 
-<p>import argparse import subprocess import json import sys from typing import Optional</p>
 
-<p>def run_command(cmd: list[str], timeout: int = 60) -&gt; tuple[int, str, str]:     &quot;&quot;&quot;Run shell command and return (exit_code, stdout, stderr).&quot;&quot;&quot;     try:         result = subprocess.run(             cmd,             capture_output=True,             text=True,             timeout=timeout,             encoding=&#x27;utf-8&#x27;,             errors=&#x27;replace&#x27;         )         return result.returncode, result.stdout, result.stderr     except subprocess.TimeoutExpired:         return -1, &quot;&quot;, &quot;Command timed out&quot;     except Exception as e:         return -1, &quot;&quot;, str(e)</p>
+def run_command(cmd: list[str], timeout: int = 60) -&gt; tuple[int, str, str]:
+    """Run shell command and return (exit_code, stdout, stderr)."""
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            encoding='utf-8',
+            errors='replace'
+        )
+        return result.returncode, result.stdout, result.stderr
+    except subprocess.TimeoutExpired:
+        return -1, "", "Command timed out"
+    except Exception as e:
+        return -1, "", str(e)
 
-<p>class AgentReachBridge:     &quot;&quot;&quot;Bridge between Hermes and Agent Reach upstream tools.&quot;&quot;&quot;</p>
 
-<p>    # ========== 社交媒体 ==========</p>
+class AgentReachBridge:
+    """Bridge between Hermes and Agent Reach upstream tools."""
 
-<p>    def twitter_read(self, url: str) -&gt; dict:         &quot;&quot;&quot;读取推文内容。&quot;&quot;&quot;         # 使用 bird CLI         code, out, err = run_command([&#x27;bird&#x27;, &#x27;read&#x27;, url])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err or &quot;Failed to read tweet&quot;}         return {&quot;success&quot;: True, &quot;content&quot;: out}</p>
+    # ========== 社交媒体 ==========
 
-<p>    def twitter_search(self, query: str, limit: int = 20) -&gt; dict:         &quot;&quot;&quot;搜索推文。&quot;&quot;&quot;         code, out, err = run_command([&#x27;bird&#x27;, &#x27;search&#x27;, query, &#x27;--limit&#x27;, str(limit)])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err or &quot;Search failed&quot;}         return {&quot;success&quot;: True, &quot;results&quot;: out}</p>
+    def twitter_read(self, url: str) -&gt; dict:
+        """读取推文内容。"""
+        # 使用 bird CLI
+        code, out, err = run_command(['bird', 'read', url])
+        if code != 0:
+            return {"success": False, "error": err or "Failed to read tweet"}
+        return {"success": True, "content": out}
 
-<p>    def reddit_search(self, query: str) -&gt; dict:         &quot;&quot;&quot;搜索 Reddit。&quot;&quot;&quot;         # 优先使用 exa，回退到 bird         code, out, err = run_command([&#x27;exa&#x27;, &#x27;search&#x27;, &#x27;--site&#x27;, &#x27;reddit.com&#x27;, query])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err or &quot;Search failed&quot;}         return {&quot;success&quot;: True, &quot;results&quot;: out}</p>
+    def twitter_search(self, query: str, limit: int = 20) -&gt; dict:
+        """搜索推文。"""
+        code, out, err = run_command(['bird', 'search', query, '--limit', str(limit)])
+        if code != 0:
+            return {"success": False, "error": err or "Search failed"}
+        return {"success": True, "results": out}
 
-<p>    def weibo_search(self, query: str) -&gt; dict:         &quot;&quot;&quot;搜索微博。&quot;&quot;&quot;         # 使用内置实现或外部工具         # TODO: 需要具体实现         return {&quot;success&quot;: False, &quot;error&quot;: &quot;Not implemented yet&quot;}</p>
+    def reddit_search(self, query: str) -&gt; dict:
+        """搜索 Reddit。"""
+        # 优先使用 exa，回退到 bird
+        code, out, err = run_command(['exa', 'search', '--site', 'reddit.com', query])
+        if code != 0:
+            return {"success": False, "error": err or "Search failed"}
+        return {"success": True, "results": out}
 
-<p>    def xhs_search(self, query: str) -&gt; dict:         &quot;&quot;&quot;搜索小红书。&quot;&quot;&quot;         # TODO: 需要具体实现         return {&quot;success&quot;: False, &quot;error&quot;: &quot;Not implemented yet&quot;}</p>
+    def weibo_search(self, query: str) -&gt; dict:
+        """搜索微博。"""
+        # 使用内置实现或外部工具
+        # TODO: 需要具体实现
+        return {"success": False, "error": "Not implemented yet"}
 
-<p>    # ========== 视频平台 ==========</p>
+    def xhs_search(self, query: str) -&gt; dict:
+        """搜索小红书。"""
+        # TODO: 需要具体实现
+        return {"success": False, "error": "Not implemented yet"}
 
-<p>    def youtube_subs(self, url: str, lang: Optional[str] = None) -&gt; dict:         &quot;&quot;&quot;提取 YouTube 字幕。&quot;&quot;&quot;         cmd = [&#x27;yt-dlp&#x27;, &#x27;--skip-download&#x27;, &#x27;--write-subs&#x27;, &#x27;--write-auto-subs&#x27;,                 &#x27;--sub-langs&#x27;, lang or &#x27;zh-CN,zh-TW,en&#x27;, &#x27;--dump-json&#x27;, url]         code, out, err = run_command(cmd, timeout=120)</p>
+    # ========== 视频平台 ==========
 
-<p>        if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err or &quot;Failed to extract subtitles&quot;}</p>
+    def youtube_subs(self, url: str, lang: Optional[str] = None) -&gt; dict:
+        """提取 YouTube 字幕。"""
+        cmd = ['yt-dlp', '--skip-download', '--write-subs', '--write-auto-subs', 
+               '--sub-langs', lang or 'zh-CN,zh-TW,en', '--dump-json', url]
+        code, out, err = run_command(cmd, timeout=120)
 
-<p>        try:             data = json.loads(out.split(&#x27;\n&#x27;)[0])             return {                 &quot;success&quot;: True,                 &quot;title&quot;: data.get(&#x27;title&#x27;),                 &quot;description&quot;: data.get(&#x27;description&#x27;),                 &quot;subtitles&quot;: data.get(&#x27;subtitles&#x27;, {}),                 &quot;automatic_captions&quot;: data.get(&#x27;automatic_captions&#x27;, {})             }         except json.JSONDecodeError:             return {&quot;success&quot;: False, &quot;error&quot;: &quot;Failed to parse video info&quot;}</p>
+        if code != 0:
+            return {"success": False, "error": err or "Failed to extract subtitles"}
 
-<p>    def bilibili_subs(self, url: str) -&gt; dict:         &quot;&quot;&quot;提取 Bilibili 字幕。&quot;&quot;&quot;         # yt-dlp 也支持 Bilibili         return self.youtube_subs(url)  # 复用逻辑</p>
+        try:
+            data = json.loads(out.split('\n')[0])
+            return {
+                "success": True,
+                "title": data.get('title'),
+                "description": data.get('description'),
+                "subtitles": data.get('subtitles', {}),
+                "automatic_captions": data.get('automatic_captions', {})
+            }
+        except json.JSONDecodeError:
+            return {"success": False, "error": "Failed to parse video info"}
 
-<p>    # ========== 内容平台 ==========</p>
+    def bilibili_subs(self, url: str) -&gt; dict:
+        """提取 Bilibili 字幕。"""
+        # yt-dlp 也支持 Bilibili
+        return self.youtube_subs(url)  # 复用逻辑
 
-<p>    def web_read(self, url: str) -&gt; dict:         &quot;&quot;&quot;读取任意网页。&quot;&quot;&quot;         # 使用 Jina Reader         code, out, err = run_command([&#x27;curl&#x27;, &#x27;-s&#x27;, f&#x27;https://r.jina.ai/{url}&#x27;])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err}         return {&quot;success&quot;: True, &quot;content&quot;: out}</p>
+    # ========== 内容平台 ==========
 
-<p>    def rss_read(self, url: str, limit: int = 10) -&gt; dict:         &quot;&quot;&quot;读取 RSS 订阅。&quot;&quot;&quot;         code, out, err = run_command([&#x27;python3&#x27;, &#x27;-c&#x27;,              f&#x27;import feedparser; f = feedparser.parse(&quot;{url}&quot;); &#x27;             f&#x27;print(json.dumps([{{&quot;title&quot;: e.title, &quot;link&quot;: e.link}} &#x27;             f&#x27;for e in f.entries[:{limit}]], ensure_ascii=False))&#x27;])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err}         try:             return {&quot;success&quot;: True, &quot;entries&quot;: json.loads(out)}         except:             return {&quot;success&quot;: False, &quot;error&quot;: &quot;Parse error&quot;}</p>
+    def web_read(self, url: str) -&gt; dict:
+        """读取任意网页。"""
+        # 使用 Jina Reader
+        code, out, err = run_command(['curl', '-s', f'https://r.jina.ai/{url}'])
+        if code != 0:
+            return {"success": False, "error": err}
+        return {"success": True, "content": out}
 
-<p>    def github_repo(self, repo: str) -&gt; dict:         &quot;&quot;&quot;查看 GitHub 仓库信息。&quot;&quot;&quot;         code, out, err = run_command([&#x27;gh&#x27;, &#x27;repo&#x27;, &#x27;view&#x27;, repo, &#x27;--json&#x27;,                                        &#x27;name,description,stargazersCount,primaryLanguage,pushedAt&#x27;])         if code != 0:             return {&quot;success&quot;: False, &quot;error&quot;: err}         try:             return {&quot;success&quot;: True, &quot;data&quot;: json.loads(out)}         except:             return {&quot;success&quot;: False, &quot;error&quot;: &quot;Parse error&quot;}</p>
+    def rss_read(self, url: str, limit: int = 10) -&gt; dict:
+        """读取 RSS 订阅。"""
+        code, out, err = run_command(['python3', '-c', 
+            f'import feedparser; f = feedparser.parse("{url}"); '
+            f'print(json.dumps([{{"title": e.title, "link": e.link}} '
+            f'for e in f.entries[:{limit}]], ensure_ascii=False))'])
+        if code != 0:
+            return {"success": False, "error": err}
+        try:
+            return {"success": True, "entries": json.loads(out)}
+        except:
+            return {"success": False, "error": "Parse error"}
 
-<p>    # ========== 诊断 ==========</p>
+    def github_repo(self, repo: str) -&gt; dict:
+        """查看 GitHub 仓库信息。"""
+        code, out, err = run_command(['gh', 'repo', 'view', repo, '--json', 
+                                      'name,description,stargazersCount,primaryLanguage,pushedAt'])
+        if code != 0:
+            return {"success": False, "error": err}
+        try:
+            return {"success": True, "data": json.loads(out)}
+        except:
+            return {"success": False, "error": "Parse error"}
 
-<p>    def doctor(self) -&gt; dict:         &quot;&quot;&quot;运行完整诊断。&quot;&quot;&quot;         code, out, err = run_command([&#x27;agent-reach&#x27;, &#x27;doctor&#x27;])         return {             &quot;success&quot;: code == 0,             &quot;report&quot;: out or err         }</p>
+    # ========== 诊断 ==========
 
-<p>    def config_status(self) -&gt; dict:         &quot;&quot;&quot;获取配置状态。&quot;&quot;&quot;         # 检查各平台配置         platforms = {             &quot;twitter&quot;: self._check_cmd([&#x27;bird&#x27;, &#x27;check&#x27;]),             &quot;youtube&quot;: self._check_cmd([&#x27;yt-dlp&#x27;, &#x27;--version&#x27;]),             &quot;github&quot;: self._check_cmd([&#x27;gh&#x27;, &#x27;--version&#x27;]),         }         return {&quot;success&quot;: True, &quot;platforms&quot;: platforms}</p>
+    def doctor(self) -&gt; dict:
+        """运行完整诊断。"""
+        code, out, err = run_command(['agent-reach', 'doctor'])
+        return {
+            "success": code == 0,
+            "report": out or err
+        }
 
-<p>    def _check_cmd(self, cmd: list[str]) -&gt; dict:         &quot;&quot;&quot;检查命令是否可用。&quot;&quot;&quot;         code, _, _ = run_command(cmd, timeout=10)         return {&quot;available&quot;: code == 0}</p>
+    def config_status(self) -&gt; dict:
+        """获取配置状态。"""
+        # 检查各平台配置
+        platforms = {
+            "twitter": self._check_cmd(['bird', 'check']),
+            "youtube": self._check_cmd(['yt-dlp', '--version']),
+            "github": self._check_cmd(['gh', '--version']),
+        }
+        return {"success": True, "platforms": platforms}
 
-<p>def main():     parser = argparse.ArgumentParser(description=&#x27;Agent Reach Bridge for Hermes&#x27;)     parser.add_argument(&#x27;action&#x27;, choices=[         &#x27;twitter-read&#x27;, &#x27;twitter-search&#x27;, &#x27;reddit-search&#x27;, &#x27;weibo-search&#x27;, &#x27;xhs-search&#x27;,         &#x27;youtube-subs&#x27;, &#x27;bilibili-subs&#x27;,         &#x27;web-read&#x27;, &#x27;rss-read&#x27;, &#x27;github-repo&#x27;,         &#x27;doctor&#x27;, &#x27;config-status&#x27;     ])     parser.add_argument(&#x27;--url&#x27;, &#x27;-u&#x27;, help=&#x27;URL parameter&#x27;)     parser.add_argument(&#x27;--query&#x27;, &#x27;-q&#x27;, help=&#x27;Search query&#x27;)     parser.add_argument(&#x27;--repo&#x27;, &#x27;-r&#x27;, help=&#x27;Repository (owner/repo)&#x27;)     parser.add_argument(&#x27;--lang&#x27;, &#x27;-l&#x27;, help=&#x27;Language code&#x27;)     parser.add_argument(&#x27;--limit&#x27;, type=int, default=20, help=&#x27;Result limit&#x27;)</p>
+    def _check_cmd(self, cmd: list[str]) -&gt; dict:
+        """检查命令是否可用。"""
+        code, _, _ = run_command(cmd, timeout=10)
+        return {"available": code == 0}
 
-<p>    args = parser.parse_args()</p>
 
-<p>    bridge = AgentReachBridge()</p>
+def main():
+    parser = argparse.ArgumentParser(description='Agent Reach Bridge for Hermes')
+    parser.add_argument('action', choices=[
+        'twitter-read', 'twitter-search', 'reddit-search', 'weibo-search', 'xhs-search',
+        'youtube-subs', 'bilibili-subs',
+        'web-read', 'rss-read', 'github-repo',
+        'doctor', 'config-status'
+    ])
+    parser.add_argument('--url', '-u', help='URL parameter')
+    parser.add_argument('--query', '-q', help='Search query')
+    parser.add_argument('--repo', '-r', help='Repository (owner/repo)')
+    parser.add_argument('--lang', '-l', help='Language code')
+    parser.add_argument('--limit', type=int, default=20, help='Result limit')
 
-<p>    # Route to appropriate method     action_map = {         &#x27;twitter-read&#x27;: lambda: bridge.twitter_read(args.url),         &#x27;twitter-search&#x27;: lambda: bridge.twitter_search(args.query, args.limit),         &#x27;reddit-search&#x27;: lambda: bridge.reddit_search(args.query),         &#x27;weibo-search&#x27;: lambda: bridge.weibo_search(args.query),         &#x27;xhs-search&#x27;: lambda: bridge.xhs_search(args.query),         &#x27;youtube-subs&#x27;: lambda: bridge.youtube_subs(args.url, args.lang),         &#x27;bilibili-subs&#x27;: lambda: bridge.bilibili_subs(args.url),         &#x27;web-read&#x27;: lambda: bridge.web_read(args.url),         &#x27;rss-read&#x27;: lambda: bridge.rss_read(args.url, args.limit),         &#x27;github-repo&#x27;: lambda: bridge.github_repo(args.repo),         &#x27;doctor&#x27;: bridge.doctor,         &#x27;config-status&#x27;: bridge.config_status,     }</p>
+    args = parser.parse_args()
 
-<p>    if args.action in action_map:         result = action_map[args.action]()         print(json.dumps(result, ensure_ascii=False, indent=2))         sys.exit(0 if result.get(&#x27;success&#x27;) else 1)     else:         print(json.dumps({&quot;success&quot;: False, &quot;error&quot;: &quot;Unknown action&quot;}))         sys.exit(1)</p>
+    bridge = AgentReachBridge()
 
-<p>if __name__ == &#x27;__main__&#x27;:     main()</p>
+    # Route to appropriate method
+    action_map = {
+        'twitter-read': lambda: bridge.twitter_read(args.url),
+        'twitter-search': lambda: bridge.twitter_search(args.query, args.limit),
+        'reddit-search': lambda: bridge.reddit_search(args.query),
+        'weibo-search': lambda: bridge.weibo_search(args.query),
+        'xhs-search': lambda: bridge.xhs_search(args.query),
+        'youtube-subs': lambda: bridge.youtube_subs(args.url, args.lang),
+        'bilibili-subs': lambda: bridge.bilibili_subs(args.url),
+        'web-read': lambda: bridge.web_read(args.url),
+        'rss-read': lambda: bridge.rss_read(args.url, args.limit),
+        'github-repo': lambda: bridge.github_repo(args.repo),
+        'doctor': bridge.doctor,
+        'config-status': bridge.config_status,
+    }
 
-</code></pre>
+    if args.action in action_map:
+        result = action_map[args.action]()
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        sys.exit(0 if result.get('success') else 1)
+    else:
+        print(json.dumps({"success": False, "error": "Unknown action"}))
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()</code></pre>
 
 <h4>2.3 创建便捷别名脚本</h4>
 
 <strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar</code>
 
 <pre><code class="language-bash">#!/bin/bash
+# Agent Reach 便捷命令
 
-<p>&lt;h1&gt;Agent Reach 便捷命令&lt;/h1&gt;</p>
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &amp;&amp; pwd)"
 
-<p>SCRIPT_DIR=&quot;$(cd &quot;$(dirname &quot;${BASH_SOURCE[0]}&quot;)&quot; &amp;&amp; pwd)&quot;</p>
+show_help() {
+    cat &lt;&lt; 'EOF'
+Agent Reach for Hermes — 互联网全平台访问
 
-<p>show_help() {     cat &lt;&lt; &#x27;EOF&#x27; Agent Reach for Hermes — 互联网全平台访问</p>
+用法: ar &lt;command&gt; [options]
 
-<p>用法: ar &lt;command&gt; [options]</p>
+社交媒体:
+  ar twitter &lt;url&gt;          读取推文
+  ar twitter-search &lt;query&gt; 搜索推文
+  ar reddit &lt;query&gt;         搜索 Reddit
+  ar weibo &lt;query&gt;          搜索微博
+  ar xhs &lt;query&gt;            搜索小红书
 
-<p>社交媒体:   ar twitter &lt;url&gt;          读取推文   ar twitter-search &lt;query&gt; 搜索推文   ar reddit &lt;query&gt;         搜索 Reddit   ar weibo &lt;query&gt;          搜索微博   ar xhs &lt;query&gt;            搜索小红书</p>
+视频:
+  ar youtube &lt;url&gt;          提取 YouTube 字幕
+  ar bilibili &lt;url&gt;         提取 Bilibili 字幕
 
-<p>视频:   ar youtube &lt;url&gt;          提取 YouTube 字幕   ar bilibili &lt;url&gt;         提取 Bilibili 字幕</p>
+内容:
+  ar web &lt;url&gt;              读取网页内容
+  ar rss &lt;url&gt;              读取 RSS
+  ar github &lt;owner/repo&gt;    查看仓库信息
 
-<p>内容:   ar web &lt;url&gt;              读取网页内容   ar rss &lt;url&gt;              读取 RSS   ar github &lt;owner/repo&gt;    查看仓库信息</p>
+诊断:
+  ar doctor                 运行完整诊断
+  ar status                 查看配置状态
+  ar help                   显示此帮助
 
-<p>诊断:   ar doctor                 运行完整诊断   ar status                 查看配置状态   ar help                   显示此帮助</p>
+示例:
+  ar twitter https://x.com/elonmusk/status/...
+  ar youtube "https://youtube.com/watch?v=xxx"
+  ar xhs "iPhone 16 评测"
+EOF
+}
 
-<p>示例:   ar twitter https://x.com/elonmusk/status/...   ar youtube &quot;https://youtube.com/watch?v=xxx&quot;   ar xhs &quot;iPhone 16 评测&quot; EOF }</p>
-
-<p>case &quot;$1&quot; in     twitter)         if [[ &quot;$2&quot; == &lt;em&gt;&quot;search&quot;&lt;/em&gt; ]]; then             python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; twitter-search --query &quot;$3&quot;         else             python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; twitter-read --url &quot;$2&quot;         fi         ;;     twitter-search)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; twitter-search --query &quot;$2&quot;         ;;     reddit)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; reddit-search --query &quot;$2&quot;         ;;     weibo)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; weibo-search --query &quot;$2&quot;         ;;     xhs)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; xhs-search --query &quot;$2&quot;         ;;     youtube)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; youtube-subs --url &quot;$2&quot;         ;;     bilibili)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; bilibili-subs --url &quot;$2&quot;         ;;     web)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; web-read --url &quot;$2&quot;         ;;     rss)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; rss-read --url &quot;$2&quot;         ;;     github)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; github-repo --repo &quot;$2&quot;         ;;     doctor)         agent-reach doctor         ;;     status)         python3 &quot;$SCRIPT_DIR/ar-bridge.py&quot; config-status         ;;     help|--help|-h)         show_help         ;;     *)         echo &quot;未知命令: $1&quot;         echo &quot;运行 &#x27;ar help&#x27; 查看用法&quot;         exit 1         ;; esac</p>
-
-</code></pre>
+case "$1" in
+    twitter)
+        if [[ "$2" == *"search"* ]]; then
+            python3 "$SCRIPT_DIR/ar-bridge.py" twitter-search --query "$3"
+        else
+            python3 "$SCRIPT_DIR/ar-bridge.py" twitter-read --url "$2"
+        fi
+        ;;
+    twitter-search)
+        python3 "$SCRIPT_DIR/ar-bridge.py" twitter-search --query "$2"
+        ;;
+    reddit)
+        python3 "$SCRIPT_DIR/ar-bridge.py" reddit-search --query "$2"
+        ;;
+    weibo)
+        python3 "$SCRIPT_DIR/ar-bridge.py" weibo-search --query "$2"
+        ;;
+    xhs)
+        python3 "$SCRIPT_DIR/ar-bridge.py" xhs-search --query "$2"
+        ;;
+    youtube)
+        python3 "$SCRIPT_DIR/ar-bridge.py" youtube-subs --url "$2"
+        ;;
+    bilibili)
+        python3 "$SCRIPT_DIR/ar-bridge.py" bilibili-subs --url "$2"
+        ;;
+    web)
+        python3 "$SCRIPT_DIR/ar-bridge.py" web-read --url "$2"
+        ;;
+    rss)
+        python3 "$SCRIPT_DIR/ar-bridge.py" rss-read --url "$2"
+        ;;
+    github)
+        python3 "$SCRIPT_DIR/ar-bridge.py" github-repo --repo "$2"
+        ;;
+    doctor)
+        agent-reach doctor
+        ;;
+    status)
+        python3 "$SCRIPT_DIR/ar-bridge.py" config-status
+        ;;
+    help|--help|-h)
+        show_help
+        ;;
+    *)
+        echo "未知命令: $1"
+        echo "运行 'ar help' 查看用法"
+        exit 1
+        ;;
+esac</code></pre>
 
 <hr>
 
@@ -407,39 +629,113 @@
 
 <strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/doctor_integration.py</code>
 
-<pre><code class="language-python">&quot;&quot;&quot;Integrate Agent Reach diagnostics into Hermes health checks.&quot;&quot;&quot;
+<pre><code class="language-python">"""Integrate Agent Reach diagnostics into Hermes health checks."""
 
-<p>import subprocess import json from typing import Dict, List, Tuple</p>
+import subprocess
+import json
+from typing import Dict, List, Tuple
 
-<p>class AgentReachDiagnostics:     &quot;&quot;&quot;Agent Reach diagnostics for Hermes.&quot;&quot;&quot;</p>
 
-<p>    CHECKS = [         (&quot;Web (Jina)&quot;, &quot;web&quot;, [&#x27;curl&#x27;, &#x27;-s&#x27;, &#x27;https://r.jina.ai/http://example.com&#x27;]),         (&quot;YouTube (yt-dlp)&quot;, &quot;youtube&quot;, [&#x27;yt-dlp&#x27;, &#x27;--version&#x27;]),         (&quot;Twitter (bird)&quot;, &quot;twitter&quot;, [&#x27;bird&#x27;, &#x27;--version&#x27;]),         (&quot;GitHub (gh)&quot;, &quot;github&quot;, [&#x27;gh&#x27;, &#x27;--version&#x27;]),         (&quot;RSS (feedparser)&quot;, &quot;rss&quot;, [&#x27;python3&#x27;, &#x27;-c&#x27;, &#x27;import feedparser&#x27;]),     ]</p>
+class AgentReachDiagnostics:
+    """Agent Reach diagnostics for Hermes."""
 
-<p>    def run_checks(self) -&gt; List[Dict]:         &quot;&quot;&quot;Run all diagnostic checks.&quot;&quot;&quot;         results = []</p>
+    CHECKS = [
+        ("Web (Jina)", "web", ['curl', '-s', 'https://r.jina.ai/http://example.com']),
+        ("YouTube (yt-dlp)", "youtube", ['yt-dlp', '--version']),
+        ("Twitter (bird)", "twitter", ['bird', '--version']),
+        ("GitHub (gh)", "github", ['gh', '--version']),
+        ("RSS (feedparser)", "rss", ['python3', '-c', 'import feedparser']),
+    ]
 
-<p>        for name, key, cmd in self.CHECKS:             try:                 result = subprocess.run(                     cmd,                     capture_output=True,                     timeout=10,                     check=False                 )                 results.append({                     &quot;name&quot;: name,                     &quot;key&quot;: key,                     &quot;status&quot;: &quot;ok&quot; if result.returncode == 0 else &quot;error&quot;,                     &quot;available&quot;: result.returncode == 0                 })             except Exception as e:                 results.append({                     &quot;name&quot;: name,                     &quot;key&quot;: key,                     &quot;status&quot;: &quot;error&quot;,                     &quot;available&quot;: False,                     &quot;error&quot;: str(e)                 })</p>
+    def run_checks(self) -&gt; List[Dict]:
+        """Run all diagnostic checks."""
+        results = []
 
-<p>        return results</p>
+        for name, key, cmd in self.CHECKS:
+            try:
+                result = subprocess.run(
+                    cmd,
+                    capture_output=True,
+                    timeout=10,
+                    check=False
+                )
+                results.append({
+                    "name": name,
+                    "key": key,
+                    "status": "ok" if result.returncode == 0 else "error",
+                    "available": result.returncode == 0
+                })
+            except Exception as e:
+                results.append({
+                    "name": name,
+                    "key": key,
+                    "status": "error",
+                    "available": False,
+                    "error": str(e)
+                })
 
-<p>    def get_summary(self) -&gt; Dict:         &quot;&quot;&quot;Get diagnostic summary.&quot;&quot;&quot;         results = self.run_checks()         available = sum(1 for r in results if r[&quot;available&quot;])</p>
+        return results
 
-<p>        return {             &quot;total&quot;: len(results),             &quot;available&quot;: available,             &quot;unavailable&quot;: len(results) - available,             &quot;platforms&quot;: results         }</p>
+    def get_summary(self) -&gt; Dict:
+        """Get diagnostic summary."""
+        results = self.run_checks()
+        available = sum(1 for r in results if r["available"])
 
-<p>    def format_report(self) -&gt; str:         &quot;&quot;&quot;Format diagnostic report for display.&quot;&quot;&quot;         summary = self.get_summary()</p>
+        return {
+            "total": len(results),
+            "available": available,
+            "unavailable": len(results) - available,
+            "platforms": results
+        }
 
-<p>        lines = [             &quot;Agent Reach 诊断报告&quot;,             &quot;=&quot; * 40,             f&quot;平台总数: {summary[&#x27;total&#x27;]}&quot;,             f&quot;可用: {summary[&#x27;available&#x27;]}&quot;,             f&quot;待配置: {summary[&#x27;unavailable&#x27;]}&quot;,             &quot;&quot;,             &quot;详细状态:&quot;,             &quot;-&quot; * 40,         ]</p>
+    def format_report(self) -&gt; str:
+        """Format diagnostic report for display."""
+        summary = self.get_summary()
 
-<p>        for platform in summary[&quot;platforms&quot;]:             icon = &quot;✅&quot; if platform[&quot;available&quot;] else &quot;❌&quot;             lines.append(f&quot;{icon} {platform[&#x27;name&#x27;]}&quot;)</p>
+        lines = [
+            "Agent Reach 诊断报告",
+            "=" * 40,
+            f"平台总数: {summary['total']}",
+            f"可用: {summary['available']}",
+            f"待配置: {summary['unavailable']}",
+            "",
+            "详细状态:",
+            "-" * 40,
+        ]
 
-<p>        return &quot;\n&quot;.join(lines)</p>
+        for platform in summary["platforms"]:
+            icon = "✅" if platform["available"] else "❌"
+            lines.append(f"{icon} {platform['name']}")
 
-<p>def check_agent_reach() -&gt; Tuple[bool, str]:     &quot;&quot;&quot;Check if Agent Reach is installed and working.&quot;&quot;&quot;     try:         result = subprocess.run(             [&#x27;agent-reach&#x27;, &#x27;--version&#x27;],             capture_output=True,             timeout=5         )         if result.returncode == 0:             version = result.stdout.decode().strip()             return True, f&quot;Agent Reach {version}&quot;         return False, &quot;Agent Reach installed but not responding&quot;     except FileNotFoundError:         return False, &quot;Agent Reach not installed&quot;     except Exception as e:         return False, f&quot;Error checking Agent Reach: {e}&quot;</p>
+        return "\n".join(lines)
 
-<p>if __name__ == &#x27;__main__&#x27;:     # Run diagnostics     installed, msg = check_agent_reach()     print(f&quot;Agent Reach 状态: {msg}&quot;)</p>
 
-<p>    if installed:         diag = AgentReachDiagnostics()         print(&quot;\n&quot; + diag.format_report())</p>
+def check_agent_reach() -&gt; Tuple[bool, str]:
+    """Check if Agent Reach is installed and working."""
+    try:
+        result = subprocess.run(
+            ['agent-reach', '--version'],
+            capture_output=True,
+            timeout=5
+        )
+        if result.returncode == 0:
+            version = result.stdout.decode().strip()
+            return True, f"Agent Reach {version}"
+        return False, "Agent Reach installed but not responding"
+    except FileNotFoundError:
+        return False, "Agent Reach not installed"
+    except Exception as e:
+        return False, f"Error checking Agent Reach: {e}"
 
-</code></pre>
+
+if __name__ == '__main__':
+    # Run diagnostics
+    installed, msg = check_agent_reach()
+    print(f"Agent Reach 状态: {msg}")
+
+    if installed:
+        diag = AgentReachDiagnostics()
+        print("\n" + diag.format_report())</code></pre>
 
 <hr>
 
@@ -450,52 +746,84 @@
 <strong>文件</strong>: <code>~/hermes-agent/scripts/install-agent-reach.sh</code>
 
 <pre><code class="language-bash">#!/bin/bash
+# 自动安装 Agent Reach 及其依赖
 
-<p>&lt;h1&gt;自动安装 Agent Reach 及其依赖&lt;/h1&gt;</p>
+set -e
 
-<p>set -e</p>
+echo "🔧 安装 Agent Reach for Hermes..."
 
-<p>echo &quot;🔧 安装 Agent Reach for Hermes...&quot;</p>
+# 1. 检查 Python 版本
+python3 --version || { echo "❌ Python 3 未安装"; exit 1; }
 
-<p>&lt;h1&gt;1. 检查 Python 版本&lt;/h1&gt; python3 --version || { echo &quot;❌ Python 3 未安装&quot;; exit 1; }</p>
+# 2. 安装 Agent Reach
+echo "📦 安装 agent-reach..."
+pip install --upgrade agent-reach
 
-<p>&lt;h1&gt;2. 安装 Agent Reach&lt;/h1&gt; echo &quot;📦 安装 agent-reach...&quot; pip install --upgrade agent-reach</p>
+# 3. 安装上游工具
+echo "📦 安装上游工具..."
 
-<p>&lt;h1&gt;3. 安装上游工具&lt;/h1&gt; echo &quot;📦 安装上游工具...&quot;</p>
+# yt-dlp (YouTube/Bilibili)
+pip install --upgrade yt-dlp
 
-<p>&lt;h1&gt;yt-dlp (YouTube/Bilibili)&lt;/h1&gt; pip install --upgrade yt-dlp</p>
+# bird CLI (Twitter)
+if ! command -v bird &amp;&gt; /dev/null; then
+    echo "📦 安装 bird CLI (Twitter)..."
+    npm install -g @steipete/bird || echo "⚠️ npm 不可用，跳过 bird 安装"
+fi
 
-<p>&lt;h1&gt;bird CLI (Twitter)&lt;/h1&gt; if ! command -v bird &amp;&gt; /dev/null; then     echo &quot;📦 安装 bird CLI (Twitter)...&quot;     npm install -g @steipete/bird || echo &quot;⚠️ npm 不可用，跳过 bird 安装&quot; fi</p>
+# gh CLI (GitHub)
+if ! command -v gh &amp;&gt; /dev/null; then
+    echo "📦 安装 gh CLI (GitHub)..."
+    # 根据系统安装 gh
+    if command -v apt-get &amp;&gt; /dev/null; then
+        curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg
+        echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null
+        sudo apt-get update &amp;&amp; sudo apt-get install -y gh
+    elif command -v brew &amp;&gt; /dev/null; then
+        brew install gh
+    else
+        echo "⚠️ 无法自动安装 gh CLI，请手动安装"
+    fi
+fi
 
-<p>&lt;h1&gt;gh CLI (GitHub)&lt;/h1&gt; if ! command -v gh &amp;&gt; /dev/null; then     echo &quot;📦 安装 gh CLI (GitHub)...&quot;     # 根据系统安装 gh     if command -v apt-get &amp;&gt; /dev/null; then         curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg         echo &quot;deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main&quot; | sudo tee /etc/apt/sources.list.d/github-cli.list &gt; /dev/null         sudo apt-get update &amp;&amp; sudo apt-get install -y gh     elif command -v brew &amp;&gt; /dev/null; then         brew install gh     else         echo &quot;⚠️ 无法自动安装 gh CLI，请手动安装&quot;     fi fi</p>
+# 4. 验证安装
+echo ""
+echo "✅ 验证安装..."
+agent-reach --version
+echo ""
 
-<p>&lt;h1&gt;4. 验证安装&lt;/h1&gt; echo &quot;&quot; echo &quot;✅ 验证安装...&quot; agent-reach --version echo &quot;&quot;</p>
+# 5. 运行诊断
+echo "🔍 运行初始诊断..."
+agent-reach doctor || true
 
-<p>&lt;h1&gt;5. 运行诊断&lt;/h1&gt; echo &quot;🔍 运行初始诊断...&quot; agent-reach doctor || true</p>
-
-<p>echo &quot;&quot; echo &quot;🎉 Agent Reach 安装完成!&quot; echo &quot;&quot; echo &quot;使用方法:&quot; echo &quot;  ar doctor       — 运行诊断&quot; echo &quot;  ar status       — 查看配置状态&quot; echo &quot;  ar help         — 显示帮助&quot;</p>
-
-</code></pre>
+echo ""
+echo "🎉 Agent Reach 安装完成!"
+echo ""
+echo "使用方法:"
+echo "  ar doctor       — 运行诊断"
+echo "  ar status       — 查看配置状态"
+echo "  ar help         — 显示帮助"</code></pre>
 
 <h4>4.2 创建更新脚本</h4>
 
 <strong>文件</strong>: <code>~/hermes-agent/scripts/update-agent-reach.sh</code>
 
 <pre><code class="language-bash">#!/bin/bash
+# 更新 Agent Reach 及其依赖
 
-<p>&lt;h1&gt;更新 Agent Reach 及其依赖&lt;/h1&gt;</p>
+set -e
 
-<p>set -e</p>
+echo "🔄 更新 Agent Reach..."
 
-<p>echo &quot;🔄 更新 Agent Reach...&quot;</p>
+# 更新 agent-reach
+pip install --upgrade agent-reach
 
-<p>&lt;h1&gt;更新 agent-reach&lt;/h1&gt; pip install --upgrade agent-reach</p>
+# 更新上游工具
+pip install --upgrade yt-dlp
+npm update -g @steipete/bird 2&gt;/dev/null || true
 
-<p>&lt;h1&gt;更新上游工具&lt;/h1&gt; pip install --upgrade yt-dlp npm update -g @steipete/bird 2&gt;/dev/null || true</p>
-
-<p>echo &quot;✅ 更新完成&quot; agent-reach --version</p>
-
-</code></pre>
+echo "✅ 更新完成"
+agent-reach --version</code></pre>
 
 <hr>
 
@@ -509,43 +837,60 @@
 
 <h3>场景 1: 技术调研</h3>
 
-<pre><code class="language-text">用户: &quot;帮我调研一下 Vibe Coding 在 Twitter 上的讨论&quot;
+<pre><code class="language-text">用户: "帮我调研一下 Vibe Coding 在 Twitter 上的讨论"
 
-<p>Hermes → ar twitter-search &quot;vibe coding&quot;</p>
+Hermes → ar twitter-search "vibe coding"
 
-<p>结果: {   &quot;success&quot;: true,   &quot;results&quot;: [     {&quot;author&quot;: &quot;@ptr&quot;&quot;, &quot;text&quot;: &quot;Vibe coding is the future...&quot;, &quot;likes&quot;: 1234},     ...   ] }</p>
-
-</code></pre>
+结果:
+{
+  "success": true,
+  "results": [
+    {"author": "@ptr"", "text": "Vibe coding is the future...", "likes": 1234},
+    ...
+  ]
+}</code></pre>
 
 <h3>场景 2: 视频学习</h3>
 
-<pre><code class="language-text">用户: &quot;这个 YouTube 教程讲了什么 https://youtube.com/watch?v=xxx&quot;
+<pre><code class="language-text">用户: "这个 YouTube 教程讲了什么 https://youtube.com/watch?v=xxx"
 
-<p>Hermes → ar youtube &quot;https://youtube.com/watch?v=xxx&quot;</p>
+Hermes → ar youtube "https://youtube.com/watch?v=xxx"
 
-<p>结果: {   &quot;success&quot;: true,   &quot;title&quot;: &quot;Python Asyncio Deep Dive&quot;,   &quot;subtitles&quot;: {     &quot;en&quot;: &quot;[full transcript...]&quot;   } }</p>
-
-</code></pre>
+结果:
+{
+  "success": true,
+  "title": "Python Asyncio Deep Dive",
+  "subtitles": {
+    "en": "[full transcript...]"
+  }
+}</code></pre>
 
 <h3>场景 3: 竞品调研</h3>
 
-<pre><code class="language-text">用户: &quot;小红书上 iPhone 16 的口碑怎么样&quot;
+<pre><code class="language-text">用户: "小红书上 iPhone 16 的口碑怎么样"
 
-<p>Hermes → ar xhs &quot;iPhone 16 评测&quot;</p>
+Hermes → ar xhs "iPhone 16 评测"
 
-<p>结果: {   &quot;success&quot;: true,   &quot;results&quot;: [     {&quot;title&quot;: &quot;iPhone 16 真实体验&quot;, &quot;likes&quot;: 5000, ...},     ...   ] }</p>
-
-</code></pre>
+结果:
+{
+  "success": true,
+  "results": [
+    {"title": "iPhone 16 真实体验", "likes": 5000, ...},
+    ...
+  ]
+}</code></pre>
 
 <h3>场景 4: 故障排查</h3>
 
-<pre><code class="language-text">用户: &quot;检查一下我的网络工具配置&quot;
+<pre><code class="language-text">用户: "检查一下我的网络工具配置"
 
-<p>Hermes → ar doctor</p>
+Hermes → ar doctor
 
-<p>结果: ✅ Web (Jina) — 可用 ✅ YouTube — 可用 ⚠️  Twitter — 需要配置认证    → 运行: agent-reach configure twitter-cookies &quot;...&quot;</p>
-
-</code></pre>
+结果:
+✅ Web (Jina) — 可用
+✅ YouTube — 可用
+⚠️  Twitter — 需要配置认证
+   → 运行: agent-reach configure twitter-cookies "..."</code></pre>
 
 <hr>
 
@@ -559,31 +904,29 @@
 
 <h3>5.1 Twitter/X 配置</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;方法 1: Cookie 导出 (推荐)&lt;/h1&gt;
+<pre><code class="language-bash"># 方法 1: Cookie 导出 (推荐)
+# 1. 浏览器登录 Twitter
+# 2. 安装 Cookie-Editor 插件
+# 3. 导出 Cookie 并发送给 Agent
+# 4. Agent 执行:
+agent-reach configure twitter-cookies "auth_token=xxx; ct0=yyy"
 
-<p>&lt;h1&gt;1. 浏览器登录 Twitter&lt;/h1&gt; &lt;h1&gt;2. 安装 Cookie-Editor 插件&lt;/h1&gt; &lt;h1&gt;3. 导出 Cookie 并发送给 Agent&lt;/h1&gt; &lt;h1&gt;4. Agent 执行:&lt;/h1&gt; agent-reach configure twitter-cookies &quot;auth_token=xxx; ct0=yyy&quot;</p>
-
-<p>&lt;h1&gt;方法 2: 环境变量&lt;/h1&gt; export AUTH_TOKEN=&quot;xxx&quot; export CT0=&quot;yyy&quot;</p>
-
-</code></pre>
+# 方法 2: 环境变量
+export AUTH_TOKEN="xxx"
+export CT0="yyy"</code></pre>
 
 <h3>5.2 GitHub 配置</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;使用 gh CLI 登录&lt;/h1&gt;
+<pre><code class="language-bash"># 使用 gh CLI 登录
+gh auth login
 
-<p>gh auth login</p>
-
-<p>&lt;h1&gt;或配置 Token&lt;/h1&gt; agent-reach configure github-token &quot;ghp_xxx&quot;</p>
-
-</code></pre>
+# 或配置 Token
+agent-reach configure github-token "ghp_xxx"</code></pre>
 
 <h3>5.3 代理配置 (服务器部署)</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;配置住宅代理 (用于 Reddit/Bilibili)&lt;/h1&gt;
-
-<p>agent-reach configure proxy &quot;http://user:pass@ip:port&quot;</p>
-
-</code></pre>
+<pre><code class="language-bash"># 配置住宅代理 (用于 Reddit/Bilibili)
+agent-reach configure proxy "http://user:pass@ip:port"</code></pre>
 
 <hr>
 
@@ -597,19 +940,13 @@
 
 <h3>6.1 每日健康检查</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;添加到 crontab&lt;/h1&gt;
-
-<p>0 9 &lt;em&gt; &lt;/em&gt; * ~/.hermes/skills/agent-reach-bridge/doctor_integration.py &gt;&gt; /tmp/ar-health.log 2&gt;&amp;1</p>
-
-</code></pre>
+<pre><code class="language-bash"># 添加到 crontab
+0 9 * * * ~/.hermes/skills/agent-reach-bridge/doctor_integration.py &gt;&gt; /tmp/ar-health.log 2&gt;&amp;1</code></pre>
 
 <h3>6.2 自动更新</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;每周自动更新&lt;/h1&gt;
-
-<p>0 3 &lt;em&gt; &lt;/em&gt; 1 ~/hermes-agent/scripts/update-agent-reach.sh &gt;&gt; /tmp/ar-update.log 2&gt;&amp;1</p>
-
-</code></pre>
+<pre><code class="language-bash"># 每周自动更新
+0 3 * * 1 ~/hermes-agent/scripts/update-agent-reach.sh &gt;&gt; /tmp/ar-update.log 2&gt;&amp;1</code></pre>
 
 <hr>
 
@@ -621,7 +958,42 @@
             
 <h2>7. 风险与应对</h2>
 
-<p>| 风险 | 概率 | 影响 | 应对 | |------|------|------|------| | 平台封禁 (Twitter/XHS) | 中 | 高 | 多账号轮换、降低频率 | | 上游工具变更 | 低 | 中 | 定期更新、版本锁定 | | Cookie 过期 | 高 | 中 | 定期检查、自动提醒 | | 代理失效 | 中 | 中 | 备用代理池 |</p>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率</th>
+<th>影响</th>
+<th>应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平台封禁 (Twitter/XHS)</td>
+<td>中</td>
+<td>高</td>
+<td>多账号轮换、降低频率</td>
+</tr>
+<tr>
+<td>上游工具变更</td>
+<td>低</td>
+<td>中</td>
+<td>定期更新、版本锁定</td>
+</tr>
+<tr>
+<td>Cookie 过期</td>
+<td>高</td>
+<td>中</td>
+<td>定期检查、自动提醒</td>
+</tr>
+<tr>
+<td>代理失效</td>
+<td>中</td>
+<td>中</td>
+<td>备用代理池</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -639,9 +1011,7 @@
 
 </ol>
 
-   <pre><code class="language-bash">   bash ~/hermes-agent/scripts/install-agent-reach.sh
-
-   </code></pre>
+   <pre><code class="language-bash">bash ~/hermes-agent/scripts/install-agent-reach.sh</code></pre>
 
 <ol>
 
@@ -649,9 +1019,7 @@
 
 </ol>
 
-   <pre><code class="language-bash">   ar doctor
-
-   </code></pre>
+   <pre><code class="language-bash">ar doctor</code></pre>
 
 <ol>
 

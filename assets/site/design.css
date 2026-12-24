@@ -145,3 +145,6 @@ body[data-site-theme="project-native"] > .site-breadcrumb{position:relative;z-in
 
 /* Older posts wrap code-block lines in <p>; article text colour made them dark on dark. */
 body.site-unified .post-content pre :is(p,li,em,strong){margin:0!important;color:inherit!important;font:inherit!important;white-space:inherit}
+
+/* Inline-code padding pushed the first line of code blocks out of line. */
+body.site-unified .post-content pre>code{padding:0!important}

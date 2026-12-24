@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anthropic Harness 与 Hermes Supervisor 深度对比分析 | Xin Conan</title>
-    <meta name="description" content="Anthropic Harness 与 Hermes Supervisor 深度对比分析   核心洞察  **Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高** **Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守**  两者不...">
+    <meta name="description" content="核心洞察 Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高** **Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守**  两者不...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Anthropic Harness 与 Hermes Supervisor 深度对比分析</h1>
-                <p class="post-subtitle">Anthropic Harness 与 Hermes Supervisor 深度对比分析   核心洞察  **Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高** **Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守**  两者不...</p>
+                <p class="post-subtitle">核心洞察 Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高 Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守 两者不...</p>
             </header>
 
             <div class="post-content">
@@ -110,10 +110,12 @@
 <h3>4 篇博客的演进逻辑</h3>
 
 <pre><code class="language-text">第一篇: 理论框架
-
-<p>    ↓ 第二篇: 实际应用 (Research 功能)     ↓ 第三篇: 解决长任务问题 (Context Anxiety)     ↓ 第四篇: 引入独立 Evaluator (对抗生成)</p>
-
-</code></pre>
+    ↓
+第二篇: 实际应用 (Research 功能)
+    ↓
+第三篇: 解决长任务问题 (Context Anxiety)
+    ↓
+第四篇: 引入独立 Evaluator (对抗生成)</code></pre>
 
 <h3>详细分析</h3>
 
@@ -142,10 +144,13 @@
 <strong>架构</strong>:
 
 <pre><code class="language-text">Lead Agent (协调者)
-
-<p>    ├── Subagent 1 (搜索方向 A)     ├── Subagent 2 (搜索方向 B)     └── Subagent 3 (搜索方向 C)          ↓     Lead Agent 评估结果质量          ↓     不够? → 派新 Subagent 补充</p>
-
-</code></pre>
+    ├── Subagent 1 (搜索方向 A)
+    ├── Subagent 2 (搜索方向 B)
+    └── Subagent 3 (搜索方向 C)
+         ↓
+    Lead Agent 评估结果质量
+         ↓
+    不够? → 派新 Subagent 补充</code></pre>
 
 <strong>关键发现</strong>:
 
@@ -176,10 +181,14 @@
 <strong>解决方案</strong>: 阶段分离
 
 <pre><code class="language-text">Initializer Agent (第一阶段)
-
-<p>    ├── 搭好项目环境     ├── 列出所有 feature     └── 写入 progress file          ↓ Coding Agent (后续每个 session)     ├── 只挑一个 feature 做     ├── 做完更新 progress file     └── 交给下一个 session</p>
-
-</code></pre>
+    ├── 搭好项目环境
+    ├── 列出所有 feature
+    └── 写入 progress file
+         ↓
+Coding Agent (后续每个 session)
+    ├── 只挑一个 feature 做
+    ├── 做完更新 progress file
+    └── 交给下一个 session</code></pre>
 
 <h4>4. 独立 Evaluator (对抗生成)</h4>
 
@@ -196,10 +205,12 @@
 <strong>解决方案</strong>: GAN-like 架构
 
 <pre><code class="language-text">Planner (需求拆解)
-
-<p>    ↓ Generator (写代码)     ↓ Evaluator (独立评估) ← 关键：完全独立     ↓ 不合格? → 退回 Generator 重做</p>
-
-</code></pre>
+    ↓
+Generator (写代码)
+    ↓
+Evaluator (独立评估) ← 关键：完全独立
+    ↓
+不合格? → 退回 Generator 重做</code></pre>
 
 <strong>关键洞察</strong>:
 
@@ -277,7 +288,37 @@
 
 <strong>协议只有 4 个 marker</strong>:
 
-<p>| Marker | 含义 | 用途 | |--------|------|------| | <code>STATUS_REQUEST</code> | "怎么样了" | 主动查询状态 | | <code>REVIEW_REQUEST</code> | "帮我看看这个" | 提交产出待审查 | | <code>ESCALATION_NOTICE</code> | "这个得你来定" | 需要人类决策 | | <code>ACK</code> | "收到，结束" | 终止信号 |</p>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>含义</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STATUS_REQUEST</code></td>
+<td>"怎么样了"</td>
+<td>主动查询状态</td>
+</tr>
+<tr>
+<td><code>REVIEW_REQUEST</code></td>
+<td>"帮我看看这个"</td>
+<td>提交产出待审查</td>
+</tr>
+<tr>
+<td><code>ESCALATION_NOTICE</code></td>
+<td>"这个得你来定"</td>
+<td>需要人类决策</td>
+</tr>
+<tr>
+<td><code>ACK</code></td>
+<td>"收到，结束"</td>
+<td>终止信号</td>
+</tr>
+</tbody>
+</table>
 
 <strong>规则 (硬性约束)</strong>:
 
@@ -303,23 +344,30 @@
 
 <pre><code class="language-text">Hermes: STATUS_REQUEST @OpenClaw
 
-<p>OpenClaw:    - 6 个 crons 都跑完了   - 提议：把 scoring threshold 从 60 调到 65   - 原因：上周误报率偏高</p>
+OpenClaw: 
+  - 6 个 crons 都跑完了
+  - 提议：把 scoring threshold 从 60 调到 65
+  - 原因：上周误报率偏高
 
-<p>Hermes:    - 评估提案合理性   - 证据支持变更   - ACK (关闭对话)</p>
-
-</code></pre>
+Hermes: 
+  - 评估提案合理性
+  - 证据支持变更
+  - ACK (关闭对话)</code></pre>
 
 <strong>关键点</strong>: Hermes 不只是说"没问题"，它<strong>评估了提案的合理性</strong>。
 
 <h4>异常流程</h4>
 
 <pre><code class="language-text">OpenClaw: REVIEW_REQUEST @Hermes
+  - 早间报告引用了 2 条超过 24 小时的旧信号
 
-<p>  - 早间报告引用了 2 条超过 24 小时的旧信号</p>
-
-<p>Hermes:   - 诊断出具体是哪两条过期了   - 给出两个处置建议：     1. 重新用新数据跑一遍     2. 原样发布 + 加时效说明   - ESCALATION_NOTICE @人类     (带着诊断和建议，让人类做最终决定)</p>
-
-</code></pre>
+Hermes:
+  - 诊断出具体是哪两条过期了
+  - 给出两个处置建议：
+    1. 重新用新数据跑一遍
+    2. 原样发布 + 加时效说明
+  - ESCALATION_NOTICE @人类
+    (带着诊断和建议，让人类做最终决定)</code></pre>
 
 <strong>关键点</strong>: 
 
@@ -346,22 +394,124 @@
 <h3>信息流向 (核心差异)</h3>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
+│              Anthropic Evaluator (质检员模式)                  │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│   Generator → 产出 → Evaluator 检查 → 不合格? → 退回重做      │
+│        ↑                                      │             │
+│        └──────────────────────────────────────┘             │
+│                                                             │
+│   判断回流给 Agent，驱动新一轮迭代                            │
+│   目标：直到达标                                            │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
 
-<p>│              Anthropic Evaluator (质检员模式)                  │ ├─────────────────────────────────────────────────────────────┤ │                                                             │ │   Generator → 产出 → Evaluator 检查 → 不合格? → 退回重做      │ │        ↑                                      │             │ │        └──────────────────────────────────────┘             │ │                                                             │ │   判断回流给 Agent，驱动新一轮迭代                            │ │   目标：直到达标                                            │ │                                                             │ └─────────────────────────────────────────────────────────────┘</p>
-
-<p>┌─────────────────────────────────────────────────────────────┐ │              Hermes Supervisor (分诊台模式)                    │ ├─────────────────────────────────────────────────────────────┤ │                                                             │ │   OpenClaw → 产出 → Hermes 评估                              │ │                         ↓                                   │ │                    ┌────┴────┐                              │ │               正常? │        │ 异常?                         │ │                    ↓        ↓                               │ │                  ACK    ESCALATION → 人类                    │ │                (关闭)   (带诊断建议)                          │ │                                                             │ │   判断不回传给 Agent                                       │ │   要么关闭，要么升级给人类                                    │ │                                                             │ └─────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+┌─────────────────────────────────────────────────────────────┐
+│              Hermes Supervisor (分诊台模式)                    │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│   OpenClaw → 产出 → Hermes 评估                              │
+│                         ↓                                   │
+│                    ┌────┴────┐                              │
+│               正常? │        │ 异常?                         │
+│                    ↓        ↓                               │
+│                  ACK    ESCALATION → 人类                    │
+│                (关闭)   (带诊断建议)                          │
+│                                                             │
+│   判断不回传给 Agent                                       │
+│   要么关闭，要么升级给人类                                    │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</code></pre>
 
 <h3>详细对比</h3>
 
-<p>| 维度 | Anthropic Evaluator | Hermes Supervisor | |------|---------------------|-------------------| | <strong>核心角色</strong> | 质检员 | 急诊分诊台 | | <strong>判断流向</strong> | 回流给 Generator，驱动重做 | 不回传，ACK 或升级 | | <strong>处理闭环</strong> | 内部闭环 (Agent 内部循环) | 外部闭环 (涉及人类决策) | | <strong>解决阶段</strong> | 开发阶段 (产出质量) | 运维阶段 (运行稳定性) | | <strong>干预对象</strong> | Agent 的产出 | Agent 的运行状态 | | <strong>终止条件</strong> | 质量达标 | ACK 或升级人类 | | <strong>反馈深度</strong> | 具体修改意见 | 诊断 + 处置建议 |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Anthropic Evaluator</th>
+<th>Hermes Supervisor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心角色</strong></td>
+<td>质检员</td>
+<td>急诊分诊台</td>
+</tr>
+<tr>
+<td><strong>判断流向</strong></td>
+<td>回流给 Generator，驱动重做</td>
+<td>不回传，ACK 或升级</td>
+</tr>
+<tr>
+<td><strong>处理闭环</strong></td>
+<td>内部闭环 (Agent 内部循环)</td>
+<td>外部闭环 (涉及人类决策)</td>
+</tr>
+<tr>
+<td><strong>解决阶段</strong></td>
+<td>开发阶段 (产出质量)</td>
+<td>运维阶段 (运行稳定性)</td>
+</tr>
+<tr>
+<td><strong>干预对象</strong></td>
+<td>Agent 的产出</td>
+<td>Agent 的运行状态</td>
+</tr>
+<tr>
+<td><strong>终止条件</strong></td>
+<td>质量达标</td>
+<td>ACK 或升级人类</td>
+</tr>
+<tr>
+<td><strong>反馈深度</strong></td>
+<td>具体修改意见</td>
+<td>诊断 + 处置建议</td>
+</tr>
+</tbody>
+</table>
 
 <h3>关键区别详解</h3>
 
 <strong>质检员 vs 分诊台</strong>:
 
-<p>| 场景 | 质检员 (Anthropic) | 分诊台 (Hermes) | |------|-------------------|-----------------| | 代码写得不够好 | 指出问题，退回重写 | 不适用 | | 测试不通过 | 给出失败原因，要求修复 | 不适用 | | Cron 任务失败 | 不适用 | 诊断原因，建议重跑或忽略 | | 配置需要调整 | 不适用 | 评估提案，ACK 批准或升级 | | 产出质量存疑 | 不适用 | 诊断问题，带建议升级人类 |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>质检员 (Anthropic)</th>
+<th>分诊台 (Hermes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码写得不够好</td>
+<td>指出问题，退回重写</td>
+<td>不适用</td>
+</tr>
+<tr>
+<td>测试不通过</td>
+<td>给出失败原因，要求修复</td>
+<td>不适用</td>
+</tr>
+<tr>
+<td>Cron 任务失败</td>
+<td>不适用</td>
+<td>诊断原因，建议重跑或忽略</td>
+</tr>
+<tr>
+<td>配置需要调整</td>
+<td>不适用</td>
+<td>评估提案，ACK 批准或升级</td>
+</tr>
+<tr>
+<td>产出质量存疑</td>
+<td>不适用</td>
+<td>诊断问题，带建议升级人类</td>
+</tr>
+</tbody>
+</table>
 
 <strong>核心洞察</strong>:
 
@@ -478,22 +628,87 @@
 <h3>决策树</h3>
 
 <pre><code class="language-text">你的 Agent 目前状态如何?
-
-<p>    │     ├── 产出质量还不稳定?     │       ↓     │   瓶颈在【开发阶段】     │       ↓     │   参考 Anthropic 的 4 篇博客     │   从 evaluator-optimizer 开始     │     └── 产出质量 OK，但你在当值班人?             ↓         瓶颈在【运维阶段】             ↓         参考 Hermes 思路         加一个分诊台，没事不打扰你，有事带着诊断来找你</p>
-
-</code></pre>
+    │
+    ├── 产出质量还不稳定?
+    │       ↓
+    │   瓶颈在【开发阶段】
+    │       ↓
+    │   参考 Anthropic 的 4 篇博客
+    │   从 evaluator-optimizer 开始
+    │
+    └── 产出质量 OK，但你在当值班人?
+            ↓
+        瓶颈在【运维阶段】
+            ↓
+        参考 Hermes 思路
+        加一个分诊台，没事不打扰你，有事带着诊断来找你</code></pre>
 
 <h3>阶段特征对比</h3>
 
-<p>| 特征 | 开发阶段 (Anthropic) | 运维阶段 (Hermes) | |------|---------------------|-------------------| | <strong>主要问题</strong> | 产出质量不稳定 | 需要人工值守 | | <strong>典型场景</strong> | 编码、写作、研究 | Cron 任务、监控、报告 | | <strong>干预频率</strong> | 每次产出都检查 | 只在异常时介入 | | <strong>目标</strong> | 质量达标 | 运行稳定 | | <strong>解决方案</strong> | Evaluator + 反馈循环 | Supervisor + 分诊升级 |</p>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>开发阶段 (Anthropic)</th>
+<th>运维阶段 (Hermes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主要问题</strong></td>
+<td>产出质量不稳定</td>
+<td>需要人工值守</td>
+</tr>
+<tr>
+<td><strong>典型场景</strong></td>
+<td>编码、写作、研究</td>
+<td>Cron 任务、监控、报告</td>
+</tr>
+<tr>
+<td><strong>干预频率</strong></td>
+<td>每次产出都检查</td>
+<td>只在异常时介入</td>
+</tr>
+<tr>
+<td><strong>目标</strong></td>
+<td>质量达标</td>
+<td>运行稳定</td>
+</tr>
+<tr>
+<td><strong>解决方案</strong></td>
+<td>Evaluator + 反馈循环</td>
+<td>Supervisor + 分诊升级</td>
+</tr>
+</tbody>
+</table>
 
 <h3>两阶段的关系</h3>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
-
-<p>│                      Agent 生命周期                          │ ├─────────────────────────────────────────────────────────────┤ │                                                             │ │  阶段 1: 开发                                                │ │  ├── 目标: 产出质量达标                                       │ │  ├── 工具: Anthropic Harness                                 │ │  │   ├── Evaluator-optimizer                                 │ │  │   ├── Multi-agent research                                │ │  │   ├── Context anxiety 处理                                │ │  │   └── 独立 Evaluator                                      │ │  └── 产出: 质量稳定的 Agent                                   │ │         ↓                                                   │ │  阶段 2: 部署                                                │ │  ├── 目标: 减少人工值守                                       │ │  ├── 工具: Hermes Supervisor                                 │ │  │   ├── STATUS_REQUEST 监控                                 │ │  │   ├── REVIEW_REQUEST 审查                                 │ │  │   └── ESCALATION_NOTICE 升级                              │ │  └── 产出: 自主运行的 Agent                                   │ │                                                             │ │  注意: 两个阶段不是二选一，是先后                             │ │        先让它干得好，再让它跑得稳                             │ │                                                             │ └─────────────────────────────────────────────────────────────┘</p>
-
-</code></pre>
+│                      Agent 生命周期                          │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  阶段 1: 开发                                                │
+│  ├── 目标: 产出质量达标                                       │
+│  ├── 工具: Anthropic Harness                                 │
+│  │   ├── Evaluator-optimizer                                 │
+│  │   ├── Multi-agent research                                │
+│  │   ├── Context anxiety 处理                                │
+│  │   └── 独立 Evaluator                                      │
+│  └── 产出: 质量稳定的 Agent                                   │
+│         ↓                                                   │
+│  阶段 2: 部署                                                │
+│  ├── 目标: 减少人工值守                                       │
+│  ├── 工具: Hermes Supervisor                                 │
+│  │   ├── STATUS_REQUEST 监控                                 │
+│  │   ├── REVIEW_REQUEST 审查                                 │
+│  │   └── ESCALATION_NOTICE 升级                              │
+│  └── 产出: 自主运行的 Agent                                   │
+│                                                             │
+│  注意: 两个阶段不是二选一，是先后                             │
+│        先让它干得好，再让它跑得稳                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘</code></pre>
 
 <hr>
 
@@ -523,49 +738,71 @@
 
 <h4>方向 A: 强化 Supervisor 能力</h4>
 
-<pre><code class="language-python">&lt;h1&gt;Hermes 作为 OpenClaw 的 Supervisor&lt;/h1&gt;
+<pre><code class="language-python"># Hermes 作为 OpenClaw 的 Supervisor
+class HermesSupervisor:
+    def monitor(self, target_agent: str):
+        # STATUS_REQUEST 轮询
+        # REVIEW_REQUEST 审查
+        # ESCALATION_NOTICE 升级
+        pass
 
-<p>class HermesSupervisor:     def monitor(self, target_agent: str):         # STATUS_REQUEST 轮询         # REVIEW_REQUEST 审查         # ESCALATION_NOTICE 升级         pass</p>
-
-<p>    def evaluate_proposal(self, proposal: dict) -&gt; Decision:         # 评估变更提案         # ACK 或 ESCALATION         pass</p>
-
-</code></pre>
+    def evaluate_proposal(self, proposal: dict) -&gt; Decision:
+        # 评估变更提案
+        # ACK 或 ESCALATION
+        pass</code></pre>
 
 <h4>方向 B: 内部 Evaluator (开发阶段)</h4>
 
-<pre><code class="language-python">&lt;h1&gt;Hermes 内部的 Skill 质量评估&lt;/h1&gt;
+<pre><code class="language-python"># Hermes 内部的 Skill 质量评估
+class SkillEvaluator:
+    def evaluate_skill_output(self, skill_name: str, output: str) -&gt; Evaluation:
+        # 类似 Anthropic 的 evaluator
+        # 生成改进建议
+        pass
 
-<p>class SkillEvaluator:     def evaluate_skill_output(self, skill_name: str, output: str) -&gt; Evaluation:         # 类似 Anthropic 的 evaluator         # 生成改进建议         pass</p>
-
-<p>    def auto_improve(self, skill_name: str):         # 自动优化 Skill         pass</p>
-
-</code></pre>
+    def auto_improve(self, skill_name: str):
+        # 自动优化 Skill
+        pass</code></pre>
 
 <h3>3. 通信协议设计</h3>
 
 <p>借鉴 Hermes-OpenClaw 的极简协议：</p>
 
 <pre><code class="language-python">class AgentCommunicationProtocol:
+    """
+    最小可行 multi-agent 通信协议
+    """
 
-<p>    &quot;&quot;&quot;     最小可行 multi-agent 通信协议     &quot;&quot;&quot;</p>
+    MARKERS = {
+        'STATUS_REQUEST': '查询状态',
+        'REVIEW_REQUEST': '审查产出',
+        'ESCALATION_NOTICE': '升级人类',
+        'ACK': '确认关闭',
+    }
 
-<p>    MARKERS = {         &#x27;STATUS_REQUEST&#x27;: &#x27;查询状态&#x27;,         &#x27;REVIEW_REQUEST&#x27;: &#x27;审查产出&#x27;,         &#x27;ESCALATION_NOTICE&#x27;: &#x27;升级人类&#x27;,         &#x27;ACK&#x27;: &#x27;确认关闭&#x27;,     }</p>
+    MAX_ROUNDS = 3
 
-<p>    MAX_ROUNDS = 3</p>
+    def send(self, marker: str, content: str, recipient: str):
+        assert marker in self.MARKERS
+        # 发送消息
+        pass
 
-<p>    def send(self, marker: str, content: str, recipient: str):         assert marker in self.MARKERS         # 发送消息         pass</p>
-
-<p>    def should_respond(self, message: dict) -&gt; bool:         # 检查 marker         # ACK = 不回复         # 无 marker = informational，不回复         pass</p>
-
-</code></pre>
+    def should_respond(self, message: dict) -&gt; bool:
+        # 检查 marker
+        # ACK = 不回复
+        # 无 marker = informational，不回复
+        pass</code></pre>
 
 <h3>4. 与 Improvement Loop 结合</h3>
 
 <pre><code class="language-text">Hermes Improvement Loop (自主改进)
-
-<p>    ↓ 收集执行数据 → 检测问题 → 生成改进建议     ↓ 如果是 Skill 质量问题 → 内部 Evaluator 优化 (Anthropic 模式) 如果是运行稳定性问题 → Supervisor 介入 (Hermes 模式)     ↓ 闭环改进</p>
-
-</code></pre>
+    ↓
+收集执行数据 → 检测问题 → 生成改进建议
+    ↓
+如果是 Skill 质量问题 → 内部 Evaluator 优化 (Anthropic 模式)
+如果是运行稳定性问题 → Supervisor 介入 (Hermes 模式)
+    ↓
+闭环改进</code></pre>
 
 <hr>
 

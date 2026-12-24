@@ -2354,3 +2354,11 @@ body {
   border-color: var(--text-primary);
   text-decoration: none;
 }
+
+/* Phones: every scene child belongs to the single column; .scene-text asked for column 2. */
+@media (max-width: 768px) {
+  .scene-inner { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .scene-inner > * { grid-column: 1; min-width: 0; }
+  .idea-pipeline { flex-wrap: wrap; }
+  .scene-visual { flex-wrap: wrap; }
+}

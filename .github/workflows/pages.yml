@@ -60,7 +60,9 @@ jobs:
           python3 -m playwright install --with-deps chromium
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
-      - name: Browser checks — desktop (1440x900)
+      - name: Browser checks (1440 / 390, plus phone-width scan of every page)
+        env:
+          STRICT_PHONE_WIDTH: 'true'
         run: |
           python3 scripts/verify_site_browser.py .site-build
 

@@ -31,6 +31,12 @@ LABELS = {'HOME':'首页','POSTS':'文章','PROJECTS':'项目','PODCAST':'播客
  'Export':'导出','Field Notes':'田野笔记','Timeline':'时间线','Evidence Explorer':'证据浏览',
  'Places':'地点','Fieldwork':'田野','Research Writing':'写作','Archive':'档案'}
 SPECIAL_PROJECT_PATH = 'projects/wbw-spacex-mars-cn/index.html'
+# Restored projects that ship their own palette: site-unified's !important
+# colours make their headings unreadable, so they keep their native theme.
+NATIVE_PROJECTS = {'dufu-luanli-route','poincare-recurrence','pompidou-color-summit','uap-files',
+ 'programming-as-theory-building','conan-ai-project-cinema','wwdc26-keynote','vonnegut-pbs-now-2005-interview',
+ 'how-to-ai-almost-anything-cn','aftergift-prototype','letter-theme-page','automata-little-archivist'}
+WEB_FONT_LINK = re.compile(r'fonts\.(?:googleapis|gstatic)\.com')
 
 CHROME_CLASSES = {'terminal-header','terminal-nav','masthead','topnav','reader-global',
  'reader-site-header','reader-footer','reader-site-nav','site-header','site-nav',
@@ -103,6 +109,8 @@ def attribute(raw, name, value):
 
 def classify(path):
     if path == SPECIAL_PROJECT_PATH: return 'special'
+    parts = path.split('/')
+    if parts[0] == 'projects' and len(parts) > 2 and parts[1] in NATIVE_PROJECTS: return 'special'
     if '/oauth/' in '/'+path or path.startswith('connections/'): return 'utility'
     if path=='index.html': return 'home'
     if path in {'posts/index.html','projects/index.html','podcast/index.html','about.html'}: return 'listing'
@@ -127,14 +135,13 @@ def clean_title(title):
     title=re.sub(r'\s*[|｜]\s*(?:Xin Conan|SHUGE).*$','',title)
     return re.sub(r'\s*·\s*(?:Public Article Page|SHUGE DH|v\d).*$', '', title).strip()
 
-def nav_header(path):
+def nav_header(path, skip_target='#site-main-start'):
     items=[]
     for href,label in NAV:
         active=(path=='index.html' and href=='/') or (href!='/') and (
             (path=='about.html' and href=='/about.html') or
             ('/'+path).startswith(href) and not (href=='/projects/' and path.startswith('projects/shuge/')))
         items.append('<a href="'+href+'"'+(' aria-current="page"' if active else '')+'>'+label+'</a>')
-    skip_target = '#main' if path == SPECIAL_PROJECT_PATH else '#site-main-start'
     return '<a class="site-skip" href="'+skip_target+'">跳到正文</a><header class="site-header"><div class="site-header__inner"><a class="site-brand" href="/">'+BRAND+'<small>研究 · 文章 · 技术实践</small></a><nav class="site-nav" aria-label="全站导航">'+''.join(items)+'</nav></div></header>'
 
 def transform(html, path):
@@ -209,9 +216,10 @@ def transform(html, path):
     history=''
     if re.match(r'projects/shuge-exhibition-v0\.',path):
         history='<p class="site-snapshot-note">历史展览版本：保留原阶段内容与数据。<a href="/projects/shuge-exhibition-v1.0/">查看当前展览</a></p>'
-    anchor='' if kind=='special' else '<div id="site-main-start" tabindex="-1"></div>'
+    own_main=kind=='special' and any(n.attrs.get('id')=='main' for n in parser.nodes)
+    anchor='' if own_main else '<div id="site-main-start" tabindex="-1"></div>'
     catalog_shortcut=('<p class="site-catalog-shortcut"><a class="site-link" href="/content-index/">查看自动内容索引 →</a></p>' if path in {'posts/index.html','projects/index.html'} else '')
-    top=nav_header(path)+crumbs+anchor+heading+history+catalog_shortcut
+    top=nav_header(path,'#main' if own_main else '#site-main-start')+crumbs+anchor+heading+history+catalog_shortcut
     if kind=='utility':top+='<div class="site-utility-body">'
     footer=('<div class="site-footer"><div class="site-footer__inner"><span>Xin Conan · 记录思考与实验</span><div class="site-footer__links">'
       '<a href="/site-map/">站点目录</a><a href="/content-index/">内容索引</a><a href="/feed.xml">RSS 订阅</a><a href="mailto:hello@xin-conan.me">联系</a><a href="https://github.com/conanxin/conanxin.github.io">GitHub</a></div></div></div>')
@@ -234,6 +242,10 @@ def transform(html, path):
         ancestors=list(parser.ancestors(n))
         if any('overflow' in (a.attrs.get('style') or '') or classes(a)&{'table-wrap','tablebox','data-table-wrapper','site-table-scroll'} for a in ancestors):continue
         additions.extend([(n.start,'<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0">'),(n.end,'</div>')])
+    if kind!='special':
+        # The unified theme uses system fonts; remote font CSS only delays first paint.
+        for n in parser.nodes:
+            if n.tag=='link' and not n.attrs.get('id') and WEB_FONT_LINK.search(n.attrs.get('href') or ''):patched[n.start]=''
     edits=[(n.start,n.open_end,patched[n.start]) for n in parser.nodes if n.start in patched]
     edits.extend((p,p,s) for p,s in additions)
     out=html

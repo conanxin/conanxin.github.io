@@ -11,7 +11,7 @@ import argparse
 import json
 from pathlib import Path
 import re
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 NAME = 'Conan Xin'
 EMAIL = 'conanxin@gmail.com'
@@ -32,7 +32,7 @@ def normalize_text(value: str) -> str:
 
 def public_route(path: str) -> bool:
     parts = Path(path).parts
-    if not parts or parts[0] == 'src': return False
+    if not parts or parts[0] in {'src', '404.html'}: return False
     if any(p in {'work', 'source', 'sources', 'reports', 'backups', 'tests', 'scripts', 'oauth'} for p in parts[:-1]):
         # sources/index.html is a reader-facing source list, not a captured original.
         return parts[-2:] == ('sources', 'index.html') and 'source' not in parts and 'work' not in parts
@@ -98,6 +98,21 @@ class Links(HTMLParser):
             href = dict(attrs).get('href')
             if href: self.links.append(href)
 
+def write_sitemap(root: Path, groups: dict) -> int:
+    """Generate sitemap.xml from the public directory so new pages are never missed."""
+    from build_site import route
+    from content_index import MetaReader
+    urls = {'/site-map/', '/content-index/'}
+    for group, rows in groups.items():
+        if group in {'预览与创作档案', '历史展览版本'}: continue
+        for row in rows:
+            if row['path'].split('/')[0] in {'connections', 'future', '404.html'}: continue
+            robots = MetaReader((root/row['path']).read_text(encoding='utf-8')).meta.get('robots', '')
+            if 'noindex' not in robots.lower(): urls.add(route(row['path']))
+    body = ''.join('  <url><loc>https://conanxin.github.io'+escape(quote(u))+'</loc></url>\n' for u in sorted(urls))
+    (root/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+body+'</urlset>\n', encoding='utf-8')
+    return len(urls)
+
 def apply(root: Path) -> dict:
     root = root.resolve()
     if not (root/'assets/site/style-manifest.json').is_file():
@@ -122,6 +137,7 @@ def apply(root: Path) -> dict:
         from build_site import section_for
         group = '预览与创作档案' if path.startswith('drafts/') else section_for(path)[0]
         groups[group].append(row)
+    write_sitemap(root, groups)
     from content_index import publish_index
     catalog = publish_index(root, manifest)
     from build_site import transform, route

@@ -13,3 +13,6 @@ drafts/letter-theme-page.bak.*/
 
 # Node
 node_modules/
+
+# Local build output
+.site-build/

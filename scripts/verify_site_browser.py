@@ -3,6 +3,7 @@
 import json, os, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from verify_yarvin_focus_p10 import check_reader_focus
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
 out=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'site-ui-check'
 out.mkdir(parents=True,exist_ok=True)
@@ -577,7 +578,7 @@ try:
        page.wait_for_timeout(60)
        assert table.evaluate("(el)=>el.scrollLeft")==0,(path,'P13 Home failed to reset table',region)
      interaction='P13 unique disclosure labels + 3 direct hash expansions + scrollable research tables'
-     interaction='P11 search modal focus, live result counts, repeated deep links + P10 opt-in resume'
+     interaction+=' + P11 search modal focus, live result counts, repeated deep links + P10 opt-in resume'
      if width==390:
       # 320 CSS px is equivalent to a 400%-zoomed 1280px browser layout.
       old_viewport=page.viewport_size.copy()
@@ -687,6 +688,10 @@ try:
      page.screenshot(path=str(out/f'{i}-{width}.png'),full_page=False)
     results.append({'path':path,'viewport':width,'http':response.status,'title':page.title(),'metrics':metrics,'interaction':interaction,'script_errors':errors})
     page.close()
+  # Keyboard dialogs, destination focus and native history of the Yarvin reader (from PR #41).
+  for width in (1440,390):
+   check_reader_focus(browser,base,width,out)
+  print('YARVIN_FOCUS_SCENARIOS PASS')
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
   overflow=[]

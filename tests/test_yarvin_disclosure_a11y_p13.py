@@ -38,6 +38,10 @@ class YarvinP13DisclosureTests(unittest.TestCase):
         self.assertIn("region.scrollWidth - region.clientWidth", JS)
         self.assertIn("window.__yarvinApp.initResearchTableKeyboard()", JS)
 
+    def test_focus_keeps_native_tab_order_and_survives_malformed_hash(self):
+        self.assertIn("focusTarget.tabIndex < 0 && !focusTarget.hasAttribute('tabindex')", JS)
+        self.assertIn("try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (_) { return; }", JS)
+
     def test_both_tables_explain_keyboard_overflow(self):
         self.assertEqual(HTML.count('class="reader-table-hint"'), 2)
         self.assertIn('id="neocameralismTableHint"', HTML)

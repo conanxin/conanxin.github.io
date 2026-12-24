@@ -166,7 +166,8 @@
   // ---------- Keyboard focus for in-page navigation and deep links ----------
   function initAnchorFocus() {
     const focusAnchor = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+      let id = '';
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (_) { return; } // malformed %-escape
       if (!id) return;
       const target = document.getElementById(id);
       if (!target) return;
@@ -177,7 +178,8 @@
       const focusTarget = target.matches('details')
         ? (target.querySelector(':scope > summary') || target)
         : target.matches('section') ? (target.querySelector('h2') || target) : target;
-      if (!focusTarget.hasAttribute('tabindex')) focusTarget.setAttribute('tabindex', '-1');
+      // Native summaries and links are already focusable; tabindex=-1 would drop them from the Tab order.
+      if (focusTarget.tabIndex < 0 && !focusTarget.hasAttribute('tabindex')) focusTarget.setAttribute('tabindex', '-1');
       focusTarget.classList.add('reader-anchor-focus');
       if (wasClosed) focusTarget.scrollIntoView({ block: 'start', behavior: 'auto' });
       focusTarget.focus({ preventScroll: true });
@@ -189,7 +191,16 @@
       window.requestAnimationFrame(focusAnchor);
     });
     window.addEventListener('hashchange', () => window.requestAnimationFrame(focusAnchor));
-    if (window.location.hash) window.requestAnimationFrame(focusAnchor);
+    if (window.location.hash) {
+      window.requestAnimationFrame(focusAnchor);
+      // The browser's own fragment scroll on first load can clear that focus; restore it once,
+      // unless the reader has already moved focus somewhere.
+      const restore = () => window.setTimeout(() => {
+        if (document.activeElement === document.body) focusAnchor();
+      }, 0);
+      if (document.readyState === 'complete') restore();
+      else window.addEventListener('load', restore, { once: true });
+    }
   }
 
   // ---------- Grouped reading-location tracker (desktop + mobile TOC) ----------

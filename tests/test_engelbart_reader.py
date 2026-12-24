@@ -45,6 +45,11 @@ class EngelbartReaderTest(unittest.TestCase):
         for wrong in ('interna1', 'bssic', 'exhiliarating', 'expressionc'):
             self.assertNotIn(wrong, text)
 
+    def test_manipulate_has_one_translation(self):
+        body = re.sub('原先译作“操纵”', '', self.html)
+        self.assertEqual(re.findall('操纵(?!杆)', body), [])
+        self.assertIn('操纵杆', self.html)
+
 
 if __name__ == '__main__':
     unittest.main()

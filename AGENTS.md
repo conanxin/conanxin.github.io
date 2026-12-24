@@ -47,7 +47,7 @@
 - `<a class="site-skip">`、`<header class="site-header">` (含 `.site-brand` + `.site-nav`)
 - `<div class="site-breadcrumb">`
 - `<footer class="site-footer">`
-- 默认在 `body` 上添加 `class="site-unified"` + `data-site-theme="unified-v1"` + `data-site-kind="<kind>"`。已批准的火星专题主页采用 `project-native` 独立主题，不加 `site-unified`，但保留统一导航/身份/无障碍。
+- 默认在 `body` 上添加 `class="site-unified"` + `data-site-theme="unified-v1"` + `data-site-kind="<kind>"`。已批准的火星专题主页，以及 `scripts/build_site.py` 中 `NATIVE_PROJECTS` 列出的恢复项目，采用 `project-native` 独立主题，不加 `site-unified`，但保留统一导航/身份/无障碍。
 
 如果源码里手写了 `<header>` / `<footer>` / `<link>` / `.site-skip` / `.site-breadcrumb` / `.site-heading` 与占位身份,**会被 build_site 视作遗留 chrome 自动折叠**,而不是必要的页面结构。
 

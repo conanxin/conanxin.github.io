@@ -221,5 +221,12 @@ root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]')
   if(ses&&(t=document.getElementById(id))&&!a.classList.contains('ahi-ref')&&a.id!=='ahi-resume'&&!a.closest('dialog')){e.preventDefault();try{history.pushState(null,'','#'+id)}catch(x){}jump(id)}});
 setMode(store.get('mode')==='full'?'full':'gist');brief.hidden=false;$$('.ahi-mode').forEach(function(m){m.hidden=false});drawDone();
 
+/* ---- 样章：先回想，再看要点 ---- */
+$$('.ahi-think').forEach(function(t){var ol=t.nextElementSibling,b=document.createElement('button');b.type='button';b.className='ahi-b';b.textContent='想好了，看三点小结';ol.hidden=true;ol.tabIndex=-1;t.appendChild(b);
+  b.addEventListener('click',function(){ol.hidden=false;b.remove();ol.focus({preventScroll:true});onScroll()})});
+$$('[data-recall]').forEach(function(a){a.setAttribute('role','button');a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();
+  var ol=$('#recap-'+a.dataset.recall+' ol').cloneNode(true);ol.hidden=false;ol.className='recalled';$$('.src',ol).forEach(function(x){x.remove()});ol.tabIndex=-1;a.parentNode.insertAdjacentElement('afterend',ol);a.remove();ol.focus({preventScroll:true});onScroll()});
+  a.addEventListener('keydown',function(e){if(e.key===' '){e.preventDefault();a.click()}})});
+
 onScroll();if(location.hash)setTimeout(fromHash,60);setTimeout(function(){ready=true},800);
 })();

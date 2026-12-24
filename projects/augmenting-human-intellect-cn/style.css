@@ -147,9 +147,20 @@ body.site-unified .ahi .ahi-g.layered>button.ahi-id{top:.62em}
 .ahi-recap{border-top:2px solid var(--site-green);padding:20px 0 0;margin:44px 0 0}
 .ahi-recap .t{font:600 17px/1.6 var(--site-sans);color:var(--site-green);margin:0 0 8px}
 .ahi-recap ol{margin:0 0 18px;padding-left:1.4em;font:16px/1.9 var(--site-sans)}.ahi-recap ol li{padding-left:.2em}.ahi-recap p{margin:0}
-.ahi .out,.ahi.focus .ahi-hero,.ahi.focus .ahi-plan13,.ahi.focus .ahi-paths,.ahi.focus .ahi-toc,.ahi.focus #ahi-menu{display:none!important}
+.ahi .out,.ahi.focus .ahi-hero figure,.ahi.focus .ahi-hero p,.ahi.focus .ahi-hero .go,.ahi.focus .ahi-plan13,.ahi.focus .ahi-paths,.ahi.focus .ahi-toc,.ahi.focus #ahi-menu{display:none!important}
 .ahi.focus .ahi-wrap{display:block;max-width:720px;margin:0 auto}
 .ahi-pop{overflow-wrap:anywhere}.ahi-bar button{white-space:nowrap}
 @media(max-width:860px){.ahi-plan13 ol{grid-template-columns:1fr}.ahi-paths{grid-template-columns:1fr}.ahi-ses{padding:18px;margin-inline:-8px}.ahi-ses .t{font-size:23px}body.site-unified .ahi .ahi-g.layered:not(.open)>button.ahi-id{display:none}}
 @media(min-width:861px) and (max-width:1080px){.ahi-plan13 ol{grid-template-columns:1fr 1fr}}
 @media print{.ahi-mode,button.ahi-gist,.ahi-plan13,.ahi-recap .site-button{display:none!important}.ahi-g.layered:not(.open)>p,.ahi .out,.ahi .ahi-tn[hidden]{display:block!important}}
+/* 样章（第 2、3 次）：认词与回想 */
+.ahi-ses .ahi-recall{font:15px/1.8 var(--site-sans);border-top:1px solid #cfd8cc;margin-top:16px;padding-top:12px}.ahi-recall b{color:var(--site-green);margin-right:.8em}.ahi-recall a{margin-left:.8em;display:inline-block}
+.ahi-ses .recalled{margin:8px 0 0;padding-left:1.4em;font:15px/1.8 var(--site-sans);outline:0}
+.ahi-prep{margin:0 0 44px}.ahi-prep .t{font:600 20px/1.6 var(--site-serif);margin:0}.ahi-prep p{font:15px/1.8 var(--site-sans);color:#56645c;margin:0 0 10px}.ahi-prep .t{color:var(--site-ink)}
+.ahi-prep dl{margin:0 0 12px}.ahi-prep dl>div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--site-line)}
+.ahi-prep dt{font:600 17px/1.7 var(--site-serif);color:var(--site-green)}.ahi-prep dd{margin:0;font:16px/1.8 var(--site-sans)}.ahi-prep dd span{display:block;font-size:15px;color:#56645c}.ahi-prep .tag{font-size:13px;margin:0}
+.ahi-think p{font:16px/1.8 var(--site-sans)}.ahi-think ul{margin:4px 0 16px;padding-left:1.2em;font:17px/1.9 var(--site-serif)}.ahi-recap .ahi-think+ol{outline:0}.ahi-think .ahi-b{margin-bottom:22px}
+.ahi-recap .src{font:12px/1.6 var(--site-sans);margin-left:.7em}
+.ahi.focus .ahi-hero{display:block;padding:0}.ahi.focus .ahi-hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:560px){.ahi-prep dl>div{grid-template-columns:1fr;gap:0}.ahi-recall a{margin-left:0;display:block;width:fit-content}}
+@media print{.ahi .ahi-recap ol[hidden]{display:block!important}.ahi-think .ahi-b,.ahi-recall{display:none!important}}

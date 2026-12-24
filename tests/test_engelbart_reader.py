@@ -76,6 +76,15 @@ class EngelbartReaderTest(unittest.TestCase):
         body = re.sub(r'“第II节”“第二章”', '', self.html)
         self.assertEqual(re.findall('第[一二三四五六IV]+[章节]|本章', body), [])
 
+    def test_recall_prompts_have_answers_without_script(self):
+        recaps = dict(re.findall(r'id="recap-(\d+)">(.*?)</ol>', self.html, re.S))
+        self.assertEqual(len(recaps), 13)
+        for number in re.findall(r'data-recall="(\d+)"', self.html):
+            self.assertEqual(recaps[number].split('<ol>')[1].count('<li>'), 3)
+        self.assertNotIn('<ol hidden', self.html)
+        self.assertEqual(self.html.count('class="ahi-think"'), 2)
+        self.assertEqual(self.html.count('<dt>'), 5)
+
 
 if __name__ == '__main__':
     unittest.main()

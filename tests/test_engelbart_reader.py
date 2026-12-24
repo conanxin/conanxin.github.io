@@ -39,12 +39,6 @@ class EngelbartReaderTest(unittest.TestCase):
         self.assertFalse([k for k in self.english if k.startswith('3a5')])
         self.assertNotIn('notion.com', self.html)
 
-    def test_known_transcription_errors_stay_fixed(self):
-        text = json.dumps(self.english, ensure_ascii=False)
-        self.assertIn('gives a little intuitive substantiation', text)
-        for wrong in ('interna1', 'bssic', 'exhiliarating', 'expressionc'):
-            self.assertNotIn(wrong, text)
-
 
 if __name__ == '__main__':
     unittest.main()

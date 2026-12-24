@@ -214,7 +214,7 @@ exit.addEventListener('click',function(){var a=anchorTop();keep(a?a.g:null,funct
 function done(){try{return JSON.parse(store.get('done'))||[]}catch(e){return []}}
 function drawDone(){var d=done(),i,nx=0;$$('.ahi-plan13 li').forEach(function(l){var y=d.indexOf(+l.dataset.s)>=0;l.classList.toggle('done',y);var a=$('a',l);if(y)a.setAttribute('aria-label',a.textContent+'，已读完');else a.removeAttribute('aria-label')});
   for(i=1;i<14&&!nx;i++)if(d.indexOf(i)<0)nx=i;nx=nx||1;start.href='#ses-'+nx;start.textContent=(d.length&&d.length<13?'继续第 ':'开始第 ')+nx+' 次短读'}
-function openSes(n){focusOn(n);var h=$('#ses-'+n);h.scrollIntoView({behavior:'instant',block:'start'});h.tabIndex=-1;h.focus({preventScroll:true});onScroll()}
+function openSes(n){focusOn(n);var h=$('#ses-'+n);h.scrollIntoView({behavior:'instant',block:'start'});requestAnimationFrame(function(){requestAnimationFrame(function(){h.scrollIntoView({behavior:'instant',block:'start'})})});h.tabIndex=-1;h.focus({preventScroll:true});onScroll()}
 root.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;var id=a.getAttribute('href').slice(1),t;
   if(a.dataset.done){var d=done(),n=+a.dataset.done;if(d.indexOf(n)<0)d.push(n);store.set('done',JSON.stringify(d));drawDone()}
   if(/^ses-/.test(id)){e.preventDefault();try{history.pushState(null,'','#'+id)}catch(x){}openSes(id.slice(4));return}

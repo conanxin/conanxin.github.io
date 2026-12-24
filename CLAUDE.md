@@ -47,6 +47,12 @@ push main 或 workflow_dispatch(main) → deploy:
 
 ---
 
+- **登记即发布**：首页“文章与思考”“项目”最新列表、文章计数和 `feed.xml` 由 `scripts/latest.py` 在构建时生成，来源只有 `posts/index.html`（文章）和 `projects/data.json`（项目）。新增文章或项目必须登记，否则 `tests/test_publish_guards.py` 失败。`sitemap.xml` 由 `personalize_site.py` 生成；仓库里的 `feed.xml`、`sitemap.xml` 会被构建结果覆盖，不要手改。
+- **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。
+- **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
+
+---
+
 ## 3. 文档维护规则
 
 - `assets/site/design.css` 的 `:root` token 名与 `.site-*` 共享组件类一旦写入,**禁止改名 / 删除**;只允许追加新工具类。命名空间保留作未来扩展。
@@ -58,7 +64,8 @@ push main 或 workflow_dispatch(main) → deploy:
 ## 4. 专题例外与规则优先级
 
 - **全站规则**(本文件 + `AGENTS.md` + `docs/SITE_DESIGN.md` + `.cursor/rules/site-design.mdc`)始终生效:**站点品牌身份、基本无障碍、引用与数据保护**(`scripts/personalize_site.py` + `tests/test_site_identity.py` 强制)。
-- **已验收的专题例外**：只有 `projects/wbw-spacex-mars-cn/index.html` 被 `classify()` 精确标记为 `special` / `data-site-theme="project-native"`，不添加 `body.site-unified`，从而保留专题已有的 `<html data-theme>` 深空/火星沙配色与阅读模式。**其他路径仍使用 `unified-v1`**，且所有路径均保留全站身份、导航、跳过链接与基本无障碍。Stage 2B PR #12 的 Playwright 覆盖 1440px/390px 及模式交互；以实际 CI 与生产部署结果为准。`.cursor/rules/wbw-spacex-mars-cn-taste.mdc` 的 glob `projects/wbw-spacex-mars-cn/**` 保持不变。
+- **恢复项目的原生主题**：`scripts/build_site.py` 的 `NATIVE_PROJECTS` 列出 11 个自带配色的恢复项目（杜甫路线、庞加莱回归、蓬皮杜、UAP 等），整个项目目录按 `special` / `project-native` 构建，避免统一样式的 `!important` 颜色让深色页标题不可读。新增条目需先在 1440px / 390px 下目视确认。
+- **已验收的专题例外**：除上述恢复项目外，只有 `projects/wbw-spacex-mars-cn/index.html` 被 `classify()` 精确标记为 `special` / `data-site-theme="project-native"`，不添加 `body.site-unified`，从而保留专题已有的 `<html data-theme>` 深空/火星沙配色与阅读模式。**其他路径仍使用 `unified-v1`**，且所有路径均保留全站身份、导航、跳过链接与基本无障碍。Stage 2B PR #12 的 Playwright 覆盖 1440px/390px 及模式交互；以实际 CI 与生产部署结果为准。`.cursor/rules/wbw-spacex-mars-cn-taste.mdc` 的 glob `projects/wbw-spacex-mars-cn/**` 保持不变。
 - **不同 Agent 同时加载全局规则与项目级专题规则时**,必须**识别适用范围**;`projects/wbw-spacex-mars-cn/` 内**允许**深色 + 玻璃效果 + 字体大标题(实际渲染是否如预期,在 Stage 2 验证),但**不能**修改全站 `assets/site/design.css` 的 `:root` token,不能绕过 `personalize_site.py` 的身份规范化,不能破坏研究正文 + 引用 + 数据。
 - **冲突处理**:发生冲突,**报告并请求用户裁决**,不擅自覆盖已有设计。
 - **不假定** 加载器对规则的优先级保证(不声称 "globs 越具体越优先" 由 Cursor / 其他工具强制)。

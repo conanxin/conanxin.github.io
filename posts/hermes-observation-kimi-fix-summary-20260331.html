@@ -190,10 +190,9 @@
 <p><code>~/.hermes/config.yaml</code> 中 auxiliary vision 配置为：</p>
 
 <pre><code class="language-yaml">auxiliary:
-
-<p>  vision:     provider: kimi     model: kimi/kimi-for-coding</p>
-
-</code></pre>
+  vision:
+    provider: kimi
+    model: kimi/kimi-for-coding</code></pre>
 
 <p>但 live auxiliary router 识别的是：</p>
 
@@ -316,18 +315,16 @@
 <p>修改前：</p>
 
 <pre><code class="language-yaml">auxiliary:
-
-<p>  vision:     provider: kimi     model: kimi/kimi-for-coding</p>
-
-</code></pre>
+  vision:
+    provider: kimi
+    model: kimi/kimi-for-coding</code></pre>
 
 <p>修改后：</p>
 
 <pre><code class="language-yaml">auxiliary:
-
-<p>  vision:     provider: auto     model: &#x27;&#x27;</p>
-
-</code></pre>
+  vision:
+    provider: auto
+    model: ''</code></pre>
 
 <p>配置备份：</p>
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autoresearch: Karpathy 的 AI 自主研究代理革命 | Xin Conan</title>
-    <meta name="description" content="Autoresearch: Karpathy 的 AI 自主研究代理革命  > **来源**: https://x.com/wquguru/status/2038266751881015768   > **作者**: WquGuru   > **日期**: 2026-03-29   > **核心主题...">
+    <meta name="description" content="来源: https://x.com/wquguru/status/2038266751881015768 作者: WquGuru 日期: 2026-03-29 核心主题...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Autoresearch: Karpathy 的 AI 自主研究代理革命</h1>
-                <p class="post-subtitle">Autoresearch: Karpathy 的 AI 自主研究代理革命  > **来源**: https://x.com/wquguru/status/2038266751881015768   > **作者**: WquGuru   > **日期**: 2026-03-29   > **核心主题...</p>
+                <p class="post-subtitle">来源: https://x.com/wquguru/status/2038266751881015768 作者: WquGuru 日期: 2026-03-29 核心主题...</p>
             </header>
 
             <div class="post-content">
@@ -122,12 +122,25 @@
 <strong>传统流程 vs Autoresearch</strong>:
 
 <pre><code class="language-text">传统深度学习训练:
+人类研究员
+    ↓
+修改代码 → 启动训练 → 盯着屏幕等待
+    ↓
+损失降了？开心 5 秒，继续改
+损失升了？骂一句，回滚，再试
+    ↓
+循环持续几天/几周/几个月
 
-<p>人类研究员     ↓ 修改代码 → 启动训练 → 盯着屏幕等待     ↓ 损失降了？开心 5 秒，继续改 损失升了？骂一句，回滚，再试     ↓ 循环持续几天/几周/几个月</p>
-
-<p>Autoresearch 流程: 人类研究员     ↓ 定义目标（&quot;5 分钟内降低验证损失&quot;）     ↓ AI 代理接管     ↓  overnight 运行 100+ 次实验     ↓ 第二天早上获得优化结果</p>
-
-</code></pre>
+Autoresearch 流程:
+人类研究员
+    ↓
+定义目标（"5 分钟内降低验证损失"）
+    ↓
+AI 代理接管
+    ↓
+ overnight 运行 100+ 次实验
+    ↓
+第二天早上获得优化结果</code></pre>
 
 <h3>1.3 核心洞察</h3>
 
@@ -160,10 +173,9 @@
 <h3>2.1 文件结构</h3>
 
 <pre><code class="language-text">autoresearch/
-
-<p>├── prepare.py      # 基础设施层（一次性设置） ├── train.py        # 实验沙盒（代理可修改） └── program.md      # 人类-AI 沟通接口</p>
-
-</code></pre>
+├── prepare.py      # 基础设施层（一次性设置）
+├── train.py        # 实验沙盒（代理可修改）
+└── program.md      # 人类-AI 沟通接口</code></pre>
 
 <h3>2.2 prepare.py - 基础设施层</h3>
 
@@ -183,17 +195,20 @@
 
 </ul>
 
-<pre><code class="language-python">&lt;h1&gt;伪代码示例&lt;/h1&gt;
+<pre><code class="language-python"># 伪代码示例
+class Prepare:
+    def setup(self):
+        # 下载数据集
+        dataset = load_dataset("HuggingFaceFW/fineweb-edu", split="train[:100M]")
 
-<p>class Prepare:     def setup(self):         # 下载数据集         dataset = load_dataset(&quot;HuggingFaceFW/fineweb-edu&quot;, split=&quot;train[:100M]&quot;)</p>
+        # 训练分词器
+        tokenizer = train_bpe_tokenizer(dataset)
 
-<p>        # 训练分词器         tokenizer = train_bpe_tokenizer(dataset)</p>
+        # 创建 dataloader
+        dataloader = create_dataloader(dataset, tokenizer)
 
-<p>        # 创建 dataloader         dataloader = create_dataloader(dataset, tokenizer)</p>
-
-<p>        # 定义评估函数         evaluator = Evaluator(metric=&quot;val_bpb&quot;)  # validation bits per byte</p>
-
-</code></pre>
+        # 定义评估函数
+        evaluator = Evaluator(metric="val_bpb")  # validation bits per byte</code></pre>
 
 <h3>2.3 train.py - 实验沙盒</h3>
 
@@ -227,15 +242,28 @@
 
 </ul>
 
-<pre><code class="language-python">&lt;h1&gt;代理可以修改的内容示例&lt;/h1&gt;
+<pre><code class="language-python"># 代理可以修改的内容示例
+def train():
+    # 代理可以修改模型架构
+    model = GPT(
+        n_layer=agent_decided_layers,      # 层数
+        n_head=agent_decided_heads,        # 注意力头
+        n_embd=agent_decided_dim,          # 隐藏维度
+        # ... 任何架构参数
+    )
 
-<p>def train():     # 代理可以修改模型架构     model = GPT(         n_layer=agent_decided_layers,      # 层数         n_head=agent_decided_heads,        # 注意力头         n_embd=agent_decided_dim,          # 隐藏维度         # ... 任何架构参数     )</p>
+    # 代理可以修改优化器
+    optimizer = AdamW(
+        lr=agent_decided_lr,               # 学习率
+        weight_decay=agent_decided_decay,  # 权重衰减
+        # ... 任何优化器参数
+    )
 
-<p>    # 代理可以修改优化器     optimizer = AdamW(         lr=agent_decided_lr,               # 学习率         weight_decay=agent_decided_decay,  # 权重衰减         # ... 任何优化器参数     )</p>
-
-<p>    # 代理可以修改学习率调度     scheduler = CosineAnnealingLR(         optimizer,         T_max=agent_decided_epochs     )</p>
-
-</code></pre>
+    # 代理可以修改学习率调度
+    scheduler = CosineAnnealingLR(
+        optimizer,
+        T_max=agent_decided_epochs
+    )</code></pre>
 
 <h3>2.4 program.md - 人类-AI 沟通接口</h3>
 
@@ -245,55 +273,50 @@
 
 <strong>默认内容结构</strong>:
 
-<pre><code class="language-markdown">&lt;h1&gt;Autoresearch Program&lt;/h1&gt;
+<pre><code class="language-markdown"># Autoresearch Program
 
-<p>&lt;h2&gt;初始化阶段&lt;/h2&gt;</p>
+## 初始化阶段
+- 创建实验分支
+- 读取上下文文件
+- 加载当前 baseline
 
-<ul>
+## 实验循环
+1. 提出想法（基于当前代码和历史）
+2. 修改 train.py 实现想法
+3. git commit 保存修改
+4. 运行 train.py（5 分钟限制）
+5. 评估 val_bpb 指标
+6. 决策：保留 or 回滚
 
-  <li>创建实验分支</li>
-
-  <li>读取上下文文件</li>
-
-  <li>加载当前 baseline</li>
-
-</ul>
-
-<p>&lt;h2&gt;实验循环&lt;/h2&gt;</p>
-
-<ol>
-
-  <li>提出想法（基于当前代码和历史）</li>
-
-  <li>修改 train.py 实现想法</li>
-
-  <li>git commit 保存修改</li>
-
-  <li>运行 train.py（5 分钟限制）</li>
-
-  <li>评估 val_bpb 指标</li>
-
-  <li>决策：保留 or 回滚</li>
-
-</ol>
-
-<p>&lt;h2&gt;决策逻辑&lt;/h2&gt;</p>
-
-<ul>
-
-  <li>从 Git 历史中学习</li>
-
-  <li>避免重复失败实验</li>
-
-  <li>平衡探索（新想法）和利用（已知有效）</li>
-
-</ul>
-
-</code></pre>
+## 决策逻辑
+- 从 Git 历史中学习
+- 避免重复失败实验
+- 平衡探索（新想法）和利用（已知有效）</code></pre>
 
 <h3>2.5 设计哲学：约束带来聚焦</h3>
 
-<p>| 约束 | 目的 | |-----|------| | 只能修改 train.py | 避免在无关紧要处浪费时间 | | 5 分钟时间限制 | 强制快速迭代，防止陷入长实验 | | train.py 足够完整 | 代理可以进行任何有意义的实验 |</p>
+<table>
+<thead>
+<tr>
+<th>约束</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只能修改 train.py</td>
+<td>避免在无关紧要处浪费时间</td>
+</tr>
+<tr>
+<td>5 分钟时间限制</td>
+<td>强制快速迭代，防止陷入长实验</td>
+</tr>
+<tr>
+<td>train.py 足够完整</td>
+<td>代理可以进行任何有意义的实验</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -308,10 +331,62 @@
 <h3>3.1 运行机制</h3>
 
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
-
-<p>│                    棘轮式优化循环                            │ └─────────────────────────────────────────────────────────────┘                               │                               ▼                     ┌─────────────────┐                     │  读取 program.md │                     │   和当前代码     │                     └────────┬────────┘                              │                              ▼                     ┌─────────────────┐                     │   提出实验假设   │                     │  (基于历史学习)  │                     └────────┬────────┘                              │                              ▼                     ┌─────────────────┐                     │  修改 train.py  │                     │  实现假设       │                     └────────┬────────┘                              │                              ▼                     ┌─────────────────┐                     │  git commit     │                     │  保存修改       │                     └────────┬────────┘                              │                              ▼                     ┌─────────────────┐                     │   运行 train.py │                     │  (固定 5 分钟)  │                     └────────┬────────┘                              │                              ▼                     ┌─────────────────┐                     │   评估 val_bpb  │                     │ (越低越好)      │                     └────────┬────────┘                              │               ┌──────────────┴──────────────┐               │                             │         val_bpb 降低                    val_bpb 上升               │                             │               ▼                             ▼     ┌─────────────────┐           ┌─────────────────┐     │    保留改进      │           │    回滚代码      │     │  更新 baseline   │           │  git revert     │     └────────┬────────┘           └────────┬────────┘              │                              │              └──────────────┬───────────────┘                             │                             ▼                    ┌─────────────────┐                    │   回到步骤 1    │                    │   继续下一轮    │                    └─────────────────┘</p>
-
-</code></pre>
+│                    棘轮式优化循环                            │
+└─────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+                    ┌─────────────────┐
+                    │  读取 program.md │
+                    │   和当前代码     │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │   提出实验假设   │
+                    │  (基于历史学习)  │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │  修改 train.py  │
+                    │  实现假设       │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │  git commit     │
+                    │  保存修改       │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │   运行 train.py │
+                    │  (固定 5 分钟)  │
+                    └────────┬────────┘
+                             │
+                             ▼
+                    ┌─────────────────┐
+                    │   评估 val_bpb  │
+                    │ (越低越好)      │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┴──────────────┐
+              │                             │
+        val_bpb 降低                    val_bpb 上升
+              │                             │
+              ▼                             ▼
+    ┌─────────────────┐           ┌─────────────────┐
+    │    保留改进      │           │    回滚代码      │
+    │  更新 baseline   │           │  git revert     │
+    └────────┬────────┘           └────────┬────────┘
+             │                              │
+             └──────────────┬───────────────┘
+                            │
+                            ▼
+                   ┌─────────────────┐
+                   │   回到步骤 1    │
+                   │   继续下一轮    │
+                   └─────────────────┘</code></pre>
 
 <h3>3.2 性能数据</h3>
 
@@ -359,7 +434,37 @@
 
 <h3>4.1 与 Optuna/Ray Tune 的本质区别</h3>
 
-<p>| 维度 | Optuna/Ray Tune | Autoresearch | |-----|-----------------|--------------| | <strong>搜索空间</strong> | 人类预定义 | LLM 想象力和创造力 | | <strong>可修改内容</strong> | 超参数 | 任意代码 | | <strong>学习能力</strong> | 贝叶斯优化 | 从每次实验学习 | | <strong>创新程度</strong> | 参数组合 | 架构创新 |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Optuna/Ray Tune</th>
+<th>Autoresearch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>搜索空间</strong></td>
+<td>人类预定义</td>
+<td>LLM 想象力和创造力</td>
+</tr>
+<tr>
+<td><strong>可修改内容</strong></td>
+<td>超参数</td>
+<td>任意代码</td>
+</tr>
+<tr>
+<td><strong>学习能力</strong></td>
+<td>贝叶斯优化</td>
+<td>从每次实验学习</td>
+</tr>
+<tr>
+<td><strong>创新程度</strong></td>
+<td>参数组合</td>
+<td>架构创新</td>
+</tr>
+</tbody>
+</table>
 
 <h3>4.2 AI 代理可以做什么</h3>
 
@@ -406,12 +511,10 @@
 <strong>角色转变</strong>:
 
 <pre><code class="language-text">传统工程师:
+执行者 → 写代码、调参数、跑实验
 
-<p>执行者 → 写代码、调参数、跑实验</p>
-
-<p>Agentic Engineer: 战略制定者 → 定义目标、编排代理、监督结果</p>
-
-</code></pre>
+Agentic Engineer:
+战略制定者 → 定义目标、编排代理、监督结果</code></pre>
 
 <hr>
 
@@ -443,7 +546,32 @@
 
 <strong>性能数据</strong>:
 
-<p>| 硬件 | val_bpb | 说明 | |-----|---------|------| | M1 Pro | 2.371 | 单次 5 分钟运行 | | M4 Max | 1.295 | overnight 迭代后 | | H100 | ~1.2 | 参考基准 |</p>
+<table>
+<thead>
+<tr>
+<th>硬件</th>
+<th>val_bpb</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1 Pro</td>
+<td>2.371</td>
+<td>单次 5 分钟运行</td>
+</tr>
+<tr>
+<td>M4 Max</td>
+<td>1.295</td>
+<td>overnight 迭代后</td>
+</tr>
+<tr>
+<td>H100</td>
+<td>~1.2</td>
+<td>参考基准</td>
+</tr>
+</tbody>
+</table>
 
 <strong>关键洞察</strong>: 虽然比 H100 慢约 96 倍，但能正常工作。对于学习和原型验证，一台 MacBook 足以 overnight 完成约 100 次实验探索。
 
@@ -473,13 +601,68 @@
 
 <strong>应用场景</strong>:
 
-<p>| 场景 | 目标 | 评估指标 | |-----|------|---------| | <strong>系统提示词优化</strong> | 自动改进 LLM 系统提示 | 输出质量评分 | | <strong>API 性能调优</strong> | 优化 API 配置 | 响应时间、吞吐量 | | <strong>Landing Page</strong> | A/B 测试优化 | 转化率 | | <strong>SQL 查询优化</strong> | 重写查询语句 | 执行时间 |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>目标</th>
+<th>评估指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>系统提示词优化</strong></td>
+<td>自动改进 LLM 系统提示</td>
+<td>输出质量评分</td>
+</tr>
+<tr>
+<td><strong>API 性能调优</strong></td>
+<td>优化 API 配置</td>
+<td>响应时间、吞吐量</td>
+</tr>
+<tr>
+<td><strong>Landing Page</strong></td>
+<td>A/B 测试优化</td>
+<td>转化率</td>
+</tr>
+<tr>
+<td><strong>SQL 查询优化</strong></td>
+<td>重写查询语句</td>
+<td>执行时间</td>
+</tr>
+</tbody>
+</table>
 
 <strong>核心思想</strong>: 只要能定义清晰的评估指标和固定时间预算，AI 代理就能自主探索解决方案空间。
 
 <h3>5.2 硬件适配版本</h3>
 
-<p>| 项目 | 目标平台 | 说明 | |-----|---------|------| | jsegov/autoresearch-win-rtx | Windows RTX | Windows 用户优化 | | andyluo7/autoresearch | AMD GPU | AMD 显卡支持 | | miolini/autoresearch-macos | macOS MPS | Apple Silicon 后端 |</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>目标平台</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>jsegov/autoresearch-win-rtx</td>
+<td>Windows RTX</td>
+<td>Windows 用户优化</td>
+</tr>
+<tr>
+<td>andyluo7/autoresearch</td>
+<td>AMD GPU</td>
+<td>AMD 显卡支持</td>
+</tr>
+<tr>
+<td>miolini/autoresearch-macos</td>
+<td>macOS MPS</td>
+<td>Apple Silicon 后端</td>
+</tr>
+</tbody>
+</table>
 
 <strong>意义</strong>: 无论使用什么硬件，开发者都能参与 AI 自主研究。
 
@@ -540,10 +723,10 @@
 <p>Karpathy 之前提出 <strong>"Vibe Coding 吞噬世界"</strong>，autoresearch 是这一理念的延伸：</p>
 
 <pre><code class="language-text">Vibe Coding: AI 帮你写代码
-
-<p>    ↓ Autoresearch: AI 帮你做研究     ↓ 未来: AI 帮你解决任何问题</p>
-
-</code></pre>
+    ↓
+Autoresearch: AI 帮你做研究
+    ↓
+未来: AI 帮你解决任何问题</code></pre>
 
 <strong>这个未来已经到来</strong>: "睡一觉，AI 帮你跑了一百个实验。这个场景已经在真实发生。"
 
@@ -587,17 +770,17 @@
 
 <h4>安装步骤</h4>
 
-<pre><code class="language-bash">&lt;h1&gt;1. 克隆仓库&lt;/h1&gt;
+<pre><code class="language-bash"># 1. 克隆仓库
+git clone https://github.com/karpathy/autoresearch.git
+cd autoresearch
 
-<p>git clone https://github.com/karpathy/autoresearch.git cd autoresearch</p>
+# 2. 运行 prepare.py（一次性）
+python prepare.py
 
-<p>&lt;h1&gt;2. 运行 prepare.py（一次性）&lt;/h1&gt; python prepare.py</p>
+# 3. 编辑 program.md 定义你的目标
 
-<p>&lt;h1&gt;3. 编辑 program.md 定义你的目标&lt;/h1&gt;</p>
-
-<p>&lt;h1&gt;4. 启动代理&lt;/h1&gt; python run_agent.py  # 或其他启动脚本</p>
-
-</code></pre>
+# 4. 启动代理
+python run_agent.py  # 或其他启动脚本</code></pre>
 
 <h3>7.2 定义好的研究目标</h3>
 

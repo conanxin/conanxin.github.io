@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Collaborator 深度分析报告 | Xin Conan</title>
-    <meta name="description" content="Collaborator 深度分析报告  **GitHub**: https://github.com/collaborator-ai/collab-public   **Stars**: 2,016 ⭐ (截至 2026-03-31)   **版本**: v0.6.0   **语言**: Type...">
+    <meta name="description" content="GitHub: https://github.com/collaborator-ai/collab-public Stars: 2,016 ⭐ (截至 2026-03-31) 版本: v0.6.0 语言: Type...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Collaborator 深度分析报告</h1>
-                <p class="post-subtitle">Collaborator 深度分析报告  **GitHub**: https://github.com/collaborator-ai/collab-public   **Stars**: 2,016 ⭐ (截至 2026-03-31)   **版本**: v0.6.0   **语言**: Type...</p>
+                <p class="post-subtitle">GitHub: https://github.com/collaborator-ai/collab-public Stars: 2,016 ⭐ (截至 2026-03-31) 版本: v0.6.0 语言: Type...</p>
             </header>
 
             <div class="post-content">
@@ -115,7 +115,40 @@
 
 <h3>1.2 核心特性</h3>
 
-<p>| 特性 | 说明 | |------|------| | <strong>无限画布</strong> | 类似 Figma/Miro 的无限平移缩放画布，所有内容以"卡片"形式排列 | | <strong>多终端管理</strong> | 每个终端是画布上的一个独立卡片，可同时运行多个 Agent | | <strong>文件即卡片</strong> | 文件从侧边栏拖到画布上成为可编辑卡片 | | <strong>实时持久化</strong> | 所有状态自动保存到 <code>~/.collaborator/</code> | | <strong>本地优先</strong> | 无需账号，所有数据本地存储 | | <strong>Agent 原生</strong> | 专为 Claude Code、Codex CLI 等 Agent 设计 |</p>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>无限画布</strong></td>
+<td>类似 Figma/Miro 的无限平移缩放画布，所有内容以"卡片"形式排列</td>
+</tr>
+<tr>
+<td><strong>多终端管理</strong></td>
+<td>每个终端是画布上的一个独立卡片，可同时运行多个 Agent</td>
+</tr>
+<tr>
+<td><strong>文件即卡片</strong></td>
+<td>文件从侧边栏拖到画布上成为可编辑卡片</td>
+</tr>
+<tr>
+<td><strong>实时持久化</strong></td>
+<td>所有状态自动保存到 <code>~/.collaborator/</code></td>
+</tr>
+<tr>
+<td><strong>本地优先</strong></td>
+<td>无需账号，所有数据本地存储</td>
+</tr>
+<tr>
+<td><strong>Agent 原生</strong></td>
+<td>专为 Claude Code、Codex CLI 等 Agent 设计</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -129,17 +162,79 @@
 
 <h3>2.1 技术栈</h3>
 
-<p>| 层级 | 技术 | 用途 | |------|------|------| | <strong>桌面壳</strong> | Electron 40 | 跨平台桌面应用，多 WebView 架构 | | <strong>UI 框架</strong> | React 19 | 组件化界面 | | <strong>样式</strong> | Tailwind CSS 4 | 原子化 CSS | | <strong>构建工具</strong> | electron-vite | 热重载开发 | | <strong>终端</strong> | xterm.js + node-pty | 终端模拟，持久化 PTY sidecar | | <strong>代码编辑</strong> | Monaco Editor | VS Code 同款编辑器 | | <strong>富文本</strong> | BlockNote / TipTap | Markdown 富文本编辑 | | <strong>可视化</strong> | D3 | 力导向图可视化 | | <strong>图像处理</strong> | sharp | 图片处理 | | <strong>数学渲染</strong> | KaTeX | Markdown 数学公式 |</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>技术</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>桌面壳</strong></td>
+<td>Electron 40</td>
+<td>跨平台桌面应用，多 WebView 架构</td>
+</tr>
+<tr>
+<td><strong>UI 框架</strong></td>
+<td>React 19</td>
+<td>组件化界面</td>
+</tr>
+<tr>
+<td><strong>样式</strong></td>
+<td>Tailwind CSS 4</td>
+<td>原子化 CSS</td>
+</tr>
+<tr>
+<td><strong>构建工具</strong></td>
+<td>electron-vite</td>
+<td>热重载开发</td>
+</tr>
+<tr>
+<td><strong>终端</strong></td>
+<td>xterm.js + node-pty</td>
+<td>终端模拟，持久化 PTY sidecar</td>
+</tr>
+<tr>
+<td><strong>代码编辑</strong></td>
+<td>Monaco Editor</td>
+<td>VS Code 同款编辑器</td>
+</tr>
+<tr>
+<td><strong>富文本</strong></td>
+<td>BlockNote / TipTap</td>
+<td>Markdown 富文本编辑</td>
+</tr>
+<tr>
+<td><strong>可视化</strong></td>
+<td>D3</td>
+<td>力导向图可视化</td>
+</tr>
+<tr>
+<td><strong>图像处理</strong></td>
+<td>sharp</td>
+<td>图片处理</td>
+</tr>
+<tr>
+<td><strong>数学渲染</strong></td>
+<td>KaTeX</td>
+<td>Markdown 数学公式</td>
+</tr>
+</tbody>
+</table>
 
 <h3>2.2 架构亮点</h3>
 
 <strong>多 WebView 架构</strong>:
 
 <pre><code class="language-text">Electron Main Process
-
-<p>    ├── WebView 1: Terminal 1 (Claude Code)     ├── WebView 2: Terminal 2 (Codex CLI)     ├── WebView 3: Monaco Editor (file A)     ├── WebView 4: Monaco Editor (file B)     ├── WebView 5: BlockNote (README.md)     └── Canvas Controller (React)</p>
-
-</code></pre>
+    ├── WebView 1: Terminal 1 (Claude Code)
+    ├── WebView 2: Terminal 2 (Codex CLI)
+    ├── WebView 3: Monaco Editor (file A)
+    ├── WebView 4: Monaco Editor (file B)
+    ├── WebView 5: BlockNote (README.md)
+    └── Canvas Controller (React)</code></pre>
 
 <strong>每个终端独立 Session</strong>:
 
@@ -165,7 +260,37 @@
 
 <h3>3.1 Tile 类型</h3>
 
-<p>| 类型 | 创建方式 | 用途 | |------|---------|------| | <strong>Terminal</strong> | 双击画布空白处 | 运行 AI Agent (Claude Code, Codex CLI) | | <strong>Note</strong> | 拖拽 <code>.md</code> 文件 | Markdown 富文本编辑 | | <strong>Code</strong> | 拖拽代码文件 | 语法高亮代码编辑 | | <strong>Image</strong> | 拖拽图片文件 | 图片查看 |</p>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>创建方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terminal</strong></td>
+<td>双击画布空白处</td>
+<td>运行 AI Agent (Claude Code, Codex CLI)</td>
+</tr>
+<tr>
+<td><strong>Note</strong></td>
+<td>拖拽 <code>.md</code> 文件</td>
+<td>Markdown 富文本编辑</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>拖拽代码文件</td>
+<td>语法高亮代码编辑</td>
+</tr>
+<tr>
+<td><strong>Image</strong></td>
+<td>拖拽图片文件</td>
+<td>图片查看</td>
+</tr>
+</tbody>
+</table>
 
 <h3>3.2 Tile 属性</h3>
 
@@ -188,10 +313,12 @@
 <h3>3.3 Tile 交互</h3>
 
 <pre><code class="language-text">双击空白处 → 创建 Terminal
-
-<p>拖拽文件 → 创建对应类型 Tile 点击 Tile → 置顶 (z-index++) 拖拽标题栏 → 移动位置 拖拽边角 → 调整大小 Cmd+点击 → 多选 Shift+滚动 → 穿透到画布</p>
-
-</code></pre>
+拖拽文件 → 创建对应类型 Tile
+点击 Tile → 置顶 (z-index++)
+拖拽标题栏 → 移动位置
+拖拽边角 → 调整大小
+Cmd+点击 → 多选
+Shift+滚动 → 穿透到画布</code></pre>
 
 <hr>
 
@@ -220,26 +347,40 @@
 <h3>4.2 Agent 工作流</h3>
 
 <pre><code class="language-text">1. 双击画布 → 创建 Terminal Tile
-
-<ol>
-
-  <li>在 Terminal 中启动 Claude Code / Codex CLI</li>
-
-  <li>Agent 开始工作，输出显示在 Terminal</li>
-
-  <li>拖拽相关文件到画布 → 创建 Code/Note Tiles</li>
-
-  <li>Agent 可以引用这些文件（通过路径）</li>
-
-  <li>多 Agent 可同时运行在不同 Terminal Tiles</li>
-
-</ol>
-
-</code></pre>
+2. 在 Terminal 中启动 Claude Code / Codex CLI
+3. Agent 开始工作，输出显示在 Terminal
+4. 拖拽相关文件到画布 → 创建 Code/Note Tiles
+5. Agent 可以引用这些文件（通过路径）
+6. 多 Agent 可同时运行在不同 Terminal Tiles</code></pre>
 
 <h3>4.3 多 Agent 协作场景</h3>
 
-<p>| 场景 | Tile 布局 | |------|----------| | <strong>前端开发</strong> | Terminal (Claude) + Code (HTML) + Code (CSS) + Note (设计文档) | | <strong>后端开发</strong> | Terminal (Codex) + Code (API) + Terminal (DB) + Note (API 文档) | | <strong>全栈开发</strong> | Terminal (Claude) + Code (前端) + Code (后端) + Terminal (测试) | | <strong>代码审查</strong> | Terminal (Agent) + Code (原始) + Code (修改) + Note (审查意见) |</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>Tile 布局</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>前端开发</strong></td>
+<td>Terminal (Claude) + Code (HTML) + Code (CSS) + Note (设计文档)</td>
+</tr>
+<tr>
+<td><strong>后端开发</strong></td>
+<td>Terminal (Codex) + Code (API) + Terminal (DB) + Note (API 文档)</td>
+</tr>
+<tr>
+<td><strong>全栈开发</strong></td>
+<td>Terminal (Claude) + Code (前端) + Code (后端) + Terminal (测试)</td>
+</tr>
+<tr>
+<td><strong>代码审查</strong></td>
+<td>Terminal (Agent) + Code (原始) + Code (修改) + Note (审查意见)</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -253,11 +394,86 @@
 
 <h3>5.1 与 Cursor / Windsurf 对比</h3>
 
-<p>| 维度 | Cursor / Windsurf | <strong>Collaborator</strong> | |------|-------------------|------------------| | <strong>交互模式</strong> | 单文件编辑 + 侧边栏 Chat | 无限画布 + 多 Tile | | <strong>Agent 数量</strong> | 通常 1 个 | 可同时运行多个 | | <strong>上下文管理</strong> | 通过 Chat 历史 | 通过 Tile 布局（可视化） | | <strong>文件组织</strong> | 传统文件树 | 画布空间组织 | | <strong>终端</strong> | 内置终端面板 | 终端即卡片，可多个 | | <strong>定位</strong> | AI 增强 IDE | Agent 协作画布 |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Cursor / Windsurf</th>
+<th><strong>Collaborator</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>交互模式</strong></td>
+<td>单文件编辑 + 侧边栏 Chat</td>
+<td>无限画布 + 多 Tile</td>
+</tr>
+<tr>
+<td><strong>Agent 数量</strong></td>
+<td>通常 1 个</td>
+<td>可同时运行多个</td>
+</tr>
+<tr>
+<td><strong>上下文管理</strong></td>
+<td>通过 Chat 历史</td>
+<td>通过 Tile 布局（可视化）</td>
+</tr>
+<tr>
+<td><strong>文件组织</strong></td>
+<td>传统文件树</td>
+<td>画布空间组织</td>
+</tr>
+<tr>
+<td><strong>终端</strong></td>
+<td>内置终端面板</td>
+<td>终端即卡片，可多个</td>
+</tr>
+<tr>
+<td><strong>定位</strong></td>
+<td>AI 增强 IDE</td>
+<td>Agent 协作画布</td>
+</tr>
+</tbody>
+</table>
 
 <h3>5.2 与 OpenClaw / PicoClaw 对比</h3>
 
-<p>| 维度 | OpenClaw / PicoClaw | <strong>Collaborator</strong> | |------|---------------------|------------------| | <strong>形态</strong> | CLI / TUI | GUI 桌面应用 | | <strong>交互</strong> | 终端对话 | 可视化画布 | | <strong>文件编辑</strong> | 外部编辑器 | 内置 Monaco | | <strong>适用场景</strong> | 轻量快速任务 | 复杂多文件项目 | | <strong>资源占用</strong> | 极低 (PicoClaw <10MB) | 较高 (Electron) |</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenClaw / PicoClaw</th>
+<th><strong>Collaborator</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>形态</strong></td>
+<td>CLI / TUI</td>
+<td>GUI 桌面应用</td>
+</tr>
+<tr>
+<td><strong>交互</strong></td>
+<td>终端对话</td>
+<td>可视化画布</td>
+</tr>
+<tr>
+<td><strong>文件编辑</strong></td>
+<td>外部编辑器</td>
+<td>内置 Monaco</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>轻量快速任务</td>
+<td>复杂多文件项目</td>
+</tr>
+<tr>
+<td><strong>资源占用</strong></td>
+<td>极低 (PicoClaw &lt;10MB)</td>
+<td>较高 (Electron)</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -271,7 +487,37 @@
 
 <h3>6.1 增长数据</h3>
 
-<p>| 时间 | Stars | 里程碑 | |------|-------|--------| | 2026-03-15 | 0 | 项目创建 | | 2026-03-20 | ~500 | 初期关注 | | 2026-03-25 | ~1000 | 社区传播 | | 2026-03-31 | 2,016 | 半个月破 2k |</p>
+<table>
+<thead>
+<tr>
+<th>时间</th>
+<th>Stars</th>
+<th>里程碑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-03-15</td>
+<td>0</td>
+<td>项目创建</td>
+</tr>
+<tr>
+<td>2026-03-20</td>
+<td>~500</td>
+<td>初期关注</td>
+</tr>
+<tr>
+<td>2026-03-25</td>
+<td>~1000</td>
+<td>社区传播</td>
+</tr>
+<tr>
+<td>2026-03-31</td>
+<td>2,016</td>
+<td>半个月破 2k</td>
+</tr>
+</tbody>
+</table>
 
 <strong>增长速度</strong>: ~130 stars/天，健康增长
 
@@ -305,21 +551,21 @@
 
 <strong>传统方式</strong>:
 
-<pre><code class="language-text">Agent: &quot;请修改 src/utils/helper.js&quot;
-
-<p>用户: 在文件树中找到文件 → 打开 → 查看 Agent: &quot;再修改 src/components/Button.jsx&quot; 用户: 再次查找 → 切换标签页 → 容易迷失</p>
-
-</code></pre>
+<pre><code class="language-text">Agent: "请修改 src/utils/helper.js"
+用户: 在文件树中找到文件 → 打开 → 查看
+Agent: "再修改 src/components/Button.jsx"
+用户: 再次查找 → 切换标签页 → 容易迷失</code></pre>
 
 <strong>Collaborator 方式</strong>:
 
 <pre><code class="language-text">画布上同时显示:
+┌─────────────┐  ┌─────────────┐  ┌─────────────┐
+│ Terminal    │  │ helper.js   │  │ Button.jsx  │
+│ (Claude)    │  │ (Code Tile) │  │ (Code Tile) │
+└─────────────┘  └─────────────┘  └─────────────┘
 
-<p>┌─────────────┐  ┌─────────────┐  ┌─────────────┐ │ Terminal    │  │ helper.js   │  │ Button.jsx  │ │ (Claude)    │  │ (Code Tile) │  │ (Code Tile) │ └─────────────┘  └─────────────┘  └─────────────┘</p>
-
-<p>Agent 说 &quot;修改 helper.js&quot; → 用户直接看旁边的 Tile Agent 引用 &quot;像 Button 那样&quot; → 用户同时看到两个文件</p>
-
-</code></pre>
+Agent 说 "修改 helper.js" → 用户直接看旁边的 Tile
+Agent 引用 "像 Button 那样" → 用户同时看到两个文件</code></pre>
 
 <h3>7.2 多 Agent 可视化</h3>
 
@@ -365,7 +611,36 @@
 
 <h3>8.1 当前局限</h3>
 
-<p>| 问题 | 说明 | |------|------| | <strong>Electron 资源占用</strong> | 相比纯 CLI 工具，内存占用较高 | | <strong>早期版本不稳定</strong> | v0.6.0 仍在快速迭代，API 可能变化 | | <strong>Agent 集成深度</strong> | 目前只是提供终端，没有深度 API 集成 | | <strong>协作功能缺失</strong> | 多人实时协作尚未实现 | | <strong>移动端不支持</strong> | 纯桌面应用 |</p>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Electron 资源占用</strong></td>
+<td>相比纯 CLI 工具，内存占用较高</td>
+</tr>
+<tr>
+<td><strong>早期版本不稳定</strong></td>
+<td>v0.6.0 仍在快速迭代，API 可能变化</td>
+</tr>
+<tr>
+<td><strong>Agent 集成深度</strong></td>
+<td>目前只是提供终端，没有深度 API 集成</td>
+</tr>
+<tr>
+<td><strong>协作功能缺失</strong></td>
+<td>多人实时协作尚未实现</td>
+</tr>
+<tr>
+<td><strong>移动端不支持</strong></td>
+<td>纯桌面应用</td>
+</tr>
+</tbody>
+</table>
 
 <h3>8.2 潜在风险</h3>
 
@@ -391,17 +666,47 @@
 
 <h3>9.1 Hermes Agent 可借鉴点</h3>
 
-<p>| Collaborator 特性 | Hermes 借鉴建议 | |-------------------|----------------| | <strong>无限画布</strong> | Web UI 考虑画布式布局 | | <strong>Tile 系统</strong> | 会话/任务以卡片形式展示 | | <strong>多终端管理</strong> | 支持同时运行多个 Agent 实例 | | <strong>空间化上下文</strong> | 用可视化方式管理长会话历史 | | <strong>本地优先</strong> | 强化本地数据存储能力 |</p>
+<table>
+<thead>
+<tr>
+<th>Collaborator 特性</th>
+<th>Hermes 借鉴建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>无限画布</strong></td>
+<td>Web UI 考虑画布式布局</td>
+</tr>
+<tr>
+<td><strong>Tile 系统</strong></td>
+<td>会话/任务以卡片形式展示</td>
+</tr>
+<tr>
+<td><strong>多终端管理</strong></td>
+<td>支持同时运行多个 Agent 实例</td>
+</tr>
+<tr>
+<td><strong>空间化上下文</strong></td>
+<td>用可视化方式管理长会话历史</td>
+</tr>
+<tr>
+<td><strong>本地优先</strong></td>
+<td>强化本地数据存储能力</td>
+</tr>
+</tbody>
+</table>
 
 <h3>9.2 集成可能性</h3>
 
 <strong>Collaborator 作为 Hermes 的 GUI 前端</strong>:
 
 <pre><code class="language-text">Hermes Gateway (后端)
-
-<p>    ↕ Collaborator (GUI 前端)     - 多个 Terminal Tiles 连接到 Hermes     - File Tiles 编辑本地文件     - Canvas 管理多任务上下文</p>
-
-</code></pre>
+    ↕
+Collaborator (GUI 前端)
+    - 多个 Terminal Tiles 连接到 Hermes
+    - File Tiles 编辑本地文件
+    - Canvas 管理多任务上下文</code></pre>
 
 <h3>9.3 竞争或互补</h3>
 

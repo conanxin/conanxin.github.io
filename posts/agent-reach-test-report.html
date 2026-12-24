@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agent Reach 集成测试报告 | Xin Conan</title>
-    <meta name="description" content="Agent Reach 集成测试报告  **日期**: 2026-03-31   **测试环境**: Ubuntu (WSL2), Python 3.11/3.12   **Agent Reach 版本**: v1.3.0  ---   ✅ 安装结果   安装方式 从 GitHub 源码安装（edu...">
+    <meta name="description" content="日期: 2026-03-31 测试环境: Ubuntu (WSL2), Python 3.11/3.12 Agent Reach 版本: v1.3.0 ✅ 安装结果 安装方式 从 GitHub 源码安装（edu...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Agent Reach 集成测试报告</h1>
-                <p class="post-subtitle">Agent Reach 集成测试报告  **日期**: 2026-03-31   **测试环境**: Ubuntu (WSL2), Python 3.11/3.12   **Agent Reach 版本**: v1.3.0  ---   ✅ 安装结果   安装方式 从 GitHub 源码安装（edu...</p>
+                <p class="post-subtitle">日期: 2026-03-31 测试环境: Ubuntu (WSL2), Python 3.11/3.12 Agent Reach 版本: v1.3.0 ✅ 安装结果 安装方式 从 GitHub 源码安装（edu...</p>
             </header>
 
             <div class="post-content">
@@ -104,14 +104,46 @@
 <p>从 GitHub 源码安装（educational mode）：</p>
 
 <pre><code class="language-bash">cd /tmp &amp;&amp; git clone https://github.com/Panniantong/Agent-Reach.git
-
-<p>pip3 install --break-system-packages -e .</p>
-
-</code></pre>
+pip3 install --break-system-packages -e .</code></pre>
 
 <h3>安装状态</h3>
 
-<p>| 组件 | 状态 | 版本 | |------|------|------| | agent-reach | ✅ 已安装 | v1.3.0 | | yt-dlp | ✅ 已安装 | 2026.03.17 | | gh CLI | ✅ 已安装 | 2.74.2 | | bird CLI | ❌ 未安装 | - (可选) | | feedparser | ✅ 已安装 | 6.0.12 |</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>状态</th>
+<th>版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent-reach</td>
+<td>✅ 已安装</td>
+<td>v1.3.0</td>
+</tr>
+<tr>
+<td>yt-dlp</td>
+<td>✅ 已安装</td>
+<td>2026.03.17</td>
+</tr>
+<tr>
+<td>gh CLI</td>
+<td>✅ 已安装</td>
+<td>2.74.2</td>
+</tr>
+<tr>
+<td>bird CLI</td>
+<td>❌ 未安装</td>
+<td>- (可选)</td>
+</tr>
+<tr>
+<td>feedparser</td>
+<td>✅ 已安装</td>
+<td>6.0.12</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -125,9 +157,7 @@
 
 <h3>测试 1: 网页读取</h3>
 
-<pre><code class="language-bash">ar-bridge web https://example.com
-
-</code></pre>
+<pre><code class="language-bash">ar-bridge web https://example.com</code></pre>
 
 <strong>结果</strong>: ✅ 成功
 
@@ -143,37 +173,30 @@
 
 <h3>测试 2: GitHub 仓库信息</h3>
 
-<pre><code class="language-bash">ar-bridge github &quot;Panniantong/Agent-Reach&quot;
-
-</code></pre>
+<pre><code class="language-bash">ar-bridge github "Panniantong/Agent-Reach"</code></pre>
 
 <strong>结果</strong>: ✅ 成功
 
 <pre><code class="language-text">仓库: Panniantong/Agent-Reach
-
-<p>描述: Give your AI agent eyes to see the entire internet... ⭐ Stars: 13944 语言: Python Forks: 1103</p>
-
-</code></pre>
+描述: Give your AI agent eyes to see the entire internet...
+⭐ Stars: 13944
+语言: Python
+Forks: 1103</code></pre>
 
 <h3>测试 3: YouTube 字幕提取</h3>
 
-<pre><code class="language-bash">ar-bridge youtube &quot;https://www.youtube.com/watch?v=jNQXAC9IVRw&quot;
-
-</code></pre>
+<pre><code class="language-bash">ar-bridge youtube "https://www.youtube.com/watch?v=jNQXAC9IVRw"</code></pre>
 
 <strong>结果</strong>: ✅ 成功
 
 <pre><code class="language-text">标题: Me at the zoo
-
-<p>作者: jawed 时长: 0分19秒 可用字幕: en, de</p>
-
-</code></pre>
+作者: jawed
+时长: 0分19秒
+可用字幕: en, de</code></pre>
 
 <h3>测试 4: RSS 读取</h3>
 
-<pre><code class="language-bash">ar-bridge rss &quot;https://hnrss.org/frontpage&quot; 5
-
-</code></pre>
+<pre><code class="language-bash">ar-bridge rss "https://hnrss.org/frontpage" 5</code></pre>
 
 <strong>结果</strong>: ⚠️ 部分成功 (需要修复脚本中的 Python 路径)
 
@@ -243,7 +266,36 @@
             
 <h2>🔧 已创建的文件</h2>
 
-<p>| 文件 | 用途 | |------|------| | <code>~/.hermes/skills/agent-reach-bridge/SKILL.md</code> | Skill 文档 | | <code>~/.hermes/skills/agent-reach-bridge/scripts/ar-bridge</code> | 主命令工具 | | <code>~/.local/bin/ar-bridge</code> | 快捷方式 | | <code>~/hermes-agent/scripts/install-agent-reach.sh</code> | 安装脚本 | | <code>~/hermes-agent/scripts/update-agent-reach.sh</code> | 更新脚本 |</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/.hermes/skills/agent-reach-bridge/SKILL.md</code></td>
+<td>Skill 文档</td>
+</tr>
+<tr>
+<td><code>~/.hermes/skills/agent-reach-bridge/scripts/ar-bridge</code></td>
+<td>主命令工具</td>
+</tr>
+<tr>
+<td><code>~/.local/bin/ar-bridge</code></td>
+<td>快捷方式</td>
+</tr>
+<tr>
+<td><code>~/hermes-agent/scripts/install-agent-reach.sh</code></td>
+<td>安装脚本</td>
+</tr>
+<tr>
+<td><code>~/hermes-agent/scripts/update-agent-reach.sh</code></td>
+<td>更新脚本</td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 
@@ -255,15 +307,22 @@
             
 <h2>📋 可用命令汇总</h2>
 
-<pre><code class="language-bash">&lt;h1&gt;诊断&lt;/h1&gt;
+<pre><code class="language-bash"># 诊断
+ar-bridge doctor              # 完整诊断
+ar-bridge status              # 查看状态
 
-<p>ar-bridge doctor              # 完整诊断 ar-bridge status              # 查看状态</p>
+# 内容读取
+ar-bridge web &lt;url&gt;           # 读取任意网页
+ar-bridge youtube &lt;url&gt;       # YouTube 字幕
+ar-bridge bilibili &lt;url&gt;      # Bilibili 字幕
+ar-bridge rss &lt;url&gt; [limit]   # RSS 订阅
+ar-bridge github &lt;owner/repo&gt; # GitHub 仓库
 
-<p>&lt;h1&gt;内容读取&lt;/h1&gt; ar-bridge web &lt;url&gt;           # 读取任意网页 ar-bridge youtube &lt;url&gt;       # YouTube 字幕 ar-bridge bilibili &lt;url&gt;      # Bilibili 字幕 ar-bridge rss &lt;url&gt; [limit]   # RSS 订阅 ar-bridge github &lt;owner/repo&gt; # GitHub 仓库</p>
-
-<p>&lt;h1&gt;社交媒体 (需额外配置)&lt;/h1&gt; ar-bridge twitter &lt;url&gt;       # 读取推文 ar-bridge twitter-search &lt;q&gt;  # 搜索推文 ar-bridge reddit &lt;query&gt;      # 搜索 Reddit ar-bridge weibo &lt;query&gt;       # 搜索微博</p>
-
-</code></pre>
+# 社交媒体 (需额外配置)
+ar-bridge twitter &lt;url&gt;       # 读取推文
+ar-bridge twitter-search &lt;q&gt;  # 搜索推文
+ar-bridge reddit &lt;query&gt;      # 搜索 Reddit
+ar-bridge weibo &lt;query&gt;       # 搜索微博</code></pre>
 
 <hr>
 
@@ -298,32 +357,24 @@
 <strong>Twitter/X:</strong>
 
 <pre><code class="language-bash">npm install -g @steipete/bird
-
-<p>agent-reach configure twitter-cookies &quot;auth_token=xxx; ct0=yyy&quot;</p>
-
-</code></pre>
+agent-reach configure twitter-cookies "auth_token=xxx; ct0=yyy"</code></pre>
 
 <strong>Reddit (服务器):</strong>
 
-<pre><code class="language-bash">agent-reach configure proxy &quot;http://user:pass@ip:port&quot;
-
-</code></pre>
+<pre><code class="language-bash">agent-reach configure proxy "http://user:pass@ip:port"</code></pre>
 
 <strong>GitHub (私有仓库):</strong>
 
-<pre><code class="language-bash">gh auth login
-
-</code></pre>
+<pre><code class="language-bash">gh auth login</code></pre>
 
 <h3>3. 集成到 Hermes</h3>
 
 <p>现在可以在 Hermes 对话中使用：</p>
 
-<pre><code class="language-text">用户: &quot;帮我看看这个 YouTube 视频讲了什么&quot;
-
-<p>Hermes → 执行: ar-bridge youtube &quot;URL&quot;       → 返回字幕内容       → 总结视频要点</p>
-
-</code></pre>
+<pre><code class="language-text">用户: "帮我看看这个 YouTube 视频讲了什么"
+Hermes → 执行: ar-bridge youtube "URL"
+      → 返回字幕内容
+      → 总结视频要点</code></pre>
 
 <hr>
 

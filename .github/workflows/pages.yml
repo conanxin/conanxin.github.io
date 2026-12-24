@@ -25,11 +25,20 @@ jobs:
   # ------------------------------------------------------------------
   pr-checks:
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Block accidental mass deletion
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          ALLOW_DELETE: ${{ contains(github.event.pull_request.title, '[allow-delete]') }}
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python3 scripts/check_mass_deletion.py --base "$BASE_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -51,7 +60,9 @@ jobs:
           python3 -m playwright install --with-deps chromium
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
 
-      - name: Browser checks — desktop (1440x900)
+      - name: Browser checks (1440 / 390, plus phone-width scan of every page)
+        env:
+          STRICT_PHONE_WIDTH: 'true'
         run: |
           python3 scripts/verify_site_browser.py .site-build
 
@@ -74,11 +85,21 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # A direct push to main must not take pages offline either (2026-06-14 incident).
+      - name: Block accidental mass deletion
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          ALLOW_DELETE: ${{ contains(github.event.head_commit.message, '[allow-delete]') }}
+        if: github.event_name == 'push' && !github.event.forced
+        run: |
+          git fetch --quiet --depth=1 origin "$BASE_SHA"
+          python3 scripts/check_mass_deletion.py --base "$BASE_SHA"
 
       - name: Set up Python
         uses: actions/setup-python@v5

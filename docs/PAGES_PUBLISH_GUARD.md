@@ -32,6 +32,17 @@ The shared-namespace hazard is structural: every project publish can
 destroy every other project. This guard makes the hazard visible at
 publish time, *before* the damage is pushed.
 
+## Later finding (2026-12-24)
+
+The incident was larger than first recorded: commit `013fbdb` alone deleted
+996 files under `projects/`. 22 more projects came back only as short
+placeholder pages, which the entry-URL liveness check accepted because
+`index.html` existed. Their full content was restored from `013fbdb^`.
+
+The allowlist guard below has to be called by each publish job. CI now also
+runs `scripts/check_mass_deletion.py`, which needs no allowlist, on every PR
+and before every deploy.
+
 ## Rule
 
 > **A publish job declares an allowlist of `projects/<X>/` paths it is

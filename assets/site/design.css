@@ -123,3 +123,28 @@ body[data-site-theme="project-native"] .main a[href^="https://"]{
 
 /* Shared screen-reader-only label utility (keeps labels accessible without occupying layout). */
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* Between 801 and 1168px the centred breadcrumb touched the viewport edge. */
+@media(min-width:801px){.site-breadcrumb{width:calc(100% - 48px)}}
+
+/* Long URLs and inline code in older posts widened the page on phones. */
+body.site-unified .post-content{min-width:0;overflow-wrap:anywhere}
+body.site-unified .post-content :not(pre)>code{white-space:normal}
+
+/* Restored projects with their own palette keep a readable breadcrumb. */
+body[data-site-theme="project-native"] > .site-breadcrumb{position:relative;z-index:1}
+
+/* Homepage: generated project rows sit directly above the portals. */
+.home-rows+.home-portals{margin-top:28px}
+
+/* Phones: long URLs, IDs and file names wrap instead of widening the page. */
+@media(max-width:560px){
+  body.site-unified{overflow-wrap:anywhere}
+  body.site-unified .site-table-scroll :is(th,td){overflow-wrap:break-word}
+}
+
+/* Older posts wrap code-block lines in <p>; article text colour made them dark on dark. */
+body.site-unified .post-content pre :is(p,li,em,strong){margin:0!important;color:inherit!important;font:inherit!important;white-space:inherit}
+
+/* Inline-code padding pushed the first line of code blocks out of line. */
+body.site-unified .post-content pre>code{padding:0!important}

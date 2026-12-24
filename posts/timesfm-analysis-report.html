@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TimesFM (Time Series Foundation Model) 深度研究报告 | Xin Conan</title>
-    <meta name="description" content="TimesFM (Time Series Foundation Model) 深度研究报告   📊 执行摘要  **TimesFM** 是 Google Research 开发的时间序列预测基础模型，是首个在零样本（zero-shot）场景下达到监督学习 SOTA 水平的时间序列基础模型。该模型采用...">
+    <meta name="description" content="📊 执行摘要 TimesFM 是 Google Research 开发的时间序列预测基础模型，是首个在零样本（zero-shot）场景下达到监督学习 SOTA 水平的时间序列基础模型。该模型采用...">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">TimesFM (Time Series Foundation Model) 深度研究报告</h1>
-                <p class="post-subtitle">TimesFM (Time Series Foundation Model) 深度研究报告   📊 执行摘要  **TimesFM** 是 Google Research 开发的时间序列预测基础模型，是首个在零样本（zero-shot）场景下达到监督学习 SOTA 水平的时间序列基础模型。该模型采用...</p>
+                <p class="post-subtitle">📊 执行摘要 TimesFM 是 Google Research 开发的时间序列预测基础模型，是首个在零样本（zero-shot）场景下达到监督学习 SOTA 水平的时间序列基础模型。该模型采用...</p>
             </header>
 
             <div class="post-content">
@@ -120,10 +120,10 @@
 <strong>技术细节</strong>：
 
 <pre><code class="language-text">输入时间序列 → [Patching] → Token序列 → [Decoder-only Transformer] → 预测输出
-
-<p>     ↓                                              ↓   长度 L                                        自注意力机制   Patch大小 P                                  因果掩码   Token数 = L/P                                 下一时刻预测</p>
-
-</code></pre>
+     ↓                                              ↓
+  长度 L                                        自注意力机制
+  Patch大小 P                                  因果掩码
+  Token数 = L/P                                 下一时刻预测</code></pre>
 
 <h3>2. 训练数据策略</h3>
 
@@ -233,13 +233,88 @@
 
 <p>根据论文实验结果：</p>
 
-<p>| 数据集类型 | TimesFM (零样本) | 监督 SOTA | 差距 | |-----------|------------------|-----------|------| | 能源数据 | 0.15 | 0.14 | +7% | | 交通数据 | 0.22 | 0.20 | +10% | | 金融数据 | 0.18 | 0.17 | +6% | | 天气数据 | 0.12 | 0.11 | +9% |</p>
+<table>
+<thead>
+<tr>
+<th>数据集类型</th>
+<th>TimesFM (零样本)</th>
+<th>监督 SOTA</th>
+<th>差距</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>能源数据</td>
+<td>0.15</td>
+<td>0.14</td>
+<td>+7%</td>
+</tr>
+<tr>
+<td>交通数据</td>
+<td>0.22</td>
+<td>0.20</td>
+<td>+10%</td>
+</tr>
+<tr>
+<td>金融数据</td>
+<td>0.18</td>
+<td>0.17</td>
+<td>+6%</td>
+</tr>
+<tr>
+<td>天气数据</td>
+<td>0.12</td>
+<td>0.11</td>
+<td>+9%</td>
+</tr>
+</tbody>
+</table>
 
 <strong>结论</strong>：TimesFM 在零样本设置下达到或接近专门训练的监督模型性能。
 
 <h3>与 LLM-based 方法的对比</h3>
 
-<p>| 模型 | 架构 | 参数量 | 零样本能力 | 推理速度 | |------|------|--------|-----------|----------| | <strong>TimesFM 2.5</strong> | Decoder-only | 200M | ✅ 强 | 快 | | GPT-4 + Prompting | LLM | 100B+ | ⚠️ 中等 | 慢 | | LLMTime | LLM-based | 7B-70B | ⚠️ 中等 | 慢 | | PatchTST | Transformer | 10M+ | ❌ 需微调 | 快 |</p>
+<table>
+<thead>
+<tr>
+<th>模型</th>
+<th>架构</th>
+<th>参数量</th>
+<th>零样本能力</th>
+<th>推理速度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TimesFM 2.5</strong></td>
+<td>Decoder-only</td>
+<td>200M</td>
+<td>✅ 强</td>
+<td>快</td>
+</tr>
+<tr>
+<td>GPT-4 + Prompting</td>
+<td>LLM</td>
+<td>100B+</td>
+<td>⚠️ 中等</td>
+<td>慢</td>
+</tr>
+<tr>
+<td>LLMTime</td>
+<td>LLM-based</td>
+<td>7B-70B</td>
+<td>⚠️ 中等</td>
+<td>慢</td>
+</tr>
+<tr>
+<td>PatchTST</td>
+<td>Transformer</td>
+<td>10M+</td>
+<td>❌ 需微调</td>
+<td>快</td>
+</tr>
+</tbody>
+</table>
 
 <strong>优势</strong>：
 
@@ -265,19 +340,31 @@
 
 <h3>核心架构组件</h3>
 
-<pre><code class="language-python">&lt;h1&gt;简化伪代码&lt;/h1&gt;
+<pre><code class="language-python"># 简化伪代码
+class TimesFM:
+    def __init__(self):
+        self.patcher = TimeSeriesPatcher(patch_size=32)
+        self.embedding = PatchEmbedding(d_model=512)
+        self.transformer = DecoderOnlyTransformer(
+            n_layers=12,
+            n_heads=8,
+            d_model=512
+        )
+        self.head = ForecastHead()
 
-<p>class TimesFM:     def __init__(self):         self.patcher = TimeSeriesPatcher(patch_size=32)         self.embedding = PatchEmbedding(d_model=512)         self.transformer = DecoderOnlyTransformer(             n_layers=12,             n_heads=8,             d_model=512         )         self.head = ForecastHead()</p>
+    def forward(self, time_series):
+        # 1. Patching
+        patches = self.patcher(time_series)
 
-<p>    def forward(self, time_series):         # 1. Patching         patches = self.patcher(time_series)</p>
+        # 2. Embedding
+        tokens = self.embedding(patches)
 
-<p>        # 2. Embedding         tokens = self.embedding(patches)</p>
+        # 3. Decoder-only processing
+        hidden = self.transformer(tokens, causal_mask=True)
 
-<p>        # 3. Decoder-only processing         hidden = self.transformer(tokens, causal_mask=True)</p>
-
-<p>        # 4. Forecast         predictions = self.head(hidden)         return predictions</p>
-
-</code></pre>
+        # 4. Forecast
+        predictions = self.head(hidden)
+        return predictions</code></pre>
 
 <h3>关键技术细节</h3>
 
@@ -339,33 +426,57 @@
 
 <h3>安装</h3>
 
-<pre><code class="language-bash">&lt;h1&gt;克隆仓库&lt;/h1&gt;
+<pre><code class="language-bash"># 克隆仓库
+git clone https://github.com/google-research/timesfm.git
+cd timesfm
 
-<p>git clone https://github.com/google-research/timesfm.git cd timesfm</p>
+# 创建虚拟环境
+uv venv
+source .venv/bin/activate
 
-<p>&lt;h1&gt;创建虚拟环境&lt;/h1&gt; uv venv source .venv/bin/activate</p>
-
-<p>&lt;h1&gt;安装（选择后端）&lt;/h1&gt; uv pip install -e .[torch]      # PyTorch 版本 uv pip install -e .[flax]       # Flax/JAX 版本 uv pip install -e .[xreg]       # 带外生变量支持</p>
-
-</code></pre>
+# 安装（选择后端）
+uv pip install -e .[torch]      # PyTorch 版本
+uv pip install -e .[flax]       # Flax/JAX 版本
+uv pip install -e .[xreg]       # 带外生变量支持</code></pre>
 
 <h3>快速开始</h3>
 
 <pre><code class="language-python">import torch
+import numpy as np
+import timesfm
 
-<p>import numpy as np import timesfm</p>
+# 设置精度
+torch.set_float32_matmul_precision("high")
 
-<p>&lt;h1&gt;设置精度&lt;/h1&gt; torch.set_float32_matmul_precision(&quot;high&quot;)</p>
+# 加载模型（TimesFM 2.5）
+model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(
+    "google/timesfm-2.5-200m-pytorch"
+)
 
-<p>&lt;h1&gt;加载模型（TimesFM 2.5）&lt;/h1&gt; model = timesfm.TimesFM_2p5_200M_torch.from_pretrained(     &quot;google/timesfm-2.5-200m-pytorch&quot; )</p>
+# 编译配置
+model.compile(
+    timesfm.ForecastConfig(
+        max_context=1024,           # 最大上下文长度
+        max_horizon=256,            # 最大预测长度
+        normalize_inputs=True,       # 输入归一化
+        use_continuous_quantile_head=True,  # 使用分位数头
+        force_flip_invariance=True,  # 翻转不变性
+        infer_is_positive=True,      # 推断正值约束
+        fix_quantile_crossing=True,  # 修复分位数交叉
+    )
+)
 
-<p>&lt;h1&gt;编译配置&lt;/h1&gt; model.compile(     timesfm.ForecastConfig(         max_context=1024,           # 最大上下文长度         max_horizon=256,            # 最大预测长度         normalize_inputs=True,       # 输入归一化         use_continuous_quantile_head=True,  # 使用分位数头         force_flip_invariance=True,  # 翻转不变性         infer_is_positive=True,      # 推断正值约束         fix_quantile_crossing=True,  # 修复分位数交叉     ) )</p>
+# 预测
+point_forecast, quantile_forecast = model.forecast(
+    horizon=12,
+    inputs=[
+        np.linspace(0, 1, 100),
+        np.sin(np.linspace(0, 20, 67)),
+    ],
+)
 
-<p>&lt;h1&gt;预测&lt;/h1&gt; point_forecast, quantile_forecast = model.forecast(     horizon=12,     inputs=[         np.linspace(0, 1, 100),         np.sin(np.linspace(0, 20, 67)),     ], )</p>
-
-<p>print(point_forecast.shape)        # (2, 12) - 点预测 print(quantile_forecast.shape)     # (2, 12, 10) - 分位数预测</p>
-
-</code></pre>
+print(point_forecast.shape)        # (2, 12) - 点预测
+print(quantile_forecast.shape)     # (2, 12, 10) - 分位数预测</code></pre>
 
 <hr>
 
@@ -400,10 +511,13 @@
 </ul>
 
 <pre><code class="language-sql">SELECT *
-
-<p>FROM ML.FORECAST(   MODEL <code>project.dataset.timesfm_model</code>,   STRUCT(     12 AS horizon,           -- 预测12个时间步     0.95 AS confidence_level -- 95% 置信区间   ) )</p>
-
-</code></pre>
+FROM ML.FORECAST(
+  MODEL `project.dataset.timesfm_model`,
+  STRUCT(
+    12 AS horizon,           -- 预测12个时间步
+    0.95 AS confidence_level -- 95% 置信区间
+  )
+)</code></pre>
 
 <h3>3. Hugging Face</h3>
 
@@ -723,7 +837,36 @@
             
 <h2>📚 相关资源</h2>
 
-<p>| 资源类型 | 链接 | |---------|------| | <strong>论文</strong> | <a href="https://arxiv.org/abs/2310.10688" target="_blank">arXiv:2310.10688</a> | | <strong>代码</strong> | <a href="https://github.com/google-research/timesfm" target="_blank">GitHub</a> | | <strong>模型</strong> | <a href="https://huggingface.co/collections/google/timesfm-release" target="_blank">Hugging Face Collection</a> | | <strong>博客</strong> | <a href="https://research.google/blog/a-decoder-only-foundation-model-for-time-series-forecasting/" target="_blank">Google Research Blog</a> | | <strong>云服务</strong> | <a href="https://cloud.google.com/bigquery/docs/timesfm-model" target="_blank">BigQuery Integration</a> |</p>
+<table>
+<thead>
+<tr>
+<th>资源类型</th>
+<th>链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>论文</strong></td>
+<td><a href="https://arxiv.org/abs/2310.10688">arXiv:2310.10688</a></td>
+</tr>
+<tr>
+<td><strong>代码</strong></td>
+<td><a href="https://github.com/google-research/timesfm">GitHub</a></td>
+</tr>
+<tr>
+<td><strong>模型</strong></td>
+<td><a href="https://huggingface.co/collections/google/timesfm-release">Hugging Face Collection</a></td>
+</tr>
+<tr>
+<td><strong>博客</strong></td>
+<td><a href="https://research.google/blog/a-decoder-only-foundation-model-for-time-series-forecasting/">Google Research Blog</a></td>
+</tr>
+<tr>
+<td><strong>云服务</strong></td>
+<td><a href="https://cloud.google.com/bigquery/docs/timesfm-model">BigQuery Integration</a></td>
+</tr>
+</tbody>
+</table>
 
 <hr>
 

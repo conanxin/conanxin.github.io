@@ -231,3 +231,6 @@
   background: #6b6354;
   color: var(--paper-white);
 }
+
+/* Long notes reuse the badge style; let them wrap instead of forcing one line. */
+:is(p, div).tier-badge { white-space: normal; }

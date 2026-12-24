@@ -1,5 +1,26 @@
 [
   {
+    "title": "增强人类智力：一个概念框架｜中文互动阅读版",
+    "subtitle": "恩格尔巴特 1962 年报告 · 逐段对照原文 · 重绘插图",
+    "slug": "augmenting-human-intellect-cn",
+    "category": "research",
+    "type": "TRANSLATION READER",
+    "status": "已发布",
+    "status_color": "#426a5a",
+    "updated": "2026-12-24",
+    "summary": "Douglas Engelbart 1962 年报告《Augmenting Human Intellect》的中文阅读版。每段可对照英文原文，附术语解释、全文检索、五幅重绘插图与十个可操作的图。",
+    "entry_url": "/projects/augmenting-human-intellect-cn/",
+    "source_kind": "static-site",
+    "featured": true,
+    "tags": [
+      "Engelbart",
+      "人机协同",
+      "思想史",
+      "全文翻译",
+      "互动阅读"
+    ]
+  },
+  {
     "title": "Conan Xin Archive｜从一件档案发现下一件",
     "subtitle": "五件历史资料 · 三条策展路线 · 持续更新的证据边界",
     "slug": "conan-xin-archive",

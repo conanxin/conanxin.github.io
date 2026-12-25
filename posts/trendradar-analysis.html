@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TrendRadar 深度研究报告 | Xin Conan</title>
-    <meta name="description" content="项目概览 TrendRadar 是一个 AI 驱动的舆情监控与热点趋势追踪工具，旨在解决信息过载问题，帮助用户只看真正关心的新闻资讯。 - 作者: sansan0 - GitHub: https://github.com/sansa...">
+    <meta name="description" content="TrendRadar 汇总知乎、微博、抖音、GitHub 等平台的热点，用 AI 筛出你关心的内容再推送给你。本文分析它的功能、架构和部署方式。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">TrendRadar 深度研究报告</h1>
-                <p class="post-subtitle">项目概览 TrendRadar 是一个 AI 驱动的舆情监控与热点趋势追踪工具，旨在解决信息过载问题，帮助用户只看真正关心的新闻资讯。 - 作者: sansan0 - GitHub: https://github.com/sansa...</p>
+                <p class="post-subtitle">TrendRadar 汇总知乎、微博、抖音、GitHub 等平台的热点，用 AI 筛出你关心的内容再推送给你。本文分析它的功能、架构和部署方式。</p>
             </header>
 
             <div class="post-content">
@@ -81,44 +81,31 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>TrendRadar 深度研究报告</h1>
-
+<h1>TrendRadar 深度研究报告</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>项目概览</h2>
-
-<strong>TrendRadar</strong> 是一个 AI 驱动的舆情监控与热点趋势追踪工具，旨在解决信息过载问题，帮助用户只看真正关心的新闻资讯。
-
+<p><strong>TrendRadar</strong> 是一个 AI 驱动的舆情监控与热点趋势追踪工具，旨在解决信息过载问题，帮助用户只看真正关心的新闻资讯。</p>
 <ul>
-
-  <li><strong>作者</strong>: sansan0</li>
-
-  <li><strong>GitHub</strong>: https://github.com/sansan0/TrendRadar</li>
-
-  <li><strong>Stars</strong>: 50k+ ⭐</li>
-
-  <li><strong>Forks</strong>: 22.8k</li>
-
-  <li><strong>当前版本</strong>: v6.6.0</li>
-
-  <li><strong>首次发布</strong>: 2025年7月</li>
-
+<li><strong>作者</strong>: sansan0</li>
+<li><strong>GitHub</strong>: <a href="https://github.com/sansan0/TrendRadar">https://github.com/sansan0/TrendRadar</a></li>
+<li><strong>Stars</strong>: 50k+ ⭐</li>
+<li><strong>Forks</strong>: 22.8k</li>
+<li><strong>当前版本</strong>: v6.6.0</li>
+<li><strong>首次发布</strong>: 2025年7月</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
-<h2>核心定位</h2>
 
+<h2>核心定位</h2>
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
 │                    TrendRadar 定位                               │
 ├─────────────────────────────────────────────────────────────────┤
@@ -135,37 +122,24 @@
 │   AI 分析简报 → 直推手机                                         │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>核心功能</h2>
-
 <h3>1. 多平台热点聚合</h3>
-
-<strong>支持平台</strong>:
-
+<p><strong>支持平台</strong>:</p>
 <ul>
-
-  <li>知乎、微博、百度、抖音、B站</li>
-
-  <li>GitHub、HackerNews、ProductHunt</li>
-
-  <li>RSS 订阅源</li>
-
-  <li>自定义数据源</li>
-
+<li>知乎、微博、百度、抖音、B站</li>
+<li>GitHub、HackerNews、ProductHunt</li>
+<li>RSS 订阅源</li>
+<li>自定义数据源</li>
 </ul>
-
-<strong>数据源</strong>: 使用 <a href="https://github.com/ourongxing/newsnow" target="_blank">newsnow</a> API
-
+<p><strong>数据源</strong>: 使用 <a href="https://github.com/ourongxing/newsnow">newsnow</a> API</p>
 <h3>2. AI 智能筛选</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                    AI 筛选流程                               │
 ├─────────────────────────────────────────────────────────────┤
@@ -191,29 +165,17 @@
 │  筛选后的高价值内容                                           │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>3. AI 分析与简报生成</h3>
-
-<strong>AI 能力</strong>:
-
+<p><strong>AI 能力</strong>:</p>
 <ul>
-
-  <li>内容摘要生成</li>
-
-  <li>情感分析</li>
-
-  <li>趋势预测</li>
-
-  <li>多语言翻译</li>
-
-  <li>简报直推</li>
-
+<li>内容摘要生成</li>
+<li>情感分析</li>
+<li>趋势预测</li>
+<li>多语言翻译</li>
+<li>简报直推</li>
 </ul>
-
 <h3>4. 多渠道推送</h3>
-
-<strong>支持渠道</strong>:
-
+<p><strong>支持渠道</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -275,35 +237,23 @@
 </tr>
 </tbody>
 </table>
-
 <h3>5. MCP 架构支持</h3>
-
-<strong>MCP (Model Context Protocol)</strong> 集成:
-
+<p><strong>MCP (Model Context Protocol)</strong> 集成:</p>
 <ul>
-
-  <li>支持 AI 自然语言对话分析</li>
-
-  <li>情感洞察</li>
-
-  <li>趋势预测</li>
-
-  <li>AI 对话内容直推多渠道</li>
-
+<li>支持 AI 自然语言对话分析</li>
+<li>情感洞察</li>
+<li>趋势预测</li>
+<li>AI 对话内容直推多渠道</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>技术架构</h2>
-
 <h3>系统架构图</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
 │                    TrendRadar 系统架构                           │
 ├─────────────────────────────────────────────────────────────────┤
@@ -352,9 +302,7 @@
 │  └───────────────────────────────────────────────────────────┘ │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>技术栈</h3>
-
 <table>
 <thead>
 <tr>
@@ -385,9 +333,7 @@
 </tr>
 </tbody>
 </table>
-
 <h3>项目结构</h3>
-
 <pre><code class="language-text">TrendRadar/
 ├── .github/                # GitHub Actions 工作流
 ├── _image/                 # 图片资源
@@ -410,65 +356,46 @@
 ├── pyproject.toml         # Python 项目配置
 ├── requirements.txt       # 依赖
 └── setup-*.sh/bat        # 安装脚本</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>部署方式</h2>
-
 <h3>1. GitHub Actions 部署（推荐，30秒）</h3>
-
 <pre><code class="language-yaml"># 一键 fork 即可运行
 # 自动定时任务
 # 数据保存在 GitHub Pages</code></pre>
-
-<strong>优势</strong>:
-
+<p><strong>优势</strong>:</p>
 <ul>
-
-  <li>零成本</li>
-
-  <li>自动运行</li>
-
-  <li>无需服务器</li>
-
+<li>零成本</li>
+<li>自动运行</li>
+<li>无需服务器</li>
 </ul>
-
 <h3>2. Docker 部署</h3>
-
 <pre><code class="language-bash"># 本地/服务器部署
 docker-compose up -d
 
 # 数据自持
 # 完全控制</code></pre>
-
 <h3>3. 本地部署</h3>
-
 <pre><code class="language-bash"># 安装依赖
 uv sync
 
 # 运行
 python trendradar/core.py</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>配置详解</h2>
-
 <h3>核心配置文件</h3>
-
-<strong>config/config.yaml</strong>:
-
+<p><strong>config/config.yaml</strong>:</p>
 <pre><code class="language-yaml"># 数据源配置
 sources:
   zhihu: true
@@ -510,9 +437,7 @@ notifications:
 
 # 调度配置
 timeline: "config/timeline.yaml"</code></pre>
-
-<strong>timeline.yaml</strong>（统一时间线调度）:
-
+<p><strong>timeline.yaml</strong>（统一时间线调度）:</p>
 <pre><code class="language-yaml"># 定义任务调度
 schedule:
   - name: "morning_brief"
@@ -528,19 +453,15 @@ schedule:
     tasks:
       - fetch_hot_news
       - ai_filter</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>MCP 架构集成</h2>
-
 <h3>MCP (Model Context Protocol) 支持</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                    MCP 集成架构                              │
 ├─────────────────────────────────────────────────────────────┤
@@ -566,9 +487,7 @@ schedule:
 │   └──────────────────────────────────────┘                 │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>MCP 功能示例</h3>
-
 <pre><code class="language-python"># AI 对话示例
 用户: "最近 AI 领域有什么重要新闻？"
 
@@ -583,23 +502,17 @@ TrendRadar MCP:
 1. OpenAI 发布 GPT-5 预览版 - 重要性: 9/10
 2. Google Gemini 2.0 更新 - 重要性: 8/10
 3. ..."</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>创新亮点</h2>
-
 <h3>1. 统一时间线调度系统 (v6.0+)</h3>
-
-<strong>问题</strong>: 多任务调度复杂，容易冲突
-
-<strong>解决方案</strong>: timeline.yaml 统一调度
-
+<p><strong>问题</strong>: 多任务调度复杂，容易冲突</p>
+<p><strong>解决方案</strong>: timeline.yaml 统一调度</p>
 <pre><code class="language-yaml"># 所有任务在一个时间线中管理
 schedule:
   - name: "data_collection"
@@ -608,71 +521,41 @@ schedule:
   - name: "ai_analysis" 
     cron: "0 */6 * * *"    # 每6小时
     depends_on: data_collection</code></pre>
-
 <h3>2. AI 智能筛选系统 (v6.5+)</h3>
-
-<strong>多维度评分</strong>:
-
+<p><strong>多维度评分</strong>:</p>
 <ul>
-
-  <li>关键词匹配度</li>
-
-  <li>AI 相关性评估</li>
-
-  <li>用户兴趣匹配</li>
-
-  <li>时效性权重</li>
-
-  <li>来源可信度</li>
-
+<li>关键词匹配度</li>
+<li>AI 相关性评估</li>
+<li>用户兴趣匹配</li>
+<li>时效性权重</li>
+<li>来源可信度</li>
 </ul>
-
 <h3>3. 容器化与 uv 迁移 (v6.0+)</h3>
-
-<strong>现代化 Python 实践</strong>:
-
+<p><strong>现代化 Python 实践</strong>:</p>
 <ul>
-
-  <li>使用 <code>uv</code> 替代 pip (更快更可靠)</li>
-
-  <li>Docker 多阶段构建</li>
-
-  <li>健康检查端点</li>
-
-  <li>数据卷持久化</li>
-
+<li>使用 <code>uv</code> 替代 pip (更快更可靠)</li>
+<li>Docker 多阶段构建</li>
+<li>健康检查端点</li>
+<li>数据卷持久化</li>
 </ul>
-
 <h3>4. HTML 报告浏览器增强 (v6.6.0)</h3>
-
-<strong>最新功能</strong>:
-
+<p><strong>最新功能</strong>:</p>
 <ul>
-
-  <li>暗色模式</li>
-
-  <li>浮动工具栏</li>
-
-  <li>一键复制</li>
-
-  <li>宽屏模式</li>
-
-  <li>Tab 导航</li>
-
+<li>暗色模式</li>
+<li>浮动工具栏</li>
+<li>一键复制</li>
+<li>宽屏模式</li>
+<li>Tab 导航</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-9.md</span>
                 </div>
-            
+
 <h2>与 Hermes 的关联</h2>
-
 <h3>1. 功能互补</h3>
-
 <table>
 <thead>
 <tr>
@@ -704,11 +587,8 @@ schedule:
 </tr>
 </tbody>
 </table>
-
 <h3>2. 集成可能性</h3>
-
 <h4>场景 1: TrendRadar 作为 Hermes 的信息源</h4>
-
 <pre><code class="language-python"># Hermes Skill 调用 TrendRadar
 class TrendRadarSkill:
     def get_hot_topics(self, category="ai"):
@@ -719,9 +599,7 @@ class TrendRadarSkill:
             min_score=0.8
         )
         return self.format_for_hermes(data)</code></pre>
-
 <h4>场景 2: Hermes 分析 TrendRadar 数据</h4>
-
 <pre><code class="language-python"># Hermes 分析热点趋势
 class TrendAnalysisSkill:
     def analyze_trend(self, keyword):
@@ -737,185 +615,116 @@ class TrendAnalysisSkill:
 
         # 3. 生成报告并推送
         return analysis</code></pre>
-
 <h4>场景 3: 统一推送系统</h4>
-
 <pre><code class="language-text">Hermes 执行结果 ──┐
                  ├──→ TrendRadar 推送系统 ──→ 多渠道推送
 TrendRadar 热点 ──┘</code></pre>
-
 <h3>3. 架构借鉴</h3>
-
 <h4>借鉴 1: 统一调度系统</h4>
-
 <pre><code class="language-python"># TrendRadar 的 timeline.yaml → Hermes 的 workflow
 # 可以用类似的 YAML 定义 Skill 执行流程</code></pre>
-
 <h4>借鉴 2: AI 筛选打分机制</h4>
-
 <pre><code class="language-python"># TrendRadar 的多维度评分 → Hermes 的 Skill 选择
 # 可以用类似机制选择最优 Skill</code></pre>
-
 <h4>借鉴 3: 多渠道推送抽象</h4>
-
 <pre><code class="language-python"># TrendRadar 的通知抽象层 → Hermes 的消息推送
 # 统一不同平台的推送接口</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-10.md</span>
                 </div>
-            
+
 <h2>用户评价与反馈</h2>
-
 <h3>社区反馈</h3>
-
-<blockquote>"30秒部署，小白也能用" —— 用户反馈</blockquote>
-
-<blockquote>"解决了信息过载问题，只看关心的内容" —— 用户评价</blockquote>
-
-<blockquote>"开源万岁，项目很棒" —— 社区支持</blockquote>
-
+<blockquote>
+<p>"30秒部署，小白也能用" —— 用户反馈</p>
+</blockquote>
+<blockquote>
+<p>"解决了信息过载问题，只看关心的内容" —— 用户评价</p>
+</blockquote>
+<blockquote>
+<p>"开源万岁，项目很棒" —— 社区支持</p>
+</blockquote>
 <h3>应用场景</h3>
-
 <ol>
-
-  <li><strong>个人用户</strong>: 追踪感兴趣领域的热点</li>
-
-  <li><strong>产品经理</strong>: 监控竞品动态和行业趋势</li>
-
-  <li><strong>投资人</strong>: 追踪市场热点和项目动态</li>
-
-  <li><strong>研究人员</strong>: 追踪学术前沿和技术趋势</li>
-
-  <li><strong>运营人员</strong>: 监控品牌舆情和热点话题</li>
-
+<li><strong>个人用户</strong>: 追踪感兴趣领域的热点</li>
+<li><strong>产品经理</strong>: 监控竞品动态和行业趋势</li>
+<li><strong>投资人</strong>: 追踪市场热点和项目动态</li>
+<li><strong>研究人员</strong>: 追踪学术前沿和技术趋势</li>
+<li><strong>运营人员</strong>: 监控品牌舆情和热点话题</li>
 </ol>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-11.md</span>
                 </div>
-            
+
 <h2>项目数据</h2>
-
 <h3>GitHub 统计</h3>
-
 <ul>
-
-  <li><strong>Stars</strong>: 50k+</li>
-
-  <li><strong>Forks</strong>: 22.8k</li>
-
-  <li><strong>Commits</strong>: 224+</li>
-
-  <li><strong>Releases</strong>: 58 tags</li>
-
-  <li><strong>Contributors</strong>: 持续增长</li>
-
+<li><strong>Stars</strong>: 50k+</li>
+<li><strong>Forks</strong>: 22.8k</li>
+<li><strong>Commits</strong>: 224+</li>
+<li><strong>Releases</strong>: 58 tags</li>
+<li><strong>Contributors</strong>: 持续增长</li>
 </ul>
-
 <h3>社区活跃度</h3>
-
 <ul>
-
-  <li><strong>Issues</strong>: 26 (活跃维护)</li>
-
-  <li><strong>Pull Requests</strong>: 9</li>
-
-  <li><strong>关注者</strong>: 快速增长</li>
-
+<li><strong>Issues</strong>: 26 (活跃维护)</li>
+<li><strong>Pull Requests</strong>: 9</li>
+<li><strong>关注者</strong>: 快速增长</li>
 </ul>
-
 <h3>赞助商与支持</h3>
-
 <ul>
-
-  <li><strong>早期支持者</strong>: 73+ 位</li>
-
-  <li><strong>资金支持</strong>: 通过赞赏码持续获得支持</li>
-
+<li><strong>早期支持者</strong>: 73+ 位</li>
+<li><strong>资金支持</strong>: 通过赞赏码持续获得支持</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-12.md</span>
                 </div>
-            
+
 <h2>资源链接</h2>
-
 <ul>
-
-  <li><strong>GitHub</strong>: https://github.com/sansan0/TrendRadar</li>
-
-  <li><strong>GitHub Pages</strong>: https://sansan0.github.io/TrendRadar</li>
-
-  <li><strong>Docker Hub</strong>: https://hub.docker.com/r/wantcat/trendradar</li>
-
-  <li><strong>Trendshift</strong>: https://trendshift.io/repositories/14726</li>
-
-  <li><strong>MCP 文档</strong>: https://modelcontextprotocol.io/</li>
-
+<li><strong>GitHub</strong>: <a href="https://github.com/sansan0/TrendRadar">https://github.com/sansan0/TrendRadar</a></li>
+<li><strong>GitHub Pages</strong>: <a href="https://sansan0.github.io/TrendRadar">https://sansan0.github.io/TrendRadar</a></li>
+<li><strong>Docker Hub</strong>: <a href="https://hub.docker.com/r/wantcat/trendradar">https://hub.docker.com/r/wantcat/trendradar</a></li>
+<li><strong>Trendshift</strong>: <a href="https://trendshift.io/repositories/14726">https://trendshift.io/repositories/14726</a></li>
+<li><strong>MCP 文档</strong>: <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-13.md</span>
                 </div>
-            
+
 <h2>总结</h2>
-
 <h3>TrendRadar 的核心价值</h3>
-
 <ol>
-
-  <li><strong>解决信息过载</strong>: AI 智能筛选，只看重要内容</li>
-
-  <li><strong>低门槛部署</strong>: 30秒 GitHub Actions 部署</li>
-
-  <li><strong>多平台聚合</strong>: 一站式监控多平台热点</li>
-
-  <li><strong>AI 增强</strong>: 智能分析、翻译、简报生成</li>
-
-  <li><strong>多渠道推送</strong>: 支持几乎所有主流通知渠道</li>
-
-  <li><strong>MCP 集成</strong>: 与 AI 工作流深度集成</li>
-
+<li><strong>解决信息过载</strong>: AI 智能筛选，只看重要内容</li>
+<li><strong>低门槛部署</strong>: 30秒 GitHub Actions 部署</li>
+<li><strong>多平台聚合</strong>: 一站式监控多平台热点</li>
+<li><strong>AI 增强</strong>: 智能分析、翻译、简报生成</li>
+<li><strong>多渠道推送</strong>: 支持几乎所有主流通知渠道</li>
+<li><strong>MCP 集成</strong>: 与 AI 工作流深度集成</li>
 </ol>
-
 <h3>对 Hermes 的启示</h3>
-
 <ol>
-
-  <li><strong>用户友好</strong>: 简单易用，30秒部署</li>
-
-  <li><strong>配置驱动</strong>: YAML 配置，无需编码</li>
-
-  <li><strong>统一抽象</strong>: 多渠道推送的统一接口</li>
-
-  <li><strong>AI 优先</strong>: 全流程 AI 增强</li>
-
-  <li><strong>社区驱动</strong>: 开源精神，持续迭代</li>
-
+<li><strong>用户友好</strong>: 简单易用，30秒部署</li>
+<li><strong>配置驱动</strong>: YAML 配置，无需编码</li>
+<li><strong>统一抽象</strong>: 多渠道推送的统一接口</li>
+<li><strong>AI 优先</strong>: 全流程 AI 增强</li>
+<li><strong>社区驱动</strong>: 开源精神，持续迭代</li>
 </ol>
-
 <hr>
-
-<em>研究日期: 2026-03-30</em>
-
-<em>TrendRadar 版本: v6.6.0</em>
+<p><em>研究日期: 2026-03-30</em><br>
+<em>TrendRadar 版本: v6.6.0</em></p>
             </div>
         </article>
 

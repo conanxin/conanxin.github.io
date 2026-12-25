@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hermes Agent × Agent Reach 集成方案 | Xin Conan</title>
-    <meta name="description" content="版本: 1.0 日期: 2026-03-31 状态: 设计方案，待实施 1. 集成目标 1.1 现状分析 Hermes 当前能力: - ✅ Web 搜索 (DuckDuckG...">
+    <meta name="description" content="Hermes 原本读不了社交媒体和视频。这份设计方案用命令行接入 Agent Reach，补上 Twitter、YouTube、小红书等来源，并列出五天的实施步骤和风险。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Hermes Agent × Agent Reach 集成方案</h1>
-                <p class="post-subtitle">版本: 1.0 日期: 2026-03-31 状态: 设计方案，待实施 1. 集成目标 1.1 现状分析 Hermes 当前能力: - ✅ Web 搜索 (DuckDuckG...</p>
+                <p class="post-subtitle">Hermes 原本读不了社交媒体和视频。这份设计方案用命令行接入 Agent Reach，补上 Twitter、YouTube、小红书等来源，并列出五天的实施步骤和风险。</p>
             </header>
 
             <div class="post-content">
@@ -81,70 +81,41 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Hermes Agent × Agent Reach 集成方案</h1>
-
-<strong>版本</strong>: 1.0  
-
-<strong>日期</strong>: 2026-03-31  
-
-<strong>状态</strong>: 设计方案，待实施
-
+<h1>Hermes Agent × Agent Reach 集成方案</h1>
+<p><strong>版本</strong>: 1.0<br>
+<strong>日期</strong>: 2026-03-31<br>
+<strong>状态</strong>: 设计方案，待实施</p>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>1. 集成目标</h2>
-
 <h3>1.1 现状分析</h3>
-
-<strong>Hermes 当前能力</strong>:
-
+<p><strong>Hermes 当前能力</strong>:</p>
 <ul>
-
-  <li>✅ Web 搜索 (DuckDuckGo/Firecrawl)</li>
-
-  <li>✅ Web 提取 (Jina Reader/Firecrawl)</li>
-
-  <li>✅ GitHub 操作 (gh CLI)</li>
-
-  <li>✅ 代码执行、终端操作</li>
-
-  <li>❌ 社交媒体 (Twitter/X, Reddit)</li>
-
-  <li>❌ 视频平台 (YouTube, Bilibili)</li>
-
-  <li>❌ 国内平台 (小红书, 微博, 抖音)</li>
-
-  <li>❌ 诊断系统</li>
-
+<li>✅ Web 搜索 (DuckDuckGo/Firecrawl)</li>
+<li>✅ Web 提取 (Jina Reader/Firecrawl)</li>
+<li>✅ GitHub 操作 (gh CLI)</li>
+<li>✅ 代码执行、终端操作</li>
+<li>❌ 社交媒体 (Twitter/X, Reddit)</li>
+<li>❌ 视频平台 (YouTube, Bilibili)</li>
+<li>❌ 国内平台 (小红书, 微博, 抖音)</li>
+<li>❌ 诊断系统</li>
 </ul>
-
-<strong>Agent Reach 补充</strong>:
-
+<p><strong>Agent Reach 补充</strong>:</p>
 <ul>
-
-  <li>✅ Twitter/X 读取/搜索 (bird CLI)</li>
-
-  <li>✅ Reddit 读取/搜索</li>
-
-  <li>✅ YouTube 字幕提取</li>
-
-  <li>✅ Bilibili 字幕</li>
-
-  <li>✅ 小红书读取/搜索</li>
-
-  <li>✅ 微博/V2EX/雪球</li>
-
-  <li>✅ 统一诊断系统</li>
-
+<li>✅ Twitter/X 读取/搜索 (bird CLI)</li>
+<li>✅ Reddit 读取/搜索</li>
+<li>✅ YouTube 字幕提取</li>
+<li>✅ Bilibili 字幕</li>
+<li>✅ 小红书读取/搜索</li>
+<li>✅ 微博/V2EX/雪球</li>
+<li>✅ 统一诊断系统</li>
 </ul>
-
 <h3>1.2 集成价值</h3>
-
 <table>
 <thead>
 <tr>
@@ -181,49 +152,33 @@
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>2. 架构设计</h2>
-
 <h3>2.1 集成模式选择</h3>
-
-<strong>方案 A: 直接调用 Agent Reach CLI</strong> (推荐)
-
+<p><strong>方案 A: 直接调用 Agent Reach CLI</strong> (推荐)</p>
 <pre><code class="language-text">User Request → Hermes → agent-reach &lt;command&gt; → Result
                 ↓
          复用现有工具调用机制</code></pre>
-
-<strong>方案 B: Python 库调用</strong>
-
+<p><strong>方案 B: Python 库调用</strong></p>
 <pre><code class="language-text">User Request → Hermes → from agent_reach import ... → Result
                 ↓
          需要修改 Hermes 代码</code></pre>
-
-<strong>方案 C: MCP Server 集成</strong>
-
+<p><strong>方案 C: MCP Server 集成</strong></p>
 <pre><code class="language-text">User Request → Hermes → MCP Client → Agent Reach MCP Server → Result
                 ↓
          需要配置 MCP</code></pre>
-
-<strong>决策</strong>: 采用 <strong>方案 A (CLI)</strong> + <strong>方案 C (MCP 可选)</strong>
-
+<p><strong>决策</strong>: 采用 <strong>方案 A (CLI)</strong> + <strong>方案 C (MCP 可选)</strong></p>
 <ul>
-
-  <li>CLI 方案零代码改动，立即可用</li>
-
-  <li>MCP 方案适合未来标准化集成</li>
-
+<li>CLI 方案零代码改动，立即可用</li>
+<li>MCP 方案适合未来标准化集成</li>
 </ul>
-
 <h3>2.2 集成架构</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                    Hermes Agent                             │
 ├─────────────────────────────────────────────────────────────┤
@@ -247,21 +202,16 @@
      │  bird    │ │ yt-dlp   │ │ internal │ │ agent-   │
      │  CLI     │ │  CLI     │ │ parser   │ │  reach   │
      └──────────┘ └──────────┘ └──────────┘ └──────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>3. 实施计划</h2>
-
 <h3>Phase 1: 基础安装与诊断 (Day 1)</h3>
-
-<strong>目标</strong>: 安装 Agent Reach，验证基础功能
-
+<p><strong>目标</strong>: 安装 Agent Reach，验证基础功能</p>
 <pre><code class="language-bash"># Step 1: 安装 Agent Reach
 pip install agent-reach
 
@@ -270,22 +220,15 @@ agent-reach doctor
 
 # Step 3: 验证关键平台
 agent-reach channels list</code></pre>
-
-<strong>预期输出</strong>:
-
+<p><strong>预期输出</strong>:</p>
 <pre><code class="language-text">✅ Web (Jina Reader)
 ✅ YouTube (yt-dlp)
 ⚠️  Twitter (bird) — 未配置认证
 ⚠️  Reddit — 需要代理</code></pre>
-
 <hr>
-
 <h3>Phase 2: Skill 开发 (Day 2-3)</h3>
-
 <h4>2.1 创建 <code>agent-reach-bridge</code> Skill</h4>
-
-<strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/SKILL.md</code>
-
+<p><strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/SKILL.md</code></p>
 <pre><code class="language-markdown"># Agent Reach Bridge
 
 让 Hermes Agent 具备互联网全平台访问能力。
@@ -319,11 +262,8 @@ agent-reach channels list</code></pre>
 
 用户: "小红书上大家怎么评价 iPhone 16"
 → 执行: `ar-xhs-search "iPhone 16 评测"`</code></pre>
-
 <h4>2.2 创建工具脚本</h4>
-
-<strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar-bridge.py</code>
-
+<p><strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar-bridge.py</code></p>
 <pre><code class="language-python">#!/usr/bin/env python3
 """Agent Reach Bridge — Unified interface for Hermes Agent."""
 
@@ -524,11 +464,8 @@ def main():
 
 if __name__ == '__main__':
     main()</code></pre>
-
 <h4>2.3 创建便捷别名脚本</h4>
-
-<strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar</code>
-
+<p><strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/scripts/ar</code></p>
 <pre><code class="language-bash">#!/bin/bash
 # Agent Reach 便捷命令
 
@@ -618,17 +555,11 @@ case "$1" in
         exit 1
         ;;
 esac</code></pre>
-
 <hr>
-
 <h3>Phase 3: 诊断系统集成 (Day 4)</h3>
-
 <p>将 Agent Reach 的 <code>doctor</code> 集成到 Hermes 的系统检查中。</p>
-
 <h4>3.1 创建诊断检查点</h4>
-
-<strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/doctor_integration.py</code>
-
+<p><strong>文件</strong>: <code>~/.hermes/skills/agent-reach-bridge/doctor_integration.py</code></p>
 <pre><code class="language-python">"""Integrate Agent Reach diagnostics into Hermes health checks."""
 
 import subprocess
@@ -736,15 +667,10 @@ if __name__ == '__main__':
     if installed:
         diag = AgentReachDiagnostics()
         print("\n" + diag.format_report())</code></pre>
-
 <hr>
-
 <h3>Phase 4: 自动化工作流 (Day 5)</h3>
-
 <h4>4.1 创建安装脚本</h4>
-
-<strong>文件</strong>: <code>~/hermes-agent/scripts/install-agent-reach.sh</code>
-
+<p><strong>文件</strong>: <code>~/hermes-agent/scripts/install-agent-reach.sh</code></p>
 <pre><code class="language-bash">#!/bin/bash
 # 自动安装 Agent Reach 及其依赖
 
@@ -803,11 +729,8 @@ echo "使用方法:"
 echo "  ar doctor       — 运行诊断"
 echo "  ar status       — 查看配置状态"
 echo "  ar help         — 显示帮助"</code></pre>
-
 <h4>4.2 创建更新脚本</h4>
-
-<strong>文件</strong>: <code>~/hermes-agent/scripts/update-agent-reach.sh</code>
-
+<p><strong>文件</strong>: <code>~/hermes-agent/scripts/update-agent-reach.sh</code></p>
 <pre><code class="language-bash">#!/bin/bash
 # 更新 Agent Reach 及其依赖
 
@@ -824,19 +747,15 @@ npm update -g @steipete/bird 2&gt;/dev/null || true
 
 echo "✅ 更新完成"
 agent-reach --version</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>4. 使用示例</h2>
-
 <h3>场景 1: 技术调研</h3>
-
 <pre><code class="language-text">用户: "帮我调研一下 Vibe Coding 在 Twitter 上的讨论"
 
 Hermes → ar twitter-search "vibe coding"
@@ -849,9 +768,7 @@ Hermes → ar twitter-search "vibe coding"
     ...
   ]
 }</code></pre>
-
 <h3>场景 2: 视频学习</h3>
-
 <pre><code class="language-text">用户: "这个 YouTube 教程讲了什么 https://youtube.com/watch?v=xxx"
 
 Hermes → ar youtube "https://youtube.com/watch?v=xxx"
@@ -864,9 +781,7 @@ Hermes → ar youtube "https://youtube.com/watch?v=xxx"
     "en": "[full transcript...]"
   }
 }</code></pre>
-
 <h3>场景 3: 竞品调研</h3>
-
 <pre><code class="language-text">用户: "小红书上 iPhone 16 的口碑怎么样"
 
 Hermes → ar xhs "iPhone 16 评测"
@@ -879,9 +794,7 @@ Hermes → ar xhs "iPhone 16 评测"
     ...
   ]
 }</code></pre>
-
 <h3>场景 4: 故障排查</h3>
-
 <pre><code class="language-text">用户: "检查一下我的网络工具配置"
 
 Hermes → ar doctor
@@ -891,19 +804,15 @@ Hermes → ar doctor
 ✅ YouTube — 可用
 ⚠️  Twitter — 需要配置认证
    → 运行: agent-reach configure twitter-cookies "..."</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>5. 配置指南</h2>
-
 <h3>5.1 Twitter/X 配置</h3>
-
 <pre><code class="language-bash"># 方法 1: Cookie 导出 (推荐)
 # 1. 浏览器登录 Twitter
 # 2. 安装 Cookie-Editor 插件
@@ -914,50 +823,37 @@ agent-reach configure twitter-cookies "auth_token=xxx; ct0=yyy"
 # 方法 2: 环境变量
 export AUTH_TOKEN="xxx"
 export CT0="yyy"</code></pre>
-
 <h3>5.2 GitHub 配置</h3>
-
 <pre><code class="language-bash"># 使用 gh CLI 登录
 gh auth login
 
 # 或配置 Token
 agent-reach configure github-token "ghp_xxx"</code></pre>
-
 <h3>5.3 代理配置 (服务器部署)</h3>
-
 <pre><code class="language-bash"># 配置住宅代理 (用于 Reddit/Bilibili)
 agent-reach configure proxy "http://user:pass@ip:port"</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>6. 监控与维护</h2>
-
 <h3>6.1 每日健康检查</h3>
-
 <pre><code class="language-bash"># 添加到 crontab
 0 9 * * * ~/.hermes/skills/agent-reach-bridge/doctor_integration.py &gt;&gt; /tmp/ar-health.log 2&gt;&amp;1</code></pre>
-
 <h3>6.2 自动更新</h3>
-
 <pre><code class="language-bash"># 每周自动更新
 0 3 * * 1 ~/hermes-agent/scripts/update-agent-reach.sh &gt;&gt; /tmp/ar-update.log 2&gt;&amp;1</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
-<h2>7. 风险与应对</h2>
 
+<h2>7. 风险与应对</h2>
 <table>
 <thead>
 <tr>
@@ -994,58 +890,37 @@ agent-reach configure proxy "http://user:pass@ip:port"</code></pre>
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>8. 下一步行动</h2>
-
 <ol>
-
-  <li><strong>立即执行</strong>: 运行安装脚本</li>
-
+<li>
+<p><strong>立即执行</strong>: 运行安装脚本</p>
+<pre><code class="language-bash">bash ~/hermes-agent/scripts/install-agent-reach.sh</code></pre>
+</li>
+<li>
+<p><strong>验证</strong>: 运行诊断</p>
+<pre><code class="language-bash">ar doctor</code></pre>
+</li>
+<li>
+<p><strong>配置</strong>: 根据诊断结果配置需要认证的平台</p>
+</li>
+<li>
+<p><strong>测试</strong>: 使用示例场景验证功能</p>
+</li>
+<li>
+<p><strong>文档</strong>: 将使用方法更新到 Hermes 知识库</p>
+</li>
 </ol>
-
-   <pre><code class="language-bash">bash ~/hermes-agent/scripts/install-agent-reach.sh</code></pre>
-
-<ol>
-
-  <li><strong>验证</strong>: 运行诊断</li>
-
-</ol>
-
-   <pre><code class="language-bash">ar doctor</code></pre>
-
-<ol>
-
-  <li><strong>配置</strong>: 根据诊断结果配置需要认证的平台</li>
-
-</ol>
-
-<ol>
-
-  <li><strong>测试</strong>: 使用示例场景验证功能</li>
-
-</ol>
-
-<ol>
-
-  <li><strong>文档</strong>: 将使用方法更新到 Hermes 知识库</li>
-
-</ol>
-
 <hr>
-
-<strong>创建日期</strong>: 2026-03-31  
-
-<strong>版本</strong>: 1.0  
-
-<strong>状态</strong>: 待实施
+<p><strong>创建日期</strong>: 2026-03-31<br>
+<strong>版本</strong>: 1.0<br>
+<strong>状态</strong>: 待实施</p>
             </div>
         </article>
 

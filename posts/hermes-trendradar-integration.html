@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hermes + TrendRadar 集成方案设计 | Xin Conan</title>
-    <meta name="description" content="方案概述 将 TrendRadar 作为 Hermes 的智能信息感知层，为 Hermes Agent 提供实时热点数据、舆情监控和趋势分析能力。">
+    <meta name="description" content="把热点监控工具 TrendRadar 接到 Hermes 上，让它了解外界正在关注什么。本文给出三种由浅入深的集成方式和部署配置。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Hermes + TrendRadar 集成方案设计</h1>
-                <p class="post-subtitle">方案概述 将 TrendRadar 作为 Hermes 的智能信息感知层，为 Hermes Agent 提供实时热点数据、舆情监控和趋势分析能力。</p>
+                <p class="post-subtitle">把热点监控工具 TrendRadar 接到 Hermes 上，让它了解外界正在关注什么。本文给出三种由浅入深的集成方式和部署配置。</p>
             </header>
 
             <div class="post-content">
@@ -81,18 +81,15 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Hermes + TrendRadar 集成方案设计</h1>
-
+<h1>Hermes + TrendRadar 集成方案设计</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>方案概述</h2>
-
 <p>将 TrendRadar 作为 Hermes 的<strong>智能信息感知层</strong>，为 Hermes Agent 提供实时热点数据、舆情监控和趋势分析能力。</p>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
 │                    集成架构概览                                  │
 ├─────────────────────────────────────────────────────────────────┤
@@ -117,87 +114,53 @@
 │              └────────────────────┘                           │
 │                                                                 │
 └─────────────────────────────────────────────────────────────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>集成模式设计</h2>
-
 <h3>模式 1: TrendRadar 作为 Hermes 数据源 (推荐)</h3>
-
-<strong>架构</strong>:
-
+<p><strong>架构</strong>:</p>
 <pre><code class="language-text">TrendRadar 监控热点 ──► 数据存储 ──► Hermes Skill 查询 ──► Agent 决策</code></pre>
-
-<strong>适用场景</strong>:
-
+<p><strong>适用场景</strong>:</p>
 <ul>
-
-  <li>Agent 需要了解当前热点上下文</li>
-
-  <li>基于趋势做出决策</li>
-
-  <li>舆情监控任务</li>
-
+<li>Agent 需要了解当前热点上下文</li>
+<li>基于趋势做出决策</li>
+<li>舆情监控任务</li>
 </ul>
-
 <h3>模式 2: Hermes 触发 TrendRadar 分析</h3>
-
-<strong>架构</strong>:
-
+<p><strong>架构</strong>:</p>
 <pre><code class="language-text">用户请求 ──► Hermes Agent ──► 调用 TrendRadar API ──► 深度分析 ──► 结果返回</code></pre>
-
-<strong>适用场景</strong>:
-
+<p><strong>适用场景</strong>:</p>
 <ul>
-
-  <li>特定主题的深度研究</li>
-
-  <li>竞品分析</li>
-
-  <li>趋势预测</li>
-
+<li>特定主题的深度研究</li>
+<li>竞品分析</li>
+<li>趋势预测</li>
 </ul>
-
 <h3>模式 3: 双向协同 (高级)</h3>
-
-<strong>架构</strong>:
-
+<p><strong>架构</strong>:</p>
 <pre><code class="language-text">TrendRadar 热点 ──► Hermes 分析 ──► 生成洞察 ──► TrendRadar 推送
      ▲                                               │
      └──────────────── 反馈优化 ──────────────────────┘</code></pre>
-
-<strong>适用场景</strong>:
-
+<p><strong>适用场景</strong>:</p>
 <ul>
-
-  <li>全自动舆情监控</li>
-
-  <li>智能简报生成</li>
-
-  <li>趋势预警系统</li>
-
+<li>全自动舆情监控</li>
+<li>智能简报生成</li>
+<li>趋势预警系统</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>详细实现方案</h2>
-
 <h3>方案 1: TrendRadar 作为数据源</h3>
-
 <h4>1.1 数据同步架构</h4>
-
 <pre><code class="language-python"># trendradar_ingestor.py
 """
 TrendRadar 数据摄入服务
@@ -327,9 +290,7 @@ class TrendRadarIngestor:
 if __name__ == "__main__":
     ingestor = TrendRadarIngestor()
     asyncio.run(ingestor.run_scheduled_sync())</code></pre>
-
 <h4>1.2 Hermes Skill 实现</h4>
-
 <pre><code class="language-python"># skills/trendradar_skill.py
 """
 TrendRadar Skill for Hermes
@@ -579,11 +540,8 @@ def trendradar_tool(args: dict, **kwargs) -&gt; str:
 
     else:
         return json.dumps({"error": "Unknown query type"})</code></pre>
-
 <hr>
-
 <h3>方案 2: Hermes 触发深度分析</h3>
-
 <h4>2.1 深度分析服务</h4>
 <pre><code class="language-python"># trendradar_analyzer.py
 """
@@ -733,7 +691,7 @@ async def example_usage():
     print(f"情感: {result.sentiment}")
     print(f"关键要点: {result.key_points}")
     print(f"趋势预测: {result.trend_prediction}")</code></pre>
-<hr />
+<hr>
 <h3>方案 3: 双向协同 (高级)</h3>
 <h4>3.1 协同工作流</h4>
 <pre><code class="language-yaml"># workflows/trendradar_hermes.yaml
@@ -805,12 +763,13 @@ workflow:
         workflow: "trendradar_hermes"
         result: "{{ steps.generate_brief.output }}"
         feedback: "{{ steps.push_notifications.delivery_status }}"</code></pre>
-<hr />
+<hr>
+
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>部署方案</h2>
 <h3>部署架构</h3>
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
@@ -1002,12 +961,13 @@ echo ""
 echo "📚 查看日志："
 echo "  docker-compose -f docker-compose.integration.yml logs -f"
 echo ""</code></pre>
-<hr />
+<hr>
+
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>使用示例</h2>
 <h3>场景 1: 追踪技术趋势并生成报告</h3>
 <pre><code class="language-python"># examples/track_tech_trends.py
@@ -1149,12 +1109,13 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())</code></pre>
-<hr />
+<hr>
+
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>监控与维护</h2>
 <h3>健康检查端点</h3>
 <pre><code class="language-python"># health_check.py
@@ -1218,16 +1179,13 @@ if __name__ == "__main__":
     asyncio.run(health_check())</code></pre>
 <hr>
 
-
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>总结</h2>
-
 <h3>集成价值</h3>
-
 <table>
 <thead>
 <tr>
@@ -1254,9 +1212,7 @@ if __name__ == "__main__":
 </tr>
 </tbody>
 </table>
-
 <h3>三种集成模式选择</h3>
-
 <table>
 <thead>
 <tr>
@@ -1283,24 +1239,15 @@ if __name__ == "__main__":
 </tr>
 </tbody>
 </table>
-
 <h3>下一步建议</h3>
-
 <ol>
-
-  <li><strong>立即</strong>: 部署数据源模式，为 Hermes 添加热点查询能力</li>
-
-  <li><strong>本周</strong>: 实现 2-3 个具体使用场景（技术趋势追踪、竞品监控）</li>
-
-  <li><strong>本月</strong>: 根据使用反馈优化，考虑升级到双向协同模式</li>
-
+<li><strong>立即</strong>: 部署数据源模式，为 Hermes 添加热点查询能力</li>
+<li><strong>本周</strong>: 实现 2-3 个具体使用场景（技术趋势追踪、竞品监控）</li>
+<li><strong>本月</strong>: 根据使用反馈优化，考虑升级到双向协同模式</li>
 </ol>
-
 <hr>
-
-<em>设计日期: 2026-03-30</em>
-
-<em>版本: v1.0</em>
+<p><em>设计日期: 2026-03-30</em><br>
+<em>版本: v1.0</em></p>
             </div>
         </article>
 

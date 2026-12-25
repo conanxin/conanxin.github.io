@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anthropic Harness vs Hermes Supervisor - 快速对比 | Xin Conan</title>
-    <meta name="description" content="一句话总结，Anthropic Harness Hermes Supervisor ，核...">
+    <meta name="description" content="一页看懂两种做法：Anthropic 的 Evaluator 像质检员，不合格就退回重做；Hermes 的 Supervisor 像分诊台，遇到异常就交给人。先做对，再跑稳。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Anthropic Harness vs Hermes Supervisor - 快速对比</h1>
-                <p class="post-subtitle">一句话总结，Anthropic Harness Hermes Supervisor ，核...</p>
+                <p class="post-subtitle">一页看懂两种做法：Anthropic 的 Evaluator 像质检员，不合格就退回重做；Hermes 的 Supervisor 像分诊台，遇到异常就交给人。先做对，再跑稳。</p>
             </header>
 
             <div class="post-content">
@@ -81,16 +81,14 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Anthropic Harness vs Hermes Supervisor - 快速对比</h1>
-
+<h1>Anthropic Harness vs Hermes Supervisor - 快速对比</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
-<h2>一句话总结</h2>
 
+<h2>一句话总结</h2>
 <table>
 <thead>
 <tr>
@@ -127,19 +125,15 @@
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>架构对比图</h2>
-
 <h3>Anthropic Evaluator (质检员)</h3>
-
 <pre><code class="language-text">┌────────────────────────────────────────────────────────────┐
 │                      Agent Harness                          │
 │                    (开发阶段 - 质量控制)                     │
@@ -162,9 +156,7 @@
 │  特点: 内部闭环，直到达标                                    │
 │  终止: 质量达标                                              │
 └────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>Hermes Supervisor (分诊台)</h3>
-
 <pre><code class="language-text">┌────────────────────────────────────────────────────────────┐
 │                   Hermes Supervisor                         │
 │                   (运维阶段 - 运行监控)                      │
@@ -192,19 +184,15 @@
 │  特点: 不回传，要么关闭，要么升级人类                          │
 │  终止: ACK 或 ESCALATION                                    │
 └────────────────────────────────────────────────────────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>通信协议对比</h2>
-
 <h3>Anthropic Multi-Agent (研究功能)</h3>
-
 <pre><code class="language-python"># 隐式协议 - 通过 token budget 和工具调用限制
 class ResearchSystem:
     def execute(self, query: str):
@@ -225,9 +213,7 @@ class ResearchSystem:
                 break
 
         return results</code></pre>
-
 <h3>Hermes Protocol (极简设计)</h3>
-
 <pre><code class="language-python"># 显式协议 - 只有 4 个 marker，3 轮上限
 class HermesProtocol:
     MARKERS = {
@@ -259,21 +245,16 @@ class HermesProtocol:
             return self.evaluate(msg.content)
         elif msg.marker == 'ESCALATION_NOTICE':
             return self.notify_human(msg)</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>决策流程对比</h2>
-
 <h3>场景: Agent 产出一个有问题的报告</h3>
-
 <h4>Anthropic 处理方式</h4>
-
 <pre><code class="language-text">Generator 写出报告
     ↓
 Evaluator 检查
@@ -287,11 +268,8 @@ Generator 重写
 Evaluator 再检查
     ↓
 合格 → 输出最终报告</code></pre>
-
-<strong>特点</strong>: 内部闭环，问题在 Agent 系统内部解决
-
+<p><strong>特点</strong>: 内部闭环，问题在 Agent 系统内部解决</p>
 <h4>Hermes 处理方式</h4>
-
 <pre><code class="language-text">OpenClaw 生成报告
     ↓
 Hermes 审查 (REVIEW_REQUEST)
@@ -308,19 +286,15 @@ Hermes 诊断:
 带着诊断和建议升级给人类
     ↓
 人类决策</code></pre>
-
-<strong>特点</strong>: 外部闭环，问题升级到人类决策
-
+<p><strong>特点</strong>: 外部闭环，问题升级到人类决策</p>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
-<h2>适用场景速查表</h2>
 
+<h2>适用场景速查表</h2>
 <table>
 <thead>
 <tr>
@@ -372,19 +346,15 @@ Hermes 诊断:
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>关键洞察</h2>
-
 <h3>1. 问题域不同</h3>
-
 <pre><code class="language-text">开发阶段                    运维阶段
     │                          │
     ▼                          ▼
@@ -398,9 +368,7 @@ Hermes 诊断:
     ▼                          ▼
 Anthropic Harness      Hermes Supervisor
 (质检员)                (分诊台)</code></pre>
-
 <h3>2. 信息流向是关键区别</h3>
-
 <pre><code class="language-text">Evaluator (内部闭环)          Supervisor (外部闭环)
     │                               │
     ▼                               ▼
@@ -409,9 +377,7 @@ Anthropic Harness      Hermes Supervisor
     ▼                               ▼
 Agent 重做                      ACK (关闭)
 直到达标                        或 ESCALATION (升级人类)</code></pre>
-
 <h3>3. 两阶段是先后关系</h3>
-
 <pre><code class="language-text">Agent 生命周期
     │
     ├── 阶段 1: 让它干得好
@@ -423,45 +389,28 @@ Agent 重做                      ACK (关闭)
             └── Hermes Supervisor
             └── 解决运维值守问题
             └── 外部闭环监控</code></pre>
-
-<strong>不要跳阶段！</strong>
-
+<p><strong>不要跳阶段！</strong></p>
 <ul>
-
-  <li>质量不稳的 Agent，加 Supervisor 也没用</li>
-
-  <li>先解决"做对"，再解决"跑稳"</li>
-
+<li>质量不稳的 Agent，加 Supervisor 也没用</li>
+<li>先解决"做对"，再解决"跑稳"</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>对 Hermes Agent 的启示</h2>
-
 <h3>当前定位</h3>
-
 <p>Hermes 目前更适合作为 <strong>Supervisor</strong> 角色:</p>
-
 <ul>
-
-  <li>✅ 独立运行</li>
-
-  <li>✅ 监控其他 Agent</li>
-
-  <li>✅ 带诊断升级</li>
-
+<li>✅ 独立运行</li>
+<li>✅ 监控其他 Agent</li>
+<li>✅ 带诊断升级</li>
 </ul>
-
 <h3>可能的增强方向</h3>
-
 <h4>方向 1: 强化 Supervisor 能力</h4>
-
 <pre><code class="language-python">class HermesSupervisor:
     """
     Hermes 作为其他 Agent 的 Supervisor
@@ -482,9 +431,7 @@ Agent 重做                      ACK (关闭)
             return 'ACK'
         else:
             return self.escalate_with_recommendations(proposal)</code></pre>
-
 <h4>方向 2: 内部 Evaluator (Skill 质量)</h4>
-
 <pre><code class="language-python">class SkillEvaluator:
     """
     Hermes 内部 Skill 的 Evaluator
@@ -505,9 +452,7 @@ Agent 重做                      ACK (关闭)
                 return self.escalate_to_human(skill_name, issues, improvements)
 
         return 'OK'</code></pre>
-
 <h4>方向 3: 与 Improvement Loop 结合</h4>
-
 <pre><code class="language-python">class HermesWithBoth:
     """
     结合 Anthropic 和 Hermes 思想的系统
@@ -532,19 +477,15 @@ Agent 重做                      ACK (关闭)
             return self.escalate_to_human(supervision)
 
         return result</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>总结</h2>
-
 <h3>核心区别</h3>
-
 <table>
 <thead>
 <tr>
@@ -576,68 +517,62 @@ Agent 重做                      ACK (关闭)
 </tr>
 </tbody>
 </table>
-
 <h3>关键洞察</h3>
-
 <ol>
-
-  <li><strong>问题阶段决定方案</strong></li>
-
+<li>
+<p><strong>问题阶段决定方案</strong></p>
+<ul>
+<li>质量不稳 → Anthropic</li>
+<li>需要值守 → Hermes</li>
+</ul>
+</li>
+<li>
+<p><strong>信息流向是本质区别</strong></p>
+<ul>
+<li>Evaluator: 回流重做</li>
+<li>Supervisor: 不回传，ACK 或升级</li>
+</ul>
+</li>
+<li>
+<p><strong>两阶段是先后关系</strong></p>
+<ul>
+<li>先让它干得好 (Harness)</li>
+<li>再让它跑得稳 (Supervisor)</li>
+</ul>
+</li>
 </ol>
-
-<p>   - 质量不稳 → Anthropic    - 需要值守 → Hermes</p>
-
-<ol>
-
-  <li><strong>信息流向是本质区别</strong></li>
-
-</ol>
-
-<p>   - Evaluator: 回流重做    - Supervisor: 不回传，ACK 或升级</p>
-
-<ol>
-
-  <li><strong>两阶段是先后关系</strong></li>
-
-</ol>
-
-<p>   - 先让它干得好 (Harness)    - 再让它跑得稳 (Supervisor)</p>
-
 <h3>最终建议</h3>
-
-<strong>如果你正在构建 Agent 系统</strong>:
-
+<p><strong>如果你正在构建 Agent 系统</strong>:</p>
 <ol>
-
-  <li><strong>诊断当前阶段</strong></li>
-
+<li>
+<p><strong>诊断当前阶段</strong></p>
+<ul>
+<li>产出质量不稳? → 先看 Anthropic</li>
+<li>已经在值守? → 先看 Hermes</li>
+</ul>
+</li>
+<li>
+<p><strong>不要跳阶段</strong></p>
+<ul>
+<li>质量不稳 + Supervisor = 没用</li>
+<li>先解决"做对"，再解决"跑稳"</li>
+</ul>
+</li>
+<li>
+<p><strong>设计通信协议</strong></p>
+<ul>
+<li>借鉴 Hermes 极简设计</li>
+<li>硬终止条件必须</li>
+</ul>
+</li>
+<li>
+<p><strong>定期验证假设</strong></p>
+<ul>
+<li>模型变强 → 简化 harness/supervisor</li>
+<li>每个组件问：模型还需要这个吗?</li>
+</ul>
+</li>
 </ol>
-
-<p>   - 产出质量不稳? → 先看 Anthropic    - 已经在值守? → 先看 Hermes</p>
-
-<ol>
-
-  <li><strong>不要跳阶段</strong></li>
-
-</ol>
-
-<p>   - 质量不稳 + Supervisor = 没用    - 先解决"做对"，再解决"跑稳"</p>
-
-<ol>
-
-  <li><strong>设计通信协议</strong></li>
-
-</ol>
-
-<p>   - 借鉴 Hermes 极简设计    - 硬终止条件必须</p>
-
-<ol>
-
-  <li><strong>定期验证假设</strong></li>
-
-</ol>
-
-<p>   - 模型变强 → 简化 harness/supervisor    - 每个组件问：模型还需要这个吗?</p>
             </div>
         </article>
 

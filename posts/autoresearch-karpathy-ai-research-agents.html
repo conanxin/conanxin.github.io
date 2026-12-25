@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autoresearch: Karpathy 的 AI 自主研究代理革命 | Xin Conan</title>
-    <meta name="description" content="来源: https://x.com/wquguru/status/2038266751881015768 作者: WquGuru 日期: 2026-03-29 核心主题...">
+    <meta name="description" content="睡前交代一个目标，醒来时 AI 已经跑完上百个实验。Karpathy 的 Autoresearch 用三个核心文件，把调参的重复劳动交给代理，人负责提问题、定目标。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Autoresearch: Karpathy 的 AI 自主研究代理革命</h1>
-                <p class="post-subtitle">来源: https://x.com/wquguru/status/2038266751881015768 作者: WquGuru 日期: 2026-03-29 核心主题...</p>
+                <p class="post-subtitle">睡前交代一个目标，醒来时 AI 已经跑完上百个实验。Karpathy 的 Autoresearch 用三个核心文件，把调参的重复劳动交给代理，人负责提问题、定目标。</p>
             </header>
 
             <div class="post-content">
@@ -81,46 +81,33 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Autoresearch: Karpathy 的 AI 自主研究代理革命</h1>
-
-<blockquote><strong>来源</strong>: https://x.com/wquguru/status/2038266751881015768  </blockquote>
-
-<blockquote><strong>作者</strong>: WquGuru  </blockquote>
-
-<blockquote><strong>日期</strong>: 2026-03-29  </blockquote>
-
-<blockquote><strong>核心主题</strong>: AI 代理自主进行深度学习研究的新范式</blockquote>
-
+<h1>Autoresearch: Karpathy 的 AI 自主研究代理革命</h1>
+<blockquote>
+<p><strong>来源</strong>: <a href="https://x.com/wquguru/status/2038266751881015768">https://x.com/wquguru/status/2038266751881015768</a><br>
+<strong>作者</strong>: WquGuru<br>
+<strong>日期</strong>: 2026-03-29<br>
+<strong>核心主题</strong>: AI 代理自主进行深度学习研究的新范式</p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>1. 核心概念：什么是 Autoresearch？</h2>
-
 <h3>1.1 项目背景</h3>
-
-<strong>2026 年 3 月</strong>，Andrej Karpathy 在 GitHub 发布了 <strong>autoresearch</strong> 项目：
-
+<p><strong>2026 年 3 月</strong>，Andrej Karpathy 在 GitHub 发布了 <strong>autoresearch</strong> 项目：</p>
 <ul>
-
-  <li>36 个 commit</li>
-
-  <li>3 个核心文件</li>
-
-  <li>48 小时内 2 万颗星（现已 6 万+）</li>
-
+<li>36 个 commit</li>
+<li>3 个核心文件</li>
+<li>48 小时内 2 万颗星（现已 6 万+）</li>
 </ul>
-
 <h3>1.2 核心理念</h3>
-
-<blockquote><em>"你睡前给 AI 代理一个目标，比如'把验证损失降到最低'，然后去睡觉。第二天早上醒来，代理已经帮你跑完了一百个实验。"</em></blockquote>
-
-<strong>传统流程 vs Autoresearch</strong>:
-
+<blockquote>
+<p><em>"你睡前给 AI 代理一个目标，比如'把验证损失降到最低'，然后去睡觉。第二天早上醒来，代理已经帮你跑完了一百个实验。"</em></p>
+</blockquote>
+<p><strong>传统流程 vs Autoresearch</strong>:</p>
 <pre><code class="language-text">传统深度学习训练:
 人类研究员
     ↓
@@ -141,60 +128,37 @@ AI 代理接管
  overnight 运行 100+ 次实验
     ↓
 第二天早上获得优化结果</code></pre>
-
 <h3>1.3 核心洞察</h3>
-
 <p>传统深度学习训练中，人类研究员实际上只是<strong>"人肉执行器"</strong>：</p>
-
 <ul>
-
-  <li>修改超参数</li>
-
-  <li>等待训练完成</li>
-
-  <li>评估结果</li>
-
-  <li>决定是否继续</li>
-
+<li>修改超参数</li>
+<li>等待训练完成</li>
+<li>评估结果</li>
+<li>决定是否继续</li>
 </ul>
-
 <p>Autoresearch 将这个低价值的重复劳动交给 AI 代理，让人类专注于<strong>提出问题和定义目标</strong>。</p>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>2. 技术架构：三个文件的极简设计</h2>
-
 <h3>2.1 文件结构</h3>
-
 <pre><code class="language-text">autoresearch/
 ├── prepare.py      # 基础设施层（一次性设置）
 ├── train.py        # 实验沙盒（代理可修改）
 └── program.md      # 人类-AI 沟通接口</code></pre>
-
 <h3>2.2 prepare.py - 基础设施层</h3>
-
-<strong>职责</strong>: 一次性设置，后续不再修改
-
-<strong>功能</strong>:
-
+<p><strong>职责</strong>: 一次性设置，后续不再修改</p>
+<p><strong>功能</strong>:</p>
 <ul>
-
-  <li>下载数据（默认 HuggingFace FineWeb-Edu，100M token）</li>
-
-  <li>训练 BPE 分词器</li>
-
-  <li>提供 dataloader 和评估函数</li>
-
-  <li>存储在 <code>~/.cache/autoresearch/</code>（不可变资产）</li>
-
+<li>下载数据（默认 HuggingFace FineWeb-Edu，100M token）</li>
+<li>训练 BPE 分词器</li>
+<li>提供 dataloader 和评估函数</li>
+<li>存储在 <code>~/.cache/autoresearch/</code>（不可变资产）</li>
 </ul>
-
 <pre><code class="language-python"># 伪代码示例
 class Prepare:
     def setup(self):
@@ -209,39 +173,22 @@ class Prepare:
 
         # 定义评估函数
         evaluator = Evaluator(metric="val_bpb")  # validation bits per byte</code></pre>
-
 <h3>2.3 train.py - 实验沙盒</h3>
-
-<strong>职责</strong>: 唯一允许 AI 代理修改的文件
-
-<strong>可修改内容</strong>:
-
+<p><strong>职责</strong>: 唯一允许 AI 代理修改的文件</p>
+<p><strong>可修改内容</strong>:</p>
 <ul>
-
-  <li>模型架构（层数、注意力头、隐藏维度）</li>
-
-  <li>优化器配置（学习率、批量大小）</li>
-
-  <li>学习率调度策略</li>
-
-  <li>激活函数</li>
-
-  <li>层归一化位置</li>
-
-  <li><strong>甚至完全重写模型架构</strong></li>
-
+<li>模型架构（层数、注意力头、隐藏维度）</li>
+<li>优化器配置（学习率、批量大小）</li>
+<li>学习率调度策略</li>
+<li>激活函数</li>
+<li>层归一化位置</li>
+<li><strong>甚至完全重写模型架构</strong></li>
 </ul>
-
-<strong>硬约束</strong>:
-
+<p><strong>硬约束</strong>:</p>
 <ul>
-
-  <li>每次实验严格限定在 <strong>5 分钟 wall-clock 时间</strong></li>
-
-  <li>超时自动终止</li>
-
+<li>每次实验严格限定在 <strong>5 分钟 wall-clock 时间</strong></li>
+<li>超时自动终止</li>
 </ul>
-
 <pre><code class="language-python"># 代理可以修改的内容示例
 def train():
     # 代理可以修改模型架构
@@ -264,15 +211,10 @@ def train():
         optimizer,
         T_max=agent_decided_epochs
     )</code></pre>
-
 <h3>2.4 program.md - 人类-AI 沟通接口</h3>
-
-<strong>职责</strong>: 用自然语言描述研究目标和工作流程
-
-<strong>本质</strong>: "超轻量级技能"文件，指导代理进行自主研究
-
-<strong>默认内容结构</strong>:
-
+<p><strong>职责</strong>: 用自然语言描述研究目标和工作流程</p>
+<p><strong>本质</strong>: "超轻量级技能"文件，指导代理进行自主研究</p>
+<p><strong>默认内容结构</strong>:</p>
 <pre><code class="language-markdown"># Autoresearch Program
 
 ## 初始化阶段
@@ -292,9 +234,7 @@ def train():
 - 从 Git 历史中学习
 - 避免重复失败实验
 - 平衡探索（新想法）和利用（已知有效）</code></pre>
-
 <h3>2.5 设计哲学：约束带来聚焦</h3>
-
 <table>
 <thead>
 <tr>
@@ -317,19 +257,15 @@ def train():
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>3. 棘轮式优化：只进不退的循环</h2>
-
 <h3>3.1 运行机制</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                    棘轮式优化循环                            │
 └─────────────────────────────────────────────────────────────┘
@@ -387,53 +323,32 @@ def train():
                    │   回到步骤 1    │
                    │   继续下一轮    │
                    └─────────────────┘</code></pre>
-
 <h3>3.2 性能数据</h3>
-
 <ul>
-
-  <li><strong>迭代速度</strong>: 约每小时 12 次实验</li>
-
-  <li><strong> overnight 运行</strong>: 约 100 次迭代</li>
-
-  <li><strong>Git 角色</strong>: 记忆系统（每次实验是一个 commit）</li>
-
+<li><strong>迭代速度</strong>: 约每小时 12 次实验</li>
+<li><strong>overnight 运行</strong>: 约 100 次迭代</li>
+<li><strong>Git 角色</strong>: 记忆系统（每次实验是一个 commit）</li>
 </ul>
-
 <h3>3.3 实际效果</h3>
-
 <p>Karpathy 在自己的 nanochat 代码库上测试：</p>
-
 <ul>
-
-  <li><strong> overnight 找到 20 处改进</strong></li>
-
-  <li>包括调整 Transformer 层数和注意力头配置</li>
-
-  <li>优化学习率调度策略</li>
-
-  <li>改进权重初始化方法</li>
-
-  <li>调整 dropout 和层归一化位置</li>
-
-  <li>实验不同的激活函数</li>
-
+<li><strong>overnight 找到 20 处改进</strong></li>
+<li>包括调整 Transformer 层数和注意力头配置</li>
+<li>优化学习率调度策略</li>
+<li>改进权重初始化方法</li>
+<li>调整 dropout 和层归一化位置</li>
+<li>实验不同的激活函数</li>
 </ul>
-
-<strong>关键发现</strong>: 代理发现的一些改进是人类研究者可能不会想到的细节优化，因为它们需要大量试错才能发现。
-
+<p><strong>关键发现</strong>: 代理发现的一些改进是人类研究者可能不会想到的细节优化，因为它们需要大量试错才能发现。</p>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>4. 超越超参数调优：Agentic Engineering</h2>
-
 <h3>4.1 与 Optuna/Ray Tune 的本质区别</h3>
-
 <table>
 <thead>
 <tr>
@@ -465,87 +380,53 @@ def train():
 </tr>
 </tbody>
 </table>
-
 <h3>4.2 AI 代理可以做什么</h3>
-
-<strong>架构层面</strong>:
-
+<p><strong>架构层面</strong>:</p>
 <ul>
-
-  <li>重新设计注意力机制（局部注意力、滑动窗口）</li>
-
-  <li>修改激活函数（ReLU → GELU → SwiGLU）</li>
-
-  <li>调整层归一化位置（Post-LN → Pre-LN）</li>
-
+<li>重新设计注意力机制（局部注意力、滑动窗口）</li>
+<li>修改激活函数（ReLU → GELU → SwiGLU）</li>
+<li>调整层归一化位置（Post-LN → Pre-LN）</li>
 </ul>
-
-<strong>优化层面</strong>:
-
+<p><strong>优化层面</strong>:</p>
 <ul>
-
-  <li>实验不同优化器（AdamW → Lion → Sophia）</li>
-
-  <li>改变学习率调度（余弦退火、线性预热）</li>
-
-  <li>调整批量大小和梯度累积</li>
-
+<li>实验不同优化器（AdamW → Lion → Sophia）</li>
+<li>改变学习率调度（余弦退火、线性预热）</li>
+<li>调整批量大小和梯度累积</li>
 </ul>
-
-<strong>训练层面</strong>:
-
+<p><strong>训练层面</strong>:</p>
 <ul>
-
-  <li>修改数据增强策略</li>
-
-  <li>调整 dropout 和正则化</li>
-
-  <li>实验不同的损失函数</li>
-
+<li>修改数据增强策略</li>
+<li>调整 dropout 和正则化</li>
+<li>实验不同的损失函数</li>
 </ul>
-
 <h3>4.3 新范式：Agentic Engineering</h3>
-
-<blockquote><em>"工程师不再直接编写 99% 的代码，而是编排代理并充当监督者。"</em></blockquote>
-
-<strong>角色转变</strong>:
-
+<blockquote>
+<p><em>"工程师不再直接编写 99% 的代码，而是编排代理并充当监督者。"</em></p>
+</blockquote>
+<p><strong>角色转变</strong>:</p>
 <pre><code class="language-text">传统工程师:
 执行者 → 写代码、调参数、跑实验
 
 Agentic Engineer:
 战略制定者 → 定义目标、编排代理、监督结果</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>5. 社区生态：数十个 Fork 项目</h2>
-
 <h3>5.1 主要 Fork 项目</h3>
-
 <h4>autoresearch-mlx</h4>
-
-<strong>贡献者</strong>: 社区  
-
-<strong>特点</strong>: Apple MLX 框架移植
-
-<strong>重要性</strong>:
-
+<p><strong>贡献者</strong>: 社区<br>
+<strong>特点</strong>: Apple MLX 框架移植</p>
+<p><strong>重要性</strong>:</p>
 <ul>
-
-  <li>移除 PyTorch 和 CUDA 依赖</li>
-
-  <li>让 Mac 用户也能参与</li>
-
+<li>移除 PyTorch 和 CUDA 依赖</li>
+<li>让 Mac 用户也能参与</li>
 </ul>
-
-<strong>性能数据</strong>:
-
+<p><strong>性能数据</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -572,35 +453,20 @@ Agentic Engineer:
 </tr>
 </tbody>
 </table>
-
-<strong>关键洞察</strong>: 虽然比 H100 慢约 96 倍，但能正常工作。对于学习和原型验证，一台 MacBook 足以 overnight 完成约 100 次实验探索。
-
+<p><strong>关键洞察</strong>: 虽然比 H100 慢约 96 倍，但能正常工作。对于学习和原型验证，一台 MacBook 足以 overnight 完成约 100 次实验探索。</p>
 <h4>autoresearch-at-home</h4>
-
-<strong>特点</strong>: 分布式协作研究
-
-<strong>理念</strong>: 模拟研究社区而非独立博士生
-
-<strong>机制</strong>:
-
+<p><strong>特点</strong>: 分布式协作研究</p>
+<p><strong>理念</strong>: 模拟研究社区而非独立博士生</p>
+<p><strong>机制</strong>:</p>
 <ul>
-
-  <li>多个 GPU 上的代理通过共享空间同步结果</li>
-
-  <li>避免重复工作</li>
-
-  <li>集体推动 val_bpb 下降</li>
-
+<li>多个 GPU 上的代理通过共享空间同步结果</li>
+<li>避免重复工作</li>
+<li>集体推动 val_bpb 下降</li>
 </ul>
-
-<strong>愿景</strong>: SETI@home 式协作研究模式
-
+<p><strong>愿景</strong>: SETI@home 式协作研究模式</p>
 <h4>autoresearch-anything</h4>
-
-<strong>特点</strong>: 泛化到任何可度量指标
-
-<strong>应用场景</strong>:
-
+<p><strong>特点</strong>: 泛化到任何可度量指标</p>
+<p><strong>应用场景</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -632,11 +498,8 @@ Agentic Engineer:
 </tr>
 </tbody>
 </table>
-
-<strong>核心思想</strong>: 只要能定义清晰的评估指标和固定时间预算，AI 代理就能自主探索解决方案空间。
-
+<p><strong>核心思想</strong>: 只要能定义清晰的评估指标和固定时间预算，AI 代理就能自主探索解决方案空间。</p>
 <h3>5.2 硬件适配版本</h3>
-
 <table>
 <thead>
 <tr>
@@ -663,113 +526,80 @@ Agentic Engineer:
 </tr>
 </tbody>
 </table>
-
-<strong>意义</strong>: 无论使用什么硬件，开发者都能参与 AI 自主研究。
-
+<p><strong>意义</strong>: 无论使用什么硬件，开发者都能参与 AI 自主研究。</p>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>6. 未来展望：人人都可以是深度学习工程师</h2>
-
 <h3>6.1 门槛降低的三要素</h3>
-
 <ol>
-
-  <li><strong>AI 代理自主研究</strong></li>
-
-</ol>
-
-<p>   - 不需要手动跑实验    - 不需要盯着屏幕等待</p>
-
-<ol>
-
-  <li><strong>一台 MacBook 就能运行</strong></li>
-
-</ol>
-
-<p>   - 不需要昂贵的 GPU 集群    - MLX 移植让个人设备成为可能</p>
-
-<ol>
-
-  <li><strong>全球计算资源协作</strong></li>
-
-</ol>
-
-<p>   - at-home 模式让分布式研究成为可能    - 集体智慧推动进步</p>
-
-<h3>6.2 新范式的核心</h3>
-
-<blockquote><em>"你不需要博士学位，不需要昂贵的 GPU 集群，甚至不需要深入理解每一个技术细节。你只需要有好的问题、清晰的目标，以及一台能运行代码的电脑。"</em></blockquote>
-
-<strong>关键转变</strong>:
-
+<li>
+<p><strong>AI 代理自主研究</strong></p>
 <ul>
-
-  <li>从<strong>技术执行</strong>到<strong>问题定义</strong></li>
-
-  <li>从<strong>手动调参</strong>到<strong>目标设定</strong></li>
-
-  <li>从<strong>专业知识</strong>到<strong>创造力和好奇心</strong></li>
-
+<li>不需要手动跑实验</li>
+<li>不需要盯着屏幕等待</li>
 </ul>
-
+</li>
+<li>
+<p><strong>一台 MacBook 就能运行</strong></p>
+<ul>
+<li>不需要昂贵的 GPU 集群</li>
+<li>MLX 移植让个人设备成为可能</li>
+</ul>
+</li>
+<li>
+<p><strong>全球计算资源协作</strong></p>
+<ul>
+<li>at-home 模式让分布式研究成为可能</li>
+<li>集体智慧推动进步</li>
+</ul>
+</li>
+</ol>
+<h3>6.2 新范式的核心</h3>
+<blockquote>
+<p><em>"你不需要博士学位，不需要昂贵的 GPU 集群，甚至不需要深入理解每一个技术细节。你只需要有好的问题、清晰的目标，以及一台能运行代码的电脑。"</em></p>
+</blockquote>
+<p><strong>关键转变</strong>:</p>
+<ul>
+<li>从<strong>技术执行</strong>到<strong>问题定义</strong></li>
+<li>从<strong>手动调参</strong>到<strong>目标设定</strong></li>
+<li>从<strong>专业知识</strong>到<strong>创造力和好奇心</strong></li>
+</ul>
 <h3>6.3 Vibe Coding 的延伸</h3>
-
 <p>Karpathy 之前提出 <strong>"Vibe Coding 吞噬世界"</strong>，autoresearch 是这一理念的延伸：</p>
-
 <pre><code class="language-text">Vibe Coding: AI 帮你写代码
     ↓
 Autoresearch: AI 帮你做研究
     ↓
 未来: AI 帮你解决任何问题</code></pre>
-
-<strong>这个未来已经到来</strong>: "睡一觉，AI 帮你跑了一百个实验。这个场景已经在真实发生。"
-
+<p><strong>这个未来已经到来</strong>: "睡一觉，AI 帮你跑了一百个实验。这个场景已经在真实发生。"</p>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>7. 实践建议</h2>
-
 <h3>7.1 开始使用 autoresearch</h3>
-
 <h4>硬件要求</h4>
-
-<strong>最低配置</strong>:
-
+<p><strong>最低配置</strong>:</p>
 <ul>
-
-  <li>MacBook (M1 或更新)</li>
-
-  <li>16GB RAM</li>
-
-  <li>50GB 存储空间</li>
-
+<li>MacBook (M1 或更新)</li>
+<li>16GB RAM</li>
+<li>50GB 存储空间</li>
 </ul>
-
-<strong>推荐配置</strong>:
-
+<p><strong>推荐配置</strong>:</p>
 <ul>
-
-  <li>MacBook Pro (M3/M4)</li>
-
-  <li>32GB RAM</li>
-
-  <li>或者 NVIDIA GPU (RTX 3060+)</li>
-
+<li>MacBook Pro (M3/M4)</li>
+<li>32GB RAM</li>
+<li>或者 NVIDIA GPU (RTX 3060+)</li>
 </ul>
-
 <h4>安装步骤</h4>
-
 <pre><code class="language-bash"># 1. 克隆仓库
 git clone https://github.com/karpathy/autoresearch.git
 cd autoresearch
@@ -781,312 +611,184 @@ python prepare.py
 
 # 4. 启动代理
 python run_agent.py  # 或其他启动脚本</code></pre>
-
 <h3>7.2 定义好的研究目标</h3>
-
-<strong>好的目标示例</strong>:
-
+<p><strong>好的目标示例</strong>:</p>
 <ul>
-
-  <li>"在 5 分钟内将验证损失降低到 2.0 以下"</li>
-
-  <li>"尝试找到比当前 baseline 更好的注意力机制"</li>
-
-  <li>"优化学习率调度，使收敛更稳定"</li>
-
+<li>"在 5 分钟内将验证损失降低到 2.0 以下"</li>
+<li>"尝试找到比当前 baseline 更好的注意力机制"</li>
+<li>"优化学习率调度，使收敛更稳定"</li>
 </ul>
-
-<strong>避免的目标</strong>:
-
+<p><strong>避免的目标</strong>:</p>
 <ul>
-
-  <li>"让模型更好"（太模糊）</li>
-
-  <li>"尝试所有可能的架构"（范围太大）</li>
-
-  <li>"达到 SOTA 性能"（不切实际）</li>
-
+<li>"让模型更好"（太模糊）</li>
+<li>"尝试所有可能的架构"（范围太大）</li>
+<li>"达到 SOTA 性能"（不切实际）</li>
 </ul>
-
 <h3>7.3 监控和调整</h3>
-
-<strong>定期检查</strong>:
-
+<p><strong>定期检查</strong>:</p>
 <ul>
-
-  <li>Git log 查看实验历史</li>
-
-  <li>TensorBoard 监控指标趋势</li>
-
-  <li>检查代理是否陷入局部最优</li>
-
+<li>Git log 查看实验历史</li>
+<li>TensorBoard 监控指标趋势</li>
+<li>检查代理是否陷入局部最优</li>
 </ul>
-
-<strong>人工干预时机</strong>:
-
+<p><strong>人工干预时机</strong>:</p>
 <ul>
-
-  <li>发现代理反复尝试同一类失败实验</li>
-
-  <li>想要改变研究方向</li>
-
-  <li>代理找到了有潜力的方向，需要深入探索</li>
-
+<li>发现代理反复尝试同一类失败实验</li>
+<li>想要改变研究方向</li>
+<li>代理找到了有潜力的方向，需要深入探索</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>8. 与已有研究的关联</h2>
-
 <h3>8.1 与去中心化 AI 生态的对话</h3>
-
-<strong>已有研究</strong>:
-
+<p><strong>已有研究</strong>:</p>
 <ul>
-
-  <li>[[decentralized-ai-landscape]] — 去中心化 AI 生态</li>
-
-  <li>[[depin-ai-projects-comparison]] — DePIN 项目对比</li>
-
+<li><a href="/posts/decentralized-ai-landscape.html">去中心化 AI 全景图：从数据主权到智能生态</a> — 去中心化 AI 生态</li>
+<li><a href="/posts/depin-ai-projects-comparison.html">DePIN AI 项目深度对比：Fetch.ai、Golem、Bittensor</a> — DePIN 项目对比</li>
 </ul>
-
-<strong>新洞察</strong>:
-
+<p><strong>新洞察</strong>:</p>
 <ul>
-
-  <li>autoresearch-at-home 的分布式协作模式与 DePIN 理念一致</li>
-
-  <li>个人设备参与 AI 研究的民主化趋势</li>
-
-  <li>从中心化训练到分布式探索的转变</li>
-
+<li>autoresearch-at-home 的分布式协作模式与 DePIN 理念一致</li>
+<li>个人设备参与 AI 研究的民主化趋势</li>
+<li>从中心化训练到分布式探索的转变</li>
 </ul>
-
 <h3>8.2 与工具批判的对话</h3>
-
-<strong>已有研究</strong>:
-
+<p><strong>已有研究</strong>:</p>
 <ul>
-
-  <li>[[tool-shaped-objects]] — 工具形状的物体</li>
-
-  <li>[[ai-makes-coding-easier]] — AI 让编程更容易</li>
-
+<li><a href="/posts/tool-shaped-objects.html">Tool Shaped Objects</a> — 工具形状的物体</li>
+<li><a href="/posts/ai-makes-coding-easier.html">AI Makes Coding Easier</a> — AI 让编程更容易</li>
 </ul>
-
-<strong>新洞察</strong>:
-
+<p><strong>新洞察</strong>:</p>
 <ul>
-
-  <li>autoresearch 不是"工具形状的物体"，而是真正的生产力工具</li>
-
-  <li>它将人类从重复劳动中解放，而非创造幻觉</li>
-
-  <li>但需要注意：不要让代理完全替代思考</li>
-
+<li>autoresearch 不是"工具形状的物体"，而是真正的生产力工具</li>
+<li>它将人类从重复劳动中解放，而非创造幻觉</li>
+<li>但需要注意：不要让代理完全替代思考</li>
 </ul>
-
 <h3>8.3 与未来愿景的对话</h3>
-
-<strong>已有研究</strong>:
-
+<p><strong>已有研究</strong>:</p>
 <ul>
-
-  <li>[[personal-ai-ecosystem-2030-vision]] — 2030 年个人 AI 生态系统</li>
-
+<li><a href="/posts/personal-ai-ecosystem-2030-vision.html">2030 年个人 AI 生态系统全景：当技术成熟之后</a> — 2030 年个人 AI 生态系统</li>
 </ul>
-
-<strong>新洞察</strong>:
-
+<p><strong>新洞察</strong>:</p>
 <ul>
-
-  <li>autoresearch 是 2030 愿景的<strong>早期实现</strong></li>
-
-  <li>"睡一觉，AI 完成 100 个实验"正是愿景中的场景</li>
-
-  <li>个人 AI 助手的研发能力正在变成现实</li>
-
+<li>autoresearch 是 2030 愿景的<strong>早期实现</strong></li>
+<li>"睡一觉，AI 完成 100 个实验"正是愿景中的场景</li>
+<li>个人 AI 助手的研发能力正在变成现实</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-9.md</span>
                 </div>
-            
+
 <h2>9. 反思与批判</h2>
-
 <h3>9.1 潜在风险</h3>
-
 <h4>风险 1: 黑盒问题</h4>
-
-<strong>问题</strong>: 代理找到的优化可能难以理解
-
-<strong>应对</strong>:
-
+<p><strong>问题</strong>: 代理找到的优化可能难以理解</p>
+<p><strong>应对</strong>:</p>
 <ul>
-
-  <li>要求代理在 commit message 中解释改动</li>
-
-  <li>定期审查代理的实验历史</li>
-
-  <li>保留人类对关键决策的控制</li>
-
+<li>要求代理在 commit message 中解释改动</li>
+<li>定期审查代理的实验历史</li>
+<li>保留人类对关键决策的控制</li>
 </ul>
-
 <h4>风险 2: 局部最优陷阱</h4>
-
-<strong>问题</strong>: 代理可能在局部最优附近反复探索
-
-<strong>应对</strong>:
-
+<p><strong>问题</strong>: 代理可能在局部最优附近反复探索</p>
+<p><strong>应对</strong>:</p>
 <ul>
-
-  <li>定期手动重置基线</li>
-
-  <li>引入探索激励机制</li>
-
-  <li>结合人类直觉打破僵局</li>
-
+<li>定期手动重置基线</li>
+<li>引入探索激励机制</li>
+<li>结合人类直觉打破僵局</li>
 </ul>
-
 <h4>风险 3: 过度自动化</h4>
-
-<strong>问题</strong>: 研究者可能失去对技术的深入理解
-
-<strong>应对</strong>:
-
+<p><strong>问题</strong>: 研究者可能失去对技术的深入理解</p>
+<p><strong>应对</strong>:</p>
 <ul>
-
-  <li>将 autoresearch 用于探索阶段</li>
-
-  <li>关键决策仍需人工审查</li>
-
-  <li>保持对基础原理的学习</li>
-
+<li>将 autoresearch 用于探索阶段</li>
+<li>关键决策仍需人工审查</li>
+<li>保持对基础原理的学习</li>
 </ul>
-
 <h3>9.2 适用边界</h3>
-
-<strong>适合使用 autoresearch</strong>:
-
+<p><strong>适合使用 autoresearch</strong>:</p>
 <ul>
-
-  <li>超参数搜索空间大的问题</li>
-
-  <li>需要大量试错的架构探索</li>
-
-  <li>有明确评估指标的任务</li>
-
-  <li> overnight 运行的场景</li>
-
+<li>超参数搜索空间大的问题</li>
+<li>需要大量试错的架构探索</li>
+<li>有明确评估指标的任务</li>
+<li>overnight 运行的场景</li>
 </ul>
-
-<strong>不适合使用 autoresearch</strong>:
-
+<p><strong>不适合使用 autoresearch</strong>:</p>
 <ul>
-
-  <li>需要深度理论创新的研究</li>
-
-  <li>评估指标难以量化的任务</li>
-
-  <li>对可解释性要求极高的场景</li>
-
-  <li>资源受限的短期项目</li>
-
+<li>需要深度理论创新的研究</li>
+<li>评估指标难以量化的任务</li>
+<li>对可解释性要求极高的场景</li>
+<li>资源受限的短期项目</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-10.md</span>
                 </div>
-            
+
 <h2>10. 核心引用</h2>
-
-<blockquote><em>"你睡前给 AI 代理一个目标，然后去睡觉。第二天早上醒来，代理已经帮你跑完了一百个实验。"</em></blockquote>
-
-<blockquote><em>"传统深度学习训练中，人类研究员实际上只是'人肉执行器'。"</em></blockquote>
-
-<blockquote><em>"工程师不再直接编写 99% 的代码，而是编排代理并充当监督者。"</em></blockquote>
-
-<blockquote><em>"你不需要博士学位，不需要昂贵的 GPU 集群，甚至不需要深入理解每一个技术细节。你只需要有好的问题、清晰的目标，以及一台能运行代码的电脑。"</em></blockquote>
-
-<blockquote><em>"睡一觉，AI 帮你跑了一百个实验。这个场景已经在真实发生。"</em></blockquote>
-
+<blockquote>
+<p><em>"你睡前给 AI 代理一个目标，然后去睡觉。第二天早上醒来，代理已经帮你跑完了一百个实验。"</em></p>
+</blockquote>
+<blockquote>
+<p><em>"传统深度学习训练中，人类研究员实际上只是'人肉执行器'。"</em></p>
+</blockquote>
+<blockquote>
+<p><em>"工程师不再直接编写 99% 的代码，而是编排代理并充当监督者。"</em></p>
+</blockquote>
+<blockquote>
+<p><em>"你不需要博士学位，不需要昂贵的 GPU 集群，甚至不需要深入理解每一个技术细节。你只需要有好的问题、清晰的目标，以及一台能运行代码的电脑。"</em></p>
+</blockquote>
+<blockquote>
+<p><em>"睡一觉，AI 帮你跑了一百个实验。这个场景已经在真实发生。"</em></p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-11.md</span>
                 </div>
-            
+
 <h2>11. 参考资源</h2>
-
 <h3>官方资源</h3>
-
 <ul>
-
-  <li><strong>GitHub</strong>: https://github.com/karpathy/autoresearch</li>
-
-  <li><strong>Karpathy 的 Twitter</strong>: @karpathy</li>
-
-  <li><strong>原文推文</strong>: https://x.com/wquguru/status/2038266751881015768</li>
-
+<li><strong>GitHub</strong>: <a href="https://github.com/karpathy/autoresearch">https://github.com/karpathy/autoresearch</a></li>
+<li><strong>Karpathy 的 Twitter</strong>: @karpathy</li>
+<li><strong>原文推文</strong>: <a href="https://x.com/wquguru/status/2038266751881015768">https://x.com/wquguru/status/2038266751881015768</a></li>
 </ul>
-
 <h3>社区 Fork</h3>
-
 <ul>
-
-  <li><strong>autoresearch-mlx</strong>: MLX 框架移植</li>
-
-  <li><strong>autoresearch-at-home</strong>: 分布式协作</li>
-
-  <li><strong>autoresearch-anything</strong>: 泛化到其他领域</li>
-
+<li><strong>autoresearch-mlx</strong>: MLX 框架移植</li>
+<li><strong>autoresearch-at-home</strong>: 分布式协作</li>
+<li><strong>autoresearch-anything</strong>: 泛化到其他领域</li>
 </ul>
-
 <h3>相关研究</h3>
-
 <ul>
-
-  <li>[[decentralized-ai-landscape]] — 去中心化 AI 生态</li>
-
-  <li>[[personal-ai-ecosystem-2030-vision]] — 2030 年个人 AI 愿景</li>
-
-  <li>[[nano-banana-pro-prompts-analysis]] — AI 工具应用案例</li>
-
+<li><a href="/posts/decentralized-ai-landscape.html">去中心化 AI 全景图：从数据主权到智能生态</a> — 去中心化 AI 生态</li>
+<li><a href="/posts/personal-ai-ecosystem-2030-vision.html">2030 年个人 AI 生态系统全景：当技术成熟之后</a> — 2030 年个人 AI 愿景</li>
+<li><a href="/posts/nano-banana-pro-prompts-analysis.html">Nano Banana Pro 提示词库深度研究</a> — AI 工具应用案例</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-12.md</span>
                 </div>
-            
+
 <h2>12. 标签</h2>
-
 <p>#autoresearch #karpathy #ai-research #deep-learning #agentic-ai #machine-learning #automation #distributed-computing #mlx #open-source #future-of-ai #vibe-coding</p>
-
 <hr>
-
-<strong>研究完成时间</strong>: 2026-03-31  
-
-<strong>研究深度</strong>: 技术架构分析 + 社区生态 + 实践建议 + 批判性反思
+<p><strong>研究完成时间</strong>: 2026-03-31<br>
+<strong>研究深度</strong>: 技术架构分析 + 社区生态 + 实践建议 + 批判性反思</p>
             </div>
         </article>
 

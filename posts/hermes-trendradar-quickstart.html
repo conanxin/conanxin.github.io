@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hermes + TrendRadar 快速上手指南 | Xin Conan</title>
-    <meta name="description" content="5 分钟快速集成 步骤 1: 部署 TrendRadar (2 分钟)">
+    <meta name="description" content="五分钟把 TrendRadar 接进 Hermes：部署、添加 Skill、测试三步，另附常用查询、配置参数和故障排除。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">Hermes + TrendRadar 快速上手指南</h1>
-                <p class="post-subtitle">5 分钟快速集成 步骤 1: 部署 TrendRadar (2 分钟)</p>
+                <p class="post-subtitle">五分钟把 TrendRadar 接进 Hermes：部署、添加 Skill、测试三步，另附常用查询、配置参数和故障排除。</p>
             </header>
 
             <div class="post-content">
@@ -81,18 +81,15 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Hermes + TrendRadar 快速上手指南</h1>
-
+<h1>Hermes + TrendRadar 快速上手指南</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>5 分钟快速集成</h2>
-
 <h3>步骤 1: 部署 TrendRadar (2 分钟)</h3>
-
 <pre><code class="language-bash"># 1. Fork 项目到你的 GitHub
 # 访问: https://github.com/sansan0/TrendRadar
 # 点击 Fork 按钮
@@ -107,9 +104,7 @@
 # 4. 完成！
 # 等待 1-2 分钟，自动运行
 # 查看结果: https://yourname.github.io/TrendRadar</code></pre>
-
 <h3>步骤 2: 添加 Hermes Skill (2 分钟)</h3>
-
 <pre><code class="language-bash"># 1. 复制 Skill 文件
 cp ~/research/hermes-trendradar-integration/skills/trendradar_skill.py \
    ~/hermes-agent/skills/
@@ -119,9 +114,7 @@ echo "trendradar" &gt;&gt; ~/hermes-agent/config/enabled_skills.txt
 
 # 3. 重启 Hermes
 hermes restart</code></pre>
-
 <h3>步骤 3: 测试使用 (1 分钟)</h3>
-
 <pre><code class="language-bash"># 在 Hermes 中测试
 hermes
 
@@ -129,47 +122,35 @@ hermes
 👤 You: 查询最近 24 小时关于 AI Agent 的热点新闻
 
 # Hermes 将使用 TrendRadar Skill 返回结果</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>常用查询示例</h2>
-
 <h3>基础查询</h3>
-
 <pre><code class="language-text">查询今天知乎热榜前 10
 搜索 GitHub 上关于 MCP 的热门项目
 查看过去 6 小时 AI 领域的重要新闻</code></pre>
-
 <h3>高级分析</h3>
-
 <pre><code class="language-text">分析 "ChatDev" 项目的最新动态和发展趋势
 监控竞品 "OpenAI" 最近的产品发布和技术突破
 生成一份关于 "多智能体系统" 的趋势报告</code></pre>
-
 <h3>自动监控</h3>
-
 <pre><code class="language-text">每天早 8 点推送 AI 领域的晨间简报
 当 "Hermes" 被提及时立即通知我
 每周一生成上周的技术趋势总结</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>配置参数速查</h2>
-
 <h3>TrendRadar 配置 (config.yaml)</h3>
-
 <pre><code class="language-yaml"># 数据源
 sources:
   zhihu: true        # 知乎热榜
@@ -191,9 +172,7 @@ notifications:
     enabled: true
     bot_token: "${TG_BOT_TOKEN}"
     chat_id: "${TG_CHAT_ID}"</code></pre>
-
 <h3>Hermes Skill 配置</h3>
-
 <pre><code class="language-python"># ~/.hermes/config.yaml
 skills:
   trendradar:
@@ -201,52 +180,37 @@ skills:
     github_pages_url: "https://yourname.github.io/TrendRadar"
     cache_ttl: 600              # 缓存时间 (秒)
     default_limit: 10           # 默认返回数量</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>故障排除</h2>
-
 <h3>问题 1: TrendRadar 数据未更新</h3>
-
-<strong>检查</strong>:
-
+<p><strong>检查</strong>:</p>
 <pre><code class="language-bash"># 查看 GitHub Actions 运行状态
 # https://github.com/yourname/TrendRadar/actions
 
 # 检查是否配置了 API_KEY
 # Settings → Secrets → API_KEY</code></pre>
-
-<strong>解决</strong>:
-
+<p><strong>解决</strong>:</p>
 <pre><code class="language-bash"># 手动触发运行
 # Actions → TrendRadar Workflow → Run workflow</code></pre>
-
 <h3>问题 2: Hermes 无法读取数据</h3>
-
-<strong>检查</strong>:
-
+<p><strong>检查</strong>:</p>
 <pre><code class="language-bash"># 检查缓存文件
 ls -la ~/.hermes/trendradar/
 
 # 查看日志
 hermes logs | grep trendradar</code></pre>
-
-<strong>解决</strong>:
-
+<p><strong>解决</strong>:</p>
 <pre><code class="language-bash"># 清除缓存重启
 rm ~/.hermes/trendradar/hot_topics_cache.json
 hermes restart</code></pre>
-
 <h3>问题 3: 推送未收到</h3>
-
-<strong>检查</strong>:
-
+<p><strong>检查</strong>:</p>
 <pre><code class="language-bash"># 验证推送配置
 # 检查 webhook URL 或 bot token 是否正确
 
@@ -254,19 +218,15 @@ hermes restart</code></pre>
 curl -X POST "YOUR_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
   -d '{"text":"Test message"}'</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>进阶配置</h2>
-
 <h3>自定义筛选规则</h3>
-
 <pre><code class="language-yaml"># config/ai_filter/custom_rules.yaml
 rules:
   - name: "AI 技术"
@@ -277,9 +237,7 @@ rules:
     keywords: ["OpenAI", "Anthropic", "Claude", "GPT"]
     min_score: 0.9
     alert_immediately: true</code></pre>
-
 <h3>定时任务设置</h3>
-
 <pre><code class="language-yaml"># config/timeline.yaml
 schedule:
   - name: "morning_brief"
@@ -295,32 +253,22 @@ schedule:
     tasks:
       - fetch_hot_news
       - check_urgent</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>资源链接</h2>
-
 <ul>
-
-  <li><strong>TrendRadar GitHub</strong>: https://github.com/sansan0/TrendRadar</li>
-
-  <li><strong>详细集成方案</strong>: ./hermes-trendradar-integration.md</li>
-
-  <li><strong>MCP 文档</strong>: https://modelcontextprotocol.io/</li>
-
-  <li><strong>Docker 镜像</strong>: https://hub.docker.com/r/wantcat/trendradar</li>
-
+<li><strong>TrendRadar GitHub</strong>: <a href="https://github.com/sansan0/TrendRadar">https://github.com/sansan0/TrendRadar</a></li>
+<li><strong>详细集成方案</strong>: ./hermes-trendradar-integration.md</li>
+<li><strong>MCP 文档</strong>: <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></li>
+<li><strong>Docker 镜像</strong>: <a href="https://hub.docker.com/r/wantcat/trendradar">https://hub.docker.com/r/wantcat/trendradar</a></li>
 </ul>
-
 <hr>
-
-<strong>开始你的智能信息监控之旅！</strong> 🚀
+<p><strong>开始你的智能信息监控之旅！</strong> 🚀</p>
             </div>
         </article>
 

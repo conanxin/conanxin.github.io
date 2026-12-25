@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DePIN AI 项目深度对比：Fetch.ai、Golem、Bittensor | Xin Conan</title>
-    <meta name="description" content="研究日期: 2026-03-30 研究范围: Fetch.ai、Golem Network、Bittensor 目标: 理解 DePIN (去中心化物理基础设施网络) 在 ...">
+    <meta name="description" content="DePIN 用代币激励把分散的算力和资源组织成网络。本文从架构、代币经济和主要用户三方面，比较 Fetch.ai、Golem 和 Bittensor。">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,7 +72,7 @@
                     <span class="meta-read">5 min</span>
                 </div>
                 <h1 class="post-title">DePIN AI 项目深度对比：Fetch.ai、Golem、Bittensor</h1>
-                <p class="post-subtitle">研究日期: 2026-03-30 研究范围: Fetch.ai、Golem Network、Bittensor 目标: 理解 DePIN (去中心化物理基础设施网络) 在 ...</p>
+                <p class="post-subtitle">DePIN 用代币激励把分散的算力和资源组织成网络。本文从架构、代币经济和主要用户三方面，比较 Fetch.ai、Golem 和 Bittensor。</p>
             </header>
 
             <div class="post-content">
@@ -81,28 +81,22 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>DePIN AI 项目深度对比：Fetch.ai、Golem、Bittensor</h1>
-
-<blockquote><strong>研究日期</strong>: 2026-03-30  </blockquote>
-
-<blockquote><strong>研究范围</strong>: Fetch.ai、Golem Network、Bittensor  </blockquote>
-
-<blockquote><strong>目标</strong>: 理解 DePIN (去中心化物理基础设施网络) 在 AI 领域的应用与差异</blockquote>
-
+<h1>DePIN AI 项目深度对比：Fetch.ai、Golem、Bittensor</h1>
+<blockquote>
+<p><strong>研究日期</strong>: 2026-03-30<br>
+<strong>研究范围</strong>: Fetch.ai、Golem Network、Bittensor<br>
+<strong>目标</strong>: 理解 DePIN (去中心化物理基础设施网络) 在 AI 领域的应用与差异</p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>1. 什么是 DePIN？</h2>
-
 <h3>DePIN = Decentralized Physical Infrastructure Networks</h3>
-
 <p>DePIN 是指通过区块链和代币激励机制，将物理世界的资源（算力、存储、带宽、能源等）去中心化地组织和利用的网络。</p>
-
 <pre><code class="language-text">传统云计算:                    DePIN 模式:
 ┌─────────────────┐           ┌─────────────────────────────────┐
 │ 中心化数据中心   │           │   分布式节点网络                  │
@@ -117,9 +111,7 @@
     集中处理                └─────────────────────────────────┘
                                     │
                               代币激励机制</code></pre>
-
 <h3>DePIN 的核心价值</h3>
-
 <table>
 <thead>
 <tr>
@@ -151,23 +143,17 @@
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>2. Fetch.ai：自主 AI 代理网络</h2>
-
 <h3>2.1 核心定位</h3>
-
-<strong>Fetch.ai</strong> 是一个基于区块链的开放访问去中心化机器学习网络，专注于创建<strong>自主 AI 代理</strong>（Autonomous AI Agents）生态系统。
-
+<p><strong>Fetch.ai</strong> 是一个基于区块链的开放访问去中心化机器学习网络，专注于创建<strong>自主 AI 代理</strong>（Autonomous AI Agents）生态系统。</p>
 <h3>2.2 技术架构</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                    Fetch.ai 生态系统                         │
 ├─────────────────────────────────────────────────────────────┤
@@ -201,11 +187,8 @@
 │  └───────────────────────────────────────────────────────┘ │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>2.3 核心组件详解</h3>
-
 <h4>uAgents 框架</h4>
-
 <pre><code class="language-python"># uAgents 示例代码
 from uagents import Agent, Context, Model
 
@@ -221,39 +204,22 @@ async def handle_message(ctx: Context, sender: str, msg: Message):
 
 if __name__ == "__main__":
     agent.run()</code></pre>
-
-<strong>关键特性</strong>:
-
+<p><strong>关键特性</strong>:</p>
 <ul>
-
-  <li><strong>轻量级</strong>: 可在任何设备运行</li>
-
-  <li><strong>协议化</strong>: 定义标准化代理通信</li>
-
-  <li><strong>可组合</strong>: 代理可以调用其他代理</li>
-
-  <li><strong>钱包集成</strong>: 每个代理拥有区块链钱包</li>
-
+<li><strong>轻量级</strong>: 可在任何设备运行</li>
+<li><strong>协议化</strong>: 定义标准化代理通信</li>
+<li><strong>可组合</strong>: 代理可以调用其他代理</li>
+<li><strong>钱包集成</strong>: 每个代理拥有区块链钱包</li>
 </ul>
-
 <h4>Agentverse</h4>
-
-<strong>功能</strong>:
-
+<p><strong>功能</strong>:</p>
 <ul>
-
-  <li>代理注册与发现</li>
-
-  <li>代理间安全通信</li>
-
-  <li>声誉系统</li>
-
-  <li>验证服务</li>
-
+<li>代理注册与发现</li>
+<li>代理间安全通信</li>
+<li>声誉系统</li>
+<li>验证服务</li>
 </ul>
-
 <h3>2.4 应用场景</h3>
-
 <table>
 <thead>
 <tr>
@@ -285,35 +251,23 @@ if __name__ == "__main__":
 </tr>
 </tbody>
 </table>
-
 <h3>2.5 代币经济</h3>
-
 <ul>
-
-  <li><strong>原生代币</strong>: FET（已与 Ocean Protocol、SingularityNET 合并为 ASI 联盟）</li>
-
-  <li><strong>用途</strong>: 代理服务支付、网络治理、质押</li>
-
-  <li><strong>通胀模型</strong>: 动态调整，激励早期参与者</li>
-
+<li><strong>原生代币</strong>: FET（已与 Ocean Protocol、SingularityNET 合并为 ASI 联盟）</li>
+<li><strong>用途</strong>: 代理服务支付、网络治理、质押</li>
+<li><strong>通胀模型</strong>: 动态调整，激励早期参与者</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>3. Golem Network：去中心化算力市场</h2>
-
 <h3>3.1 核心定位</h3>
-
-<strong>Golem</strong> 是一个去中心化计算平台，允许用户租用或出租计算资源。它是去中心化云计算的先驱，专注于<strong>通用计算任务</strong>。
-
+<p><strong>Golem</strong> 是一个去中心化计算平台，允许用户租用或出租计算资源。它是去中心化云计算的先驱，专注于<strong>通用计算任务</strong>。</p>
 <h3>3.2 技术架构</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                   Golem Network 架构                         │
 ├─────────────────────────────────────────────────────────────┤
@@ -349,11 +303,8 @@ if __name__ == "__main__":
 │  └──────────┘ └──────────┘ └──────────┘ └──────────┘      │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>3.3 核心特性</h3>
-
 <h4>计算资源类型</h4>
-
 <table>
 <thead>
 <tr>
@@ -385,9 +336,7 @@ if __name__ == "__main__":
 </tr>
 </tbody>
 </table>
-
 <h4>开发接口</h4>
-
 <pre><code class="language-javascript">// Golem JavaScript SDK 示例
 import { TaskExecutor } from "@golem-sdk/task-executor";
 
@@ -405,9 +354,7 @@ await executor.run(async (ctx) =&gt; {
 });
 
 await executor.shutdown();</code></pre>
-
 <h3>3.4 与 AI 的结合</h3>
-
 <pre><code class="language-text">AI 开发者使用 Golem 的两种方式:
 
 方式1: AI 训练外包
@@ -431,37 +378,24 @@ await executor.shutdown();</code></pre>
 │  │ 接收结果   │◄─┼──────┼──┤ 返回结果   │  │
 │  └────────────┘  │      │  └────────────┘  │
 └──────────────────┘      └──────────────────┘</code></pre>
-
 <h3>3.5 代币经济</h3>
-
 <ul>
-
-  <li><strong>原生代币</strong>: GLM (原 GNT 迁移)</li>
-
-  <li><strong>用途</strong>: 算力支付、质押、治理</li>
-
-  <li><strong>供应量</strong>: 固定 10 亿 GLM</li>
-
-  <li><strong>支付</strong>: Layer 2 (zkSync) 降低 gas 成本</li>
-
+<li><strong>原生代币</strong>: GLM (原 GNT 迁移)</li>
+<li><strong>用途</strong>: 算力支付、质押、治理</li>
+<li><strong>供应量</strong>: 固定 10 亿 GLM</li>
+<li><strong>支付</strong>: Layer 2 (zkSync) 降低 gas 成本</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>4. Bittensor：去中心化 AI 生产网络</h2>
-
 <h3>4.1 核心定位</h3>
-
-<strong>Bittensor</strong> 是一个去中心化协议，通过<strong>代币激励机制</strong>和<strong>子网 (subnets)</strong> 架构，构建全球最大的去中心化 AI 生产网络。
-
+<p><strong>Bittensor</strong> 是一个去中心化协议，通过<strong>代币激励机制</strong>和<strong>子网 (subnets)</strong> 架构，构建全球最大的去中心化 AI 生产网络。</p>
 <h3>4.2 技术架构</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                  Bittensor 网络架构                          │
 ├─────────────────────────────────────────────────────────────┤
@@ -493,15 +427,10 @@ await executor.shutdown();</code></pre>
 │  └──────────────┘  └──────────────┘  └──────────────┘      │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>4.3 核心概念详解</h3>
-
 <h4>子网 (Subnets)</h4>
-
-<strong>定义</strong>: 每个子网是一个独立的激励市场，专注于生产特定的数字商品。
-
-<strong>示例子网</strong>:
-
+<p><strong>定义</strong>: 每个子网是一个独立的激励市场，专注于生产特定的数字商品。</p>
+<p><strong>示例子网</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -538,23 +467,14 @@ await executor.shutdown();</code></pre>
 </tr>
 </tbody>
 </table>
-
 <h4>Yuma Consensus</h4>
-
-<strong>核心机制</strong>:
-
+<p><strong>核心机制</strong>:</p>
 <ul>
-
-  <li>验证者为矿工设置权重 (Weights)</li>
-
-  <li>基于 Shapley Value 计算贡献</li>
-
-  <li>防止权重复制攻击</li>
-
-  <li>动态调整通胀率</li>
-
+<li>验证者为矿工设置权重 (Weights)</li>
+<li>基于 Shapley Value 计算贡献</li>
+<li>防止权重复制攻击</li>
+<li>动态调整通胀率</li>
 </ul>
-
 <pre><code class="language-text">奖励分配流程:
 
 Miner A ──┐
@@ -564,9 +484,7 @@ Miner C ──┘                  │
 Miner D ──┐                  │
 Miner E ──┼── Validator Y ──┘
 Miner F ──┘</code></pre>
-
 <h3>4.4 与比特币的对比</h3>
-
 <table>
 <thead>
 <tr>
@@ -603,39 +521,27 @@ Miner F ──┘</code></pre>
 </tr>
 </tbody>
 </table>
-
-<blockquote><em>"Bittensor 本质上是编写众多去中心化商品市场的语言。"</em></blockquote>
-
-<blockquote>—— Bittensor 白皮书</blockquote>
-
+<blockquote>
+<p><em>"Bittensor 本质上是编写众多去中心化商品市场的语言。"</em><br>
+—— Bittensor 白皮书</p>
+</blockquote>
 <h3>4.5 代币经济</h3>
-
 <ul>
-
-  <li><strong>原生代币</strong>: TAO (τ)</li>
-
-  <li><strong>总量</strong>: 2100 万（与比特币相同）</li>
-
-  <li><strong>通胀</strong>: 每 10.5 分钟产生 1 TAO</li>
-
-  <li><strong>分配</strong>: 按贡献比例分配给子网参与者</li>
-
-  <li><strong>用途</strong>: 质押、治理、商品支付</li>
-
+<li><strong>原生代币</strong>: TAO (τ)</li>
+<li><strong>总量</strong>: 2100 万（与比特币相同）</li>
+<li><strong>通胀</strong>: 每 10.5 分钟产生 1 TAO</li>
+<li><strong>分配</strong>: 按贡献比例分配给子网参与者</li>
+<li><strong>用途</strong>: 质押、治理、商品支付</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>5. 三大项目对比</h2>
-
 <h3>5.1 定位对比</h3>
-
 <pre><code class="language-text">                抽象层次
                    ▲
                    │
@@ -649,9 +555,7 @@ Golem ─────────────┤ 基础设施层 (通用算力)
 (去中心化计算)      │  计算资源，任务执行
                    │
                    ▼</code></pre>
-
 <h3>5.2 详细对比矩阵</h3>
-
 <table>
 <thead>
 <tr>
@@ -724,9 +628,7 @@ Golem ─────────────┤ 基础设施层 (通用算力)
 </tr>
 </tbody>
 </table>
-
 <h3>5.3 使用场景对比</h3>
-
 <pre><code class="language-text">场景1: AI 图像生成
 
 Fetch.ai:     用户 → ASI:One → 调用图像生成代理 → 返回结果
@@ -737,7 +639,6 @@ Golem:        开发者 → 部署 Stable Diffusion → 用户使用
 
 Bittensor:    用户 → Subnet 2 (图像生成) → 矿工竞争生成
               (市场机制，质量最优)</code></pre>
-
 <pre><code class="language-text">场景2: 大规模 AI 训练
 
 Fetch.ai:     代理协调多资源，但非主要场景
@@ -747,19 +648,15 @@ Golem:        开发者 → 提交训练任务 → GPU 集群执行
 
 Bittensor:    通过子网激励机制，持续优化模型
               (持续改进，社区驱动)</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>6. 与已有项目的整合视角</h2>
-
 <h3>6.1 六大项目全景图</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                去中心化 AI 生态系统全景                       │
 ├─────────────────────────────────────────────────────────────┤
@@ -807,9 +704,7 @@ Bittensor:    通过子网激励机制，持续优化模型
 │  └───────────────────────────────────────────────────────┘ │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>6.2 协同效应</h3>
-
 <table>
 <thead>
 <tr>
@@ -840,53 +735,32 @@ Bittensor:    通过子网激励机制，持续优化模型
 </tr>
 </tbody>
 </table>
-
 <h3>6.3 与已有文章的对话</h3>
-
 <h4>与 Tim Berners-Lee 访谈</h4>
-
-<strong>Berners-Lee</strong>: 呼吁建立"AI 的 CERN"——科学共同体评估 AI 安全
-
-<strong>DePIN 项目回应</strong>:
-
+<p><strong>Berners-Lee</strong>: 呼吁建立"AI 的 CERN"——科学共同体评估 AI 安全</p>
+<p><strong>DePIN 项目回应</strong>:</p>
 <ul>
-
-  <li><strong>Bittensor</strong> 的 Yuma Consensus 正是去中心化的评估机制</li>
-
-  <li><strong>Fetch.ai</strong> 的 Agentverse 可以让多方代理共同监督</li>
-
-  <li>但缺乏真正的科学治理结构，更多是市场机制</li>
-
+<li><strong>Bittensor</strong> 的 Yuma Consensus 正是去中心化的评估机制</li>
+<li><strong>Fetch.ai</strong> 的 Agentverse 可以让多方代理共同监督</li>
+<li>但缺乏真正的科学治理结构，更多是市场机制</li>
 </ul>
-
 <h4>与去中心化 AI 全景图的对话</h4>
-
-<strong>全景图</strong>: 提出三层架构（数据层 + 市场层 + 服务层）
-
-<strong>新增视角</strong>:
-
+<p><strong>全景图</strong>: 提出三层架构（数据层 + 市场层 + 服务层）</p>
+<p><strong>新增视角</strong>:</p>
 <ul>
-
-  <li><strong>Golem</strong> 填补了"计算资源层"的空白</li>
-
-  <li><strong>Bittensor</strong> 将"AI 生产"本身去中心化</li>
-
-  <li><strong>Fetch.ai</strong> 提供了最接近消费者的应用层</li>
-
+<li><strong>Golem</strong> 填补了"计算资源层"的空白</li>
+<li><strong>Bittensor</strong> 将"AI 生产"本身去中心化</li>
+<li><strong>Fetch.ai</strong> 提供了最接近消费者的应用层</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>7. 技术实现对比</h2>
-
 <h3>7.1 开发者体验</h3>
-
 <table>
 <thead>
 <tr>
@@ -917,11 +791,8 @@ Bittensor:    通过子网激励机制，持续优化模型
 </tr>
 </tbody>
 </table>
-
 <h3>7.2 代码示例对比</h3>
-
 <h4>Fetch.ai - 创建简单代理</h4>
-
 <pre><code class="language-python">from uagents import Agent, Context
 
 agent = Agent(name="hello_agent", seed="seed_phrase")
@@ -932,9 +803,7 @@ async def say_hello(ctx: Context):
 
 if __name__ == "__main__":
     agent.run()</code></pre>
-
 <h4>Golem - 运行计算任务</h4>
-
 <pre><code class="language-javascript">import { TaskExecutor } from "@golem-sdk/task-executor";
 
 const executor = await TaskExecutor.create({
@@ -947,9 +816,7 @@ await executor.run(async (ctx) =&gt; {
 });
 
 await executor.shutdown();</code></pre>
-
 <h4>Bittensor - 矿工实现</h4>
-
 <pre><code class="language-python">import bittensor as bt
 
 class MyMiner:
@@ -970,19 +837,15 @@ class MyMiner:
 if __name__ == "__main__":
     miner = MyMiner()
     miner.run()</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>8. 经济模型对比</h2>
-
 <h3>8.1 代币经济</h3>
-
 <pre><code class="language-text">Fetch.ai (FET/ASI):
 ┌────────────────────────────────────────┐
 │ 总供应量: 无上限 (通胀模型)              │
@@ -1006,9 +869,7 @@ Bittensor (TAO):
 │ 用途: 质押、治理、商品支付               │
 │ 价值捕获: AI 商品质量                    │
 └────────────────────────────────────────┘</code></pre>
-
 <h3>8.2 收入模式</h3>
-
 <table>
 <thead>
 <tr>
@@ -1045,19 +906,15 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-9.md</span>
                 </div>
-            
+
 <h2>9. 挑战与风险</h2>
-
 <h3>9.1 共同挑战</h3>
-
 <table>
 <thead>
 <tr>
@@ -1089,9 +946,7 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <h3>9.2 项目特定风险</h3>
-
 <table>
 <thead>
 <tr>
@@ -1118,19 +973,15 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-10.md</span>
                 </div>
-            
+
 <h2>10. 未来展望</h2>
-
 <h3>10.1 技术演进方向</h3>
-
 <pre><code class="language-text">2024-2026: 基础设施完善
   • 更好的开发者工具
   • 更低的 gas 成本
@@ -1145,9 +996,7 @@ Bittensor (TAO):
   • 用户体验媲美 Web2
   • 监管框架明确
   • 与中心化服务竞争</code></pre>
-
 <h3>10.2 与 AI 发展的协同</h3>
-
 <table>
 <thead>
 <tr>
@@ -1178,19 +1027,15 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-11.md</span>
                 </div>
-            
+
 <h2>11. 实践建议</h2>
-
 <h3>11.1 开发者选择指南</h3>
-
 <table>
 <thead>
 <tr>
@@ -1227,9 +1072,7 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <h3>11.2 投资者视角</h3>
-
 <table>
 <thead>
 <tr>
@@ -1272,9 +1115,7 @@ Bittensor (TAO):
 </tr>
 </tbody>
 </table>
-
 <h3>11.3 用户采用路径</h3>
-
 <pre><code class="language-text">阶段1 (现在): 尝试
   • 使用 Fetch.ai 的 ASI:One
   • 体验去中心化 AI 服务
@@ -1290,89 +1131,65 @@ Bittensor (TAO):
 阶段4 (3年): 建设
   • 创建新的子网/代理
   • 推动生态系统发展</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-12.md</span>
                 </div>
-            
+
 <h2>12. 结论</h2>
-
 <h3>核心洞察</h3>
-
 <ol>
-
-  <li><strong>互补而非竞争</strong>: 三个项目处于不同层次——Golem（算力）、Bittensor（AI 生产）、Fetch.ai（代理应用）</li>
-
+<li>
+<p><strong>互补而非竞争</strong>: 三个项目处于不同层次——Golem（算力）、Bittensor（AI 生产）、Fetch.ai（代理应用）</p>
+</li>
+<li>
+<p><strong>DePIN 是趋势</strong>: 去中心化基础设施将随 AI 需求增长而发展</p>
+</li>
+<li>
+<p><strong>代币激励关键</strong>: 有效的经济模型是网络增长的核心驱动力</p>
+</li>
+<li>
+<p><strong>用户体验决定成败</strong>: 技术再先进，也需要易用的产品界面</p>
+</li>
+<li>
+<p><strong>生态整合是终点</strong>: 单一项目难以满足所有需求，协同工作才是未来</p>
+</li>
 </ol>
-
-<ol>
-
-  <li><strong>DePIN 是趋势</strong>: 去中心化基础设施将随 AI 需求增长而发展</li>
-
-</ol>
-
-<ol>
-
-  <li><strong>代币激励关键</strong>: 有效的经济模型是网络增长的核心驱动力</li>
-
-</ol>
-
-<ol>
-
-  <li><strong>用户体验决定成败</strong>: 技术再先进，也需要易用的产品界面</li>
-
-</ol>
-
-<ol>
-
-  <li><strong>生态整合是终点</strong>: 单一项目难以满足所有需求，协同工作才是未来</li>
-
-</ol>
-
 <h3>最终观点</h3>
-
-<blockquote>DePIN AI 不是要去中心化 AI 本身，而是去中心化 AI 的<strong>生产、分发和控制权</strong>。</blockquote>
-
+<blockquote>
+<p>DePIN AI 不是要去中心化 AI 本身，而是去中心化 AI 的<strong>生产、分发和控制权</strong>。</p>
+</blockquote>
 <p>这个领域仍处于早期阶段，但潜力巨大。对于开发者，这是参与建设未来的机会；对于用户，这是重获数据主权的可能；对于投资者，这是布局下一代基础设施的时机。</p>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-13.md</span>
                 </div>
-            
+
 <h2>13. 参考资源</h2>
-
 <ul>
-
-  <li><strong>Fetch.ai</strong>: https://fetch.ai/, https://uagents.ai/</li>
-
-  <li><strong>Golem</strong>: https://golem.network/, https://docs.golem.network/</li>
-
-  <li><strong>Bittensor</strong>: https://bittensor.com/, https://docs.learnbittensor.org/</li>
-
-  <li><strong>相关阅读</strong>: </li>
-
+<li><strong>Fetch.ai</strong>: <a href="https://fetch.ai/">https://fetch.ai/</a>, <a href="https://uagents.ai/">https://uagents.ai/</a></li>
+<li><strong>Golem</strong>: <a href="https://golem.network/">https://golem.network/</a>, <a href="https://docs.golem.network/">https://docs.golem.network/</a></li>
+<li><strong>Bittensor</strong>: <a href="https://bittensor.com/">https://bittensor.com/</a>, <a href="https://docs.learnbittensor.org/">https://docs.learnbittensor.org/</a></li>
+<li><strong>相关阅读</strong>:
+<ul>
+<li>Bittensor 白皮书: <a href="https://bittensor.com/whitepaper">https://bittensor.com/whitepaper</a></li>
+<li>Golem 白皮书: <a href="https://golem.network/whitepaper">https://golem.network/whitepaper</a></li>
+<li>Fetch.ai 文档: <a href="https://fetch.ai/docs">https://fetch.ai/docs</a></li>
 </ul>
-
-<p>  - Bittensor 白皮书: https://bittensor.com/whitepaper   - Golem 白皮书: https://golem.network/whitepaper   - Fetch.ai 文档: https://fetch.ai/docs</p>
-
+</li>
+</ul>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-14.md</span>
                 </div>
-            
-<h2>标签</h2>
 
+<h2>标签</h2>
 <p>#depin #decentralized-ai #fetch-ai #golem #bittensor #tokenomics #incentive-mechanisms #distributed-computing #ai-agents #subnets #blockchain #web3 #future-of-ai #digital-infrastructure</p>
             </div>
         </article>

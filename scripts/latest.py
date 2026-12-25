@@ -3,6 +3,8 @@
 
 Single sources: posts/index.html (date, type, title of each article) and
 projects/data.json. Publishing something new only needs its entry there.
+The one-sentence summary in the article list and in the feed is the meta
+description of the article itself.
 Called by personalize_site.py; never edits the Git source.
 """
 from __future__ import annotations
@@ -58,6 +60,14 @@ def with_counts(html: str, posts: list[dict]) -> str:
     return html
 
 
+def with_excerpts(html: str, describe) -> str:
+    """Show each article's own description under its title; a row that already has a text keeps it."""
+    def row(card: re.Match) -> str:
+        text = '' if '<p' in card[0] else describe(card[3])
+        return card[0].replace('</h3>', f'</h3>\n<p class="post-excerpt">{escape(text)}</p>', 1) if text else card[0]
+    return CARD.sub(row, html)
+
+
 def feed(rows: list[dict]) -> str:
     def stamp(date: str) -> str:
         return format_datetime(datetime.fromisoformat(date).replace(hour=12, tzinfo=timezone(timedelta(hours=8))))
@@ -76,9 +86,14 @@ def publish_latest(root: Path) -> dict:
     from personalize_site import normalize_text
     listing = root / 'posts/index.html'
     html = listing.read_text(encoding='utf-8')
+
+    def describe(url: str) -> str:
+        meta = MetaReader((root / url.lstrip('/')).read_text(encoding='utf-8')).meta
+        return normalize_text(meta.get('description', '')).strip()
+
     posts = read_posts(html)
     projects = read_projects(json.loads((root / 'projects/data.json').read_text(encoding='utf-8')))
-    listing.write_text(with_counts(html, posts), encoding='utf-8')
+    listing.write_text(with_excerpts(with_counts(html, posts), describe), encoding='utf-8')
     home = root / 'index.html'
     page = fill(home.read_text(encoding='utf-8'), 'latest-posts', home_rows(posts[:HOME_POSTS]))
     page = fill(page, 'latest-projects', home_rows([p for p in projects if p['featured']][:HOME_PROJECTS]))
@@ -86,7 +101,6 @@ def publish_latest(root: Path) -> dict:
     rows = sorted(posts + projects, key=lambda r: r['date'], reverse=True)[:FEED_ITEMS]
     for row in rows:
         if 'description' not in row:
-            meta = MetaReader((root / row['url'].lstrip('/')).read_text(encoding='utf-8')).meta
-            row['description'] = normalize_text(meta.get('description', '')).strip()
+            row['description'] = describe(row['url'])
     (root / 'feed.xml').write_text(feed(rows), encoding='utf-8')
     return {'posts': len(posts), 'projects': len(projects), 'feed_items': len(rows), 'newest': rows[0]['date']}

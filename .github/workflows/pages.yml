@@ -13,8 +13,9 @@ permissions:
 
 # PR checks and production deployment use DIFFERENT concurrency groups so that
 # a stuck or slow PR check never cancels a real production deploy, and vice versa.
+# Each PR has its own group: a new push replaces the check of the same PR only.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && 'deploy' || 'check' }}
+  group: ${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && 'deploy' || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:

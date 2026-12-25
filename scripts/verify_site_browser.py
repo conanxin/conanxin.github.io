@@ -7,11 +7,21 @@ from verify_yarvin_focus_p10 import check_reader_focus
 from verify_research_terminal_login import check_research_terminal_login
 from verify_project_cinema import check_project_cinema
 from verify_spacex_reader import check_spacex_reader
+from check_links import ARCHIVED,SITE,Site,locate
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
 out=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'site-ui-check'
 out.mkdir(parents=True,exist_ok=True)
 server=subprocess.Popen([sys.executable,'-m','http.server','8765','--directory',str(root)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 base='http://127.0.0.1:8765'
+RENDERED=r"""()=>{
+  const text=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),marks=[];
+  for(let n;n=text.nextNode();){
+    if(n.parentElement.closest('script,style,code,pre,textarea,template,noscript,kbd,samp'))continue;
+    const m=n.data.match(/.{0,20}(?:\bundefined\b|\bNaN\b|\[object Object\]|\*\*(?=\S)[^*\n]{1,80}\*\*).{0,20}/);
+    if(m)marks.push(m[0].trim());
+  }
+  return [[...document.querySelectorAll('a[href]')].map(a=>a.href),[...document.querySelectorAll('[id]')].map(e=>e.id),marks.slice(0,3)];
+}"""
 paths=['/','/posts/','/projects/','/podcast/','/about.html','/projects/shuge/','/projects/shuge-exhibition-v1.0/','/projects/shuge-exhibition-v1.0/rooms/room2/','/projects/shuge-exhibition-v1.0/cases/case2/','/projects/shuge/research/water-classic/yishui/article/','/posts/chinese-ai-silicon-valley-power.html','/research-terminal/','/site-map/','/site-guide/','/podcast/education-broligarchy/','/projects/wbw-spacex-mars-cn/','/posts/site-design-evidence-layers.html','/projects/site-design-lab/','/content-index/','/projects/site-design-lab/shuge-evidence-exhibition/','/projects/site-design-lab/shuge-source-register/','/projects/site-design-lab/shuge-source-crosswalk/','/projects/site-design-lab/shuge-source-crosswalk/primary-catalog/','/projects/site-design-lab/shuge-source-crosswalk/scan-locator/','/projects/yarvin-moldbug-cn/']
 results=[]
 try:
@@ -701,21 +711,36 @@ try:
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
   # A squeezed header means it became a column of a page whose <body> is a row (body_is_row in build_site.py).
-  overflow=[];squeezed=[]
+  # On the way: no page may stop with a script error, ask this site for a file that is not there, draw a link
+  # that leads nowhere, or show readers the word undefined and other leftovers of templates and Markdown.
+  # (check_links.py reads the pages as they are written; here their scripts have run.)
+  overflow=[];squeezed=[];broken=[];drawn=set()
   listed=re.findall(r'<loc>https://conanxin\.github\.io([^<]*)</loc>',(root/'sitemap.xml').read_text(encoding='utf-8'))
   page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  current='';site=Site(root)
+  page.on('pageerror',lambda e:broken.append((current,'script error',str(e).split('\n')[0][:160])))
+  page.on('response',lambda r:broken.append((current,r.status,r.url[len(base):])) if r.status>=400 and r.url.startswith(base) else None)
   for path in listed:
-   page.goto(base+path,wait_until='domcontentloaded',timeout=25000)
-   page.wait_for_timeout(120)
+   current=path
+   page.goto(base+path,wait_until='load',timeout=25000)
+   page.wait_for_timeout(200)
+   links,ids,marks=page.evaluate(RENDERED)
+   broken+=[(path,'shown to readers',m) for m in marks]
+   drawn.update((path,a) for a in links);site.page(locate(root,path)).ids.update(ids)
    scroll,header=page.evaluate("[document.documentElement.scrollWidth,document.querySelector('.site-header')?.getBoundingClientRect().width??390]")
    if scroll>395:overflow.append((path,scroll))
    if header<290:squeezed.append((path,round(header)))
   page.close()
+  archived=lambda path:path.lstrip('/').startswith(ARCHIVED)
+  broken=[b for b in broken if not archived(b[0])]
+  broken+=[(path,wrong,a[len(base):]) for path,a in sorted(drawn) if a.startswith(base) and not archived(path) and (wrong:=site.problem(f'https://{SITE}'+a[len(base):]))]
+  print('PAGE_ERROR_SCAN',len(listed),'pages,',len(drawn),'links, broken:',broken or 'none')
   print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none',', squeezed header:',squeezed or 'none')
   if os.environ.get('STRICT_PHONE_WIDTH')=='true':
    assert not overflow,('phone horizontal overflow',overflow)
    assert not squeezed,('header squeezed into a column',squeezed)
+   assert not broken,('pages with errors or dead links',broken)
   browser.close()
 finally:server.terminate()
 report={'checked':len(results),'checks':'PASS','browser':'Chromium / Playwright','external_requests':'blocked for local render checks','remote_account_actions':0,'results':results}

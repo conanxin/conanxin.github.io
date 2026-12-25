@@ -54,6 +54,10 @@ jobs:
           python3 scripts/build_site.py --output .site-build
           python3 scripts/personalize_site.py .site-build
 
+      - name: Links and pictures inside the site lead somewhere
+        run: |
+          python3 scripts/check_links.py .site-build
+
       - name: Install Playwright + Chromium
         run: |
           python3 -m pip install --quiet playwright==1.57.0
@@ -114,6 +118,10 @@ jobs:
         run: |
           python3 scripts/build_site.py --output .site-build
           python3 scripts/personalize_site.py .site-build
+
+      - name: Links and pictures inside the site lead somewhere (report only)
+        run: |
+          python3 scripts/check_links.py .site-build || echo "::warning::Some links inside the site lead nowhere, see the list above."
 
       - name: Install Playwright + Chromium
         run: |

@@ -303,6 +303,8 @@ def is_publishable(rel):
     if parts[0] in PRIVATE_DIRS or Path(rel).suffix == '.pyc': return False
     # Saved copies of other sites would run their ads and trackers on our origin, which also hosts a sign-in page.
     if 'source' in parts[:-1] and Path(rel).suffix.lower() in {'.html', '.htm'}: return False
+    # Page fragments and check-up snapshots of a project; the finished page is next to these folders.
+    if parts[0] in {'drafts', 'projects'} and {'work', 'reports'} & set(parts[2:-1]) and Path(rel).suffix.lower() in {'.html', '.htm'}: return False
     return not (parts[0] in {'drafts', 'projects'} and any(p == 'backups' or '.bak.' in p for p in parts[1:]))
 
 def get_files(root):

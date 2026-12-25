@@ -26,7 +26,7 @@ export function createSound() {
       if (!context) build();
       on = !on;
       context.resume();
-      go(master.gain, on ? 1 : 0, 0.4);
+      go(master.gain, on ? 1.8 : 0, 0.4);
       return on;
     },
     // flow：气流快慢，吸气为正，呼气为负；turning：翻页进度；sinceNoise：离那声响动过了几秒
@@ -36,7 +36,7 @@ export function createSound() {
       go(breath.gain, playing ? Math.min(0.09, Math.abs(flow) * (flow > 0 ? 0.13 : 0.2)) : 0, 0.12);
       go(page.gain, playing && turning !== null ? 0.05 * Math.sin(Math.PI * turning) ** 2 * (0.55 + 0.45 * Math.sin(turning * 47)) : 0, 0.03);
       const hit = s => s > 0 ? Math.exp(-s * 16) : 0;
-      go(knock.gain, playing ? 0.22 * (hit(sinceNoise - 0.05) + 0.7 * hit(sinceNoise - 0.42)) : 0, 0.008);
+      go(knock.gain, playing ? 0.12 * (hit(sinceNoise - 0.05) + 0.7 * hit(sinceNoise - 0.42)) : 0, 0.008);
     }
   };
 }

@@ -91,15 +91,15 @@ function box(w, d, h, material, x, y, z) {
 
 export function createRoom() {
   const room = new THREE.Group(), desk = new THREE.Group(); // desk：看结构时要收起来的东西
-  const lacquer = new THREE.MeshStandardMaterial({ color: '#2b211b', roughness: 0.42 });
-  const walnut = new THREE.MeshStandardMaterial({ map: woodTexture('#5a4636', '#241911', [3, 4]), roughness: 0.62 });
+  const lacquer = new THREE.MeshStandardMaterial({ color: '#2b211b', roughness: 0.42, dithering: true }); // dithering：暗部不出现一圈圈色带
+  const walnut = new THREE.MeshStandardMaterial({ map: woodTexture('#5a4636', '#241911', [3, 4]), roughness: 0.62, dithering: true });
   const brass = new THREE.MeshStandardMaterial({ color: '#a98a52', roughness: 0.36, metalness: 0.7 });
 
   // 桌面与墙
   const table = new THREE.Mesh(new THREE.PlaneGeometry(1500, 1500), walnut);
   table.position.set(0, 0, TABLE);
   table.receiveShadow = true;
-  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1200), new THREE.MeshStandardMaterial({ color: '#5d6a62', map: plasterTexture(), roughness: 0.95 }));
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(2400, 1200), new THREE.MeshStandardMaterial({ color: '#5d6a62', map: plasterTexture(), roughness: 0.95, dithering: true }));
   wall.rotation.set(Math.PI / 2, -Math.PI / 2, 0);
   wall.position.set(165, 0, 500);
   wall.receiveShadow = true;
@@ -109,7 +109,7 @@ export function createRoom() {
   room.add(box(60, 46, -3 - TABLE, lacquer, 0, 0, (TABLE - 3) / 2));
 
   // 卡片柜
-  const cabinet = new THREE.Group(), oak = new THREE.MeshStandardMaterial({ map: woodTexture('#54412f', '#21160e', [1, 1]), roughness: 0.66 });
+  const cabinet = new THREE.Group(), oak = new THREE.MeshStandardMaterial({ map: woodTexture('#54412f', '#21160e', [1, 1]), roughness: 0.66, dithering: true });
   const card = new THREE.MeshStandardMaterial({ color: '#cbbb98', roughness: 0.9 });
   const rows = 4, cols = 4, dw = 40, dh = 29, gap = 3;
   const W = cols * (dw + gap) + gap, H = rows * (dh + gap) + gap;

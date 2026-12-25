@@ -38,6 +38,7 @@ const loading = document.getElementById('loading-overlay');
 const partsList = document.getElementById('parts-list');
 const motionSection = document.getElementById('motion-section');
 const explodeSection = document.getElementById('explode-section');
+const explodeSlider = document.getElementById('explode-slider');
 const infoContent = document.getElementById('info-content');
 const btnPlay = document.getElementById('btn-play');
 const btnStep = document.getElementById('btn-step');

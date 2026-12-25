@@ -51,6 +51,7 @@ const loading = document.getElementById('loading-overlay');
 const partsList = document.getElementById('parts-list');
 const motionSection = document.getElementById('motion-section');
 const explodeSection = document.getElementById('explode-section');
+const explodeSlider = document.getElementById('explode-slider');
 const infoContent = document.getElementById('info-content');
 const stateBadge = document.getElementById('state-badge');
 const narrativeText = document.getElementById('narrative-text');
@@ -230,6 +231,7 @@ async function loadConfigs() {
     // Initialize with default state
     const defaultState = statesConfig.states[0];
     switchState(defaultState.id);
+    setMode('assembly');
 
     loading.classList.add('hidden');
   } catch (err) {
@@ -647,24 +649,8 @@ function applyMotion() {
     }
   });
 
-  updateMotionInfo();
   updateLabels();
   updateMotionPath();
-}
-
-function updateMotionInfo() {
-  const profileNames = {
-    mechanical: 'A — Mechanical Sine',
-    slow: 'B — Slow Breathing',
-    tired: 'C — Tired / Resting',
-    sleeping: 'D — Sleeping',
-    alert: 'E — Alert Lift'
-  };
-  document.getElementById('mi-profile').textContent = profileNames[motion.profile] || motion.profile;
-  document.getElementById('mi-phase').textContent = `${Math.round(motion.phaseDeg)}°`;
-  document.getElementById('mi-follower').textContent = `${motion.followerDisp.toFixed(2)} mm`;
-  document.getElementById('mi-body').textContent = `${motion.bodyOffset.toFixed(2)} mm`;
-  document.getElementById('mi-status').textContent = motion.playing ? 'Playing' : 'Paused';
 }
 
 function updateMotionUI() {
@@ -750,7 +736,7 @@ function updateMotionPath() {
   motionLines.forEach(ml => {
     const cfg = partsConfig.find(c => c.id === ml.id);
     const mesh = parts.get(ml.id);
-    if (!mesh || !label || !cfg.vertical_motion_scale) {
+    if (!mesh || !mesh.visible || !cfg.vertical_motion_scale) {
       ml.element.classList.remove('visible');
       return;
     }

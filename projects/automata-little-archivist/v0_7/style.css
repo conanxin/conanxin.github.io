@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: #12130f; }
+body { display: flex; color: #f0e9da; }
+
+#main {
+  --paper: #f0e9da;
+  --muted: rgba(240, 233, 218, .74);
+  --hair: rgba(240, 233, 218, .26);
+  --lamp: #e2ae6c;
+  --night: #12130f;
+  --sans: "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif CJK SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  flex: 1; min-width: 0; position: relative; overflow: hidden;
+  background: var(--night); color: var(--paper); font: 14px/1.7 var(--sans);
+}
+#picture, #tags { position: absolute; inset: 0; }
+#picture canvas { display: block; }
+#tags { pointer-events: none; overflow: hidden; }
+#main ::selection { background: rgba(226, 174, 108, .4); }
+
+#main button { font: inherit; color: var(--paper); background: rgba(18, 19, 15, .5); border: 1px solid var(--hair); border-radius: 3px; padding: 0 14px; min-height: 44px; cursor: pointer; }
+#main button:hover { border-color: var(--lamp); }
+#main :is(button, a, input):focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+#main a { color: var(--paper); text-underline-offset: 4px; text-decoration-color: var(--hair); }
+#main a:hover { text-decoration-color: var(--lamp); }
+
+/* 左上：它是谁 */
+.intro { position: absolute; left: 28px; top: 22px; max-width: 20em; text-shadow: 0 1px 10px #000; }
+.intro h1 { margin: 0; font: 400 26px/1.4 var(--serif); letter-spacing: .12em; }
+.intro p { margin: 2px 0 6px; color: var(--muted); }
+.tools { position: absolute; right: 24px; top: 22px; display: flex; gap: 10px; z-index: 3; }
+
+/* 下方：字幕与时间 */
+.bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 18px; background: linear-gradient(transparent, rgba(12, 12, 9, .62) 70%); pointer-events: none; }
+.bottom > .day { pointer-events: auto; }
+#line { margin: 0 auto 22px; min-height: 1.7em; max-width: 30em; text-align: center; font: 400 clamp(18px, 1.75vw, 25px)/1.7 var(--serif); letter-spacing: .08em; text-shadow: 0 1px 14px #000, 0 0 3px rgba(0, 0, 0, .7); opacity: 0; transition: opacity 1.4s ease; }
+#line.on { opacity: 1; }
+.day { display: flex; align-items: flex-end; gap: 20px; max-width: 860px; margin: 0 auto; }
+#main .day > button { flex: none; width: 76px; padding: 0; white-space: nowrap; }
+.clock { flex: 1; min-width: 0; }
+#moments { display: flex; }
+#main #moments button { flex: 1; min-width: 0; padding: 0; min-height: 40px; border: 0; background: none; color: var(--muted); }
+#main #moments button:hover { color: var(--paper); }
+#main #moments button[aria-current] { color: var(--lamp); }
+input[type=range] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 26px; margin: 0; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 1px; background: var(--hair); }
+input[type=range]::-moz-range-track { height: 1px; background: var(--hair); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; margin-top: -6px; border-radius: 50%; border: 0; background: var(--lamp); }
+input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; border: 0; background: var(--lamp); }
+
+/* 没人碰它的时候，界面退下去，只留它和字幕 */
+.intro, .tools, .day { transition: opacity .9s ease; }
+.quiet .intro, .quiet .tools, .quiet .day { opacity: 0; pointer-events: none; }
+.quiet .day { opacity: .16; }
+.quiet #picture { cursor: none; }
+
+/* 看结构 */
+#panel { position: absolute; right: 0; top: 0; bottom: 0; width: 360px; padding: 88px 26px 26px; overflow: auto; background: rgba(18, 19, 15, .84); border-left: 1px solid var(--hair); z-index: 2; }
+#panel h2 { margin: 0 0 6px; font: 400 20px/1.5 var(--serif); letter-spacing: .05em; }
+#panel h3 { margin: 20px 0 4px; font: 400 18px/1.5 var(--serif); color: var(--lamp); }
+#panel p { margin: 0 0 16px; color: var(--muted); }
+#panel label { display: block; }
+#parts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#main #parts button { padding: 0 11px; min-height: 36px; font-size: 13px; }
+#main #parts button[aria-pressed=true] { border-color: var(--lamp); color: var(--lamp); }
+#panel dl { margin: 0 0 18px; display: grid; grid-template-columns: 4.4em 1fr; gap: 8px 10px; }
+#panel dt { color: var(--muted); }
+#panel dd { margin: 0; }
+#panel .small { font-size: 13px; border-top: 1px solid var(--hair); padding-top: 14px; }
+.open .bottom { background: none; }
+.open #line { display: none; }
+.open .intro p { display: none; }
+#tags span { position: absolute; left: 0; top: 0; padding: 0 7px; margin: -11px 0 0 26px; line-height: 22px; font-size: 13px; white-space: nowrap; background: rgba(18, 19, 15, .72); color: var(--paper); opacity: 0; transition: opacity .3s; }
+#tags span::before { content: ""; position: absolute; right: 100%; top: 11px; width: 26px; height: 1px; background: currentColor; opacity: .6; }
+#tags span.left { margin-left: -26px; translate: -100% 0; }
+#tags span.left::before { left: 100%; right: auto; }
+#tags span.on { opacity: 1; }
+#tags span.selected { color: var(--lamp); }
+
+/* 开场与退路 */
+#veil { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: var(--night); transition: opacity 2.4s ease, visibility 0s 2.4s; }
+.ready #veil { opacity: 0; visibility: hidden; }
+#status { font: 400 17px/1.7 var(--serif); letter-spacing: .1em; color: var(--muted); }
+.still #veil { overflow: auto; place-items: start center; }
+.still #message { max-width: 720px; padding: 28px 24px 60px; }
+.still #message img { display: block; width: 100%; height: auto; margin-bottom: 18px; }
+.still .story { font: 400 17px/1.9 var(--serif); margin: 14px 0; }
+
+@media (min-width: 800px) { .open .day { margin: 0 auto 0 0; max-width: calc(100% - 370px); } }
+@media (max-width: 799px) {
+  .intro { left: 18px; top: 14px; }
+  .intro h1 { font-size: 21px; }
+  .intro p { display: none; }
+  .intro a { display: inline-block; padding: 6px 0; }
+  .tools { right: 14px; top: 14px; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: 62%; }
+  #main .tools button { padding: 0 11px; font-size: 13px; }
+  .bottom { padding: 40px 14px 10px; }
+  #line { margin-bottom: 14px; font-size: 18px; }
+  .day { gap: 10px; }
+  #main .day > button { width: 54px; }
+  #main #moments button { font-size: 13px; min-height: 44px; }
+  .open .bottom { display: none; }
+  #panel { left: 0; top: auto; width: auto; height: 50%; padding: 18px 18px 24px; border-left: 0; border-top: 1px solid var(--hair); }
+}
+@media (prefers-reduced-motion: reduce) { #main * { transition-duration: .01s !important; } }

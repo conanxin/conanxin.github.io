@@ -1,0 +1,142 @@
+{
+  "states": [
+    {
+      "id": "idle",
+      "label": "空闲",
+      "description": "它在，但没有在读。动作极少，呼吸很浅。它在等，却不是在等什么。",
+      "visual_note": "头低着，像在闭目养神。呼吸几乎看不出来。",
+      "body_energy": 0.1,
+      "breath": { "in": 4.4, "hold": 0.4, "out": 6.2, "rest": 3.0, "depth": 0.42, "vary": 0.12 },
+      "pose": [{ "at": 5, "lean": 10.5, "head": 25, "roll": 0, "sink": 0.6 }],
+      "lines": [
+        { "at": 5, "text": "它在这里。" },
+        { "at": 12, "text": "它没有在做重要的事。" },
+        { "at": 19, "text": "它的静止不是空虚——是耐心。" }
+      ]
+    },
+    {
+      "id": "reading",
+      "label": "阅读",
+      "description": "它专注在书页上。呼吸平稳，身体比平时更前倾一点。这是它主要的清醒状态。",
+      "visual_note": "头停在正常的阅读角度，顺着一行行字慢慢低下去，再抬回来。",
+      "body_energy": 0.4,
+      "breath": { "in": 4.2, "hold": 0.5, "out": 5.3, "rest": 1.3, "depth": 0.8, "vary": 0.13 },
+      "pose": [{ "at": 5, "lean": 12.5, "head": 16, "roll": 0, "sink": 0 }],
+      "lines": [
+        { "at": 5, "text": "它在阅读。" },
+        { "at": 12, "text": "不是为你。为它自己。" },
+        { "at": 20, "text": "翻页偶尔。呼吸是唯一的声音。" }
+      ]
+    },
+    {
+      "id": "sleeping",
+      "label": "睡眠",
+      "description": "它进入深度休息。两次呼吸之间停得很久，身体更沉。偶尔轻轻一动，像是在做梦。",
+      "visual_note": "头比阅读时稍稍后仰，偏向一侧。身体沉下去。动作很少。",
+      "body_energy": 0.05,
+      "breath": { "in": 4.6, "hold": 0.3, "out": 6.6, "rest": 4.5, "depth": 0.5, "vary": 0.08 },
+      "pose": [{ "at": 9, "lean": 9.5, "head": 9, "roll": 11, "sink": 1.6 }],
+      "lines": [
+        { "at": 9, "text": "它睡了。" },
+        { "at": 16, "text": "不是因为累，而是因为夜晚到了。" },
+        { "at": 25, "text": "它的梦不是你能知道的。" }
+      ]
+    },
+    {
+      "id": "observer",
+      "label": "观察",
+      "description": "它注意到了什么。头微微抬起，像在听，或在看。这种静和空闲的静正好相反。",
+      "visual_note": "头从阅读角度抬起约 9°，身体不动。只有呼吸停住，然后小心地恢复。",
+      "body_energy": 0.2,
+      "breath": { "in": 0.9, "hold": 4.3, "out": 2.3, "rest": 0.5, "depth": 0.6, "vary": 0 },
+      "pose": [
+        { "at": 0.9, "lean": 12.5, "head": 7, "roll": -5, "sink": 0 },
+        { "at": 5.4, "lean": 12.5, "head": 7, "roll": -5, "sink": 0 },
+        { "at": 8, "lean": 12, "head": 15, "roll": 0, "sink": 0 }
+      ],
+      "lines": [
+        { "at": 0.6, "text": "它听到了什么。或感觉到了什么。" },
+        { "at": 3.2, "text": "它不惊慌，但它在注意。" },
+        { "at": 5.8, "text": "然后它决定：没事。" }
+      ]
+    },
+    {
+      "id": "awake",
+      "label": "苏醒",
+      "description": "它从睡眠回到清醒。呼吸渐渐变深。先有一刻茫然，然后认出这里。身体重新摆好阅读的姿势。",
+      "visual_note": "头从睡姿抬起来。最初几次呼吸深而不匀，然后稳定。",
+      "body_energy": 0.3,
+      "breath": { "in": 3.4, "hold": 0.7, "out": 4.6, "rest": 1.3, "depth": 1.0, "vary": 0.2 },
+      "pose": [
+        { "at": 2, "lean": 9.5, "head": 9, "roll": 11, "sink": 1.6 },
+        { "at": 7, "lean": 9.5, "head": -5, "roll": 0, "sink": 0.6 },
+        { "at": 9.5, "lean": 9.5, "head": -5, "roll": 0, "sink": 0.4 },
+        { "at": 12, "lean": 10.5, "head": 21, "roll": 0, "sink": 0.2 },
+        { "at": 15.5, "lean": 12, "head": 16, "roll": 0, "sink": 0 }
+      ],
+      "lines": [
+        { "at": 1, "text": "早晨来了。它不是突然醒来，而是慢慢记起。" },
+        { "at": 6.6, "text": "先是：我在哪。" },
+        { "at": 10, "text": "然后是：桌子。" },
+        { "at": 13.4, "text": "然后是：书。" },
+        { "at": 16.6, "text": "然后是：呼吸恢复。" }
+      ]
+    }
+  ],
+  "day": [
+    {
+      "id": "dawn", "label": "清晨", "state": "awake", "seconds": 20,
+      "light": [
+        { "at": 0, "window": 1.0, "color": "#8fa3c4", "azimuth": 116, "elevation": 11, "sky": 0.75, "skyColor": "#7f90b0", "lamp": 0 },
+        { "at": 20, "window": 4.6, "color": "#ffc98f", "azimuth": 120, "elevation": 15, "sky": 0.95, "skyColor": "#b9b3a6", "lamp": 0 }
+      ]
+    },
+    {
+      "id": "daytime", "label": "白天", "state": "reading", "seconds": 120,
+      "light": [
+        { "at": 40, "window": 5, "color": "#fff0d8", "azimuth": 140, "elevation": 34, "sky": 1.55, "skyColor": "#c9d0cf", "lamp": 0 },
+        { "at": 80, "window": 4.8, "color": "#fff1de", "azimuth": 165, "elevation": 40, "sky": 1.6, "skyColor": "#cbd1cf", "lamp": 0 },
+        { "at": 120, "window": 4.8, "color": "#ffcf97", "azimuth": 196, "elevation": 24, "sky": 1.15, "skyColor": "#c3b39d", "lamp": 0 }
+      ]
+    },
+    {
+      "id": "dusk", "label": "傍晚", "state": "idle", "seconds": 60,
+      "light": [
+        { "at": 26, "window": 2.9, "color": "#ffb583", "azimuth": 206, "elevation": 13, "sky": 0.75, "skyColor": "#a59c99", "lamp": 0 },
+        { "at": 50, "window": 0.5, "color": "#a5808a", "azimuth": 210, "elevation": 9, "sky": 0.42, "skyColor": "#77758c", "lamp": 0 },
+        { "at": 56, "window": 0.45, "color": "#6f7598", "azimuth": 150, "elevation": 26, "sky": 0.88, "skyColor": "#5f6788", "lamp": 1 }
+      ]
+    },
+    {
+      "id": "lamplight", "label": "灯下", "state": "reading", "seconds": 120,
+      "light": [
+        { "at": 20, "window": 0.6, "color": "#7f90bd", "azimuth": 132, "elevation": 32, "sky": 0.84, "skyColor": "#525c80", "lamp": 1 },
+        { "at": 120, "window": 0.7, "color": "#7f90bd", "azimuth": 140, "elevation": 36, "sky": 0.84, "skyColor": "#525c80", "lamp": 1 }
+      ]
+    },
+    {
+      "id": "noise", "label": "响动", "state": "observer", "seconds": 8,
+      "light": [
+        { "at": 0.5, "window": 0.75, "color": "#8596c2", "azimuth": 140, "elevation": 36, "sky": 0.82, "skyColor": "#525c80", "lamp": 0.7 },
+        { "at": 1.4, "window": 0.75, "color": "#8596c2", "azimuth": 140, "elevation": 36, "sky": 0.82, "skyColor": "#525c80", "lamp": 0.94 }
+      ]
+    },
+    {
+      "id": "late", "label": "夜深", "state": "idle", "seconds": 60,
+      "light": [
+        { "at": 30, "window": 0.85, "color": "#8798c6", "azimuth": 144, "elevation": 37, "sky": 0.81, "skyColor": "#4f5a80", "lamp": 0.5 },
+        { "at": 54, "window": 1.2, "color": "#8c9dcc", "azimuth": 146, "elevation": 37, "sky": 0.81, "skyColor": "#4f5a80", "lamp": 0.32 },
+        { "at": 60, "window": 1.5, "color": "#8c9dcc", "azimuth": 147, "elevation": 37, "sky": 0.82, "skyColor": "#4f5a80", "lamp": 0 }
+      ]
+    },
+    {
+      "id": "night", "label": "睡去", "state": "sleeping", "seconds": 180,
+      "light": [
+        { "at": 60, "window": 1.9, "color": "#93a5d2", "azimuth": 154, "elevation": 36, "sky": 0.84, "skyColor": "#4f5c84", "lamp": 0 },
+        { "at": 140, "window": 1.3, "color": "#8a9cc9", "azimuth": 172, "elevation": 30, "sky": 0.82, "skyColor": "#4f5c84", "lamp": 0 },
+        { "at": 168, "window": 0.3, "color": "#7f90b8", "azimuth": 150, "elevation": 16, "sky": 0.84, "skyColor": "#66769c", "lamp": 0 }
+      ]
+    }
+  ],
+  "auto_cycle_sequence": ["idle", "reading", "observer", "idle", "sleeping", "awake", "reading", "idle"]
+}

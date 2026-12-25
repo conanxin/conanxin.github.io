@@ -1025,8 +1025,12 @@
       });
 
       // CP-4J: Keyboard navigation (ArrowUp/Down, PageUp/Down, Home/End)
+      // 监听整个页面：进入后不用先点一下画面，点过 Next 按钮之后方向键也还有效
       el.setAttribute('tabindex', '0');
-      el.addEventListener('keydown', function (e) {
+      document.addEventListener('keydown', function (e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        // 焦点在按钮或链接上时，空格仍然是“按下它”
+        if (e.key === ' ' && e.target.closest && e.target.closest('a, button')) return;
         var total = self.scenes.length;
         var current = self.currentIndex;
         var next = current;
@@ -1612,6 +1616,10 @@
       dots.forEach(function (btn) {
         var active = parseInt(btn.dataset.sceneIndex, 10) === cur;
         btn.classList.toggle('is-active', active);
+      });
+      // 当前这一幕的说明卡。CP-4B 有这段，CP-4H-3 重写时漏了，后五幕的卡片一直没有显示
+      document.querySelectorAll('.scroll-scene').forEach(function (card, i) {
+        card.classList.toggle('is-active', i === cur);
       });
 
       if (prev) prev.disabled = cur === 0;

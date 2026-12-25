@@ -21,7 +21,7 @@ const status = text => { $('status').textContent = text; };
 // 画不出 3D 时，仍然可以看到它，读到它的一天。
 function fallback(reason, states) {
   const message = $('message');
-  message.replaceChildren();
+  message.replaceChildren(document.querySelector('.intro')); // 标题和“全部版本”还在，其余换成照片和文字
   const add = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; message.append(e); return e; };
   const image = add('img');
   image.src = 'poster.jpg';

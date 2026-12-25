@@ -1878,3 +1878,9 @@ https://conanxin.github.io/projects/conan-ai-project-cinema/immersive/?v=cp5g-ho
 - `immersive.js` 去掉了 esm.sh 备用地址。
 - **CP-4H 系列记录的“Safari 无法解析 three.module.js 超长行”不成立。** 当时的 “missing ) in parenthetical” 是 Firefox 的报错用语，出错的是 `immersive.js` 自己：3bbab72 版漏了 `_toggleSound` 方法的开头一行，第 749 行的 `};` 因此提前结束了整个模块（1d489b5 已补上）。完整的 three.module.js 在 Chrome、Firefox 引擎（SpiderMonkey 115）和 WebKit 2.52 中都能正常解析，WebKit 中也能正常渲染六幕场景。
 - 以后不需要为了兼容 Safari 改回 CDN。
+
+## 2026-12-25: 六幕说明卡、键盘和手机布局
+
+- 第 2–6 幕的说明卡重新显示。CP-4H-3（ed0db74，2026-06-09）重写时漏了切换 `.scroll-scene.is-active` 的几行，此后只有第 1 幕有卡片。`tests/test_site_optimizations.py` 现在会检查这几行。
+- 方向键、PageUp／PageDown、空格、Home、End 在进入后直接可用，点过 Prev／Next 之后也可用；以前要先点一下画面。焦点在按钮或链接上时，空格只按下它；带 Ctrl／Alt／Cmd 的组合键留给浏览器。
+- 窗口宽度不足 1100px 时，说明卡抬到控制条上方，不再被盖住。手机（宽 ≤600px 或高 ≤500px）不显示卡片，免得挡住 3D 物体；同样的文字在顶栏和底栏，底栏文字提亮一档。

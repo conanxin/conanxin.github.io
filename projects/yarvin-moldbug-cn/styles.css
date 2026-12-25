@@ -1228,6 +1228,9 @@ body.site-unified .module {
   scroll-margin-top: 110px;
 }
 body.site-unified .module__head { margin-bottom: 22px; }
+/* Links to evidence cards and disclosures must land below the sticky toolbar, like chapters do. */
+body.site-unified :is(article, details)[id],
+body.site-unified details[id] > summary { scroll-margin-top: 110px; }
 body.site-unified .context-card,
 body.site-unified .glossary-card,
 body.site-unified .source-block,

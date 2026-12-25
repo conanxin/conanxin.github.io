@@ -2,6 +2,11 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// 零件文件是 Z 轴朝上、面朝 +Y；页面是 Y 轴朝上、正面镜头在 +Z。
+// 整个人放进这个组里转过来，才是坐着，而不是躺着。
+const figure = new THREE.Group();
+figure.rotation.set(-Math.PI / 2, 0, Math.PI);
+
 // ── State ──
 let scene, camera, renderer, controls, raycaster, pointer;
 let partsConfig = [];
@@ -14,6 +19,8 @@ let isWireframe = false;
 let showLabels = true;
 let selectedPartId = null;
 let assemblyMesh = null;
+
+const CATEGORY_LABELS = { body: '身体', access: '维护', mechanism: '机构' };
 
 // ── DOM refs ──
 const container = document.getElementById('canvas-container');
@@ -28,13 +35,19 @@ const infoContent = document.getElementById('info-content');
 function init() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x1a1a1e);
+  scene.add(figure);
 
   const w = container.clientWidth;
   const h = container.clientHeight;
   camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 2000);
-  camera.position.set(120, 90, 120);
+  camera.position.set(130, 110, 130);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true });
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch {
+    loading.textContent = '这个浏览器没有打开 3D 显示（WebGL），换一个浏览器再试。';
+    return;
+  }
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -46,7 +59,7 @@ function init() {
   controls.dampingFactor = 0.08;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.2;
-  controls.target.set(0, 40, 0);
+  controls.target.set(0, 60, 0);
 
   // Lights
   const ambient = new THREE.AmbientLight(0xffffff, 0.5);
@@ -131,7 +144,7 @@ async function loadConfigs() {
     loading.classList.add('hidden');
   } catch (err) {
     console.error('Config load error:', err);
-    loading.textContent = 'Error loading configuration.';
+    loading.textContent = '配置加载失败。';
   }
 }
 
@@ -163,7 +176,7 @@ function buildPartsList() {
 
     const cat = document.createElement('span');
     cat.className = 'part-cat';
-    cat.textContent = cfg.category;
+    cat.textContent = CATEGORY_LABELS[cfg.category] || cfg.category;
 
     div.appendChild(cb);
     div.appendChild(color);
@@ -211,7 +224,7 @@ function loadPart(loader, cfg) {
         mesh.geometry.translate(-center.x, -center.y, -center.z);
 
         mesh.visible = false; // hidden until mode activates
-        scene.add(mesh);
+        figure.add(mesh);
         parts.set(cfg.id, mesh);
 
         // Create label DOM
@@ -262,10 +275,10 @@ function setMode(mode) {
         mesh.visible = cb.checked;
         // Set position based on mode
         const pos = mode === 'exploded'
-          ? lerpVec(cfg.default_position, cfg.exploded_offset, explodeFactor)
+          ? explodedPosition(cfg)
           : cfg.default_position;
         mesh.position.set(pos[0], pos[1], pos[2]);
-        mesh.rotation.set(0, 0, 0);
+        mesh.rotation.set(...(cfg.default_rotation || [0, 0, 0]).map(THREE.MathUtils.degToRad));
       }
     });
     updateLabels();
@@ -292,14 +305,9 @@ function loadAssemblyPreview() {
     assemblyMesh.receiveShadow = true;
 
     geometry.computeBoundingBox();
-    const center = new THREE.Vector3();
-    geometry.boundingBox.getCenter(center);
-    assemblyMesh.position.sub(center);
-    const size = new THREE.Vector3();
-    geometry.boundingBox.getSize(size);
-    assemblyMesh.position.y += size.y / 2;
+    assemblyMesh.position.z = -geometry.boundingBox.min.z; // 最低点落在地面上
 
-    scene.add(assemblyMesh);
+    figure.add(assemblyMesh);
   });
 }
 
@@ -308,18 +316,15 @@ function updateExplodedPositions() {
   partsConfig.forEach(cfg => {
     const mesh = parts.get(cfg.id);
     if (!mesh || !mesh.visible) return;
-    const pos = lerpVec(cfg.default_position, cfg.exploded_offset, explodeFactor);
+    const pos = explodedPosition(cfg);
     mesh.position.set(pos[0], pos[1], pos[2]);
   });
   updateLabels();
 }
 
-function lerpVec(a, b, t) {
-  return [
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t
-  ];
+// exploded_offset 是离开原位的距离，不是终点坐标
+function explodedPosition(cfg) {
+  return cfg.default_position.map((v, i) => v + cfg.exploded_offset[i] * explodeFactor);
 }
 
 // ── Label positioning ──
@@ -372,23 +377,23 @@ function selectPart(id) {
 
   infoContent.innerHTML = `
     <div class="info-row">
-      <span class="label">Name</span>
+      <span class="label">名称</span>
       <span class="value">${cfg.label}</span>
     </div>
     <div class="info-row">
-      <span class="label">Role</span>
+      <span class="label">作用</span>
       <span class="value">${cfg.role}</span>
     </div>
     <div class="info-row">
-      <span class="label">Material</span>
+      <span class="label">材料</span>
       <span class="value">${cfg.material_hint}</span>
     </div>
     <div class="info-row">
-      <span class="label">Print Risk</span>
+      <span class="label">打印要点</span>
       <span class="value">${cfg.print_risk}</span>
     </div>
     <div class="info-row">
-      <span class="label">Artifact Role</span>
+      <span class="label">意义</span>
       <span class="value">${cfg.artifact_role}</span>
     </div>
   `;
@@ -426,15 +431,15 @@ function setViewAngle(angle) {
   document.querySelectorAll('.angle-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`[data-angle="${angle}"]`).classList.add('active');
 
-  const dist = 180;
-  let target = new THREE.Vector3(0, 40, 0);
+  const dist = 200;
+  let target = new THREE.Vector3(0, 60, 0);
 
   switch (angle) {
     case 'front':
-      camera.position.set(0, 40, dist);
+      camera.position.set(0, 60, dist);
       break;
     case 'side':
-      camera.position.set(dist, 40, 0);
+      camera.position.set(dist, 60, 0);
       break;
     case 'top':
       camera.position.set(0, dist, 0);
@@ -462,8 +467,8 @@ function updateWireframe() {
 
 // ── Reset / Fit ──
 function resetView() {
-  camera.position.set(120, 90, 120);
-  controls.target.set(0, 40, 0);
+  camera.position.set(130, 110, 130);
+  controls.target.set(0, 60, 0);
   camera.lookAt(controls.target);
   controls.update();
 }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Little Archivist — v0.6 Shared Assets Demo</title>
+  <title>小档案员 — v0.6 工程视图</title>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
   {
@@ -18,151 +18,153 @@
   <!-- Mobile / Performance Notice -->
   <div id="mobile-notice" class="mobile-notice hidden">
     <div class="notice-content">
-      <strong>📱 Mobile Detected</strong>
-      <p>For best experience, use <strong>desktop</strong> or <strong>landscape mode</strong>.</p>
-      <button id="btn-dismiss-mobile" class="notice-close">Dismiss</button>
+      <strong>正在用手机看</strong>
+      <p>这一版按钮较多，用<strong>电脑</strong>或<strong>横屏</strong>更好操作。</p>
+      <button id="btn-dismiss-mobile" class="notice-close">知道了</button>
     </div>
   </div>
 
   <div id="ui">
     <!-- Version Navigation -->
     <nav class="version-nav">
-      <a href="../index.html">Home</a>
+      <a href="../index.html">全部版本</a>
       <a href="../v0_1/">v0.1</a>
       <a href="../v0_2/">v0.2</a>
       <a href="../v0_3/">v0.3</a>
       <a href="../v0_4/">v0.4</a>
+      <a href="../v0_5/">v0.5</a>
       <span class="current">v0.6</span>
+      <a href="../v0_7/">v0.7</a>
     </nav>
 
     <header>
-      <div class="demo-badge">v0.6 Shared Assets Demo</div>
-      <h1>The Little Archivist</h1>
-      <p class="subtitle">A browser-based narrative automata prototype</p>
-      <p class="tagline">Structure, breath, and state.</p>
-      <p class="hint">This is an interpretive digital prototype, not a physical simulation.</p>
-      <p class="hint" style="color:#887766;font-size:0.75rem;margin-top:4px;">This version loads STL files from a shared assets/models directory.</p>
+      <div class="demo-badge">v0.6 工程视图</div>
+      <h1>小档案员</h1>
+      <p class="subtitle">逐项调整零件、动作和状态</p>
+      <p class="tagline">结构、呼吸与状态。</p>
+      <p class="hint">这是解释性的数字原型，不是物理仿真。只想看它怎么过一天，去 <a href="../v0_7/" style="color:inherit">v0.7 氛围层</a>。</p>
+      <p class="hint" style="color:#887766;font-size:0.75rem;margin-top:4px;">这一版的零件文件来自共享目录 assets/models。</p>
     </header>
 
     <!-- Quick Start Guide -->
     <div class="section demo-guide">
-      <h2>🚀 Quick Start</h2>
+      <h2>快速开始</h2>
       <ol class="guide-steps">
-        <li>Click <strong>Motion</strong> mode</li>
-        <li>Select <strong>Reading</strong> state</li>
-        <li>Turn on <strong>Auto Cycle</strong></li>
-        <li>Use <strong>Side</strong> or <strong>3/4</strong> View</li>
+        <li>点<strong>动作</strong></li>
+        <li>状态选<strong>阅读</strong></li>
+        <li>打开<strong>自动循环</strong></li>
+        <li>视角选<strong>侧面</strong>或<strong>斜侧</strong></li>
       </ol>
-      <p class="guide-hint">Or try a preset below ↓</p>
+      <p class="guide-hint">也可以直接点下面的预设 ↓</p>
     </div>
 
-    <!-- Recommended Presets -->
+    <!-- 推荐预设 -->
     <div class="section presets-section">
-      <h2>Recommended Presets</h2>
+      <h2>推荐预设</h2>
       <div class="preset-buttons">
-        <button id="preset-best-look" class="preset-btn primary">Best First Look</button>
-        <button id="preset-mechanism" class="preset-btn">Mechanism Explanation</button>
-        <button id="preset-exploded" class="preset-btn">Structure Exploded</button>
+        <button id="preset-best-look" class="preset-btn primary">第一眼</button>
+        <button id="preset-mechanism" class="preset-btn">看机构</button>
+        <button id="preset-exploded" class="preset-btn">看拆解</button>
       </div>
     </div>
 
     <!-- State Control -->
     <div class="section state-section">
-      <h2>Current State</h2>
-      <div id="state-badge" class="state-badge">Idle</div>
+      <h2>当前状态</h2>
+      <div id="state-badge" class="state-badge">空闲</div>
       <div class="control-row">
-        <label for="state-select">Switch State</label>
+        <label for="state-select">切换状态</label>
         <select id="state-select"></select>
       </div>
       <div class="motion-row">
-        <button id="btn-auto-cycle" class="cycle-btn">Auto Cycle: OFF</button>
-        <button id="btn-next-state" class="step-btn">Next State</button>
+        <button id="btn-auto-cycle" class="cycle-btn">自动循环：关</button>
+        <button id="btn-next-state" class="step-btn">下一个状态</button>
       </div>
     </div>
 
     <!-- Narrative -->
     <div class="section narrative-section">
-      <h2>Narrative</h2>
-      <div id="narrative-text" class="narrative-text">The archivist waits.</div>
-      <div id="state-duration" class="state-duration">In this state: 0s</div>
+      <h2>叙事</h2>
+      <div id="narrative-text" class="narrative-text">小档案员在等。</div>
+      <div id="state-duration" class="state-duration">已持续 0 秒</div>
     </div>
 
     <!-- Mode Switch -->
     <div class="section">
-      <h2>View Mode</h2>
+      <h2>显示方式</h2>
       <div class="mode-buttons">
-        <button id="mode-assembly" class="mode-btn active">Assembly</button>
-        <button id="mode-parts" class="mode-btn">Parts</button>
-        <button id="mode-exploded" class="mode-btn">Exploded</button>
-        <button id="mode-motion" class="mode-btn">Motion</button>
+        <button id="mode-assembly" class="mode-btn active">装配</button>
+        <button id="mode-parts" class="mode-btn">零件</button>
+        <button id="mode-exploded" class="mode-btn">拆解</button>
+        <button id="mode-motion" class="mode-btn">动作</button>
       </div>
     </div>
 
     <!-- View Angles -->
     <div class="section">
-      <h2>View Angle</h2>
+      <h2>视角</h2>
       <div class="angle-buttons">
-        <button class="angle-btn" data-angle="front">Front</button>
-        <button class="angle-btn" data-angle="side">Side</button>
-        <button class="angle-btn" data-angle="top">Top</button>
-        <button class="angle-btn" data-angle="threequarter">3/4</button>
-        <button class="angle-btn" data-angle="mechanism">Mech</button>
+        <button class="angle-btn" data-angle="front">正面</button>
+        <button class="angle-btn" data-angle="side">侧面</button>
+        <button class="angle-btn" data-angle="top">顶面</button>
+        <button class="angle-btn" data-angle="threequarter">斜侧</button>
+        <button class="angle-btn" data-angle="mechanism">机构</button>
       </div>
     </div>
 
-    <!-- Motion Controls -->
+    <!-- 动作控制 -->
     <div class="section motion-controls" id="motion-section">
-      <h2>Motion Controls</h2>
+      <h2>动作控制</h2>
       <div class="motion-row">
-        <button id="btn-play" class="play-btn">▶ Play</button>
-        <button id="btn-step" class="step-btn">Step +10°</button>
+        <button id="btn-play" class="play-btn">▶ 播放</button>
+        <button id="btn-step" class="step-btn">前进 10°</button>
       </div>
       <div class="slider-wrap">
-        <label>Phase</label>
+        <label>相位</label>
         <input type="range" id="phase-slider" min="0" max="360" value="0" step="1">
         <span id="phase-value">0°</span>
       </div>
       <div class="slider-wrap">
-        <label>Speed</label>
+        <label>速度</label>
         <input type="range" id="speed-slider" min="1" max="5" value="1" step="1">
-        <span id="speed-label">Very Slow</span>
+        <span id="speed-label">很慢</span>
       </div>
       <div class="slider-wrap">
-        <label>Amplitude</label>
+        <label>幅度</label>
         <input type="range" id="amp-slider" min="0.3" max="1.5" value="0.6" step="0.1">
-        <span id="amp-label">Subtle</span>
+        <span id="amp-label">轻微</span>
       </div>
       <div class="control-row">
-        <label for="profile-select">Profile</label>
+        <label for="profile-select">呼吸曲线</label>
         <select id="profile-select">
-          <option value="mechanical">A — Mechanical Sine</option>
-          <option value="slow">B — Slow Breathing</option>
-          <option value="tired">C — Tired / Resting</option>
-          <option value="sleeping">D — Sleeping</option>
-          <option value="alert">E — Alert Lift</option>
+          <option value="mechanical">A — 机械正弦</option>
+          <option value="slow">B — 缓慢呼吸</option>
+          <option value="tired">C — 疲惫 / 休息</option>
+          <option value="sleeping">D — 睡眠</option>
+          <option value="alert">E — 警觉抬起</option>
         </select>
       </div>
       <div class="toggles compact">
         <label class="toggle">
           <input type="checkbox" id="chk-motion-path">
-          <span>Motion Path</span>
+          <span>运动轨迹</span>
         </label>
         <label class="toggle">
           <input type="checkbox" id="chk-mechanism-only">
-          <span>Mech Only</span>
+          <span>只看机构</span>
         </label>
       </div>
     </div>
 
     <!-- Part Visibility -->
     <div class="section">
-      <h2>Parts</h2>
+      <h2>零件</h2>
       <div id="parts-list" class="parts-list"></div>
     </div>
 
     <!-- Explode Slider -->
     <div class="section disabled" id="explode-section">
-      <h2>Explode</h2>
+      <h2>拆解程度</h2>
       <div class="slider-wrap">
         <input type="range" id="explode-slider" min="0" max="100" value="0" step="1">
         <span id="explode-value">0%</span>
@@ -173,48 +175,48 @@
     <div class="section toggles">
       <label class="toggle">
         <input type="checkbox" id="chk-labels" checked>
-        <span>Labels</span>
+        <span>标签</span>
       </label>
       <label class="toggle">
         <input type="checkbox" id="chk-auto-rotate" checked>
-        <span>Auto Rotate</span>
+        <span>自动旋转</span>
       </label>
       <label class="toggle">
         <input type="checkbox" id="chk-wireframe">
-        <span>Wireframe</span>
+        <span>线框</span>
       </label>
       <label class="toggle">
         <input type="checkbox" id="chk-dark-bg" checked>
-        <span>Dark BG</span>
+        <span>深色背景</span>
       </label>
       <label class="toggle">
         <input type="checkbox" id="chk-performance">
-        <span>Performance Mode</span>
+        <span>省电模式</span>
       </label>
     </div>
 
     <!-- State Info -->
     <div class="section info-panel">
-      <h2>State Info</h2>
+      <h2>状态参数</h2>
       <div id="state-info-content">
         <div class="info-row">
-          <span class="label">State</span>
-          <span id="si-state" class="value">Idle</span>
+          <span class="label">状态</span>
+          <span id="si-state" class="value">空闲</span>
         </div>
         <div class="info-row">
-          <span class="label">Profile</span>
-          <span id="si-profile" class="value">Sleeping</span>
+          <span class="label">呼吸曲线</span>
+          <span id="si-profile" class="value">睡眠</span>
         </div>
         <div class="info-row">
-          <span class="label">Speed</span>
-          <span id="si-speed" class="value">Very Slow</span>
+          <span class="label">速度</span>
+          <span id="si-speed" class="value">很慢</span>
         </div>
         <div class="info-row">
-          <span class="label">Amplitude</span>
-          <span id="si-amp" class="value">Subtle</span>
+          <span class="label">幅度</span>
+          <span id="si-amp" class="value">轻微</span>
         </div>
         <div class="info-row">
-          <span class="label">Body Energy</span>
+          <span class="label">身体能量</span>
           <span id="si-energy" class="value">10%</span>
         </div>
       </div>
@@ -223,7 +225,7 @@
     <!-- Diagnostics Panel -->
     <div class="section diagnostics-panel">
       <h2 class="diagnostics-header">
-        <button id="btn-toggle-diagnostics" class="diag-toggle">▼ Diagnostics</button>
+        <button id="btn-toggle-diagnostics" class="diag-toggle">▼ 诊断信息</button>
       </h2>
       <div id="diagnostics-content" class="diagnostics-content collapsed">
         <div class="info-row">
@@ -231,27 +233,27 @@
           <span id="diag-threejs" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">states_config</span>
+          <span class="label">状态配置</span>
           <span id="diag-states" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">parts_config</span>
+          <span class="label">零件配置</span>
           <span id="diag-parts" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">STL Loaded</span>
+          <span class="label">零件已加载</span>
           <span id="diag-stl" class="value">0/0</span>
         </div>
         <div class="info-row">
-          <span class="label">Mode</span>
+          <span class="label">显示方式</span>
           <span id="diag-mode" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">State</span>
+          <span class="label">状态</span>
           <span id="diag-state" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">Profile</span>
+          <span class="label">呼吸曲线</span>
           <span id="diag-profile" class="value">—</span>
         </div>
         <div class="info-row">
@@ -259,7 +261,7 @@
           <span id="diag-webgl" class="value">—</span>
         </div>
         <div class="info-row">
-          <span class="label">Last Error</span>
+          <span class="label">最近错误</span>
           <span id="diag-error" class="value">—</span>
         </div>
       </div>
@@ -267,22 +269,22 @@
 
     <!-- Part Info -->
     <div class="section info-panel" id="info-panel">
-      <h2>Part Info</h2>
+      <h2>零件说明</h2>
       <div id="info-content">
-        <p class="info-placeholder">Click a part to inspect.</p>
+        <p class="info-placeholder">点击一个零件查看说明。</p>
       </div>
     </div>
 
     <!-- Actions -->
     <div class="section actions">
-      <button id="btn-reset">Reset View</button>
-      <button id="btn-fit">Fit to View</button>
+      <button id="btn-reset">重置视角</button>
+      <button id="btn-fit">适应窗口</button>
     </div>
 
     <footer>
-      <p>Mouse: Left = Rotate · Right = Pan · Scroll = Zoom · Click = Inspect</p>
-      <p>STL source: <code>../assets/models/</code> — shared canonical STL assets</p>
-      <p class="version-footer">v0.6 Shared Assets Demo — <a href="../index.html">All versions</a></p>
+      <p>鼠标：左键旋转 · 右键平移 · 滚轮缩放 · 点击查看零件</p>
+      <p>零件文件： <code>../assets/models/</code>（共享的标准零件文件）</p>
+      <p class="version-footer">v0.6 工程视图 — <a href="../index.html">全部版本</a></p>
     </footer>
   </div>
 
@@ -291,20 +293,20 @@
   <!-- Loading / Error Overlay -->
   <div id="loading-overlay">
     <div class="loading-content">
-      <div class="loading-title">Loading The Little Archivist…</div>
-      <div class="loading-status" id="loading-status">Initializing…</div>
+      <div class="loading-title">正在加载小档案员…</div>
+      <div class="loading-status" id="loading-status">正在初始化…</div>
       <div class="loading-resources" id="loading-resources"></div>
       <div class="loading-spinner"></div>
       <div class="loading-error hidden" id="loading-error">
-        <div class="error-title">⚠️ Taking longer than expected</div>
+        <div class="error-title">加载比平时慢</div>
         <ul class="error-suggestions">
-          <li>Check browser console (F12 → Console) for errors</li>
-          <li>Try refreshing the page</li>
-          <li>Ensure WebGL is enabled in your browser</li>
-          <li>STL files are loaded from this domain — no CDN required</li>
-          <li>If on mobile, try desktop for full experience</li>
+          <li>打开浏览器控制台（F12）看看有没有报错</li>
+          <li>刷新页面再试一次</li>
+          <li>确认浏览器开启了 WebGL</li>
+          <li>零件文件来自本站，不需要访问外部服务</li>
+          <li>如果在手机上，可以换电脑再看</li>
         </ul>
-        <button id="btn-reload" class="reload-btn">↻ Reload Page</button>
+        <button id="btn-reload" class="reload-btn">重新加载</button>
       </div>
     </div>
   </div>

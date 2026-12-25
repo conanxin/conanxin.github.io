@@ -1,73 +1,73 @@
 [
   {
-    "label": "Assembly Preview — v0.1 Unified Body",
+    "label": "装配预览 — v0.1 一体化机身",
     "filename": "assembly_preview.stl",
-    "category": "assembly",
-    "description": "Full v0.1 unified body with lean angle, shell geometry, and internal mechanism preview. Default view.",
+    "category": "装配",
+    "description": "完整的 v0.1 机身：前倾角度、外壳和内部机构。默认显示。",
     "default": true,
     "camera_hint": { "distance": 250, "target_y": 50 }
   },
   {
-    "label": "Base Shell",
+    "label": "底座外壳",
     "filename": "base_shell.stl",
-    "category": "shell",
-    "description": "80×60×30mm base shell with internal cam cavity and weight chamber. Wall thickness 2.5mm.",
+    "category": "外壳",
+    "description": "80×60×30 毫米底座外壳，内有凸轮腔和配重仓，壁厚 2.5 毫米。",
     "camera_hint": { "distance": 150, "target_y": 15 }
   },
   {
-    "label": "Torso Shell",
+    "label": "躯干外壳",
     "filename": "torso_shell.stl",
-    "category": "shell",
-    "description": "24×24×50mm torso shell with follower guide and maintenance panel slot. Wall thickness 2.0mm.",
+    "category": "外壳",
+    "description": "24×24×50 毫米躯干外壳，内有从动件导轨和检修板槽，壁厚 2.0 毫米。",
     "camera_hint": { "distance": 120, "target_y": 25 }
   },
   {
-    "label": "Head Shell",
+    "label": "头部外壳",
     "filename": "head_shell.stl",
-    "category": "shell",
-    "description": "Ø20×25mm faceless ellipsoid head shell. Wall thickness 1.5mm. Neck interface Ø4.5mm.",
+    "category": "外壳",
+    "description": "直径 20×25 毫米的无面椭球头壳，壁厚 1.5 毫米，颈部接口直径 4.5 毫米。",
     "camera_hint": { "distance": 80, "target_y": 12 }
   },
   {
-    "label": "Neck Sleeve",
+    "label": "颈套",
     "filename": "neck_sleeve.stl",
-    "category": "connector",
-    "description": "Ø6×12mm neck sleeve with flanges. Internal bore Ø4.3mm for stainless steel shaft.",
+    "category": "连接件",
+    "description": "直径 6×12 毫米、带法兰的颈套，内孔直径 4.3 毫米，穿不锈钢轴。",
     "camera_hint": { "distance": 60, "target_y": 6 }
   },
   {
-    "label": "Partition",
+    "label": "隔板",
     "filename": "partition.stl",
-    "category": "internal",
-    "description": "Cam cavity / weight chamber divider plate. M3 screw mount.",
+    "category": "内部件",
+    "description": "凸轮腔和配重仓之间的隔板，用 M3 螺丝固定。",
     "camera_hint": { "distance": 100, "target_y": 0 }
   },
   {
-    "label": "Access Panel",
+    "label": "检修底板",
     "filename": "access_panel.stl",
-    "category": "internal",
-    "description": "Removable bottom access panel for weight chamber. M3 screw + rubber pad slot.",
+    "category": "内部件",
+    "description": "配重仓的可拆底板，M3 螺丝，带橡胶垫槽。",
     "camera_hint": { "distance": 80, "target_y": 0 }
   },
   {
-    "label": "Breathing Cam",
+    "label": "呼吸凸轮",
     "filename": "breathing_cam.stl",
-    "category": "mechanism",
-    "description": "Eccentric disc cam. Ø25mm total, 5mm lift, 5mm thickness. Core of the breathing mechanism.",
+    "category": "机构",
+    "description": "偏心圆盘凸轮，外径 25 毫米，升程 5 毫米，厚 5 毫米。呼吸机构的核心。",
     "camera_hint": { "distance": 80, "target_y": 0 }
   },
   {
-    "label": "Follower",
+    "label": "从动件",
     "filename": "follower.stl",
-    "category": "mechanism",
-    "description": "Flat-bottom follower with guide slider. Ø12mm base, 20mm guide height.",
+    "category": "机构",
+    "description": "平底从动件加导向滑块，底面直径 12 毫米，导向高 20 毫米。",
     "camera_hint": { "distance": 80, "target_y": 10 }
   },
   {
-    "label": "Crank",
+    "label": "手摇柄",
     "filename": "crank.stl",
-    "category": "mechanism",
-    "description": "L-shaped hand crank with spherical grip. 30mm arm length.",
+    "category": "机构",
+    "description": "L 形手摇柄，末端是球形握把，臂长 30 毫米。",
     "camera_hint": { "distance": 80, "target_y": 0 }
   }
 ]

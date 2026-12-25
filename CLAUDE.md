@@ -47,9 +47,11 @@ push main 或 workflow_dispatch(main) → deploy:
 
 ---
 
-- **登记即发布**：首页“文章与思考”“项目”最新列表、文章计数和 `feed.xml` 由 `scripts/latest.py` 在构建时生成，来源只有 `posts/index.html`（文章）和 `projects/data.json`（项目）。新增文章或项目必须登记，否则 `tests/test_publish_guards.py` 失败。`sitemap.xml` 由 `personalize_site.py` 生成；仓库里的 `feed.xml`、`sitemap.xml` 会被构建结果覆盖，不要手改。
-- **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。`source/` 目录里的网页抓取副本（`.html`）也不发布：它们会在本站域名下运行原网站的广告和统计脚本。
+- **登记即发布**：首页“文章与思考”“项目”最新列表、文章计数和 `feed.xml` 由 `scripts/latest.py` 在构建时生成，来源只有 `posts/index.html`（文章）和 `projects/data.json`（项目）。新增文章或项目必须登记，否则 `tests/test_publish_guards.py` 失败。`sitemap.xml` 由 `personalize_site.py` 生成；仓库里的 `feed.xml`、`sitemap.xml` 会被构建结果覆盖，不要手改。文章列表和订阅里的一句话摘要取自文章自己的 `<meta name="description">`，要写成一两句完整的话，不能是截取的开头几行；由 `tests/test_post_pages.py` 检查。
+- **由 Markdown 生成的文章**：55 篇的原稿在 `articles/` 和 `research/`。改正文先改原稿，再同步网页；`tests/test_post_pages.py`、`tests/test_post_code_blocks.py` 逐一比对编号和代码块。读书笔记的原文网址要写成看得见的“原文”链接：`$ curl …` 那一行会被全站样式隐藏。
+- **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。`drafts/` 与 `projects/` 下 `work/`、`reports/` 里的网页是工作记录，也不发布（其他类型的文件照常发布）。`source/` 目录里的网页抓取副本（`.html`）也不发布：它们会在本站域名下运行原网站的广告和统计脚本。
 - **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
+- **失效链接和页面错误**：`scripts/check_links.py .site-build` 检查站内死链、失效锚点和缺失图片，在 PR 里会拦住合并，部署时只报告；`scripts/verify_site_browser.py` 打开每个页面，检查脚本报错、站内 404，以及露出来的 `undefined`、`[object Object]`、`NaN`、`**`。
 - **登录页脚本**：`research-terminal/` 的页面会接收密码和令牌，只能加载本站脚本，由 `tests/test_research_terminal_scripts.py` 检查；登录流程由 `scripts/verify_research_terminal_login.py` 在 CI 里用模拟服务重放。升级 supabase-js 时，从 npm 包取 `dist/umd/supabase.js`，以新版本号命名放进 `research-terminal/vendor/`，再更新页面引用和测试里的文件名与哈希。登录状态存在 localStorage，同一域名下任何页面运行的外部脚本都能读到，所以其他页面需要的库（如 three.js）也放在本站，不引用 CDN。
 - **全屏工具页**：自带样式的页面如果把 `<body>` 本身设为左右布局，构建时会把原内容放进 `.site-app`，导航在上、页脚在下，否则导航会挤占画面。CI 的手机宽度扫描会拦住导航被挤成一列的页面。
 

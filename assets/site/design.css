@@ -164,3 +164,15 @@ html:has(>body[data-site-layout="app"]),body[data-site-layout="app"]{display:blo
 
 /* Formulas carry an absolutely positioned text copy; keep it inside the scrolling table. */
 body.site-unified .site-table-scroll{position:relative}
+
+/* Articles: to-do boxes, nested lists, and room below code blocks. */
+body.site-unified .post-content>pre{margin-bottom:20px!important}
+body.site-unified .post-content>hr{margin:22px 0!important}
+body.site-unified .post-content li>:is(ul,ol){margin-top:4px!important;margin-bottom:10px!important}
+body.site-unified .post-content h4{margin:26px 0 8px!important;font-size:17px}
+body.site-unified .post-content li>p{margin-bottom:6px!important}
+body.site-unified .post-content .task-item{list-style:none;margin-left:-1.4em}
+body.site-unified .post-content .task-box{display:inline-block;width:1.4em;font-family:var(--site-sans);color:var(--site-green)}
+
+/* Article list: one-sentence summary under each title. */
+body.site-unified .post-excerpt{margin:0!important;max-width:46em;color:#59685e!important;font:15px/1.85 var(--site-sans)!important}

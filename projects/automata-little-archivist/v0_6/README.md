@@ -1,57 +1,29 @@
-# The Little Archivist — v0.6 Shared Assets Demo
+# 小档案员 v0.6 — 工程视图
 
-## Overview
+**在线地址**: https://conanxin.github.io/projects/automata-little-archivist/v0_6/
 
-v0.6 is a low-risk validation version copied directly from v0.5 Public Demo. The primary change is the shared model path configuration (`../assets/models/` in `app.js`) to reduce STL duplication across versions.
+逐项调整零件显隐、拆解程度、呼吸曲线、速度、幅度和状态。只想看它怎么过一天，去 [v0.7](../v0_7/)。
 
-## What Changed from v0.5
+---
 
-| Aspect | v0.5 | v0.6 |
-|--------|------|------|
-| STL location | `v0_6/models/*.stl` (local) | `../assets/models/*.stl` (shared) |
-| STL files in v0_6/models | 10 | 0 |
-| Config files | `models/parts_config.json`, `models/models.json` | Same (local) |
-| Functionality | Public Demo | Same as v0.5 |
+## 来历
 
-## Shared Assets
+v0.6 从 v0.5 复制而来，原本是一次低风险的验证：零件文件改从共享目录 `../assets/models/` 读取，不再每个版本各存一份。
 
-v0.6 loads STL files from:
-```
-../assets/models/
-```
+## 2026-12-25 的修正
 
-This directory contains the canonical 10 STL files:
-- assembly_preview.stl
-- base_shell.stl
-- torso_shell.stl
-- head_shell.stl
-- neck_sleeve.stl
-- partition.stl
-- access_panel.stl
-- breathing_cam.stl
-- follower.stl
-- crank.stl
+| 问题 | 原因 | 现在 |
+|------|------|------|
+| 人物躺着，动作视图里还穿进地面 | 零件文件是 Z 轴朝上，页面是 Y 轴朝上 | 坐正，前倾 10° |
+| 看不出呼吸 | 躯干的 25% 行程被乘了两次，只动 0.19 毫米，而且方向是横的 | 按设计动 0.75 毫米，沿身体上下 |
+| 自动循环永远走不到睡眠和苏醒 | 空闲在序列里出现三次，每次都被当成第一次 | 按序列走完一天 |
+| 拆解滑块没有反应 | 滑块没有接上 | 可以拖 |
+| 速度、幅度滑块只改文字 | 每一帧都被状态参数覆盖 | 手动调的值会保留到切换状态 |
+| 界面是英文 | — | 全部中文 |
+| 手机上画面只有一百多像素宽 | 面板和画面左右排列 | 画面在上，面板在下 |
 
-## Why This Approach
+v0.1–v0.5 有同样问题的地方也一并修了。
 
-1. **Low risk**: v0.5 remains fully intact as a stable backup
-2. **Reversible**: If shared assets cause issues, v0.5 is unaffected
-3. **Precedent**: If v0.6 proves stable, older versions (v0.1–v0.4) can be migrated incrementally
-4. **Storage**: Eliminates 1 copy of 10 duplicated STL files per version
+## 共享的零件文件
 
-## Files in This Directory
-
-| File | Purpose |
-|------|---------|
-| index.html | Demo page |
-| app.js | Three.js scene logic |
-| style.css | Demo styles |
-| states_config.json | 5-state narrative config |
-| models/parts_config.json | Part metadata (local) |
-| models/models.json | Model list (local) |
-
-## Status
-
-- Recommended public demo: **v0.6**
-- Stable backup: v0.5
-- This is a resource deduplication experiment, not a functional change
+`../assets/models/` 里有 10 个 STL。它们从文本格式转成了二进制格式：顶点数值逐位相同，总大小从 4.4 MB 降到 1.2 MB。文本格式的原件仍在 v0.1–v0.5 各自的 `models/` 里。

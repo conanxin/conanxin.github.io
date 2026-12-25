@@ -37,7 +37,12 @@ function init() {
   camera.position.set(150, 100, 150);
 
   // Renderer
-  renderer = new THREE.WebGLRenderer({ antialias: true });
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch {
+    loading.textContent = '这个浏览器没有打开 3D 显示（WebGL），换一个浏览器再试。';
+    return;
+  }
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -123,7 +128,7 @@ async function loadModelList() {
     loading.classList.add('hidden');
   } catch (err) {
     console.error('Failed to load model list:', err);
-    loading.textContent = 'Error loading model list.';
+    loading.textContent = '模型列表加载失败。';
   }
 }
 
@@ -163,12 +168,14 @@ function loadModel(index) {
         const bbox = geometry.boundingBox;
         const center = new THREE.Vector3();
         bbox.getCenter(center);
-        currentMesh.position.sub(center);
+        geometry.translate(-center.x, -center.y, -center.z);
+        // 零件文件是 Z 轴朝上，页面是 Y 轴朝上：转过来，人才是坐着，而不是躺着
+        currentMesh.rotation.set(-Math.PI / 2, 0, Math.PI);
 
         // Move so bottom sits near y=0
         const size = new THREE.Vector3();
         bbox.getSize(size);
-        currentMesh.position.y += size.y / 2;
+        currentMesh.position.y = size.z / 2;
 
         scene.add(currentMesh);
 
@@ -194,7 +201,7 @@ function loadModel(index) {
       undefined,
       (err) => {
         console.error('STL load error:', err);
-        elCurrent.textContent = 'Load failed';
+        elCurrent.textContent = '加载失败';
         reject(err);
       }
     );

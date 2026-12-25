@@ -63,7 +63,7 @@ header h1 {
 .hint {
   font-size: 0.65rem;
   color: var(--text-secondary);
-  font-style: italic;
+  font-style: normal;
   line-height: 1.4;
 }
 
@@ -119,7 +119,7 @@ header h1 {
   font-size: 0.75rem;
   line-height: 1.5;
   color: var(--text-primary);
-  font-style: italic;
+  font-style: normal;
   min-height: 2.5em;
 }
 
@@ -345,7 +345,7 @@ header h1 {
 }
 
 .info-placeholder {
-  font-style: italic;
+  font-style: normal;
   opacity: 0.6;
 }
 
@@ -549,4 +549,13 @@ body.light-mode #loading-overlay {
     min-width: 280px;
     padding: 10px;
   }
+}
+
+footer a { color: inherit; }
+
+/* 手机：模型在上，控制面板在下。.site-app 是构建时包在外面的那一层。 */
+@media (max-width: 768px) {
+  body, .site-app { flex-direction: column; }
+  #canvas-container { order: -1; flex: none; height: 46%; }
+  #ui { width: 100%; min-width: 0; height: auto; flex: 1; min-height: 0; border-right: 0; }
 }

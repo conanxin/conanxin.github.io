@@ -285,8 +285,8 @@
     "type": "INTERACTIVE ARTIFACT",
     "status": "进行中",
     "status_color": "#58a6ff",
-    "updated": "2026-05-11",
-    "summary": "AI × Automata × Narrative Artifact 的浏览器数字原型：结构预览、爆炸视图，呼吸动作模拟与叙事状态机。",
+    "updated": "2026-12-25",
+    "summary": "一个没有脸的机械小人在桌前读书，十分钟里过完自己的一天。AI × Automata × Narrative Artifact 的浏览器数字原型，可以看它呼吸、翻页，也可以拆开看结构。",
     "entry_url": "./automata-little-archivist/",
     "source_kind": "interactive",
     "featured": true

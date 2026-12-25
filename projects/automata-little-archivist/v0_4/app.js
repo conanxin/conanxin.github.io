@@ -2,6 +2,11 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
+// 零件文件是 Z 轴朝上、面朝 +Y；页面是 Y 轴朝上、正面镜头在 +Z。
+// 整个人放进这个组里转过来，才是坐着，而不是躺着。
+const figure = new THREE.Group();
+figure.rotation.set(-Math.PI / 2, 0, Math.PI);
+
 // ── State ──
 let scene, camera, renderer, controls, raycaster, pointer;
 let partsConfig = [];
@@ -42,8 +47,10 @@ let stateMachine = {
   transitionProgress: 1
 };
 
-const SPEED_LABELS = { 1: 'Very Slow', 2: 'Slow', 3: 'Normal', 4: 'Fast', 5: 'Very Fast' };
-const AMP_LABELS = { 0.3: 'Minimal', 0.6: 'Subtle', 0.9: 'Normal', 1.2: 'Clear', 1.5: 'Exaggerated' };
+const SPEED_LABELS = { 1: '很慢', 2: '慢', 3: '正常', 4: '快', 5: '很快' };
+const AMP_LABELS = { 0.3: '极小', 0.6: '轻微', 0.9: '正常', 1.2: '明显', 1.5: '夸张' };
+const PROFILE_LABELS = { mechanical: 'A — 机械正弦', slow: 'B — 缓慢呼吸', tired: 'C — 疲惫 / 休息', sleeping: 'D — 睡眠', alert: 'E — 警觉抬起' };
+const CATEGORY_LABELS = { body: '身体', access: '维护', mechanism: '机构' };
 
 // ── DOM refs ──
 const container = document.getElementById('canvas-container');
@@ -73,13 +80,19 @@ const profileSelect = document.getElementById('profile-select');
 function init() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x1a1a1e);
+  scene.add(figure);
 
   const w = container.clientWidth;
   const h = container.clientHeight;
   camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 2000);
-  camera.position.set(120, 90, 120);
+  camera.position.set(130, 110, 130);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true });
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: true });
+  } catch {
+    loading.textContent = '这个浏览器没有打开 3D 显示（WebGL），换一个浏览器再试。';
+    return;
+  }
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
@@ -91,7 +104,7 @@ function init() {
   controls.dampingFactor = 0.08;
   controls.autoRotate = true;
   controls.autoRotateSpeed = 1.2;
-  controls.target.set(0, 40, 0);
+  controls.target.set(0, 60, 0);
 
   // Lights
   const ambient = new THREE.AmbientLight(0xffffff, 0.5);
@@ -199,6 +212,11 @@ function init() {
 
   document.getElementById('btn-reset').addEventListener('click', resetView);
   document.getElementById('btn-fit').addEventListener('click', fitToView);
+  explodeSlider.addEventListener('input', e => {
+    explodeFactor = parseInt(e.target.value, 10) / 100;
+    document.getElementById('explode-value').textContent = `${e.target.value}%`;
+    if (currentMode === 'exploded') updateExplodedPositions();
+  });
 
   // State machine UI
   stateSelect.addEventListener('change', e => {
@@ -236,7 +254,7 @@ async function loadConfigs() {
     loading.classList.add('hidden');
   } catch (err) {
     console.error('Config load error:', err);
-    loading.textContent = 'Error loading configuration.';
+    loading.textContent = '配置加载失败。';
   }
 }
 
@@ -252,16 +270,18 @@ function buildStateSelector() {
 }
 
 // ── State Machine ──
-function switchState(stateId) {
+// 一天里有的状态不止出现一次，所以自动循环时要带上它在序列里的位置
+function switchState(stateId, index = statesConfig.auto_cycle_sequence.indexOf(stateId)) {
   const state = statesConfig.states.find(s => s.id === stateId);
   if (!state) return;
 
   stateMachine.currentStateId = stateId;
   stateMachine.stateStartTime = Date.now();
-  stateMachine.cycleIndex = statesConfig.auto_cycle_sequence.indexOf(stateId);
+  stateMachine.cycleIndex = index;
   stateMachine.transitionProgress = 0;
 
   // Set target params
+  stateMachine.currentParams = { speed: motion.speed, amplitude: motion.amplitude, profile: motion.profile };
   stateMachine.targetParams = {
     speed: state.speed,
     amplitude: state.amplitude,
@@ -275,22 +295,15 @@ function switchState(stateId) {
   narrativeText.textContent = state.narrative_note;
 
   updateStateInfo();
+  if (stateMachine.autoCycle) scheduleNextState();
 }
 
 function updateStateInfo() {
   const state = statesConfig.states.find(s => s.id === stateMachine.currentStateId);
   if (!state) return;
 
-  const profileNames = {
-    mechanical: 'A — Mechanical Sine',
-    slow: 'B — Slow Breathing',
-    tired: 'C — Tired / Resting',
-    sleeping: 'D — Sleeping',
-    alert: 'E — Alert Lift'
-  };
-
   document.getElementById('si-state').textContent = state.label;
-  document.getElementById('si-profile').textContent = profileNames[state.default_motion_profile] || state.default_motion_profile;
+  document.getElementById('si-profile').textContent = PROFILE_LABELS[state.default_motion_profile] || state.default_motion_profile;
   document.getElementById('si-speed').textContent = SPEED_LABELS[state.speed] || state.speed;
   const closestAmp = Object.keys(AMP_LABELS).map(Number).reduce((a, b) =>
     Math.abs(b - state.amplitude) < Math.abs(a - state.amplitude) ? b : a
@@ -313,12 +326,12 @@ function advanceState() {
   const seq = statesConfig.auto_cycle_sequence;
   stateMachine.cycleIndex = (stateMachine.cycleIndex + 1) % seq.length;
   const nextStateId = seq[stateMachine.cycleIndex];
-  switchState(nextStateId);
+  switchState(nextStateId, stateMachine.cycleIndex);
 }
 
 function toggleAutoCycle() {
   stateMachine.autoCycle = !stateMachine.autoCycle;
-  btnAutoCycle.textContent = stateMachine.autoCycle ? 'Auto Cycle: ON' : 'Auto Cycle: OFF';
+  btnAutoCycle.textContent = stateMachine.autoCycle ? '自动循环：开' : '自动循环：关';
   btnAutoCycle.classList.toggle('active', stateMachine.autoCycle);
 
   if (stateMachine.autoCycle) {
@@ -329,35 +342,26 @@ function toggleAutoCycle() {
 }
 
 function scheduleNextState() {
+  clearTimeout(stateMachine.cycleTimer);
   if (!stateMachine.autoCycle) return;
 
   const state = statesConfig.states.find(s => s.id === stateMachine.currentStateId);
   const duration = state ? state.typical_duration_seconds * 1000 : 15000;
 
   stateMachine.cycleTimer = setTimeout(() => {
-    if (stateMachine.autoCycle) {
-      advanceState();
-      scheduleNextState();
-    }
+    if (stateMachine.autoCycle) advanceState();
   }, duration);
 }
 
 // ── Update state duration display ──
 function updateStateDuration() {
   const elapsed = Math.floor((Date.now() - stateMachine.stateStartTime) / 1000);
-  stateDuration.textContent = `In this state: ${elapsed}s`;
+  stateDuration.textContent = `已持续 ${elapsed} 秒`;
 }
 
 // ── Smooth parameter transition ──
 function updateStateTransition(delta) {
-  if (stateMachine.transitionProgress >= 1) {
-    // Fully transitioned, keep current params in sync
-    stateMachine.currentParams = { ...stateMachine.targetParams };
-    motion.speed = stateMachine.currentParams.speed;
-    motion.amplitude = stateMachine.currentParams.amplitude;
-    motion.profile = stateMachine.currentParams.profile;
-    return;
-  }
+  if (stateMachine.transitionProgress >= 1) return; // 过渡结束后不再改写，手动调的速度和幅度才留得住
 
   stateMachine.transitionProgress = Math.min(1, stateMachine.transitionProgress + delta * 0.5);
   const t = easeInOutCubic(stateMachine.transitionProgress);
@@ -414,7 +418,7 @@ function buildPartsList() {
 
     const cat = document.createElement('span');
     cat.className = 'part-cat';
-    cat.textContent = cfg.category;
+    cat.textContent = CATEGORY_LABELS[cfg.category] || cfg.category;
 
     div.appendChild(cb);
     div.appendChild(color);
@@ -461,7 +465,7 @@ function loadPart(loader, cfg) {
         mesh.geometry.translate(-center.x, -center.y, -center.z);
 
         mesh.visible = false;
-        scene.add(mesh);
+        figure.add(mesh);
         parts.set(cfg.id, mesh);
 
         const label = document.createElement('div');
@@ -535,12 +539,12 @@ function updatePartsVisibility() {
     mesh.visible = visible;
 
     if (currentMode === 'exploded') {
-      const pos = lerpVec(cfg.default_position, cfg.exploded_offset, explodeFactor);
+      const pos = explodedPosition(cfg);
       mesh.position.set(pos[0], pos[1], pos[2]);
     } else {
       mesh.position.set(cfg.default_position[0], cfg.default_position[1], cfg.default_position[2]);
     }
-    mesh.rotation.set(0, 0, 0);
+    mesh.rotation.set(...(cfg.default_rotation || [0, 0, 0]).map(THREE.MathUtils.degToRad));
   });
 
   updateLabels();
@@ -567,14 +571,9 @@ function loadAssemblyPreview() {
     assemblyMesh.receiveShadow = true;
 
     geometry.computeBoundingBox();
-    const center = new THREE.Vector3();
-    geometry.boundingBox.getCenter(center);
-    assemblyMesh.position.sub(center);
-    const size = new THREE.Vector3();
-    geometry.boundingBox.getSize(size);
-    assemblyMesh.position.y += size.y / 2;
+    assemblyMesh.position.z = -geometry.boundingBox.min.z; // 最低点落在地面上
 
-    scene.add(assemblyMesh);
+    figure.add(assemblyMesh);
   });
 }
 
@@ -626,26 +625,15 @@ function applyMotion() {
       if (cfg.id === 'breathing_cam') {
         mesh.rotation.z = phaseRad;
       } else if (cfg.id === 'crank') {
-        mesh.rotation.x = phaseRad;
-        mesh.position.x = -45 + Math.cos(phaseRad) * 5;
-        mesh.position.z = 20 + Math.sin(phaseRad) * 5;
+        // 摇臂绕主轴转：轴心高 20 毫米，摇臂中点离轴心 16 毫米
+        mesh.rotation.set(phaseRad, Math.PI / 2, 0);
+        mesh.position.set(basePos[0], 16 * Math.sin(phaseRad), 20 - 16 * Math.cos(phaseRad));
       }
     }
 
-    if (cfg.moves_with_follower) {
-      mesh.position.set(
-        basePos[0],
-        basePos[1] + motion.followerDisp * cfg.vertical_motion_scale,
-        basePos[2]
-      );
-    }
-
-    if (cfg.moves_with_body) {
-      mesh.position.set(
-        basePos[0],
-        basePos[1] + motion.bodyOffset * cfg.vertical_motion_scale,
-        basePos[2]
-      );
+    if (cfg.moves_with_follower || cfg.moves_with_body) {
+      // vertical_motion_scale 是占从动件行程的比例：从动件 100%，躯干 25%，颈 18%，头 12%
+      mesh.position.set(basePos[0], basePos[1], basePos[2] + motion.followerDisp * cfg.vertical_motion_scale);
     }
   });
 
@@ -660,10 +648,10 @@ function updateMotionUI() {
 
 function updatePlayButton() {
   if (motion.playing) {
-    btnPlay.textContent = '⏸ Pause';
+    btnPlay.textContent = '⏸ 暂停';
     btnPlay.classList.remove('paused');
   } else {
-    btnPlay.textContent = '▶ Play';
+    btnPlay.textContent = '▶ 播放';
     btnPlay.classList.add('paused');
   }
 }
@@ -678,18 +666,15 @@ function updateExplodedPositions() {
   partsConfig.forEach(cfg => {
     const mesh = parts.get(cfg.id);
     if (!mesh || !mesh.visible) return;
-    const pos = lerpVec(cfg.default_position, cfg.exploded_offset, explodeFactor);
+    const pos = explodedPosition(cfg);
     mesh.position.set(pos[0], pos[1], pos[2]);
   });
   updateLabels();
 }
 
-function lerpVec(a, b, t) {
-  return [
-    a[0] + (b[0] - a[0]) * t,
-    a[1] + (b[1] - a[1]) * t,
-    a[2] + (b[2] - a[2]) * t
-  ];
+// exploded_offset 是离开原位的距离，不是终点坐标
+function explodedPosition(cfg) {
+  return cfg.default_position.map((v, i) => v + cfg.exploded_offset[i] * explodeFactor);
 }
 
 // ── Labels ──
@@ -772,12 +757,12 @@ function selectPart(id) {
   if (!cfg) return;
 
   infoContent.innerHTML = `
-    <div class="info-row"><span class="label">Name</span><span class="value">${cfg.label}</span></div>
-    <div class="info-row"><span class="label">Role</span><span class="value">${cfg.role}</span></div>
-    <div class="info-row"><span class="label">Material</span><span class="value">${cfg.material_hint}</span></div>
-    <div class="info-row"><span class="label">Print Risk</span><span class="value">${cfg.print_risk}</span></div>
-    <div class="info-row"><span class="label">Artifact</span><span class="value">${cfg.artifact_role}</span></div>
-    ${cfg.motion_note ? `<div class="info-row"><span class="label">Motion</span><span class="value">${cfg.motion_note}</span></div>` : ''}
+    <div class="info-row"><span class="label">名称</span><span class="value">${cfg.label}</span></div>
+    <div class="info-row"><span class="label">作用</span><span class="value">${cfg.role}</span></div>
+    <div class="info-row"><span class="label">材料</span><span class="value">${cfg.material_hint}</span></div>
+    <div class="info-row"><span class="label">打印要点</span><span class="value">${cfg.print_risk}</span></div>
+    <div class="info-row"><span class="label">意义</span><span class="value">${cfg.artifact_role}</span></div>
+    ${cfg.motion_note ? `<div class="info-row"><span class="label">动作</span><span class="value">${cfg.motion_note}</span></div>` : ''}
   `;
 
   const mesh = parts.get(id);
@@ -811,12 +796,12 @@ function setViewAngle(angle) {
   document.querySelectorAll('.angle-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`[data-angle="${angle}"]`).classList.add('active');
 
-  const dist = 180;
-  let target = new THREE.Vector3(0, 40, 0);
+  const dist = 200;
+  let target = new THREE.Vector3(0, 60, 0);
 
   switch (angle) {
-    case 'front': camera.position.set(0, 40, dist); break;
-    case 'side': camera.position.set(dist, 40, 0); break;
+    case 'front': camera.position.set(0, 60, dist); break;
+    case 'side': camera.position.set(dist, 60, 0); break;
     case 'top': camera.position.set(0, dist, 0); target.y = 0; break;
     case 'threequarter': camera.position.set(dist * 0.7, dist * 0.5, dist * 0.7); break;
     case 'mechanism': camera.position.set(60, 25, 60); target.set(0, 15, 0); break;
@@ -835,8 +820,8 @@ function updateWireframe() {
 
 // ── Reset / Fit ──
 function resetView() {
-  camera.position.set(120, 90, 120);
-  controls.target.set(0, 40, 0);
+  camera.position.set(130, 110, 130);
+  controls.target.set(0, 60, 0);
   camera.lookAt(controls.target);
   controls.update();
 }

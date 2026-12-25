@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>小档案员 · v0.7 氛围层</title>
+  <meta name="description" content="一个没有脸的机械小人在桌前读书。十分钟里，它过完自己的一天：醒来、阅读、发呆、听见动静、睡去。">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "../vendor/three-0.160.0/three.module.min.js",
+      "three/addons/": "../vendor/three-0.160.0/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <main id="main">
+    <div id="picture"></div>
+    <div id="tags" aria-hidden="true"></div>
+
+    <div class="intro">
+      <h1>小档案员</h1>
+      <p>它在这里过自己的一天，约十分钟。</p>
+      <a href="../">全部版本</a>
+    </div>
+
+    <div class="tools">
+      <button id="home" type="button" hidden>回到原位</button>
+      <button id="sound" type="button" aria-pressed="false">声音：关</button>
+      <button id="structure" type="button" aria-expanded="false" aria-controls="panel">看结构</button>
+    </div>
+
+    <div class="bottom">
+      <p id="line" aria-live="polite"></p>
+      <div class="day">
+        <button id="play" type="button">暂停</button>
+        <div class="clock">
+          <div id="moments"></div>
+          <input id="time" type="range" min="0" max="700" value="0" step="1" aria-label="它的一天">
+        </div>
+      </div>
+    </div>
+
+    <aside id="panel" aria-label="结构" hidden>
+      <h2>它是怎么呼吸的</h2>
+      <p>外壳变透明了。底座里的凸轮每转一圈，从动件起落一次，身体就呼吸一次。</p>
+      <label for="explode">拆开</label>
+      <input id="explode" type="range" min="0" max="100" value="0" step="1">
+      <div id="parts" role="group" aria-label="零件"></div>
+      <div id="part" aria-live="polite"></div>
+      <p class="small">动作是示意，不是物理仿真。披肩、桌子、书、灯和卡片柜是布景，不是打印零件；主轴和螺丝没有画出。想逐项调速度、幅度和零件显隐，去 <a href="../v0_6/">v0.6 工程视图</a>。</p>
+    </aside>
+
+    <div id="veil">
+      <div id="message">
+        <p id="status">正在点灯……</p>
+      </div>
+    </div>
+  </main>
+  <noscript>这个页面用 JavaScript 画出小档案员。请在浏览器里打开 JavaScript 后再看。</noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

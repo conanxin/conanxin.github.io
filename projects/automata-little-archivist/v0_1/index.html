@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Little Archivist — v0.1 STL Preview</title>
+  <title>小档案员 — v0.1 零件预览</title>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
   {
@@ -17,64 +17,65 @@
 <body>
   <div id="ui">
     <header>
-      <h1>The Little Archivist</h1>
-      <p class="subtitle">v0.1 Unified Body — STL Preview</p>
-      <p class="hint">This is a local engineering preview, not a final render.</p>
+      <h1>小档案员</h1>
+      <p class="subtitle">v0.1 一体化机身 · 零件预览</p>
+      <p class="hint">这是工程预览，不是最终渲染效果。</p>
     </header>
 
     <div class="controls">
       <div class="control-row">
-        <label for="model-select">Model</label>
+        <label for="model-select">模型</label>
         <select id="model-select"></select>
       </div>
 
       <div class="control-row">
-        <button id="btn-reset">Reset View</button>
-        <button id="btn-fit">Fit to View</button>
+        <button id="btn-reset">重置视角</button>
+        <button id="btn-fit">适应窗口</button>
       </div>
 
       <div class="control-row toggles">
         <label class="toggle">
           <input type="checkbox" id="chk-auto-rotate" checked>
-          <span>Auto Rotate</span>
+          <span>自动旋转</span>
         </label>
         <label class="toggle">
           <input type="checkbox" id="chk-wireframe">
-          <span>Wireframe</span>
+          <span>线框</span>
         </label>
         <label class="toggle">
           <input type="checkbox" id="chk-dark-bg" checked>
-          <span>Dark BG</span>
+          <span>深色背景</span>
         </label>
       </div>
     </div>
 
     <div class="info">
       <div class="info-row">
-        <span class="label">Current:</span>
-        <span id="current-model">Loading…</span>
+        <span class="label">当前：</span>
+        <span id="current-model">正在加载…</span>
       </div>
       <div class="info-row">
-        <span class="label">Category:</span>
+        <span class="label">类别：</span>
         <span id="current-category">—</span>
       </div>
       <div class="info-row">
-        <span class="label">Triangles:</span>
+        <span class="label">三角面：</span>
         <span id="triangle-count">—</span>
       </div>
       <div class="info-row description">
-        <span id="model-description">Select a model to view details.</span>
+        <span id="model-description">选择一个模型查看说明。</span>
       </div>
     </div>
 
     <footer>
-      <p>Mouse: Left = Rotate · Right = Pan · Scroll = Zoom</p>
-      <p>STL source: <code>stl/cam_a_breathing_v0_1/</code></p>
+      <p>鼠标：左键旋转 · 右键平移 · 滚轮缩放</p>
+      <p>零件文件： <code>stl/cam_a_breathing_v0_1/</code></p>
+      <p><a href="../">全部版本</a></p>
     </footer>
   </div>
 
   <div id="canvas-container"></div>
-  <div id="loading-overlay">Loading…</div>
+  <div id="loading-overlay">正在加载…</div>
 
   <script type="module" src="app.js"></script>
 </body>

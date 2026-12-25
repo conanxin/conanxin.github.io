@@ -27,28 +27,36 @@ const supabase=createClient(SUPABASE_URL,KEY);
 const box=document.getElementById('box');
 const aid=new URLSearchParams(location.search).get('authorization_id');
 const esc=(s='')=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const say=e=>({invalid_credentials:'邮箱或密码不正确。',over_email_send_rate_limit:'发送太频繁，请过一会儿再试。'})[e.code]||e.message;
 const fail=e=>box.innerHTML='<div class="error">'+esc((e&&e.message)||e)+'</div>';
 async function renderLogin(){
   box.innerHTML='<h2>登录</h2><p class="muted">登录后返回当前 OAuth 授权请求。</p><input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password"><button id="signin">登录</button><button class="secondary" id="magic">发送 Magic Link</button><p id="msg" class="muted"></p>';
   const msg=document.getElementById('msg');
   const email=()=>document.getElementById('email').value.trim();
   const password=()=>document.getElementById('password').value;
+  const missing=()=>email()?'':'请先填写邮箱。';
   document.getElementById('signin').onclick=async()=>{
+    if(missing()||!password())return msg.textContent=missing()||'请填写密码，或改用 Magic Link。';
     msg.textContent='登录中…';
     const {error}=await supabase.auth.signInWithPassword({email:email(),password:password()});
-    if(error)return msg.textContent=error.message;
+    if(error)return msg.textContent=say(error);
     main();
   };
   document.getElementById('magic').onclick=async()=>{
+    if(missing())return msg.textContent=missing();
     msg.textContent='发送中…';
     const {error}=await supabase.auth.signInWithOtp({email:email(),options:{emailRedirectTo:location.href}});
-    msg.textContent=error?error.message:'Magic Link 已发送';
+    msg.textContent=error?say(error):'Magic Link 已发送。请在 10 分钟内点开邮件里的链接，登录会在新标签页里完成。';
   };
 }
 async function renderConsent(){
   if(!aid)return fail('缺少 authorization_id，请从 OAuth 客户端发起授权。');
   const {data,error}=await supabase.auth.oauth.getAuthorizationDetails(aid);
-  if(error)return fail(error);
+  if(error){
+    fail(error);
+    box.insertAdjacentHTML('beforeend','<p>授权请求可能已过期（10 分钟内有效）或已经用过。你已经登录，<a href="/research-terminal/?signin=1">点这里进入 Research Terminal</a>；如果是从其他应用来的，请回到那个应用重新连接。</p>');
+    return;
+  }
   if(!data)return fail('无法读取授权详情');
   if(!('authorization_id' in data)&&data.redirect_url){location.href=data.redirect_url;return;}
   const scopes=(data.scope||'').split(' ').filter(Boolean);

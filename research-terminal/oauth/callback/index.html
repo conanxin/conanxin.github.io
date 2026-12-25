@@ -25,7 +25,16 @@ async function go(){
   if(error)throw new Error(error+': '+(p.get('error_description')||''));
   const verifier=sessionStorage.getItem('rt_web_verifier');
   const expected=sessionStorage.getItem('rt_web_state');
-  if(!code||!verifier||!state||state!==expected)throw new Error('OAuth callback/state/PKCE verifier 不完整');
+  if(!code||!verifier||!state||state!==expected){
+    // A Magic Link opens in a new tab, which has no verifier. The person is signed in by now, so drop this code
+    // and start over in this tab: consent is already given, so it completes by itself. Once only, to avoid a loop.
+    if(code&&!sessionStorage.getItem('rt_web_resumed')){
+      sessionStorage.setItem('rt_web_resumed','1');
+      box.textContent='已登录，正在进入 Research Terminal…';
+      return location.replace(BASE+'/?signin=1');
+    }
+    throw new Error('这次登录的校验信息不完整，请重新登录。');
+  }
   const r=await fetch(SUPABASE+'/auth/v1/oauth/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'authorization_code',code,client_id:CLIENT,redirect_uri:BASE+'/oauth/callback/',code_verifier:verifier})});
   const t=await r.json();
   if(!r.ok)throw new Error(t.error_description||t.msg||JSON.stringify(t));
@@ -34,10 +43,14 @@ async function go(){
   sessionStorage.setItem('rt_web_expires_at',String(Date.now()+Number(t.expires_in||3600)*1000));
   sessionStorage.removeItem('rt_web_verifier');
   sessionStorage.removeItem('rt_web_state');
+  sessionStorage.removeItem('rt_web_resumed');
   box.innerHTML='<div class="ok"><strong>OAuth 登录成功</strong></div><p>正在进入 Research Terminal…</p>';
   setTimeout(()=>location.href=BASE+'/',400);
 }
-go().catch(e=>box.innerHTML='<div class="error"><strong>OAuth callback 失败</strong><pre>'+esc(e.message||String(e))+'</pre></div>');
+go().catch(e=>{
+  sessionStorage.removeItem('rt_web_resumed');
+  box.innerHTML='<div class="error"><strong>登录没有完成</strong><pre>'+esc(e.message||String(e))+'</pre></div><p><a href="'+BASE+'/?signin=1">重新登录</a></p>';
+});
 </script>
 </body>
 </html>

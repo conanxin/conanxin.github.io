@@ -1,8 +1,8 @@
 /**
  * immersive.js — CP-4H-3 Immersive Mode
  * Vanilla Three.js. Camera click-switching for 6 scenes.
- * Uses esm.sh CDN for Three.js (browser parse-safe, no vendor file issues).
- * CP-4H-3: Async IIFE boot module with esm.sh THREE loading.
+ * Three.js 0.169.0 is the unmodified npm file in ./vendor; nothing is loaded from a CDN.
+ * CP-4H-3: Async IIFE boot module.
  */
 
 (function () {
@@ -22,14 +22,7 @@
     // ── THREE load ──────────────────────────────────────────────
     let THREE = null;
     try {
-      // CP-5C-Hotfix-1: Try local vendor FIRST (for reliable local testing)
-      // then fall back to esm.sh CDN
-      try {
-        THREE = await import('./vendor/three.module.js');
-      } catch (ve) {
-        // Fallback to esm.sh CDN
-        THREE = await import('https://esm.sh/three@0.169.0');
-      }
+      THREE = await import('./vendor/three.module.js');
     } catch (e) {
       console.error('[Immersive] THREE load failed:', e && e.message ? e.message.slice(0, 200) : String(e));
       showBootFallback(

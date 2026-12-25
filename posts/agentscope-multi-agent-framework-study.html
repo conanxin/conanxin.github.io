@@ -81,28 +81,22 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>AgentScope 多智能体框架深度研究</h1>
-
-<blockquote><strong>来源</strong>: https://github.com/agentscope-ai/agentscope  </blockquote>
-
-<blockquote><strong>开发方</strong>: 阿里巴巴 (Alibaba)  </blockquote>
-
-<blockquote><strong>研究日期</strong>: 2025-04-09  </blockquote>
-
-<blockquote><strong>核心主题</strong>: 面向开发者的生产级多智能体应用框架</blockquote>
-
+<h1>AgentScope 多智能体框架深度研究</h1>
+<blockquote>
+<p><strong>来源</strong>: <a href="https://github.com/agentscope-ai/agentscope">https://github.com/agentscope-ai/agentscope</a><br>
+<strong>开发方</strong>: 阿里巴巴 (Alibaba)<br>
+<strong>研究日期</strong>: 2025-04-09<br>
+<strong>核心主题</strong>: 面向开发者的生产级多智能体应用框架</p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>1. 项目概览</h2>
-
 <h3>1.1 基本信息</h3>
-
 <table>
 <thead>
 <tr>
@@ -153,37 +147,26 @@
 </tr>
 </tbody>
 </table>
-
 <h3>1.2 核心理念</h3>
-
-<blockquote><em>"Build and run agents you can see, understand and trust."</em></blockquote>
-
-<blockquote>（构建和运行你可以看见、理解和信任的智能体）</blockquote>
-
+<blockquote>
+<p><em>"Build and run agents you can see, understand and trust."</em><br>
+（构建和运行你可以看见、理解和信任的智能体）</p>
+</blockquote>
 <p>AgentScope 是一个<strong>生产就绪、易于使用的智能体框架</strong>，其设计理念是：</p>
-
 <ol>
-
-  <li><strong>面向越来越智能的 LLM</strong> - 利用模型的推理和工具使用能力</li>
-
-  <li><strong>而非限制它们</strong> - 避免用严格的提示和固执的编排来约束模型</li>
-
-  <li><strong>开发者为中心</strong> - 简化多智能体应用的开发和部署</li>
-
+<li><strong>面向越来越智能的 LLM</strong> - 利用模型的推理和工具使用能力</li>
+<li><strong>而非限制它们</strong> - 避免用严格的提示和固执的编排来约束模型</li>
+<li><strong>开发者为中心</strong> - 简化多智能体应用的开发和部署</li>
 </ol>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>2. 核心特性与优势</h2>
-
 <h3>2.1 三大核心优势</h3>
-
 <table>
 <thead>
 <tr>
@@ -210,13 +193,9 @@
 </tr>
 </tbody>
 </table>
-
 <h3>2.2 关键特性详解</h3>
-
 <h4>内置 ReAct Agent</h4>
-
 <p>AgentScope 提供开箱即用的 ReAct (Reasoning + Acting) 智能体：</p>
-
 <pre><code class="language-python">from agentscope.agent import ReActAgent
 from agentscope.model import DashScopeChatModel
 from agentscope.memory import InMemoryMemory
@@ -229,39 +208,22 @@ agent = ReActAgent(
     memory=InMemoryMemory(),
     toolkit=toolkit,  # 注册工具
 )</code></pre>
-
 <h4>实时语音交互</h4>
-
 <p>支持实时语音输入输出，包括：</p>
-
 <ul>
-
-  <li>语音识别 (ASR)</li>
-
-  <li>语音合成 (TTS)</li>
-
-  <li>实时打断和恢复</li>
-
+<li>语音识别 (ASR)</li>
+<li>语音合成 (TTS)</li>
+<li>实时打断和恢复</li>
 </ul>
-
 <h4>人机协同 (Human-in-the-loop)</h4>
-
 <p>支持实时干预和引导：</p>
-
 <ul>
-
-  <li>对话可随时打断</li>
-
-  <li>通过强大的记忆保存无缝恢复</li>
-
-  <li>人类可以 steering 智能体行为</li>
-
+<li>对话可随时打断</li>
+<li>通过强大的记忆保存无缝恢复</li>
+<li>人类可以 steering 智能体行为</li>
 </ul>
-
 <h4>Agentic RL（智能体强化学习）</h4>
-
 <p>无缝集成强化学习训练智能体应用：</p>
-
 <table>
 <thead>
 <tr>
@@ -298,19 +260,15 @@ agent = ReActAgent(
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>3. 架构与核心组件</h2>
-
 <h3>3.1 整体架构</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────┐
 │                     AgentScope Ecosystem                         │
 ├─────────────────────────────────────────────────────────────────┤
@@ -352,29 +310,17 @@ agent = ReActAgent(
 │  └─────────────────────────────────────────────────────────────┘│
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>3.2 核心组件详解</h3>
-
 <h4>Agent（智能体）</h4>
-
 <p>AgentScope 提供多种智能体类型：</p>
-
 <ul>
-
-  <li><strong>ReActAgent</strong> - 推理+行动的智能体</li>
-
-  <li><strong>UserAgent</strong> - 人类用户代理</li>
-
-  <li><strong>VoiceAgent</strong> - 语音交互智能体</li>
-
-  <li><strong>BrowserAgent</strong> - 浏览器自动化智能体</li>
-
+<li><strong>ReActAgent</strong> - 推理+行动的智能体</li>
+<li><strong>UserAgent</strong> - 人类用户代理</li>
+<li><strong>VoiceAgent</strong> - 语音交互智能体</li>
+<li><strong>BrowserAgent</strong> - 浏览器自动化智能体</li>
 </ul>
-
 <h4>Memory（记忆系统）</h4>
-
 <p>多层次记忆支持：</p>
-
 <pre><code class="language-python">from agentscope.memory import InMemoryMemory, ReMe
 
 # 短期记忆
@@ -385,21 +331,15 @@ long_term = ReMe(
     embedding_model="text-embedding-v2",
     storage_path="~/.agentscope/memory"
 )</code></pre>
-
 <h4>Tool（工具系统）</h4>
-
 <p>灵活的工具注册和使用：</p>
-
 <pre><code class="language-python">from agentscope.tool import Toolkit
 from agentscope.tool.tools import execute_python_code
 
 toolkit = Toolkit()
 toolkit.register_tool_function(execute_python_code)</code></pre>
-
 <h4>MsgHub（消息中心）</h4>
-
 <p>多智能体对话管理：</p>
-
 <pre><code class="language-python">from agentscope.pipeline import MsgHub, sequential_pipeline
 
 async with MsgHub(
@@ -407,19 +347,15 @@ async with MsgHub(
     announcement=Msg("Host", "Introduce yourselves.")
 ) as hub:
     await sequential_pipeline([agent1, agent2, agent3])</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>4. 快速开始</h2>
-
 <h3>4.1 安装</h3>
-
 <pre><code class="language-bash"># 从 PyPI 安装
 pip install agentscope
 
@@ -430,9 +366,7 @@ uv pip install agentscope
 git clone -b main https://github.com/agentscope-ai/agentscope.git
 cd agentscope
 pip install -e .</code></pre>
-
 <h3>4.2 Hello AgentScope!</h3>
-
 <pre><code class="language-python">from agentscope.agent import ReActAgent, UserAgent
 from agentscope.model import DashScopeChatModel
 from agentscope.formatter import DashScopeChatFormatter
@@ -472,11 +406,8 @@ async def main():
             break
 
 asyncio.run(main())</code></pre>
-
 <h3>4.3 MCP 工具使用</h3>
-
 <p>AgentScope 支持灵活的 MCP (Model Context Protocol) 工具使用：</p>
-
 <pre><code class="language-python">from agentscope.mcp import HttpStatelessClient
 from agentscope.tool import Toolkit
 import os
@@ -498,19 +429,15 @@ async def mcp_example():
     # 选项 2: 作为智能体工具
     toolkit = Toolkit()
     toolkit.register_tool_function(func)</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>5. 应用场景与示例</h2>
-
 <h3>5.1 功能示例</h3>
-
 <table>
 <thead>
 <tr>
@@ -557,9 +484,7 @@ async def mcp_example():
 </tr>
 </tbody>
 </table>
-
 <h3>5.2 智能体示例</h3>
-
 <table>
 <thead>
 <tr>
@@ -606,19 +531,16 @@ async def mcp_example():
 </tr>
 </tbody>
 </table>
-
 <h3>5.3 游戏示例</h3>
-
 <ul>
-
-  <li><strong>九人狼人杀</strong> - <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/game/werewolves" target="_blank">Werewolves</a></li>
-
+<li><strong>九人狼人杀</strong> - <a href="https://github.com/agentscope-ai/agentscope/tree/main/examples/game/werewolves">Werewolves</a>
+<ul>
+<li>展示多智能体复杂交互</li>
+<li>战略推理和欺骗检测</li>
 </ul>
-
-<p>  - 展示多智能体复杂交互   - 战略推理和欺骗检测</p>
-
+</li>
+</ul>
 <h3>5.4 工作流示例</h3>
-
 <table>
 <thead>
 <tr>
@@ -650,69 +572,43 @@ async def mcp_example():
 </tr>
 </tbody>
 </table>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>6. 最新动态 (2026)</h2>
-
 <h3>6.1 重要更新</h3>
-
 <ul>
-
-  <li><strong>[2026-03]</strong> <strong>CoPaw</strong> - 开源 AI 助手，基于 AgentScope、AgentScope-Runtime 和 ReMe</li>
-
-  <li><strong>[2026-02]</strong> <strong>Realtime Voice Agent</strong> - 实时语音智能体支持</li>
-
-  <li><strong>[2026-01]</strong> <strong>双周会议</strong> - 社区生态更新和开发计划分享</li>
-
-  <li><strong>[2026-01]</strong> <strong>数据库支持</strong> - 内存模块支持数据库和内存压缩</li>
-
-  <li><strong>[2025-12]</strong> <strong>A2A 协议</strong> - Agent-to-Agent 协议支持</li>
-
-  <li><strong>[2025-12]</strong> <strong>TTS 支持</strong> - 语音合成功能</li>
-
-  <li><strong>[2025-11]</strong> <strong>Anthropic Agent Skill</strong> - Anthropic 智能体技能支持</li>
-
-  <li><strong>[2025-11]</strong> <strong>Trinity-RFT</strong> - 通过 Trinity-RFT 库实现 Agentic RL</li>
-
-  <li><strong>[2025-11]</strong> <strong>ReMe</strong> - 增强长期记忆</li>
-
-  <li><strong>[2025-11]</strong> <strong>AgentScope Runtime</strong> - Docker/K8s 部署和 VNC 支持的 GUI 沙箱</li>
-
+<li><strong>[2026-03]</strong> <strong>CoPaw</strong> - 开源 AI 助手，基于 AgentScope、AgentScope-Runtime 和 ReMe</li>
+<li><strong>[2026-02]</strong> <strong>Realtime Voice Agent</strong> - 实时语音智能体支持</li>
+<li><strong>[2026-01]</strong> <strong>双周会议</strong> - 社区生态更新和开发计划分享</li>
+<li><strong>[2026-01]</strong> <strong>数据库支持</strong> - 内存模块支持数据库和内存压缩</li>
+<li><strong>[2025-12]</strong> <strong>A2A 协议</strong> - Agent-to-Agent 协议支持</li>
+<li><strong>[2025-12]</strong> <strong>TTS 支持</strong> - 语音合成功能</li>
+<li><strong>[2025-11]</strong> <strong>Anthropic Agent Skill</strong> - Anthropic 智能体技能支持</li>
+<li><strong>[2025-11]</strong> <strong>Trinity-RFT</strong> - 通过 Trinity-RFT 库实现 Agentic RL</li>
+<li><strong>[2025-11]</strong> <strong>ReMe</strong> - 增强长期记忆</li>
+<li><strong>[2025-11]</strong> <strong>AgentScope Runtime</strong> - Docker/K8s 部署和 VNC 支持的 GUI 沙箱</li>
 </ul>
-
 <h3>6.2 相关项目</h3>
-
 <ul>
-
-  <li><strong>CoPaw</strong> - 个人智能体工作站</li>
-
-  <li><strong>AgentScope-Runtime</strong> - 运行时和部署支持</li>
-
-  <li><strong>ReMe</strong> - 长期记忆系统</li>
-
-  <li><strong>Trinity-RFT</strong> - 强化学习训练库</li>
-
+<li><strong>CoPaw</strong> - 个人智能体工作站</li>
+<li><strong>AgentScope-Runtime</strong> - 运行时和部署支持</li>
+<li><strong>ReMe</strong> - 长期记忆系统</li>
+<li><strong>Trinity-RFT</strong> - 强化学习训练库</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>7. 与同类框架对比</h2>
-
 <h3>7.1 多智能体框架对比</h3>
-
 <table>
 <thead>
 <tr>
@@ -803,135 +699,76 @@ async def mcp_example():
 </tr>
 </tbody>
 </table>
-
 <h3>7.2 AgentScope 的独特优势</h3>
-
 <ol>
-
-  <li><strong>企业级支持</strong> - 阿里巴巴背书，生产环境验证</li>
-
-  <li><strong>中文生态</strong> - 优秀的通义千问集成和中文文档</li>
-
-  <li><strong>Agentic RL</strong> - 独特的强化学习训练能力</li>
-
-  <li><strong>协议兼容</strong> - MCP 和 A2A 协议支持</li>
-
-  <li><strong>实时交互</strong> - 强大的语音和实时打断能力</li>
-
-  <li><strong>开发者友好</strong> - 简洁的 API 设计</li>
-
+<li><strong>企业级支持</strong> - 阿里巴巴背书，生产环境验证</li>
+<li><strong>中文生态</strong> - 优秀的通义千问集成和中文文档</li>
+<li><strong>Agentic RL</strong> - 独特的强化学习训练能力</li>
+<li><strong>协议兼容</strong> - MCP 和 A2A 协议支持</li>
+<li><strong>实时交互</strong> - 强大的语音和实时打断能力</li>
+<li><strong>开发者友好</strong> - 简洁的 API 设计</li>
 </ol>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>8. 与已有研究的关联</h2>
-
 <h3>8.1 与 Autoresearch 的关系</h3>
-
-<strong>已有研究</strong>: [[autoresearch-karpathy-ai-research-agents]]
-
-<strong>关联点</strong>:
-
+<p><strong>已有研究</strong>: <a href="/posts/autoresearch-karpathy-ai-research-agents.html">Autoresearch: Karpathy 的 AI 自主研究代理革命</a></p>
+<p><strong>关联点</strong>:</p>
 <ul>
-
-  <li>AgentScope 的 Agentic RL 功能实现了类似 autoresearch 的自动化优化</li>
-
-  <li>都强调 AI 自主迭代和优化</li>
-
-  <li>AgentScope 提供了更完整的框架和部署支持</li>
-
+<li>AgentScope 的 Agentic RL 功能实现了类似 autoresearch 的自动化优化</li>
+<li>都强调 AI 自主迭代和优化</li>
+<li>AgentScope 提供了更完整的框架和部署支持</li>
 </ul>
-
-<strong>差异</strong>:
-
+<p><strong>差异</strong>:</p>
 <ul>
-
-  <li>Autoresearch 专注于 ML 模型优化</li>
-
-  <li>AgentScope 是通用多智能体应用框架</li>
-
+<li>Autoresearch 专注于 ML 模型优化</li>
+<li>AgentScope 是通用多智能体应用框架</li>
 </ul>
-
 <h3>8.2 与去中心化 AI 生态的关系</h3>
-
-<strong>已有研究</strong>: [[decentralized-ai-landscape]]
-
-<strong>关联点</strong>:
-
+<p><strong>已有研究</strong>: <a href="/posts/decentralized-ai-landscape.html">去中心化 AI 全景图：从数据主权到智能生态</a></p>
+<p><strong>关联点</strong>:</p>
 <ul>
-
-  <li>AgentScope 支持多智能体协作</li>
-
-  <li>A2A 协议促进智能体间的去中心化通信</li>
-
-  <li>可以构建分布式智能体应用</li>
-
+<li>AgentScope 支持多智能体协作</li>
+<li>A2A 协议促进智能体间的去中心化通信</li>
+<li>可以构建分布式智能体应用</li>
 </ul>
-
 <h3>8.3 与 AI 创作工具的关系</h3>
-
-<strong>已有研究</strong>: [[nano-banana-pro-prompts-analysis]]
-
-<strong>关联点</strong>:
-
+<p><strong>已有研究</strong>: <a href="/posts/nano-banana-pro-prompts-analysis.html">Nano Banana Pro 提示词库深度研究</a></p>
+<p><strong>关联点</strong>:</p>
 <ul>
-
-  <li>AgentScope 可以用于构建 AI 创作工作流</li>
-
-  <li>多智能体协作完成复杂创作任务</li>
-
-  <li>可以作为 Nano Banana Pro 等工具的上层编排框架</li>
-
+<li>AgentScope 可以用于构建 AI 创作工作流</li>
+<li>多智能体协作完成复杂创作任务</li>
+<li>可以作为 Nano Banana Pro 等工具的上层编排框架</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-9.md</span>
                 </div>
-            
+
 <h2>9. 实践建议</h2>
-
 <h3>9.1 适用场景</h3>
-
 <p>✅ <strong>适合使用 AgentScope</strong>:</p>
-
 <ul>
-
-  <li>需要多智能体协作的复杂任务</li>
-
-  <li>需要实时语音交互的应用</li>
-
-  <li>需要人机协同的场景</li>
-
-  <li>需要强化学习优化的应用</li>
-
-  <li>生产环境部署</li>
-
+<li>需要多智能体协作的复杂任务</li>
+<li>需要实时语音交互的应用</li>
+<li>需要人机协同的场景</li>
+<li>需要强化学习优化的应用</li>
+<li>生产环境部署</li>
 </ul>
-
 <p>❌ <strong>不适合使用 AgentScope</strong>:</p>
-
 <ul>
-
-  <li>简单的单轮对话应用</li>
-
-  <li>对延迟要求极高的实时系统</li>
-
-  <li>资源受限的边缘设备</li>
-
+<li>简单的单轮对话应用</li>
+<li>对延迟要求极高的实时系统</li>
+<li>资源受限的边缘设备</li>
 </ul>
-
 <h3>9.2 学习路径</h3>
-
 <pre><code class="language-text">阶段 1: 基础 (1-2 天)
 ├── 安装和 Hello World
 ├── 理解 ReAct Agent
@@ -948,120 +785,78 @@ async def mcp_example():
 ├── Agentic RL 训练
 ├── 生产部署
 └── 自定义扩展</code></pre>
-
 <h3>9.3 快速开始清单</h3>
-
 <ul>
-
-  <li>[ ] 安装 AgentScope (<code>pip install agentscope</code>)</li>
-
-  <li>[ ] 运行 Hello World 示例</li>
-
-  <li>[ ] 配置模型 API (通义千问/OpenAI)</li>
-
-  <li>[ ] 尝试 ReAct Agent 示例</li>
-
-  <li>[ ] 了解 MsgHub 多智能体对话</li>
-
-  <li>[ ] 查看感兴趣的应用场景示例</li>
-
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 安装 AgentScope (<code>pip install agentscope</code>)</li>
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 运行 Hello World 示例</li>
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 配置模型 API (通义千问/OpenAI)</li>
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 尝试 ReAct Agent 示例</li>
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 了解 MsgHub 多智能体对话</li>
+<li class="task-item"><span class="task-box" role="img" aria-label="未完成">☐</span> 查看感兴趣的应用场景示例</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-10.md</span>
                 </div>
-            
+
 <h2>10. 参考资源</h2>
-
 <h3>官方资源</h3>
-
 <ul>
-
-  <li><strong>GitHub</strong>: https://github.com/agentscope-ai/agentscope</li>
-
-  <li><strong>文档</strong>: https://doc.agentscope.io/</li>
-
-  <li><strong>教程</strong>: https://doc.agentscope.io/tutorial/</li>
-
-  <li><strong>FAQ</strong>: https://doc.agentscope.io/tutorial/faq.html</li>
-
-  <li><strong>API 文档</strong>: https://doc.agentscope.io/api/agentscope.html</li>
-
+<li><strong>GitHub</strong>: <a href="https://github.com/agentscope-ai/agentscope">https://github.com/agentscope-ai/agentscope</a></li>
+<li><strong>文档</strong>: <a href="https://doc.agentscope.io/">https://doc.agentscope.io/</a></li>
+<li><strong>教程</strong>: <a href="https://doc.agentscope.io/tutorial/">https://doc.agentscope.io/tutorial/</a></li>
+<li><strong>FAQ</strong>: <a href="https://doc.agentscope.io/tutorial/faq.html">https://doc.agentscope.io/tutorial/faq.html</a></li>
+<li><strong>API 文档</strong>: <a href="https://doc.agentscope.io/api/agentscope.html">https://doc.agentscope.io/api/agentscope.html</a></li>
 </ul>
-
 <h3>社区</h3>
-
 <ul>
-
-  <li><strong>Discord</strong>: https://discord.gg/eYMpfnkG8h</li>
-
-  <li><strong>钉钉群</strong>: 查看 README 中的二维码</li>
-
+<li><strong>Discord</strong>: <a href="https://discord.gg/eYMpfnkG8h">https://discord.gg/eYMpfnkG8h</a></li>
+<li><strong>钉钉群</strong>: 查看 README 中的二维码</li>
 </ul>
-
 <h3>学术论文</h3>
-
 <ol>
-
-  <li><strong>AgentScope 1.0</strong> - <a href="https://arxiv.org/abs/2508.16279" target="_blank">arXiv:2508.16279</a></li>
-
-  <li><strong>AgentScope 原始论文</strong> - <a href="https://arxiv.org/abs/2402.14034" target="_blank">arXiv:2402.14034</a></li>
-
+<li><strong>AgentScope 1.0</strong> - <a href="https://arxiv.org/abs/2508.16279">arXiv:2508.16279</a></li>
+<li><strong>AgentScope 原始论文</strong> - <a href="https://arxiv.org/abs/2402.14034">arXiv:2402.14034</a></li>
 </ol>
-
 <h3>相关项目</h3>
-
 <ul>
-
-  <li><strong>CoPaw</strong>: https://github.com/agentscope-ai/CoPaw</li>
-
-  <li><strong>AgentScope-Runtime</strong>: https://github.com/agentscope-ai/agentscope-runtime</li>
-
-  <li><strong>ReMe</strong>: https://github.com/agentscope-ai/ReMe</li>
-
-  <li><strong>Trinity-RFT</strong>: https://github.com/agentscope-ai/Trinity-RFT</li>
-
+<li><strong>CoPaw</strong>: <a href="https://github.com/agentscope-ai/CoPaw">https://github.com/agentscope-ai/CoPaw</a></li>
+<li><strong>AgentScope-Runtime</strong>: <a href="https://github.com/agentscope-ai/agentscope-runtime">https://github.com/agentscope-ai/agentscope-runtime</a></li>
+<li><strong>ReMe</strong>: <a href="https://github.com/agentscope-ai/ReMe">https://github.com/agentscope-ai/ReMe</a></li>
+<li><strong>Trinity-RFT</strong>: <a href="https://github.com/agentscope-ai/Trinity-RFT">https://github.com/agentscope-ai/Trinity-RFT</a></li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-11.md</span>
                 </div>
-            
+
 <h2>11. 核心引用</h2>
-
-<blockquote><em>"Build and run agents you can see, understand and trust."</em></blockquote>
-
-<blockquote><em>"We design for increasingly agentic LLMs. Our approach leverages the models' reasoning and tool use abilities rather than constraining them with strict prompts and opinionated orchestrations."</em></blockquote>
-
-<blockquote><em>"Simple: start building your agents in 5 minutes with built-in ReAct agent, tools, skills, human-in-the-loop steering, memory, planning, realtime voice, evaluation and model finetuning"</em></blockquote>
-
+<blockquote>
+<p><em>"Build and run agents you can see, understand and trust."</em></p>
+</blockquote>
+<blockquote>
+<p><em>"We design for increasingly agentic LLMs. Our approach leverages the models' reasoning and tool use abilities rather than constraining them with strict prompts and opinionated orchestrations."</em></p>
+</blockquote>
+<blockquote>
+<p><em>"Simple: start building your agents in 5 minutes with built-in ReAct agent, tools, skills, human-in-the-loop steering, memory, planning, realtime voice, evaluation and model finetuning"</em></p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-12.md</span>
                 </div>
-            
+
 <h2>12. 标签</h2>
-
 <p>#agentscope #multi-agent #framework #alibaba #react-agent #mcp #a2a #voice-agent #agentic-rl #production-ready #python #llm #ai-agents</p>
-
 <hr>
-
-<strong>研究完成时间</strong>: 2025-04-09  
-
-<strong>文档长度</strong>: ~8,000 字  
-
-<strong>覆盖范围</strong>: 架构、特性、示例、对比、实践建议
+<p><strong>研究完成时间</strong>: 2025-04-09<br>
+<strong>文档长度</strong>: ~8,000 字<br>
+<strong>覆盖范围</strong>: 架构、特性、示例、对比、实践建议</p>
             </div>
         </article>
 

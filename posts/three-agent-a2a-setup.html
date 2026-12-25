@@ -81,26 +81,19 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>三 Agent A2A 协作架构设计</h1>
-
+<h1>三 Agent A2A 协作架构设计</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>场景</h2>
-
 <ul>
-
-  <li><strong>Agent A</strong>: Hermes (Host/协调者) - 本地机器</li>
-
-  <li><strong>Agent B</strong>: OpenClaw #1 - 本地机器 (与 Hermes 同机)</li>
-
-  <li><strong>Agent C</strong>: OpenClaw #2 - 腾讯云部署</li>
-
+<li><strong>Agent A</strong>: Hermes (Host/协调者) - 本地机器</li>
+<li><strong>Agent B</strong>: OpenClaw #1 - 本地机器 (与 Hermes 同机)</li>
+<li><strong>Agent C</strong>: OpenClaw #2 - 腾讯云部署</li>
 </ul>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────────────┐
 │                         本地机器 (Local)                             │
 │  ┌─────────────────────┐      ┌─────────────────────┐              │
@@ -124,79 +117,48 @@
 │              │   URL: http://1.2.3.4:8080                          │
 │              └─────────────────────┘                                │
 └─────────────────────────────────────────────────────────────────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>架构选择</h2>
-
 <h3>方案 1: Hermes 作为中心协调者 (推荐)</h3>
-
 <p>Hermes 作为 <strong>A2A Client</strong>，两个 OpenClaw 作为 <strong>A2A Server</strong>。</p>
-
-<strong>优势</strong>:
-
+<p><strong>优势</strong>:</p>
 <ul>
-
-  <li>统一入口，用户只与 Hermes 交互</li>
-
-  <li>Hermes 负责任务路由和结果整合</li>
-
-  <li>两个 OpenClaw 可以独立开发/部署</li>
-
+<li>统一入口，用户只与 Hermes 交互</li>
+<li>Hermes 负责任务路由和结果整合</li>
+<li>两个 OpenClaw 可以独立开发/部署</li>
 </ul>
-
-<strong>劣势</strong>:
-
+<p><strong>劣势</strong>:</p>
 <ul>
-
-  <li>单点故障 (Hermes 宕机则整个系统不可用)</li>
-
-  <li>所有流量经过 Hermes</li>
-
+<li>单点故障 (Hermes 宕机则整个系统不可用)</li>
+<li>所有流量经过 Hermes</li>
 </ul>
-
 <h3>方案 2: P2P 网状架构</h3>
-
 <p>三个 Agent 互为 Client/Server，直接通信。</p>
-
-<strong>优势</strong>:
-
+<p><strong>优势</strong>:</p>
 <ul>
-
-  <li>去中心化，更灵活</li>
-
-  <li>延迟更低 (Agent 间直连)</li>
-
+<li>去中心化，更灵活</li>
+<li>延迟更低 (Agent 间直连)</li>
 </ul>
-
-<strong>劣势</strong>:
-
+<p><strong>劣势</strong>:</p>
 <ul>
-
-  <li>复杂度更高</li>
-
-  <li>需要处理权限和认证</li>
-
+<li>复杂度更高</li>
+<li>需要处理权限和认证</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>方案 1 详细实现</h2>
-
 <h3>Step 1: 腾讯云 OpenClaw 部署 (OpenClaw #2)</h3>
-
 <pre><code class="language-python"># cloud_agent.py - 在腾讯云运行
 import uvicorn
 from a2a.server.apps import A2AStarletteApplication
@@ -329,15 +291,12 @@ server = A2AStarletteApplication(
 if __name__ == '__main__':
     # 绑定到 0.0.0.0 允许外部访问
     uvicorn.run(server.build(), host='0.0.0.0', port=8080)</code></pre>
-
-<strong>腾讯云部署配置</strong>:
-
+<p><strong>腾讯云部署配置</strong>:</p>
 <pre><code class="language-bash"># 1. 安全组配置 - 开放 8080 端口
 # 腾讯云控制台 -&gt; 安全组 -&gt; 入站规则 -&gt; 添加 8080 端口
 
 # 2. 使用 systemd 守护进程
 # /etc/systemd/system/openclaw-a2a.service</code></pre>
-
 <pre><code class="language-ini">[Unit]
 Description=OpenClaw A2A Agent
 After=network.target
@@ -354,7 +313,6 @@ RestartSec=5
 
 [Install]
 WantedBy=multi-user.target</code></pre>
-
 <pre><code class="language-bash"># 启动服务
 sudo systemctl daemon-reload
 sudo systemctl enable openclaw-a2a
@@ -362,11 +320,8 @@ sudo systemctl start openclaw-a2a
 
 # 查看日志
 sudo journalctl -u openclaw-a2a -f</code></pre>
-
 <hr>
-
 <h3>Step 2: 本地 OpenClaw 部署 (OpenClaw #1)</h3>
-
 <pre><code class="language-python"># local_agent.py - 在本地机器运行
 import uvicorn
 from a2a.server.apps import A2AStarletteApplication
@@ -420,11 +375,8 @@ server = A2AStarletteApplication(
 
 if __name__ == '__main__':
     uvicorn.run(server.build(), host='127.0.0.1', port=9999)</code></pre>
-
 <hr>
-
 <h3>Step 3: Hermes 作为 Host Agent (协调者)</h3>
-
 <pre><code class="language-python"># hermes_orchestrator.py - 集成到 Hermes
 import asyncio
 import httpx
@@ -568,26 +520,19 @@ async def main():
 
 if __name__ == '__main__':
     asyncio.run(main())</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>网络配置方案</h2>
-
 <h3>方案 A: 公网直连 (最简单)</h3>
-
 <p>腾讯云服务器需要有公网 IP，Hermes 直接访问。</p>
-
 <pre><code class="language-python"># Hermes 配置
 CLOUD_AGENT_URL = "http://1.2.3.4:8080"  # 腾讯云公网IP</code></pre>
-
-<strong>安全建议</strong>:
-
+<p><strong>安全建议</strong>:</p>
 <pre><code class="language-python"># 添加 API Key 验证
 from fastapi import FastAPI, Header, HTTPException
 
@@ -601,11 +546,8 @@ async def verify_api_key(request, call_next):
     if api_key != API_KEY:
         raise HTTPException(status_code=403, detail="Invalid API Key")
     return await call_next(request)</code></pre>
-
 <h3>方案 B: 内网穿透 (frp/ngrok)</h3>
-
 <p>如果腾讯云在内网或不想暴露端口，使用 frp 穿透。</p>
-
 <pre><code class="language-ini"># frpc.ini (腾讯云客户端)
 [common]
 server_addr = your_frp_server.com
@@ -617,21 +559,16 @@ type = tcp
 local_ip = 127.0.0.1
 local_port = 8080
 remote_port = 8080</code></pre>
-
 <h3>方案 C: VPN/专线</h3>
-
 <p>所有 Agent 在同一个虚拟内网中，使用内网 IP 通信。</p>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
-<h2>Hermes 集成 (实际使用)</h2>
 
+<h2>Hermes 集成 (实际使用)</h2>
 <pre><code class="language-python"># 在 Hermes 中添加 A2A 协调工具
 # hermes_a2a_tool.py
 
@@ -720,17 +657,14 @@ async def a2a_orchestrate_handler(args: dict) -&gt; str:
     task = args.get("task", "")
     agent = args.get("agent", "auto")
     return await a2a_tool.run(task, agent)</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
-<h2>启动流程</h2>
 
+<h2>启动流程</h2>
 <pre><code class="language-bash"># 1. 启动本地 OpenClaw Agent (端口 9999)
 python local_agent.py
 
@@ -741,17 +675,14 @@ python cloud_agent.py
 # 3. Hermes 自动发现并协调
 # (在 Hermes 中)
 /hermes&gt; 分析本地文件并用云端数据库对比</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
-<h2>进阶: 任务分解与并行执行</h2>
 
+<h2>进阶: 任务分解与并行执行</h2>
 <pre><code class="language-python">async def complex_workflow(user_request: str):
     """复杂任务并行执行"""
 
@@ -770,53 +701,32 @@ python cloud_agent.py
     # 整合结果 (可以用 LLM)
     summary = await synthesize_results(results)
     return summary</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>总结</h2>
-
-<strong>架构</strong>: Hermes (Host) ↔ A2A Protocol ↔ OpenClaw Local + OpenClaw Cloud
-
-<strong>关键配置</strong>:
-
+<p><strong>架构</strong>: Hermes (Host) ↔ A2A Protocol ↔ OpenClaw Local + OpenClaw Cloud</p>
+<p><strong>关键配置</strong>:</p>
 <ol>
-
-  <li>腾讯云开放端口 + 安全组</li>
-
-  <li>每个 OpenClaw 暴露 A2A Server</li>
-
-  <li>Hermes 作为 A2A Client 协调</li>
-
+<li>腾讯云开放端口 + 安全组</li>
+<li>每个 OpenClaw 暴露 A2A Server</li>
+<li>Hermes 作为 A2A Client 协调</li>
 </ol>
-
-<strong>扩展可能</strong>:
-
+<p><strong>扩展可能</strong>:</p>
 <ul>
-
-  <li>添加更多 Agents (第三台服务器、Docker 容器等)</li>
-
-  <li>使用消息队列 (Redis/RabbitMQ) 替代直连</li>
-
-  <li>添加任务状态持久化</li>
-
+<li>添加更多 Agents (第三台服务器、Docker 容器等)</li>
+<li>使用消息队列 (Redis/RabbitMQ) 替代直连</li>
+<li>添加任务状态持久化</li>
 </ul>
-
 <p>需要我详细展开哪个部分？比如：</p>
-
 <ol>
-
-  <li>腾讯云具体部署步骤</li>
-
-  <li>添加身份验证</li>
-
-  <li>故障转移机制</li>
-
+<li>腾讯云具体部署步骤</li>
+<li>添加身份验证</li>
+<li>故障转移机制</li>
 </ol>
             </div>
         </article>

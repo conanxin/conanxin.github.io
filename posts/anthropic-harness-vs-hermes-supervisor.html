@@ -80,34 +80,26 @@
                     <span class="cmd-text">cat ./article.md</span>
                 </div>
 
-                <h1>Anthropic Harness 与 Hermes Supervisor 深度对比分析</h1>
-
+<h1>Anthropic Harness 与 Hermes Supervisor 深度对比分析</h1>
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-1.md</span>
                 </div>
-            
+
 <h2>核心洞察</h2>
-
-<strong>Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高</strong>
-
-<strong>Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守</strong>
-
+<p><strong>Anthropic 解决的是"开发阶段"的问题：如何让 Agent 产出质量更高</strong><br>
+<strong>Hermes 解决的是"运维阶段"的问题：如何让 Agent 运行更稳定，减少人工值守</strong></p>
 <p>两者不是竞争关系，是<strong>先后关系</strong>：先让它干得好，再让它跑得稳。</p>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-2.md</span>
                 </div>
-            
+
 <h2>一、Anthropic Harness 的演化路径</h2>
-
 <h3>4 篇博客的演进逻辑</h3>
-
 <pre><code class="language-text">第一篇: 理论框架
     ↓
 第二篇: 实际应用 (Research 功能)
@@ -115,33 +107,19 @@
 第三篇: 解决长任务问题 (Context Anxiety)
     ↓
 第四篇: 引入独立 Evaluator (对抗生成)</code></pre>
-
 <h3>详细分析</h3>
-
 <h4>1. Building Effective Agents (理论框架)</h4>
-
-<strong>核心贡献</strong>: 提出 6 种 workflow pattern
-
-<strong>关键模式</strong>: <code>evaluator-optimizer</code>
-
+<p><strong>核心贡献</strong>: 提出 6 种 workflow pattern</p>
+<p><strong>关键模式</strong>: <code>evaluator-optimizer</code></p>
 <ul>
-
-  <li>一个 agent 生成</li>
-
-  <li>另一个评估并反馈</li>
-
-  <li>两个角色循环迭代</li>
-
+<li>一个 agent 生成</li>
+<li>另一个评估并反馈</li>
+<li>两个角色循环迭代</li>
 </ul>
-
-<strong>本质</strong>: 质检循环 - 不合格就重做，直到达标
-
+<p><strong>本质</strong>: 质检循环 - 不合格就重做，直到达标</p>
 <h4>2. Research 功能实现</h4>
-
-<strong>直接应用</strong>: evaluator-optimizer 落地
-
-<strong>架构</strong>:
-
+<p><strong>直接应用</strong>: evaluator-optimizer 落地</p>
+<p><strong>架构</strong>:</p>
 <pre><code class="language-text">Lead Agent (协调者)
     ├── Subagent 1 (搜索方向 A)
     ├── Subagent 2 (搜索方向 B)
@@ -150,35 +128,20 @@
     Lead Agent 评估结果质量
          ↓
     不够? → 派新 Subagent 补充</code></pre>
-
-<strong>关键发现</strong>:
-
+<p><strong>关键发现</strong>:</p>
 <ul>
-
-  <li>Token 用量解释了 <strong>80%</strong> 的性能差异</li>
-
-  <li>Model choice + tool call 次数 = 剩下的 20%</li>
-
-  <li><strong>Multi-agent 收益本质：花更多 token 做更充分的探索</strong></li>
-
+<li>Token 用量解释了 <strong>80%</strong> 的性能差异</li>
+<li>Model choice + tool call 次数 = 剩下的 20%</li>
+<li><strong>Multi-agent 收益本质：花更多 token 做更充分的探索</strong></li>
 </ul>
-
 <h4>3. 长任务问题 (Context Anxiety)</h4>
-
-<strong>问题现象</strong>:
-
+<p><strong>问题现象</strong>:</p>
 <ul>
-
-  <li>Agent 试图 one-shot 完成 4 小时编码任务</li>
-
-  <li>Context 用到一半，东西写了半截</li>
-
-  <li>Context 快满时急着收工</li>
-
+<li>Agent 试图 one-shot 完成 4 小时编码任务</li>
+<li>Context 用到一半，东西写了半截</li>
+<li>Context 快满时急着收工</li>
 </ul>
-
-<strong>解决方案</strong>: 阶段分离
-
+<p><strong>解决方案</strong>: 阶段分离</p>
 <pre><code class="language-text">Initializer Agent (第一阶段)
     ├── 搭好项目环境
     ├── 列出所有 feature
@@ -188,21 +151,13 @@ Coding Agent (后续每个 session)
     ├── 只挑一个 feature 做
     ├── 做完更新 progress file
     └── 交给下一个 session</code></pre>
-
 <h4>4. 独立 Evaluator (对抗生成)</h4>
-
-<strong>核心问题</strong>: Agent 评自己的代码过于宽容
-
+<p><strong>核心问题</strong>: Agent 评自己的代码过于宽容</p>
 <ul>
-
-  <li>会发现问题</li>
-
-  <li>但说服自己"这不是大事"</li>
-
+<li>会发现问题</li>
+<li>但说服自己"这不是大事"</li>
 </ul>
-
-<strong>解决方案</strong>: GAN-like 架构
-
+<p><strong>解决方案</strong>: GAN-like 架构</p>
 <pre><code class="language-text">Planner (需求拆解)
     ↓
 Generator (写代码)
@@ -210,83 +165,49 @@ Generator (写代码)
 Evaluator (独立评估) ← 关键：完全独立
     ↓
 不合格? → 退回 Generator 重做</code></pre>
-
-<strong>关键洞察</strong>:
-
-<blockquote>"Separating the agent doing the work from the agent judging it proves to be a strong lever."</blockquote>
-
-<p>> </p>
-
-<blockquote>做事的和判断的分开，是一个比自我批评更好使的杠杆。</blockquote>
-
-<strong>验证方式</strong>:
-
+<p><strong>关键洞察</strong>:</p>
+<blockquote>
+<p>"Separating the agent doing the work from the agent judging it proves to be a strong lever."</p>
+<p>做事的和判断的分开，是一个比自我批评更好使的杠杆。</p>
+</blockquote>
+<p><strong>验证方式</strong>:</p>
 <ul>
-
-  <li>Evaluator 用 Playwright 像真实用户一样操作应用</li>
-
-  <li>不合格就退回重做</li>
-
+<li>Evaluator 用 Playwright 像真实用户一样操作应用</li>
+<li>不合格就退回重做</li>
 </ul>
-
-<strong>Harness 组件的动态性</strong>:
-
-<blockquote>"Every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing."</blockquote>
-
-<p>></p>
-
-<blockquote>每个 harness 组件背后都有一个"模型做不到这件事"的假设，这些假设要定期回去验证。</blockquote>
-
-<strong>实例</strong>:
-
+<p><strong>Harness 组件的动态性</strong>:</p>
+<blockquote>
+<p>"Every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing."</p>
+<p>每个 harness 组件背后都有一个"模型做不到这件事"的假设，这些假设要定期回去验证。</p>
+</blockquote>
+<p><strong>实例</strong>:</p>
 <ul>
-
-  <li>Opus 4.5: 需要 sprint 分解</li>
-
-  <li>Opus 4.6: 不需要了，模型自己能保持连贯</li>
-
+<li>Opus 4.5: 需要 sprint 分解</li>
+<li>Opus 4.6: 不需要了，模型自己能保持连贯</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-3.md</span>
                 </div>
-            
+
 <h2>二、Hermes Supervisor 方案</h2>
-
 <h3>背景</h3>
-
-<strong>作者</strong>: Graeme (@gkisokay)  
-
-<strong>场景</strong>: OpenClaw 已经在生产环境运行
-
-<strong>问题</strong>: 
-
+<p><strong>作者</strong>: Graeme (@gkisokay)<br>
+<strong>场景</strong>: OpenClaw 已经在生产环境运行</p>
+<p><strong>问题</strong>:</p>
 <ul>
-
-  <li>OpenClaw 每天自动处理 crons、scoring、drafting</li>
-
-  <li>产出质量本身没问题</li>
-
-  <li>但 Graeme 一天到晚还在看 error logs、看输出、看有什么该人工干预的</li>
-
+<li>OpenClaw 每天自动处理 crons、scoring、drafting</li>
+<li>产出质量本身没问题</li>
+<li>但 Graeme 一天到晚还在看 error logs、看输出、看有什么该人工干预的</li>
 </ul>
-
-<strong>解决方式</strong>: 
-
-<p>不是给 OpenClaw 加更好的 harness，而是用 <strong>Hermes 作为独立监督者</strong>，专门盯 OpenClaw 的输出。</p>
-
+<p><strong>解决方式</strong>:<br>
+不是给 OpenClaw 加更好的 harness，而是用 <strong>Hermes 作为独立监督者</strong>，专门盯 OpenClaw 的输出。</p>
 <h3>架构设计</h3>
-
 <h4>通信协议 (极简设计)</h4>
-
-<strong>通道</strong>: Discord 私有频道
-
-<strong>协议只有 4 个 marker</strong>:
-
+<p><strong>通道</strong>: Discord 私有频道</p>
+<p><strong>协议只有 4 个 marker</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -318,29 +239,19 @@ Evaluator (独立评估) ← 关键：完全独立
 </tr>
 </tbody>
 </table>
-
-<strong>规则 (硬性约束)</strong>:
-
+<p><strong>规则 (硬性约束)</strong>:</p>
 <ol>
-
-  <li>每条消息必须带一个 marker 和一个 @mention</li>
-
-  <li><strong>ACK 是终止信号</strong> - 收到不回复</li>
-
-  <li>没有 marker 的消息 = informational，不回复</li>
-
-  <li>每轮一条消息，<strong>最多 3 轮结束</strong></li>
-
+<li>每条消息必须带一个 marker 和一个 @mention</li>
+<li><strong>ACK 是终止信号</strong> - 收到不回复</li>
+<li>没有 marker 的消息 = informational，不回复</li>
+<li>每轮一条消息，<strong>最多 3 轮结束</strong></li>
 </ol>
-
-<strong>设计哲学</strong>:
-
-<blockquote>这大概是最小可行的 multi-agent 通信协议了。它直接干掉了 multi-agent 最经典的死法：两个 bot 互相回复停不下来。</blockquote>
-
+<p><strong>设计哲学</strong>:</p>
+<blockquote>
+<p>这大概是最小可行的 multi-agent 通信协议了。它直接干掉了 multi-agent 最经典的死法：两个 bot 互相回复停不下来。</p>
+</blockquote>
 <h3>交互示例</h3>
-
 <h4>正常流程</h4>
-
 <pre><code class="language-text">Hermes: STATUS_REQUEST @OpenClaw
 
 OpenClaw: 
@@ -352,11 +263,8 @@ Hermes:
   - 评估提案合理性
   - 证据支持变更
   - ACK (关闭对话)</code></pre>
-
-<strong>关键点</strong>: Hermes 不只是说"没问题"，它<strong>评估了提案的合理性</strong>。
-
+<p><strong>关键点</strong>: Hermes 不只是说"没问题"，它<strong>评估了提案的合理性</strong>。</p>
 <h4>异常流程</h4>
-
 <pre><code class="language-text">OpenClaw: REVIEW_REQUEST @Hermes
   - 早间报告引用了 2 条超过 24 小时的旧信号
 
@@ -367,31 +275,21 @@ Hermes:
     2. 原样发布 + 加时效说明
   - ESCALATION_NOTICE @人类
     (带着诊断和建议，让人类做最终决定)</code></pre>
-
-<strong>关键点</strong>: 
-
+<p><strong>关键点</strong>:</p>
 <ul>
-
-  <li>Hermes 做了<strong>分诊</strong>工作</li>
-
-  <li>带着<strong>诊断和建议</strong>升级</li>
-
-  <li>不是简单地把问题扔给人类</li>
-
+<li>Hermes 做了<strong>分诊</strong>工作</li>
+<li>带着<strong>诊断和建议</strong>升级</li>
+<li>不是简单地把问题扔给人类</li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-4.md</span>
                 </div>
-            
+
 <h2>三、本质区别对比</h2>
-
 <h3>信息流向 (核心差异)</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │              Anthropic Evaluator (质检员模式)                  │
 ├─────────────────────────────────────────────────────────────┤
@@ -421,9 +319,7 @@ Hermes:
 │   要么关闭，要么升级给人类                                    │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <h3>详细对比</h3>
-
 <table>
 <thead>
 <tr>
@@ -470,11 +366,8 @@ Hermes:
 </tr>
 </tbody>
 </table>
-
 <h3>关键区别详解</h3>
-
-<strong>质检员 vs 分诊台</strong>:
-
+<p><strong>质检员 vs 分诊台</strong>:</p>
 <table>
 <thead>
 <tr>
@@ -511,121 +404,75 @@ Hermes:
 </tr>
 </tbody>
 </table>
-
-<strong>核心洞察</strong>:
-
+<p><strong>核心洞察</strong>:</p>
 <ul>
-
-  <li>Anthropic: <strong>如何让 Agent 做对</strong></li>
-
-  <li>Hermes: <strong>如何让 Agent 运行稳定，减少对人类的打扰</strong></li>
-
+<li>Anthropic: <strong>如何让 Agent 做对</strong></li>
+<li>Hermes: <strong>如何让 Agent 运行稳定，减少对人类的打扰</strong></li>
 </ul>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-5.md</span>
                 </div>
-            
+
 <h2>四、共享的设计原则</h2>
-
 <p>尽管适用阶段不同，但三个底层原则完全一致：</p>
-
 <h3>1. 角色分离比自我评估可靠</h3>
-
-<strong>Anthropic 验证</strong>:
-
+<p><strong>Anthropic 验证</strong>:</p>
 <ul>
-
-  <li>实验数据：独立 evaluator 比 generator 自我评估更严格</li>
-
-  <li>更容易发现真正的问题</li>
-
+<li>实验数据：独立 evaluator 比 generator 自我评估更严格</li>
+<li>更容易发现真正的问题</li>
 </ul>
-
-<strong>Hermes 验证</strong>:
-
+<p><strong>Hermes 验证</strong>:</p>
 <ul>
-
-  <li>生产环境实际运行验证</li>
-
-  <li>Graeme 从"自己盯着"到"Hermes 盯着"</li>
-
+<li>生产环境实际运行验证</li>
+<li>Graeme 从"自己盯着"到"Hermes 盯着"</li>
 </ul>
-
-<strong>共同结论</strong>:
-
-<blockquote>不管是 agent 评自己的代码，还是你自己盯着 agent 的输出，分开给另一个角色做都更靠谱。</blockquote>
-
+<p><strong>共同结论</strong>:</p>
+<blockquote>
+<p>不管是 agent 评自己的代码，还是你自己盯着 agent 的输出，分开给另一个角色做都更靠谱。</p>
+</blockquote>
 <h3>2. 通信协议需要硬终止条件</h3>
-
-<strong>Anthropic 方案</strong>:
-
+<p><strong>Anthropic 方案</strong>:</p>
 <ul>
-
-  <li>Token budget 上限</li>
-
-  <li>Tool call 次数上限</li>
-
+<li>Token budget 上限</li>
+<li>Tool call 次数上限</li>
 </ul>
-
-<strong>Hermes 方案</strong>:
-
+<p><strong>Hermes 方案</strong>:</p>
 <ul>
-
-  <li>ACK terminal (明确终止信号)</li>
-
-  <li>3 轮上限</li>
-
+<li>ACK terminal (明确终止信号)</li>
+<li>3 轮上限</li>
 </ul>
-
-<strong>共同结论</strong>:
-
-<blockquote>没有显式终止条件的 multi-agent 系统，最终一定会死于无限循环。</blockquote>
-
+<p><strong>共同结论</strong>:</p>
+<blockquote>
+<p>没有显式终止条件的 multi-agent 系统，最终一定会死于无限循环。</p>
+</blockquote>
 <h3>3. Harness 组件是对模型能力缺口的假设，要定期压力测试</h3>
-
-<strong>Anthropic 案例</strong>:
-
+<p><strong>Anthropic 案例</strong>:</p>
 <ul>
-
-  <li>Opus 4.5 → 4.6: sprint 分解不再需要</li>
-
-  <li>模型变强，harness 组件可以简化</li>
-
+<li>Opus 4.5 → 4.6: sprint 分解不再需要</li>
+<li>模型变强，harness 组件可以简化</li>
 </ul>
-
-<strong>Hermes 推论</strong>:
-
+<p><strong>Hermes 推论</strong>:</p>
 <ul>
-
-  <li>随着模型变强，supervisor 需要做的判断会越来越少</li>
-
-  <li>未来日常的 ACK 可能完全自动化</li>
-
-  <li>Supervisor 只在真正的异常情况介入</li>
-
+<li>随着模型变强，supervisor 需要做的判断会越来越少</li>
+<li>未来日常的 ACK 可能完全自动化</li>
+<li>Supervisor 只在真正的异常情况介入</li>
 </ul>
-
-<strong>共同结论</strong>:
-
-<blockquote>每个 harness/supervisor 组件背后都有一个"模型做不到这件事"的假设，这些假设要定期回去验证。</blockquote>
-
+<p><strong>共同结论</strong>:</p>
+<blockquote>
+<p>每个 harness/supervisor 组件背后都有一个"模型做不到这件事"的假设，这些假设要定期回去验证。</p>
+</blockquote>
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-6.md</span>
                 </div>
-            
+
 <h2>五、实践指南：判断你的瓶颈在哪个阶段</h2>
-
 <h3>决策树</h3>
-
 <pre><code class="language-text">你的 Agent 目前状态如何?
     │
     ├── 产出质量还不稳定?
@@ -641,9 +488,7 @@ Hermes:
             ↓
         参考 Hermes 思路
         加一个分诊台，没事不打扰你，有事带着诊断来找你</code></pre>
-
 <h3>阶段特征对比</h3>
-
 <table>
 <thead>
 <tr>
@@ -680,9 +525,7 @@ Hermes:
 </tr>
 </tbody>
 </table>
-
 <h3>两阶段的关系</h3>
-
 <pre><code class="language-text">┌─────────────────────────────────────────────────────────────┐
 │                      Agent 生命周期                          │
 ├─────────────────────────────────────────────────────────────┤
@@ -708,35 +551,23 @@ Hermes:
 │        先让它干得好，再让它跑得稳                             │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-7.md</span>
                 </div>
-            
+
 <h2>六、对 Hermes Agent 系统的启示</h2>
-
 <h3>1. 明确阶段定位</h3>
-
 <p>当前 Hermes 更适合作为 <strong>Supervisor (分诊台)</strong> 角色:</p>
-
 <ul>
-
-  <li>✅ 独立运行</li>
-
-  <li>✅ 监控其他 Agent</li>
-
-  <li>✅ 带诊断升级</li>
-
+<li>✅ 独立运行</li>
+<li>✅ 监控其他 Agent</li>
+<li>✅ 带诊断升级</li>
 </ul>
-
 <h3>2. 可能的架构增强</h3>
-
 <h4>方向 A: 强化 Supervisor 能力</h4>
-
 <pre><code class="language-python"># Hermes 作为 OpenClaw 的 Supervisor
 class HermesSupervisor:
     def monitor(self, target_agent: str):
@@ -749,9 +580,7 @@ class HermesSupervisor:
         # 评估变更提案
         # ACK 或 ESCALATION
         pass</code></pre>
-
 <h4>方向 B: 内部 Evaluator (开发阶段)</h4>
-
 <pre><code class="language-python"># Hermes 内部的 Skill 质量评估
 class SkillEvaluator:
     def evaluate_skill_output(self, skill_name: str, output: str) -&gt; Evaluation:
@@ -762,11 +591,8 @@ class SkillEvaluator:
     def auto_improve(self, skill_name: str):
         # 自动优化 Skill
         pass</code></pre>
-
 <h3>3. 通信协议设计</h3>
-
 <p>借鉴 Hermes-OpenClaw 的极简协议：</p>
-
 <pre><code class="language-python">class AgentCommunicationProtocol:
     """
     最小可行 multi-agent 通信协议
@@ -791,9 +617,7 @@ class SkillEvaluator:
         # ACK = 不回复
         # 无 marker = informational，不回复
         pass</code></pre>
-
 <h3>4. 与 Improvement Loop 结合</h3>
-
 <pre><code class="language-text">Hermes Improvement Loop (自主改进)
     ↓
 收集执行数据 → 检测问题 → 生成改进建议
@@ -802,131 +626,104 @@ class SkillEvaluator:
 如果是运行稳定性问题 → Supervisor 介入 (Hermes 模式)
     ↓
 闭环改进</code></pre>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-8.md</span>
                 </div>
-            
+
 <h2>七、总结</h2>
-
 <h3>核心观点</h3>
-
 <ol>
-
-  <li><strong>问题阶段决定解决方案</strong></li>
-
+<li>
+<p><strong>问题阶段决定解决方案</strong></p>
+<ul>
+<li>开发阶段质量问题 → Anthropic Harness</li>
+<li>运维阶段值守问题 → Hermes Supervisor</li>
+</ul>
+</li>
+<li>
+<p><strong>本质区别在于信息流向</strong></p>
+<ul>
+<li>Evaluator: 判断回流，驱动重做 (内部闭环)</li>
+<li>Supervisor: 判断不回传，ACK 或升级 (外部闭环)</li>
+</ul>
+</li>
+<li>
+<p><strong>共享三个底层原则</strong></p>
+<ul>
+<li>角色分离 &gt; 自我评估</li>
+<li>硬终止条件必需</li>
+<li>组件假设需定期验证</li>
+</ul>
+</li>
+<li>
+<p><strong>先后关系而非二选一</strong></p>
+<ul>
+<li>先让它干得好 (Harness)</li>
+<li>再让它跑得稳 (Supervisor)</li>
+</ul>
+</li>
 </ol>
-
-<p>   - 开发阶段质量问题 → Anthropic Harness    - 运维阶段值守问题 → Hermes Supervisor</p>
-
-<ol>
-
-  <li><strong>本质区别在于信息流向</strong></li>
-
-</ol>
-
-<p>   - Evaluator: 判断回流，驱动重做 (内部闭环)    - Supervisor: 判断不回传，ACK 或升级 (外部闭环)</p>
-
-<ol>
-
-  <li><strong>共享三个底层原则</strong></li>
-
-</ol>
-
-<p>   - 角色分离 > 自我评估    - 硬终止条件必需    - 组件假设需定期验证</p>
-
-<ol>
-
-  <li><strong>先后关系而非二选一</strong></li>
-
-</ol>
-
-<p>   - 先让它干得好 (Harness)    - 再让它跑得稳 (Supervisor)</p>
-
 <h3>对读者的建议</h3>
-
-<strong>如果你正在构建 Agent 系统</strong>:
-
+<p><strong>如果你正在构建 Agent 系统</strong>:</p>
 <ol>
-
-  <li><strong>诊断当前阶段</strong></li>
-
+<li>
+<p><strong>诊断当前阶段</strong></p>
+<ul>
+<li>产出质量不稳定? → 先看 Anthropic</li>
+<li>已经在值守? → 先看 Hermes</li>
+</ul>
+</li>
+<li>
+<p><strong>不要跳阶段</strong></p>
+<ul>
+<li>先解决质量，再解决运维</li>
+<li>质量不稳的 Agent，加 Supervisor 也没用</li>
+</ul>
+</li>
+<li>
+<p><strong>设计通信协议</strong></p>
+<ul>
+<li>借鉴 Hermes 的极简设计</li>
+<li>硬终止条件必须</li>
+<li>明确 marker 和轮次限制</li>
+</ul>
+</li>
+<li>
+<p><strong>定期验证假设</strong></p>
+<ul>
+<li>随着模型变强，简化 harness/supervisor</li>
+<li>每个组件都要问：模型现在还需要这个吗?</li>
+</ul>
+</li>
 </ol>
-
-<p>   - 产出质量不稳定? → 先看 Anthropic    - 已经在值守? → 先看 Hermes</p>
-
-<ol>
-
-  <li><strong>不要跳阶段</strong></li>
-
-</ol>
-
-<p>   - 先解决质量，再解决运维    - 质量不稳的 Agent，加 Supervisor 也没用</p>
-
-<ol>
-
-  <li><strong>设计通信协议</strong></li>
-
-</ol>
-
-<p>   - 借鉴 Hermes 的极简设计    - 硬终止条件必须    - 明确 marker 和轮次限制</p>
-
-<ol>
-
-  <li><strong>定期验证假设</strong></li>
-
-</ol>
-
-<p>   - 随着模型变强，简化 harness/supervisor    - 每个组件都要问：模型现在还需要这个吗?</p>
-
 <hr>
-
 
                 <div class="section-header">
                     <span class="cmd">$</span>
                     <span class="cmd-text">cat ./section-9.md</span>
                 </div>
-            
+
 <h2>参考资源</h2>
-
 <h3>Anthropic 博客</h3>
-
 <ol>
-
-  <li>Building Effective Agents (6 种 workflow pattern)</li>
-
-  <li>Research 功能实现 (evaluator-optimizer 实践)</li>
-
-  <li>长任务处理 (Context Anxiety)</li>
-
-  <li>独立 Evaluator (对抗生成)</li>
-
+<li>Building Effective Agents (6 种 workflow pattern)</li>
+<li>Research 功能实现 (evaluator-optimizer 实践)</li>
+<li>长任务处理 (Context Anxiety)</li>
+<li>独立 Evaluator (对抗生成)</li>
 </ol>
-
 <h3>Hermes 资源</h3>
-
 <ul>
-
-  <li>Graeme 文章: OpenClaw + Hermes Supervisor 配置</li>
-
-  <li>Hermes 官方: https://github.com/NousResearch/hermes</li>
-
+<li>Graeme 文章: OpenClaw + Hermes Supervisor 配置</li>
+<li>Hermes 官方: <a href="https://github.com/NousResearch/hermes">https://github.com/NousResearch/hermes</a></li>
 </ul>
-
 <h3>相关概念</h3>
-
 <ul>
-
-  <li>GAN (Generative Adversarial Networks)</li>
-
-  <li>Evaluator-Optimizer Pattern</li>
-
-  <li>Multi-agent Communication Protocol</li>
-
+<li>GAN (Generative Adversarial Networks)</li>
+<li>Evaluator-Optimizer Pattern</li>
+<li>Multi-agent Communication Protocol</li>
 </ul>
             </div>
         </article>

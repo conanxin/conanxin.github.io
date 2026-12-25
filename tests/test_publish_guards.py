@@ -31,12 +31,14 @@ class PublishScopeTests(unittest.TestCase):
     def test_repository_material_is_not_published(self):
         for path in ('src/index.html', 'tests/test_x.py', 'scripts/latest.py', 'docs/SITE_DESIGN.md', 'reports/a.md',
                      'SESSION-2026-03-30-SUMMARY.md', 'CLAUDE.md', 'Gemfile', '.gitignore',
-                     'drafts/a/backups/x/index.html', 'projects/a/backups/x/index.html', 'drafts/a/b.bak.1/index.html'):
+                     'drafts/a/backups/x/index.html', 'projects/a/backups/x/index.html', 'drafts/a/b.bak.1/index.html',
+                     'projects/a/source/original/page-1.html'):
             self.assertFalse(is_publishable(path), path)
 
     def test_reader_material_is_published(self):
         for path in ('index.html', '404.html', 'feed.xml', 'sitemap.xml', 'robots.txt', '.nojekyll', 'styles/main.css',
-                     'posts/a.html', 'research/a.md', 'projects/a/docs/b.md', 'projects/a/scripts/b.js', 'drafts/a/index.html'):
+                     'posts/a.html', 'research/a.md', 'projects/a/docs/b.md', 'projects/a/scripts/b.js', 'drafts/a/index.html',
+                     'projects/a/source/original/notes.md', 'projects/a/sources/index.html'):
             self.assertTrue(is_publishable(path), path)
 
 

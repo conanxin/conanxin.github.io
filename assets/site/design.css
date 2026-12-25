@@ -148,3 +148,11 @@ body.site-unified .post-content pre :is(p,li,em,strong){margin:0!important;color
 
 /* Inline-code padding pushed the first line of code blocks out of line. */
 body.site-unified .post-content pre>code{padding:0!important}
+
+/* Pages that use <body> itself as the text column keep their own width and side margins; header and footer stay full width. */
+body.site-unified[data-site-column]{--site-gutter:max(20px,calc((100vw - var(--site-column))/2));padding:0 var(--site-gutter)!important}
+body.site-unified[data-site-column]>:is(.site-header,.site-footer){margin-left:calc(-1*var(--site-gutter));margin-right:calc(-1*var(--site-gutter))}
+body.site-unified[data-site-column]>.site-breadcrumb{width:100%}
+
+/* Formulas carry an absolutely positioned text copy; keep it inside the scrolling table. */
+body.site-unified .site-table-scroll{position:relative}

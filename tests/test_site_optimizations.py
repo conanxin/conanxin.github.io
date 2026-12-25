@@ -40,6 +40,17 @@ class SiteOptimizationTests(unittest.TestCase):
         self.assertNotIn('fonts.gstatic.com', built)
         self.assertIn('href="own.css"', built)
 
+    def test_body_used_as_text_column_keeps_width_and_margins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            css = Path(tmp) / 'projects/x/own.css'
+            css.parent.mkdir(parents=True)
+            for rule, column in (('body{max-width:900px;margin:0 auto;padding:0 20px}', '900'),
+                                 ('body{max-width:900px;padding:0}', None), ('p{max-width:900px;padding:9px}', None)):
+                css.write_text(rule, encoding='utf-8')
+                built, _ = transform(PAGE, 'projects/x/index.html', Path(tmp))
+                self.assertEqual(f'data-site-column="{column}"' in built, column is not None, rule)
+                self.assertEqual('data-site-column' in built, column is not None, rule)
+
     def test_404_exists_and_stays_out_of_directory(self):
         self.assertTrue((REPO / '404.html').is_file())
         self.assertFalse(public_route('404.html'))

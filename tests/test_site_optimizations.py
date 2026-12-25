@@ -1,6 +1,7 @@
 """Regression tests: restored projects, native themes, web fonts, 404 and sitemap."""
 from pathlib import Path
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -75,6 +76,19 @@ class SiteOptimizationTests(unittest.TestCase):
             path = f'projects/automata-little-archivist/v0_{version}/index.html'
             built, _ = transform((REPO / path).read_text(encoding='utf-8'), path, REPO)
             self.assertIn('data-site-layout="app"', built, path)
+
+    def test_cinema_without_site_navigation_always_offers_a_way_back(self):
+        folder = REPO / 'projects/conan-ai-project-cinema/immersive'
+        css = (folder / 'styles.css').read_text(encoding='utf-8')
+        self.assertIn('body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }', css)
+        # The scroll layer fills the screen; the bar with the Back button has to stay above it to be clickable.
+        top, story = (int(re.search(r'(?m)^\.' + name + r' \{[^}]*?z-index: (\d+)', css)[1]) for name in ('hud-top', 'scroll-story'))
+        self.assertGreater(top, story)
+        page = (folder / 'index.html').read_text(encoding='utf-8')
+        entry, scenes = page.split('<div class="hud" id="hud">')
+        for part in (entry[entry.index('id="entryOverlay"'):], scenes):
+            self.assertRegex(part, r'<a href="\.\./" class="hud-back[^"]*"')
+        self.assertIn('Back to Project Cinema', (folder / 'immersive.js').read_text(encoding='utf-8'))
 
     def test_404_exists_and_stays_out_of_directory(self):
         self.assertTrue((REPO / '404.html').is_file())

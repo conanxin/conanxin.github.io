@@ -68,6 +68,7 @@ push main 或 workflow_dispatch(main) → deploy:
 - **全站规则**(本文件 + `AGENTS.md` + `docs/SITE_DESIGN.md` + `.cursor/rules/site-design.mdc`)始终生效:**站点品牌身份、基本无障碍、引用与数据保护**(`scripts/personalize_site.py` + `tests/test_site_identity.py` 强制)。
 - **恢复项目的原生主题**：`scripts/build_site.py` 的 `NATIVE_PROJECTS` 列出 11 个自带配色的恢复项目（杜甫路线、庞加莱回归、蓬皮杜、UAP 等），整个项目目录按 `special` / `project-native` 构建，避免统一样式的 `!important` 颜色让深色页标题不可读。新增条目需先在 1440px / 390px 下目视确认。
 - **已验收的专题例外**：除上述恢复项目外，只有 `projects/wbw-spacex-mars-cn/index.html` 被 `classify()` 精确标记为 `special` / `data-site-theme="project-native"`，不添加 `body.site-unified`，从而保留专题已有的 `<html data-theme>` 深空/火星沙配色与阅读模式。**其他路径仍使用 `unified-v1`**，且所有路径均保留全站身份、导航、跳过链接与基本无障碍。Stage 2B PR #12 的 Playwright 覆盖 1440px/390px 及模式交互；以实际 CI 与生产部署结果为准。`.cursor/rules/wbw-spacex-mars-cn-taste.mdc` 的 glob `projects/wbw-spacex-mars-cn/**` 保持不变。
+- **全屏例外**：`projects/conan-ai-project-cinema/immersive/` 是全屏 3D 页，由该页的 `styles.css` 隐藏全站导航、面包屑和页脚；欢迎画面、场景和报错画面都有自己的 Back 链接返回项目页。其他页面不适用。
 - **不同 Agent 同时加载全局规则与项目级专题规则时**,必须**识别适用范围**;`projects/wbw-spacex-mars-cn/` 内**允许**深色 + 玻璃效果 + 字体大标题(实际渲染是否如预期,在 Stage 2 验证),但**不能**修改全站 `assets/site/design.css` 的 `:root` token,不能绕过 `personalize_site.py` 的身份规范化,不能破坏研究正文 + 引用 + 数据。
 - **冲突处理**:发生冲突,**报告并请求用户裁决**,不擅自覆盖已有设计。
 - **不假定** 加载器对规则的优先级保证(不声称 "globs 越具体越优先" 由 Cursor / 其他工具强制)。

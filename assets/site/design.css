@@ -175,4 +175,4 @@ body.site-unified .post-content .task-item{list-style:none;margin-left:-1.4em}
 body.site-unified .post-content .task-box{display:inline-block;width:1.4em;font-family:var(--site-sans);color:var(--site-green)}
 
 /* Article list: one-sentence summary under each title. */
-body.site-unified .post-excerpt{margin:0!important;max-width:46em;color:#59685e!important;font:15px/1.85 var(--site-sans)!important}
+body.site-unified .post-excerpt{margin:0!important;max-width:46em;color:var(--site-muted)!important;font:15px/1.85 var(--site-sans)!important}

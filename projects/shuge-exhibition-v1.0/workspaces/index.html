@@ -119,7 +119,7 @@
     ws.workspaces.forEach(function (w) {
       var gapStatus = w.gaps.filter(function (g) { return g.status === 'OPEN'; }).length;
       var rqOpen = w.research_questions.filter(function (q) { return q.status === 'OPEN'; }).length;
-      html += '<div class="evidence-card workspace-card" data-ws-id="' + w.workspace_id + '">' +
+      html += '<div class="evidence-card workspace-card" id="' + w.workspace_id + '" data-ws-id="' + w.workspace_id + '">' +
         '<div class="evidence-card-header">' +
           '<div class="evidence-card-question">' + w.title_zh + '</div>' +
           '<div class="evidence-card-meta">' + w.workspace_id + '</div>' +
@@ -154,7 +154,7 @@
       return '<span class="badge mono">' + c + '</span>';
     }).join(' ');
     var rqHtml = w.research_questions.map(function (r) {
-      return '<li>' +
+      return '<li id="' + r.rq_id + '">' +
         '<span class="rq-chip rq-status-' + r.status.toLowerCase() + '">' + r.status + '</span>' +
         ' <strong>' + r.rq_id + '</strong>: ' + r.text +
       '</li>';

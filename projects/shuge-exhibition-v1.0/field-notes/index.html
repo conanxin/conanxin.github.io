@@ -152,7 +152,7 @@
       var linkedCite = (n.linked_citation_ids || []).map(function (c) { return '<span class="badge mono">' + c + '</span>'; }).join(' ');
       var linkedRq = (n.linked_research_question_ids || []).map(function (r) { return '<span class="rq-chip">' + r + '</span>'; }).join(' ');
       var tags = (n.tags || []).map(function (t) { return '<span class="badge mono" style="font-size:0.62rem;">' + t + '</span>'; }).join(' ');
-      html += '<div class="evidence-card field-note-card" data-fn-id="' + n.field_note_id + '">' +
+      html += '<div class="evidence-card field-note-card" id="' + n.field_note_id + '" data-fn-id="' + n.field_note_id + '">' +
         '<div class="evidence-card-header">' +
           '<div class="evidence-card-question">' + n.field_note_id + '</div>' +
           '<div class="evidence-card-meta">' + n.date + '</div>' +

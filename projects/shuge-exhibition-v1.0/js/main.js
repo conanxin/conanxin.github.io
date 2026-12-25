@@ -203,4 +203,36 @@
     }
   }, true);
 
+  // ============================================================
+  // Links to one entry, such as ../field-notes/#FN-20260928-001
+  // Entries are drawn after their data has arrived, so the browser cannot find
+  // them when the page opens. Show the entry as soon as it is there.
+  // ============================================================
+  function showLinkedEntry() {
+    var before = document.querySelector('.is-linked-entry');
+    if (before) before.classList.remove('is-linked-entry');
+    var id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
+    if (!id) return;
+    var tries = 0;
+    (function look() {
+      var entry = document.getElementById(id);
+      if (!entry) {
+        if (tries++ < 100) setTimeout(look, 100);
+        return;
+      }
+      // The entry can sit inside closed details, or have details of its own.
+      [entry.closest('[id*="-detail-"]'), entry.querySelector('[id*="-detail-"]')].forEach(function (detail) {
+        if (!detail || detail.style.display !== 'none') return;
+        var button = document.querySelector('.toggle-btn[data-target="' + detail.id + '"]');
+        if (button) button.click();
+      });
+      entry.classList.add('is-linked-entry');
+      entry.scrollIntoView();
+    })();
+  }
+
+  window.addEventListener('hashchange', showLinkedEntry);
+  if (!document.getElementById(location.hash.slice(1))) showLinkedEntry();
+
 })();

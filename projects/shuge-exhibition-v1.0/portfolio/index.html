@@ -146,7 +146,7 @@
     return '<div class="portfolio-item-card">' +
       '<div class="portfolio-item-card-head"><code>' + item.id + '</code></div>' +
       '<h4>' + (item.title_zh || item.name_zh || item.label_zh) + '</h4>' +
-      '<p><em>' + (item.title_en || item.name_en || item.label_en) + '</em></p>' +
+      (item.title_en || item.name_en || item.label_en ? '<p><em>' + (item.title_en || item.name_en || item.label_en) + '</em></p>' : '') +
       '<p class="portfolio-item-card-meta">' +
         Object.entries(item).filter(([k, _]) => !['id', 'title_zh', 'title_en', 'name_zh', 'name_en', 'label_zh', 'label_en'].includes(k))
           .map(([k, v]) => '<strong>' + k + ':</strong> ' + (Array.isArray(v) ? v.length + ' 项' : (typeof v === 'object' ? JSON.stringify(v) : v)))

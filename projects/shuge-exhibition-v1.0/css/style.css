@@ -1814,3 +1814,11 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
 .provenance-list-plain li:last-child {
   border-bottom: none;
 }
+
+/* The entry that a link points to (js/main.js, showLinkedEntry) */
+.is-linked-entry {
+  outline: 3px solid var(--seal-red);
+  outline-offset: 4px;
+  scroll-margin-top: 5rem;
+}
+tr.is-linked-entry { outline-offset: -3px; }

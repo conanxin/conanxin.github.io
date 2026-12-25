@@ -30,13 +30,9 @@
 - 更容易做 WebGL fallback 和性能控制
 - 零 build step
 
-**CDN 版本（当前使用）：**
-- Three.js `0.169.0` via unpkg ES module
-- 固定版本，不使用 latest
-
-**未来可选项：**
-- Vendor 本地化（放入 `vendor/three.module.js`）
-- 离线可用性增强
+**加载方式（当前使用）：**
+- Three.js `0.169.0`，npm 原文件，放在 `vendor/three.module.js`
+- 固定版本，不使用 latest，不依赖 CDN
 
 ---
 
@@ -84,7 +80,7 @@
 | Failure | Behavior |
 |---------|----------|
 | WebGL unavailable | 显示 fallback 区域，提供返回主页面链接 |
-| Three.js CDN加载失败 | 显示 fallback，console记录错误 |
+| Three.js 加载失败 | 显示 fallback，console记录错误 |
 | AudioContext初始化失败 | 无声模式运行，所有 scene切换功能正常 |
 | 任何 init 错误 | 不崩溃，不空白，显示 fallback |
 
@@ -499,7 +495,7 @@ a visually distinct spatial world rather than just a camera position change.
 scene-layout.js    — per-scene spatial config (layers/camera/accent)
 scene-data.js     — camera positions + audio mood
 audio-engine.js   — Web Audio API synthetic sounds
-immersive.js     — ImmersiveApp (ES module, async boot via esm.sh/three)
+immersive.js     — ImmersiveApp (async boot, loads ./vendor/three.module.js)
 index.html       — entry overlay + HUD + scroll story
 styles.css       — dark AI OS aesthetic + film timeline UI
 ```

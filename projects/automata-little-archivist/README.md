@@ -44,7 +44,7 @@ v0.4 基础能力：
 
 ## 技术栈
 
-- Three.js (via CDN)
+- Three.js r160 (local files in `vendor/three-0.160.0/`)
 - 静态 HTML/CSS/JS
 - 无后端
 - STL 模型在浏览器中实时渲染

@@ -85,13 +85,13 @@ bash exports/web_preview/v0_2/start_local_preview.sh
 | 无动画 | 凸轮运动无法实时演示 |
 | 标签遮挡 | 大量标签同时显示时可能重叠 |
 | Assembly 模式无零件拆分 | Assembly Preview STL 是整体，不能单独隐藏零件 |
-| CDN 依赖 | Three.js 从 esm.sh 加载，首次需联网 |
+| 网络依赖 | Three.js 与页面同站加载（`../vendor/three-0.160.0/`），不依赖 CDN |
 
 ---
 
 ## 技术栈
 
-- Three.js r160（CDN）
+- Three.js r160（本站文件）
 - STLLoader / OrbitControls
 - 原生 ES Modules
 - Python http.server

@@ -107,7 +107,7 @@ bash exports/web_preview/v0_3/start_local_preview.sh
 | **无材质渲染** | 纯色显示，不显示 PLA/PETG/金属质感 |
 | **无碰撞检测** | 零件运动时可能互相穿透（视觉上） |
 | **旋转轴简化** | crank 旋转轴为简化，非精确方轴传动 |
-| **CDN 依赖** | Three.js 从 esm.sh 加载 |
+| **网络依赖** | Three.js 与页面同站加载（`../vendor/three-0.160.0/`），不依赖 CDN |
 | **大模型加载慢** | assembly_preview.stl 2.2M |
 
 ---

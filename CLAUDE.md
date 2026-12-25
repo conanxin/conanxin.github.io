@@ -50,7 +50,8 @@ push main 或 workflow_dispatch(main) → deploy:
 - **登记即发布**：首页“文章与思考”“项目”最新列表、文章计数和 `feed.xml` 由 `scripts/latest.py` 在构建时生成，来源只有 `posts/index.html`（文章）和 `projects/data.json`（项目）。新增文章或项目必须登记，否则 `tests/test_publish_guards.py` 失败。`sitemap.xml` 由 `personalize_site.py` 生成；仓库里的 `feed.xml`、`sitemap.xml` 会被构建结果覆盖，不要手改。
 - **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。`source/` 目录里的网页抓取副本（`.html`）也不发布：它们会在本站域名下运行原网站的广告和统计脚本。
 - **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
-- **登录页脚本**：`research-terminal/` 的页面会接收密码和令牌，只能加载本站脚本，由 `tests/test_research_terminal_scripts.py` 检查。升级 supabase-js 时，从 npm 包取 `dist/umd/supabase.js`，以新版本号命名放进 `research-terminal/vendor/`，再更新页面引用和测试里的文件名与哈希。
+- **登录页脚本**：`research-terminal/` 的页面会接收密码和令牌，只能加载本站脚本，由 `tests/test_research_terminal_scripts.py` 检查。升级 supabase-js 时，从 npm 包取 `dist/umd/supabase.js`，以新版本号命名放进 `research-terminal/vendor/`，再更新页面引用和测试里的文件名与哈希。登录状态存在 localStorage，同一域名下任何页面运行的外部脚本都能读到，所以其他页面需要的库（如 three.js）也放在本站，不引用 CDN。
+- **全屏工具页**：自带样式的页面如果把 `<body>` 本身设为左右布局，构建时会把原内容放进 `.site-app`，导航在上、页脚在下，否则导航会挤占画面。CI 的手机宽度扫描会拦住导航被挤成一列的页面。
 
 ---
 

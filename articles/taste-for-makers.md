@@ -142,7 +142,7 @@ Graham 反驳"品味是主观的"：
 ### 相关文章
 - [[tool-shaped-objects]] — Will Manidis：工具形状的物体（工具批判三部曲之一）
   - 连接点：千两刨是真正的"愉悦工具"，而复杂的AI系统可能是伪工具
-- [[consistency-is-primitive]] — Butler/Litt：一致性是原始的（工具批判三部曲之二）
+- [[consistency-is-primitive]] — Butler：一致性是原始的（工具批判三部曲之二）
   - 连接点：好设计追求简单，定制软件追求精确而非通用
 - [[ai-makes-coding-easier]] — Turkovic：AI让写代码更容易（工具批判三部曲之三）
   - 连接点：AI时代工程师的价值从编码转向判断和品味

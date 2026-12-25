@@ -786,6 +786,26 @@
     ]
   },
   {
+    "title": "《亚马逊税》中文精读",
+    "subtitle": "Ben Thompson · Stratechery 2016 年文章",
+    "slug": "amazon-tax",
+    "category": "translation",
+    "type": "TRANSLATION READER",
+    "status": "已上线",
+    "status_color": "#b43c2e",
+    "updated": "2026-05-07",
+    "summary": "The Amazon Tax 的完整中文译文，配有精读、逐段释义、段落摘要、论证与概念笔记，以及 2026 年背景事实核验。",
+    "entry_url": "/projects/amazon-tax/",
+    "source_kind": "static-site",
+    "featured": false,
+    "tags": [
+      "Amazon",
+      "AWS",
+      "Stratechery",
+      "全文翻译"
+    ]
+  },
+  {
     "title": "如何成为优秀的研究者：研究能力栈",
     "subtitle": "八层研究能力的中文交互式梳理",
     "slug": "research-skill-stack",

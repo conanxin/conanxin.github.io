@@ -47,7 +47,7 @@ class NativeSpaceXThemeTests(unittest.TestCase):
         built, _ = transform(source, SPECIAL_PROJECT_PATH)
         self.assertEqual(inline_scripts(source), inline_scripts(built))
         self.assertEqual(raw_controls(source), raw_controls(built))
-        self.assertIn('href="styles.css?v=20260614-v11"', built)
+        self.assertIn('href="styles.css?v=20261225-v12"', built)
         self.assertIn('id="starfield"', built)
         self.assertNotIn('class="site-table-scroll"', built)
         self.assertIn('id="tocToggle"', built)

@@ -36,19 +36,24 @@
   --mars-to: #5a1a08;
 }
 
-[data-theme="mars-sand"] {
+/* html only: the theme button carries the same attribute and must keep the current colours */
+html[data-theme="mars-sand"] {
   --bg: #f4e8d4;
   --bg-soft: #ead7b8;
   --bg-card: #fff8eb;
   --text: #2d1b0f;
   --text-dim: #5b4530;
-  --text-mute: #8a7860;
+  --text-mute: #75634c;
+  --text-muted: #5b4530;
   --accent: #c1440e;
   --accent-2: #7a2412;
-  --accent-3: #d97706;
+  --accent-3: #944500;
   --border: #d4b890;
   --link: #b8400e;
   --shadow: 0 4px 20px rgba(193, 68, 14, 0.18);
+  --status-ok: #17703a;
+  --status-warn: #8a5200;
+  --status-fail: #b3261e;
 }
 
 /* =====================================================
@@ -97,10 +102,25 @@ html[data-reading-mode="immersive"] .layout {
   grid-template-columns: minmax(0, 1fr);
 }
 
-html[data-reading-mode="immersive"] .toc,
-html[data-reading-mode="immersive"] .sidebar,
-html[data-reading-mode="immersive"] .toc-panel {
-  display: none !important;
+/* The contents stay out of the way until the button opens them as a drawer */
+html[data-reading-mode="immersive"] .toc:not(.open) {
+  display: none;
+}
+html[data-reading-mode="immersive"] .toc.open {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 280px;
+  height: 100vh;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 769px) {
+  /* here the contents are always in view, so the button has nothing to do */
+  html:is([data-reading-mode="annotated"], [data-reading-mode="compact"]) #tocToggle {
+    display: none;
+  }
 }
 
 html[data-reading-mode="immersive"] .main {
@@ -155,17 +175,9 @@ html[data-reading-mode="annotated"] .article-body {
   max-width: 900px;
 }
 
-html[data-reading-mode="annotated"] .footnote-ref {
-  background: rgba(74, 140, 255, 0.18);
-  border: 1px solid rgba(74, 140, 255, 0.4);
-  border-radius: var(--radius-pill);
-  padding: 0.05rem 0.32rem;
-  color: var(--accent);
-  font-weight: 600;
-}
-html[data-reading-mode="annotated"] .footnote-ref a {
-  color: inherit;
+html[data-reading-mode="annotated"] .article .footnote-ref a {
   text-decoration: none;
+  box-shadow: 0 0 0 2px rgba(74, 140, 255, 0.4);
 }
 
 html[data-reading-mode="annotated"] .article a,
@@ -636,13 +648,16 @@ img { max-width: 100%; height: auto; display: block; }
   height: auto;
   margin: 0 auto;
   border-radius: var(--radius-card);
+  /* a tall picture stays on one screen; its size is written in the page, so the text does not move */
+  max-height: 85vh;
+  object-fit: contain;
 }
 .article-figure a {
   display: block;
 }
 .article-figure figcaption {
   margin-top: .65rem;
-  color: var(--muted, #94a3b8);
+  color: var(--text-dim);
   font-size: .9rem;
   text-align: center;
   line-height: 1.5;
@@ -651,7 +666,7 @@ img { max-width: 100%; height: auto; display: block; }
   border: 1px solid rgba(148, 163, 184, .25);
   border-radius: var(--radius-lg);
   padding: 1rem;
-  color: var(--muted, #94a3b8);
+  color: var(--text-dim);
   background: rgba(15, 23, 42, .45);
   font-size: .9rem;
 }
@@ -668,6 +683,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 .article strong { color: var(--accent-3); font-weight: 600; }
 .article em { color: var(--accent); font-style: italic; }
+[data-theme="mars-sand"] .article em { color: var(--accent-2); }
 
 .article a {
   color: var(--link);
@@ -680,14 +696,6 @@ img { max-width: 100%; height: auto; display: block; }
   text-decoration-color: var(--accent);
 }
 
-.article img {
-  margin: 1.5rem auto;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  max-height: 70vh;
-  object-fit: contain;
-}
-
 .article hr {
   border: none;
   border-top: 1px dashed var(--border);
@@ -695,7 +703,7 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Footnote refs */
-.footnote-ref, sup a[href^="#footnote"] {
+sup a[href^="#footnote"] {
   display: inline-block;
   padding: 0 0.25em;
   font-size: 0.75em;
@@ -1164,6 +1172,7 @@ sup a[href^="#footnote"]:hover {
 
 .search-box input {
   flex: 1;
+  min-width: 0;
   padding: 1rem;
   font-size: 1.2rem;
   background: var(--bg-card);
@@ -1195,13 +1204,29 @@ sup a[href^="#footnote"]:hover {
 }
 
 .search-results .hit {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   padding: 0.8rem;
   border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: background var(--transition);
 }
 
-.search-results .hit:hover { background: var(--bg-card); }
+.search-results .hit:hover,
+.search-results .hit:focus-visible { background: var(--bg-card); }
+.search-results .search-hint { cursor: default; }
+.search-results .search-hint:hover { background: none; }
+
+.found {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--accent-3);
+  outline-offset: 0.3rem;
+}
 
 .search-results mark {
   background: var(--accent-3);
@@ -1217,13 +1242,15 @@ sup a[href^="#footnote"]:hover {
 }
 
 @media (max-width: 768px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout,
+  html[data-reading-mode] .layout { grid-template-columns: minmax(0, 1fr); }
+  .reading-mode-hint { display: none; }
   .toc {
     position: fixed;
-    top: 60px;
+    top: 0;
     left: 0;
     width: 280px;
-    height: calc(100vh - 60px);
+    height: 100vh;
     z-index: 60;
     transform: translateX(-100%);
     background: var(--bg-soft);
@@ -1278,15 +1305,100 @@ sup a[href^="#footnote"]:hover {
   line-height: 1.75;
 }
 
+/* The original has two kinds of notes: a blue circle is worth opening, a grey
+   square only names a source. The text itself explains this, so keep both. */
 .footnote-ref {
-  font-size: 0.75em;
   margin-left: 0.12rem;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+}
+
+/* Keeps the number on the line of the word it belongs to */
+.footnote-ref::before {
+  content: "\2060";
+}
+
+/* Inline, not inline-block: a bracket or full stop after the number must not start a new line */
+.article .footnote-ref a,
+.footnote-sample {
+  padding: 0.12em 0.48em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.article .footnote-ref-fun a,
+.footnote-sample-fun {
+  border-radius: var(--radius-pill);
+  background: #2563eb;
+  color: #fff;
+}
+
+.article .footnote-ref-source a,
+.footnote-sample-source {
+  border-radius: 3px;
+  background: rgba(128, 128, 128, 0.24);
+  color: var(--text-dim);
+}
+
+.article .footnote-ref a:hover,
+.article .footnote-ref a:focus-visible,
+.footnote-ref:target a {
+  outline: 2px solid var(--accent-3);
+  outline-offset: 1px;
+}
+
+.footnote-ref,
+.footnote-item {
+  scroll-margin-top: 40vh;
+}
+
+.footnote-item:target {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--accent-3);
+  outline-offset: 0.3rem;
+}
+
+.footnote-kind {
+  margin: 1.2rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+
+.footnote-list-source {
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.footnote-list-source li {
+  margin: 0.35rem 0;
 }
 
 .footnote-backref {
-  margin-left: 0.5rem;
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
   text-decoration: none;
-  opacity: 0.8;
+}
+
+/* Clips that the original embeds; here they are plain links */
+.article .contents-list,
+.article .contents-list ul {
+  list-style: none;
+}
+.article .contents-list { padding-left: 0; }
+.article .contents-list ul { margin: 0; }
+
+.article .media-link {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-dim);
+}
+.article .media-link a {
+  overflow-wrap: break-word;
+  word-break: normal !important;
 }
 
 .original-appendix details {
@@ -1347,6 +1459,10 @@ h3[id] {
   padding: 0.85rem 1rem;
   margin: 0.85rem 0;
   background: rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="mars-sand"] :is(.image-fallback, .original-appendix details, .appendix-card, .source-card, .footnote-group) {
+  background: var(--bg-card);
 }
 
 .footnote-group > summary {

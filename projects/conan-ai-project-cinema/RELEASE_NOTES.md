@@ -1869,3 +1869,12 @@ https://conanxin.github.io/projects/conan-ai-project-cinema/immersive/?v=cp5g-ho
 ---
 
 *Release notes by 辛 🔮 — Phase CP-5G-Hotfix-1*
+
+---
+
+## 2026-12-25: Three.js 恢复为本站文件，并更正 CP-4H 的诊断
+
+- `vendor/three.module.js` 恢复为完整的 npm 原文件（0.169.0，1,304,820 字节）。CP-5C-Hotfix-1 提交的那份只有前 474,470 字节，浏览器读不了，所以页面一直退回 esm.sh。
+- `immersive.js` 去掉了 esm.sh 备用地址。
+- **CP-4H 系列记录的“Safari 无法解析 three.module.js 超长行”不成立。** 当时的 “missing ) in parenthetical” 是 Firefox 的报错用语，出错的是 `immersive.js` 自己：3bbab72 版漏了 `_toggleSound` 方法的开头一行，第 749 行的 `};` 因此提前结束了整个模块（1d489b5 已补上）。完整的 three.module.js 在 Chrome、Firefox 引擎（SpiderMonkey 115）和 WebKit 2.52 中都能正常解析，WebKit 中也能正常渲染六幕场景。
+- 以后不需要为了兼容 Safari 改回 CDN。

@@ -694,18 +694,22 @@ try:
   print('YARVIN_FOCUS_SCENARIOS PASS')
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
-  overflow=[]
+  # A squeezed header means it became a column of a page whose <body> is a row (body_is_row in build_site.py).
+  overflow=[];squeezed=[]
   listed=re.findall(r'<loc>https://conanxin\.github\.io([^<]*)</loc>',(root/'sitemap.xml').read_text(encoding='utf-8'))
   page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
   for path in listed:
    page.goto(base+path,wait_until='domcontentloaded',timeout=25000)
    page.wait_for_timeout(120)
-   scroll=page.evaluate('document.documentElement.scrollWidth')
+   scroll,header=page.evaluate("[document.documentElement.scrollWidth,document.querySelector('.site-header')?.getBoundingClientRect().width??390]")
    if scroll>395:overflow.append((path,scroll))
+   if header<290:squeezed.append((path,round(header)))
   page.close()
-  print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none')
-  if os.environ.get('STRICT_PHONE_WIDTH')=='true':assert not overflow,('phone horizontal overflow',overflow)
+  print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none',', squeezed header:',squeezed or 'none')
+  if os.environ.get('STRICT_PHONE_WIDTH')=='true':
+   assert not overflow,('phone horizontal overflow',overflow)
+   assert not squeezed,('header squeezed into a column',squeezed)
   browser.close()
 finally:server.terminate()
 report={'checked':len(results),'checks':'PASS','browser':'Chromium / Playwright','external_requests':'blocked for local render checks','remote_account_actions':0,'results':results}

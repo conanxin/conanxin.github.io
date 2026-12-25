@@ -71,6 +71,7 @@ const loadingError = document.getElementById('loading-error');
 const partsList = document.getElementById('parts-list');
 const motionSection = document.getElementById('motion-section');
 const explodeSection = document.getElementById('explode-section');
+const explodeSlider = document.getElementById('explode-slider');
 const infoContent = document.getElementById('info-content');
 const stateBadge = document.getElementById('state-badge');
 const narrativeText = document.getElementById('narrative-text');
@@ -422,6 +423,7 @@ async function loadConfigs() {
     // Initialize with default state
     const defaultState = statesConfig.states[0];
     switchState(defaultState.id);
+    setMode('assembly');
 
     setLoadingStatus('Ready.');
     hideLoading();
@@ -940,7 +942,7 @@ function updateMotionPath() {
   motionLines.forEach(ml => {
     const cfg = partsConfig.find(c => c.id === ml.id);
     const mesh = parts.get(ml.id);
-    if (!mesh || !label || !cfg.vertical_motion_scale) {
+    if (!mesh || !mesh.visible || !cfg.vertical_motion_scale) {
       ml.element.classList.remove('visible');
       return;
     }

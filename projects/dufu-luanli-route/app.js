@@ -887,7 +887,7 @@ function renderRouteDays(routeKey, container) {
     html += '<h4>' + d.title + '</h4>';
     if (todayTheme) html += '<div class="day-theme">📌 今日主题：' + todayTheme + '</div>';
     if (todayPlaces) html += '<div class="day-places">📍 今日地点：' + todayPlaces + '</div>';
-    html += '<p>' + d.desc + '</p>';
+    if (d.desc) html += '<p>' + d.desc + '</p>';
     if (transportTip) html += '<div class="day-transport">🚗 ' + transportTip + '</div>';
     html += '<div class="day-poems">📜 ' + d.poems + '</div>';
     html += '<div class="day-tip">🗺 ' + d.tip + '</div>';

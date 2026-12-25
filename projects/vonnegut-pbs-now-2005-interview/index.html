@@ -12,6 +12,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Georgia&display=swap" rel="stylesheet">
   
   <style>
+    /* a link to one tab stops below the sticky bar, with the tab buttons in view */
+    .tab-panel { scroll-margin-top: 9rem; }
     /* ===== BASE STYLES ===== */
     body {
       background-color: #F9F5EB;
@@ -546,7 +548,7 @@
         <div class="hidden md:flex items-center gap-6">
           <a href="#transcript" class="text-sm text-ink/70 hover:text-saddle transition-colors" data-i18n="nav_transcript">Transcript</a>
           <a href="#extensions" class="text-sm text-ink/70 hover:text-saddle transition-colors" data-i18n="nav_extensions">Extensions</a>
-          <a href="#resources" class="text-sm text-ink/70 hover:text-saddle transition-colors" data-i18n="nav_resources">Resources</a>
+          <a href="#tab-resources" onclick="switchTab('resources')" class="text-sm text-ink/70 hover:text-saddle transition-colors" data-i18n="nav_resources">Resources</a>
         </div>
         
         <!-- Language Switcher -->
@@ -569,7 +571,7 @@
         <div class="flex flex-col gap-2">
           <a href="#transcript" class="text-sm text-ink/70 hover:text-saddle py-2" data-i18n="nav_transcript">Transcript</a>
           <a href="#extensions" class="text-sm text-ink/70 hover:text-saddle py-2" data-i18n="nav_extensions">Extensions</a>
-          <a href="#resources" class="text-sm text-ink/70 hover:text-saddle py-2" data-i18n="nav_resources">Resources</a>
+          <a href="#tab-resources" onclick="switchTab('resources')" class="text-sm text-ink/70 hover:text-saddle py-2" data-i18n="nav_resources">Resources</a>
         </div>
       </div>
     </div>
@@ -985,7 +987,7 @@
       <div class="mt-5 flex justify-between items-center">
         <button onclick="excerptFromModal()" class="text-sm text-saddle hover:text-saddle/80 flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-saddle/5 transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 0122v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
           </svg>
           <span data-i18n="modal_save">保存到笔记</span>
         </button>
@@ -1616,7 +1618,7 @@
         card.innerHTML = `
           <h4 class="font-semibold text-ink mb-2">${theme.label} <span class="text-xs text-ink/50">${theme.label_zh}</span></h4>
           <p class="text-sm text-ink/70 mb-3">${theme.description}</p>
-          <p class="text-xs text-saddle italic">"${theme.key_quote}"</p>
+          ${theme.key_quote ? `<p class="text-xs text-saddle italic">"${theme.key_quote}"</p>` : ''}
         `;
         container.appendChild(card);
       });
@@ -1784,6 +1786,16 @@
         panel.classList.toggle('hidden', panel.id !== `tab-${tabId}`);
       });
     }
+
+    // A link to one tab, such as #tab-resources, opens that tab
+    function openLinkedTab() {
+      const panel = location.hash.startsWith('#tab-') && document.getElementById(location.hash.slice(1));
+      if (!panel) return;
+      switchTab(location.hash.slice(5));
+      panel.scrollIntoView();
+    }
+    window.addEventListener('hashchange', openLinkedTab);
+    openLinkedTab();
 
     /* ==========================================
        ANNOTATION MODAL

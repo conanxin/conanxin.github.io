@@ -137,6 +137,7 @@
       var bindingCount = binding ? binding.binding_count : 0;
       var card = document.createElement('div');
       card.className = 'place-card card';
+      card.id = p.place_id;
       card.innerHTML =
         '<div class="card-header">' +
           '<span class="card-num">' + p.place_id + '</span>' +

@@ -112,7 +112,7 @@
     if (!host) return;
     var html = '';
     p.projects.forEach(function (proj) {
-      html += '<div class="evidence-card project-card" data-proj-id="' + proj.project_id + '">' +
+      html += '<div class="evidence-card project-card" id="' + proj.project_id + '" data-proj-id="' + proj.project_id + '">' +
         '<div class="evidence-card-header">' +
           '<div class="evidence-card-question">' + proj.title_zh + '</div>' +
           '<div class="evidence-card-meta">' + proj.project_id + '</div>' +

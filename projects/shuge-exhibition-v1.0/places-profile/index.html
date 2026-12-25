@@ -133,7 +133,7 @@
     pp.place_profiles.forEach(function (p) {
       if (filter !== 'all' && filter !== p.category) return;
       var aliasHtml = (p.aliases || []).slice(0, 3).map(function (a) { return '<span class="badge mono" style="font-size:0.62rem;">' + a + '</span>'; }).join(' ');
-      html += '<div class="evidence-card place-profile-card" data-place-id="' + p.place_id + '" style="border-left:4px solid var(--seal-red);">' +
+      html += '<div class="evidence-card place-profile-card" id="' + p.place_id + '" data-place-id="' + p.place_id + '" style="border-left:4px solid var(--seal-red);">' +
         '<div class="evidence-card-header">' +
           '<div class="evidence-card-question">' + p.name_zh + '</div>' +
           '<div class="evidence-card-meta">' + p.place_id + '</div>' +
@@ -186,7 +186,7 @@
       '</div>' +
       '<div class="source-context-block">' +
         '<div class="source-context-label">Coordinates (placeholder)</div>' +
-        '<p class="mono" style="font-size:0.78rem;margin:0.3rem 0;">' + (p.coordinates_placeholder || '—') + '</p>' +
+        '<p class="mono" style="font-size:0.78rem;margin:0.3rem 0;">' + (Object.values(p.coordinates_placeholder || {}).join(' — ') || '—') + '</p>' +
       '</div>' +
       '<div class="source-context-block">' +
         '<div class="source-context-label">Primary Citations (' + p.primary_citations.length + ')</div>' +

@@ -212,6 +212,18 @@ tags:
     '</tr>';
   }
 
+  function esc(text) {
+    return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  // What to say about a field: its note, else its allowed values, else the parts of the object
+  function describe(f) {
+    if (f.note) return esc(f.note);
+    if (f.values) return esc(f.values.join(' · '));
+    if (f.schema) return esc(Object.keys(f.schema).map(function (k) { return k + ': ' + f.schema[k]; }).join(' · '));
+    return '—';
+  }
+
   function renderFields(hostId, fields) {
     var host = document.getElementById(hostId);
     if (!host) return;
@@ -219,9 +231,9 @@ tags:
     fields.forEach(function (f) {
       html += '<tr>' +
         '<td><span class="mono">' + f.name + '</span></td>' +
-        '<td>' + f.type + '</td>' +
-        '<td>' + (f.format || '—') + '</td>' +
-        '<td>' + f.note + '</td>' +
+        '<td>' + esc(f.type) + '</td>' +
+        '<td>' + esc(f.format || '—') + '</td>' +
+        '<td>' + describe(f) + '</td>' +
       '</tr>';
     });
     host.innerHTML = html;

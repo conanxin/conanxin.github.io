@@ -60,6 +60,13 @@
     </div>
   </main>
   <noscript>这个页面用 JavaScript 画出小档案员。请在浏览器里打开 JavaScript 后再看。</noscript>
+  <script>
+    // 程序没能启动时说明原因，不让人一直等在“正在点灯”
+    addEventListener('error', () => {
+      const status = document.getElementById('status');
+      if (status) status.textContent = '程序没能启动：可能是网络断了，也可能是浏览器太旧。刷新一次，或者换一个新一点的浏览器再试。';
+    }, true);
+  </script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

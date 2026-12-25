@@ -80,7 +80,9 @@ input[type=range]::-moz-range-thumb { width: 13px; height: 13px; border-radius: 
 /* 开场与退路 */
 #veil { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; background: var(--night); transition: opacity 2.4s ease, visibility 0s 2.4s; }
 .ready #veil { opacity: 0; visibility: hidden; }
-#status { font: 400 17px/1.7 var(--serif); letter-spacing: .1em; color: var(--muted); }
+#status { font: 400 17px/1.7 var(--serif); letter-spacing: .1em; color: var(--muted); max-width: 26em; padding: 0 24px; }
+#main:not(.ready) :is(.tools, .bottom) { visibility: hidden; } /* 遮布还在时，下面的按钮用键盘也碰不到 */
+.still .intro { position: static; max-width: none; margin-bottom: 18px; }
 .still #veil { overflow: auto; place-items: start center; }
 .still #message { max-width: 720px; padding: 28px 24px 60px; }
 .still #message img { display: block; width: 100%; height: auto; margin-bottom: 18px; }

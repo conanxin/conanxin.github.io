@@ -6,39 +6,24 @@
 
 ## 项目来源
 
-源项目: [automata-little-archivist](https://github.com/conanxin/automata-little-archivist)  
+源项目: automata-little-archivist（OpenSCAD 设计文件所在的仓库，未公开）；网页部分的源码就在这个目录里。  
 这是一个 AI × Automata × Narrative Artifact 的数字原型项目。
 
 ---
 
-## 四个版本
+## 版本
 
-| 版本 | 在线入口 | 核心能力 |
-|------|----------|----------|
-| **v0.5** | [v0.5/](https://conanxin.github.io/projects/automata-little-archivist/v0_5/) | **公开展示优化** — Demo Guide + 诊断面板 + 一键预设 + 移动端适配 |
-| v0.4 | [v0.4/](https://conanxin.github.io/projects/automata-little-archivist/v0_4/) | 叙事状态机 — 5 种状态 + Auto Cycle + 平滑过渡 + 陪伴感 |
-| v0.3 | [v0.3/](https://conanxin.github.io/projects/automata-little-archivist/v0_3/) | 呼吸动作模拟 — 5 种 profile + Play/Pause + Phase/Speed/Amplitude |
-| v0.2 | [v0.2/](https://conanxin.github.io/projects/automata-little-archivist/v0_2/) | 零件显隐 + 爆炸视图 + 零件信息面板 |
-| v0.1 | [v0.1/](https://conanxin.github.io/projects/automata-little-archivist/v0_1/) | 简洁 STL 浏览 — 单模型旋转缩放 |
+| 版本 | 核心能力 |
+|------|----------|
+| **[v0.7](https://conanxin.github.io/projects/automata-little-archivist/v0_7/)** | **氛围层** — 桌子、灯、书和窗光；约十分钟过完一天；字幕、声音、透明外壳与拆解 |
+| [v0.6](https://conanxin.github.io/projects/automata-little-archivist/v0_6/) | 工程视图 — 逐项调整零件、动作和状态 |
+| [v0.5](https://conanxin.github.io/projects/automata-little-archivist/v0_5/) | 公开演示 — 快速开始、一键预设、诊断信息 |
+| [v0.4](https://conanxin.github.io/projects/automata-little-archivist/v0_4/) | 叙事状态机 — 五种状态、自动循环、平滑过渡 |
+| [v0.3](https://conanxin.github.io/projects/automata-little-archivist/v0_3/) | 呼吸动作模拟 — 五种呼吸曲线，可调相位、速度、幅度 |
+| [v0.2](https://conanxin.github.io/projects/automata-little-archivist/v0_2/) | 零件显隐、拆解视图、零件说明 |
+| [v0.1](https://conanxin.github.io/projects/automata-little-archivist/v0_1/) | 单个零件的旋转缩放 |
 
----
-
-## 当前推荐版本
-
-**v0.5** 是当前主推荐版本。
-
-v0.5 新增（基于 v0.4）：
-- **首屏 Demo Guide** — 4 步快速上手引导
-- **加载诊断** — 资源追踪 + 超时错误提示
-- **Diagnostics 面板** — 可折叠技术状态面板
-- **一键预设** — Best First Look / Mechanism Explanation / Structure Exploded
-- **移动端提示** — 小屏检测 + Performance Mode
-- **版本导航** — 顶部 Home / v0.1–v0.5 快速切换
-
-v0.4 基础能力：
-- 5 种叙事状态：Idle、Reading、Sleeping、Observer、Awake
-- Auto Cycle 自动轮换，完整 cycle 约 10 分钟
-- 状态平滑过渡 + 叙事面板 + 状态徽章
+想看它活着，从 **v0.7** 开始；想看它怎么工作，去 **v0.6**。做法和可调参数见 [v0_7/README.md](v0_7/README.md)，v0.6 的修正记录见 [v0_6/README.md](v0_6/README.md)。
 
 ---
 
@@ -47,7 +32,7 @@ v0.4 基础能力：
 - Three.js r160 (local files in `vendor/three-0.160.0/`)
 - 静态 HTML/CSS/JS
 - 无后端
-- STL 模型在浏览器中实时渲染
+- STL 模型在浏览器中实时渲染，共享文件在 `assets/models/`
 
 ---
 
@@ -62,9 +47,8 @@ v0.4 基础能力：
 
 ## 后续计划
 
-- v0.6: 氛围层 — 灯光/材质/环境渲染
 - 打印验证：物理组装测试
-- 声音层：呼吸声/翻页声
+- 凸轮轴孔与主轴方向、底座基准面需要先在设计文件里定下来，再谈打印
 
 ---
 

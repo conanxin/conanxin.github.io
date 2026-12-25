@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Little Archivist / 小档案员 — Narrative Automata Web Preview</title>
-  <meta name="description" content="AI × Automata × Narrative Artifact 的浏览器数字原型。结构预览、爆炸视图、呼吸动作模拟与叙事状态机。">
+  <title>小档案员 — 一个会呼吸、会读书的机械小人</title>
+  <meta name="description" content="一个没有脸的机械小人在桌前读书，十分钟里过完自己的一天。AI × Automata × Narrative Artifact 的浏览器数字原型。">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -22,17 +22,17 @@
       padding: 60px 24px;
       flex: 1;
     }
-    header {
+    .container header {
       text-align: center;
       margin-bottom: 48px;
     }
-    header h1 {
+    .container header h1 {
       font-size: 2.4rem;
       font-weight: 300;
       letter-spacing: 0.05em;
       margin-bottom: 8px;
     }
-    header .subtitle {
+    .container header .subtitle {
       font-size: 1.1rem;
       color: #a09888;
       font-weight: 300;
@@ -44,33 +44,29 @@
       margin: 24px auto;
     }
 
-    /* Status Section */
-    .status-section {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 40px;
+    /* 入口：它的照片 */
+    .hero {
+      display: block;
+      position: relative;
+      margin: 0 0 40px;
+      border-radius: 6px;
+      overflow: hidden;
+      color: #f0e9da;
+      text-decoration: none;
     }
-    .status-tag {
-      font-size: 0.75rem;
-      padding: 4px 14px;
-      border-radius: 4px;
-      border: 1px solid;
-      letter-spacing: 0.05em;
+    .hero img { display: block; width: 100%; height: auto; }
+    .hero span {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 56px 24px 18px;
+      background: linear-gradient(transparent, rgba(10, 9, 7, 0.78));
+      font: 400 1.25rem/1.6 "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      letter-spacing: 0.08em;
     }
-    .status-tag.prototype {
-      border-color: #887766;
-      color: #887766;
-    }
-    .status-tag.recommended {
-      border-color: #c4956a;
-      color: #c4956a;
-    }
-    .status-tag.tech {
-      border-color: #665;
-      color: #887766;
-    }
+    .hero:hover span { color: #e2ae6c; }
+    .hero:focus-visible, .card:focus-visible { outline: 2px solid #e2ae6c; outline-offset: 3px; }
 
     /* Description */
     .description {
@@ -83,33 +79,16 @@
       margin-bottom: 16px;
       text-align: center;
     }
-    .description .en {
-      color: #887766;
-      font-size: 0.85rem;
-      text-align: center;
-      font-style: italic;
+    .description .quote {
+      font: 400 1.1rem/2 "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+      color: #e0ddd5;
     }
 
-    /* Notice */
-    .notice {
-      max-width: 680px;
-      margin: 0 auto 48px;
-      padding: 16px 20px;
-      border: 1px solid #444;
-      border-radius: 8px;
-      background: #222226;
-      color: #887766;
-      font-size: 0.82rem;
-    }
-    .notice strong {
-      color: #a09888;
-    }
-    .notice ul {
-      margin-top: 8px;
-      margin-left: 1.2em;
-    }
-    .notice li {
-      margin-bottom: 4px;
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 20px;
+      color: #e0ddd5;
     }
 
     /* Version Grid */
@@ -137,7 +116,7 @@
       border-color: #c4956a;
     }
     .card.recommended::after {
-      content: "RECOMMENDED";
+      content: "从这里开始";
       position: absolute;
       top: -10px;
       right: 12px;
@@ -151,7 +130,7 @@
     }
     .card .version-label {
       font-size: 0.75rem;
-      color: #887766;
+      color: #a3937f;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       margin-bottom: 8px;
@@ -164,7 +143,7 @@
     }
     .card p {
       font-size: 0.85rem;
-      color: #887766;
+      color: #a3937f;
       line-height: 1.5;
     }
     .card.recommended h3 {
@@ -182,7 +161,7 @@
     }
     .limitations h4 {
       font-size: 0.8rem;
-      color: #887766;
+      color: #a3937f;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       margin-bottom: 12px;
@@ -190,7 +169,7 @@
     .limitations ul {
       list-style: none;
       font-size: 0.82rem;
-      color: #665;
+      color: #a3937f;
     }
     .limitations li {
       padding-left: 1.2em;
@@ -201,123 +180,117 @@
       content: "·";
       position: absolute;
       left: 0;
-      color: #887766;
+      color: #a3937f;
     }
 
     footer {
       text-align: center;
       padding: 32px 24px;
       border-top: 1px solid #333;
-      color: #665;
+      color: #a3937f;
       font-size: 0.8rem;
     }
     footer a {
-      color: #887766;
+      color: #a3937f;
       text-decoration: none;
     }
     footer a:hover {
       color: #c4956a;
     }
     @media (max-width: 600px) {
-      header h1 { font-size: 1.8rem; }
+      .container header h1 { font-size: 1.8rem; }
       .versions { grid-template-columns: 1fr; }
-      .status-section { gap: 8px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>The Little Archivist</h1>
-      <p class="subtitle">小档案员 — Narrative Automata Web Preview</p>
+      <h1>小档案员</h1>
+      <p class="subtitle">The Little Archivist</p>
       <div class="divider"></div>
     </header>
 
-    <div class="status-section">
-      <span class="status-tag prototype">Digital Prototype</span>
-      <span class="status-tag recommended">v0.6 Recommended</span>
-      <span class="status-tag tech">Three.js / STL / Static HTML</span>
-    </div>
+    <a class="hero" href="./v0_7/">
+      <img src="./v0_7/poster.jpg" width="1600" height="900" alt="傍晚，没有脸的小档案员披着蓝布，低头对着桌上摊开的书，影子落在墙上。">
+      <span>看它的一天 →</span>
+    </a>
 
     <div class="description">
+      <p class="zh quote">小档案员不是为了服务你而存在的。<br>它在为自己阅读。</p>
       <p class="zh">
-        小档案员是一个将 automata 机械自动装置、AI agent 想象、叙事状态机与 3D 打印原型结合的数字机械生命体实验。
-        它是一个前倾阅读的无面人形，由呼吸凸轮机构驱动，在 5 种叙事状态间切换：Idle、Reading、Sleeping、Observer、Awake。
+        它没有脸，坐在桌前读书。底座里有一片凸轮，转一圈，它就呼吸一次。十分钟里，它过完自己的一天：醒来、阅读、发呆、听见动静、睡去。
       </p>
-      <p class="en">
-        The Little Archivist is a browser-based narrative automata prototype exploring mechanical presence, breath, and state.
-        A faceless figure leaning forward to read, driven by a breathing cam mechanism, transitioning between 5 narrative states.
+      <p class="zh">
+        这是一个把机械自动装置（automata）、AI agent 想象、叙事状态机和 3D 打印原型放在一起的实验。零件来自打印用的模型文件，桌子、书、灯和披肩是布景。
       </p>
     </div>
 
-    <div class="notice">
-      <strong>v0.6 Shared Assets Demo</strong> 是推荐公开展示版本。如果你只想快速了解这个项目，直接打开 v0.6 即可。<br>
-      v0.6 从 v0.5 直接复制，是共享模型路径验证版本，功能行为完全一致。STL 加载路径改为共享目录 <code>assets/models/</code>。<br>
-      其余版本保留用于结构理解、动作原理与状态机机制的逐层探索。
-      <ul>
-        <li>Open v0.6 Shared Assets Demo — 共享模型路径验证，功能同 v0.5</li>
-        <li>Open v0.5 Public Demo — 公开展示优化层，Demo Guide + 诊断面板 + 一键预设（稳定备份）</li>
-        <li>Explore Structure v0.2 — 零件显隐 + 爆炸视图 + 零件信息面板</li>
-        <li>Watch Breathing Motion v0.3 — 呼吸动作模拟 + 5 种 motion profile</li>
-        <li>View State Machine v0.4 — 5 种叙事状态 + Auto Cycle + 平滑过渡</li>
-      </ul>
-    </div>
-
+    <h2 class="section-title">现在看哪一版</h2>
     <div class="versions">
-      <a href="./v0_6/" class="card recommended">
-        <div class="version-label">v0.6 — Recommended</div>
-        <h3>Shared Assets Demo</h3>
-        <p>从 v0.5 直接复制，共享模型路径验证版本，功能行为同 v0.5。推荐版本。</p>
+      <a href="./v0_7/" class="card recommended">
+        <div class="version-label">v0.7</div>
+        <h3>氛围层</h3>
+        <p>看它活着。光从清晨走到深夜，姿势、呼吸和字幕跟着变。可以拖时间条，也可以让外壳变透明、把零件拆开。</p>
       </a>
 
-      <a href="./v0_5/" class="card">
-        <div class="version-label">v0.5 — Stable</div>
-        <h3>Public Demo Polish</h3>
-        <p>公开展示优化层：Demo Guide + 诊断面板 + 一键预设 + 移动端适配。稳定备份版本。</p>
+      <a href="./v0_6/" class="card">
+        <div class="version-label">v0.6</div>
+        <h3>工程视图</h3>
+        <p>看它怎么工作。逐项调整零件显隐、拆解程度、呼吸曲线、速度、幅度和状态。</p>
       </a>
+    </div>
 
-      <a href="./v0_4/" class="card">
-        <div class="version-label">v0.4</div>
-        <h3>Narrative State Machine</h3>
-        <p>5 种叙事状态 + Auto Cycle + 平滑过渡 + 状态叙事面板。状态机基础版本。</p>
-      </a>
-
-      <a href="./v0_3/" class="card">
-        <div class="version-label">v0.3</div>
-        <h3>Breathing Motion Preview</h3>
-        <p>呼吸动作模拟：5 种 motion profile + Play/Pause + Phase/Speed/Amplitude。</p>
+    <h2 class="section-title">它是怎么一步步来的</h2>
+    <div class="versions">
+      <a href="./v0_1/" class="card">
+        <div class="version-label">v0.1</div>
+        <h3>看见模型</h3>
+        <p>一次看一个零件，旋转、缩放、线框。</p>
       </a>
 
       <a href="./v0_2/" class="card">
         <div class="version-label">v0.2</div>
-        <h3>Parts / Exploded View</h3>
-        <p>零件显隐管理 + 爆炸视图 slider + 零件信息面板 + Raycaster 选择。</p>
+        <h3>理解结构</h3>
+        <p>零件显隐、拆解滑块和零件说明。</p>
       </a>
 
-      <a href="./v0_1/" class="card">
-        <div class="version-label">v0.1</div>
-        <h3>Basic STL Viewer</h3>
-        <p>简洁浏览：单模型 OrbitControls 旋转缩放 + 视角切换 + 线框模式。</p>
+      <a href="./v0_3/" class="card">
+        <div class="version-label">v0.3</div>
+        <h3>感受运动</h3>
+        <p>五种呼吸曲线，可以调相位、速度和幅度。</p>
+      </a>
+
+      <a href="./v0_4/" class="card">
+        <div class="version-label">v0.4</div>
+        <h3>相信它在生活</h3>
+        <p>五种叙事状态，自动循环，走完一天。</p>
+      </a>
+
+      <a href="./v0_5/" class="card">
+        <div class="version-label">v0.5</div>
+        <h3>公开演示</h3>
+        <p>在 v0.4 上加了快速开始、一键预设和诊断信息。</p>
       </a>
     </div>
 
     <div class="limitations">
-      <h4>Scope & Limitations</h4>
+      <h4>边界</h4>
       <ul>
-        <li>This is a digital prototype, not a physical device.</li>
-        <li>Motion is interpretive and narrative-driven, not physical simulation.</li>
-        <li>STL files are engineering previews for visualization, not final production assets.</li>
-        <li>No backend required — all rendering happens in-browser via Three.js.</li>
+        <li>这是数字原型，还没有做成实物。</li>
+        <li>动作是解释性的，为叙事服务，不是物理仿真。</li>
+        <li>零件文件用于工程预览，不是最终的生产文件。</li>
+        <li>没有后台。画面都在你的浏览器里实时画出来，它也不知道你在看它。</li>
       </ul>
     </div>
   </div>
 
   <footer>
     <p>
-      Project: <a href="https://github.com/conanxin/automata-little-archivist" target="_blank">automata-little-archivist</a> |
-      GitHub Pages: <a href="https://conanxin.github.io/" target="_blank">conanxin.github.io</a>
+      源码：<a href="https://github.com/conanxin/conanxin.github.io/tree/main/projects/automata-little-archivist" target="_blank">GitHub</a> |
+      网站：<a href="https://conanxin.github.io/" target="_blank">conanxin.github.io</a>
     </p>
-    <p style="margin-top:8px; opacity:0.6;">Built with Three.js · Static HTML · No backend</p>
+    <p style="margin-top:8px; opacity:0.8;">Three.js · 静态网页 · 没有后台</p>
   </footer>
 </body>
 </html>

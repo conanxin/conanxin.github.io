@@ -71,7 +71,7 @@ class SiteOptimizationTests(unittest.TestCase):
                     self.assertNotIn('site-app', built)
 
     def test_little_archivist_pages_use_the_app_layout(self):
-        for version in range(1, 7):
+        for version in range(1, 8):
             path = f'projects/automata-little-archivist/v0_{version}/index.html'
             built, _ = transform((REPO / path).read_text(encoding='utf-8'), path, REPO)
             self.assertIn('data-site-layout="app"', built, path)

@@ -28,10 +28,11 @@ class ThreeLocalFilesTests(unittest.TestCase):
 
     def test_archivist_pages_resolve_every_import_to_a_library_file(self):
         pages = sorted(ARCHIVIST.glob('v0_*/index.html'))
-        self.assertEqual(len(pages), 6)
+        self.assertEqual(len(pages), 7)
         for page in pages:
             imports = json.loads(re.search(r'<script type="importmap">(.*?)</script>', page.read_text(encoding='utf-8'), re.S)[1])['imports']
-            names = re.findall(r"from '(three[^']*)'", (page.parent / 'app.js').read_text(encoding='utf-8'))
+            code = ''.join(file.read_text(encoding='utf-8') for file in sorted(page.parent.glob('*.js')))
+            names = set(re.findall(r"from '(three[^']*)'", code))
             self.assertEqual(len(names), 3, page)
             for name in names:
                 target = imports.get(name) or imports['three/addons/'] + name.removeprefix('three/addons/')

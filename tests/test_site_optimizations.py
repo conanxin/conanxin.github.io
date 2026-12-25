@@ -90,6 +90,20 @@ class SiteOptimizationTests(unittest.TestCase):
             self.assertRegex(part, r'<a href="\.\./" class="hud-back[^"]*"')
         self.assertIn('Back to Project Cinema', (folder / 'immersive.js').read_text(encoding='utf-8'))
 
+    def test_cinema_cards_follow_the_scene(self):
+        # A rewrite in June 2026 lost the lines that mark the current card; five of the six cards were never seen again.
+        folder = REPO / 'projects/conan-ai-project-cinema/immersive'
+        page, code, data = ((folder / name).read_text(encoding='utf-8') for name in ('index.html', 'immersive.js', 'scene-data.js'))
+        update = code[code.index('ImmersiveApp.prototype._updateSceneControl = function'):]
+        update = update[:update.index('ImmersiveApp.prototype.', 1)]
+        self.assertRegex(update, r"querySelectorAll\('\.scroll-scene'\)\.forEach\(function \(card, i\) \{\s*card\.classList\.toggle\('is-active', i === cur\)")
+        self.assertIn("document.addEventListener('keydown'", code, 'keys have to work without a click on the picture first')
+        # Phones hide the cards, so the bars must say the same as the cards.
+        cards = re.findall(r'<h2 class="ss-title">(.*?)</h2>\s*<p class="ss-sub">(.*?)</p>\s*<p class="ss-body">(.*?)</p>', page)
+        scenes = re.findall(r"title: '(.*?)',\s*titleZh: '(.*?)',\s*description: '(.*?)'", data)
+        self.assertEqual(len(cards), 6)
+        self.assertEqual(cards, scenes)
+
     def test_404_exists_and_stays_out_of_directory(self):
         self.assertTrue((REPO / '404.html').is_file())
         self.assertFalse(public_route('404.html'))

@@ -425,12 +425,14 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   line-height: 1.5;
 }
 
-/* Mobile: smaller text */
-@media (max-width: 600px) {
-  .ss-inner { padding: 0.9rem 1rem; max-width: 100%; }
-  .ss-title { font-size: 0.95rem; }
-  .ss-sub { font-size: 0.68rem; }
-  .ss-body { font-size: 0.62rem; }
+/* 控制条在底部居中：窗口不够宽时，说明卡抬到它上面，不让它盖住文字 */
+@media (max-width: 1099px) {
+  .scroll-scene { padding-bottom: 8.75rem; }
+}
+/* 手机上卡片放在哪里都会挡住中间的 3D 物体，所以不显示；标题和副标题在顶栏，说明在底栏 */
+@media (max-width: 600px), (max-height: 500px) {
+  .ss-inner { display: none; }
+  .hud-scene-desc { color: var(--text-secondary); }
 }
 
 /* Reduced motion */

@@ -17,8 +17,10 @@ code{background:#f6f6f6;padding:2px 6px;border-radius:6px;word-break:break-all}.
 <h1>Research Terminal OAuth</h1>
 <p class="muted">授权第三方 MCP / AI 客户端访问你的 Research Terminal。</p>
 <div id="box" class="card">正在加载…</div>
+<!-- supabase-js 2.120.1: the unmodified dist/umd/supabase.js from npm, served from this site because this page takes a password -->
+<script src="/research-terminal/vendor/supabase-js-2.120.1.js"></script>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const { createClient } = window.supabase;
 const SUPABASE_URL='https://tkjuomnvossigbuvzbbq.supabase.co';
 const KEY='sb_publishable_4oC61W0KZJSF6RfDebpD8g_FBCaPns1';
 const supabase=createClient(SUPABASE_URL,KEY);

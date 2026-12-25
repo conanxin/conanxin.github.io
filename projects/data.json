@@ -575,7 +575,7 @@
     "type": "INTERACTIVE PROJECT ARCHIVE",
     "status": "已上线",
     "status_color": "#3fb950",
-    "updated": "2026-06-09",
+    "updated": "2026-12-25",
     "summary": "一个公开的个人 AI 项目宇宙入口，用六幕滚动叙事串联阅读、研究、代码、网页、Agent、GitHub Pages 和自动化项目。页面包含数据驱动的 Artifact Archive、搜索与筛选、项目星图、Agent 工作流展示和分享预览支持。",
     "entry_url": "/projects/conan-ai-project-cinema/",
     "source_kind": "static-site",

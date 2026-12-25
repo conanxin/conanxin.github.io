@@ -5,6 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from verify_yarvin_focus_p10 import check_reader_focus
 from verify_research_terminal_login import check_research_terminal_login
+from verify_project_cinema import check_project_cinema
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
 out=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'site-ui-check'
 out.mkdir(parents=True,exist_ok=True)
@@ -694,6 +695,7 @@ try:
    check_reader_focus(browser,base,width,out)
   print('YARVIN_FOCUS_SCENARIOS PASS')
   check_research_terminal_login(browser,root)
+  check_project_cinema(browser,base)
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
   # A squeezed header means it became a column of a page whose <body> is a row (body_is_row in build_site.py).

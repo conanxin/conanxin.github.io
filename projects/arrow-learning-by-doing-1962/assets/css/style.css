@@ -973,3 +973,12 @@ body[data-theme="dark"] .text-muted { color: #707080; }
 /* ── Equation Stars (removed → simple table cells) ───────── */
 .eq-star { font-size: 0.72rem; color: #888; }
 body[data-theme="dark"] .eq-star { color: #707080; }
+
+/* 与侧栏并排时允许正文收缩，避免宽表格撑开手机屏幕 */
+.d-flex > .page-content { min-width: 0; }
+
+/* 跳转到段落或小节时，避开吸顶导航 */
+.page-section, .para-block, .full-text-section { scroll-margin-top: 72px; }
+
+/* 公式自带的绝对定位文本要留在滚动面板内，否则页面底部会多出大片空白 */
+#ftMain { position: relative; }

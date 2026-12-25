@@ -144,7 +144,24 @@ def nav_header(path, skip_target='#site-main-start'):
         items.append('<a href="'+href+'"'+(' aria-current="page"' if active else '')+'>'+label+'</a>')
     return '<a class="site-skip" href="'+skip_target+'">跳到正文</a><header class="site-header"><div class="site-header__inner"><a class="site-brand" href="/">'+BRAND+'<small>研究 · 文章 · 技术实践</small></a><nav class="site-nav" aria-label="全站导航">'+''.join(items)+'</nav></div></header>'
 
-def transform(html, path):
+BODY_RULE = re.compile(r'(?:^|[}\s,])body(?:\.[\w-]+)?\s*\{([^}]*)\}')
+
+def body_column(html, path, root):
+    """Column width (px) of a page that uses <body> itself as its text column, else None.
+
+    The shared theme resets body width and padding so the header can span the page;
+    without this, such pages run their text into the edge of the screen."""
+    css=' '.join(re.findall(r'<style[^>]*>(.*?)</style>',html,re.S|re.I))
+    for href in re.findall(r'<link[^>]+href="([^"?#]+\.css)',html):
+        if re.match(r'(?:https?:)?//',href): continue
+        f=root/href.lstrip('/') if href.startswith('/') else (root/path).parent/href
+        if f.is_file(): css+=' '+f.read_text(encoding='utf-8')
+    for rule in BODY_RULE.findall(re.sub(r'/\*.*?\*/','',css,flags=re.S)):
+        width=re.search(r'(?:^|[;\s])max-width\s*:\s*(\d+)px',rule)
+        if width and re.search(r'(?:^|[;\s])padding[\w-]*\s*:[^;]*[1-9]',rule): return int(width[1])
+    return None
+
+def transform(html, path, root=None):
     parser=Structure(html)
     body=next((n for n in parser.nodes if n.tag=='body'),None)
     head=next((n for n in parser.nodes if n.tag=='head'),None)
@@ -230,6 +247,10 @@ def transform(html, path):
     raw=body.raw
     if kind!='special':
         raw=attribute(raw,'class',((body.attrs.get('class') or '')+' site-unified').strip())
+    column=body_column(html,path,root) if root and kind=='content' else None
+    if column:
+        raw=attribute(raw,'data-site-column',str(column))
+        raw=attribute(raw,'style',';'.join(filter(None,[(body.attrs.get('style') or '').strip().rstrip(';'),f'--site-column:{column}px'])))
     raw=attribute(raw,'data-site-kind',kind)
     raw=attribute(raw,'data-site-theme','project-native' if kind=='special' else 'unified-v1')
     patched[body.start]=raw
@@ -264,6 +285,8 @@ def is_publishable(rel):
     parts = Path(rel).parts
     if len(parts) == 1: return parts[0] in {'robots.txt', '.nojekyll'} or Path(rel).suffix in {'.html', '.xml'}
     if parts[0] in PRIVATE_DIRS or Path(rel).suffix == '.pyc': return False
+    # Saved copies of other sites would run their ads and trackers on our origin, which also hosts a sign-in page.
+    if 'source' in parts[:-1] and Path(rel).suffix.lower() in {'.html', '.htm'}: return False
     return not (parts[0] in {'drafts', 'projects'} and any(p == 'backups' or '.bak.' in p for p in parts[1:]))
 
 def get_files(root):
@@ -287,7 +310,7 @@ def build(root,output):
         dest.parent.mkdir(parents=True, exist_ok=True)
         if p.suffix.lower() in {'.html','.htm'} and not any(x.startswith('_') for x in rel.parts):
             html=p.read_text(encoding='utf-8')
-            content,record=transform(html,rel.as_posix())
+            content,record=transform(html,rel.as_posix(),root)
             dest.write_text(content,encoding='utf-8');records.append(record)
         else:shutil.copyfile(p,dest);assets+=1
     groups=defaultdict(list)

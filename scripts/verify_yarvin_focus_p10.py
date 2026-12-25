@@ -101,6 +101,14 @@ def check_reader_focus(browser,base,width,out=None,collect_failures=False):
     def reduced(p):
         assert p.evaluate('getComputedStyle(document.documentElement).scrollBehavior')=='auto','reduced motion still smooth'
     run('reduced_motion_uses_native_instant_scroll',reduced,reduced_motion='reduce')
+    def below_toolbar(p):
+        for anchor in ('passage-details-ch7','passage-review-ch5','triLayerHeadings','p7-preface-1','source-ledger-ch5'):
+            p.evaluate('a=>{location.hash=a}',anchor);focused(p,anchor);p.wait_for_timeout(150)
+            gap=p.evaluate("""a=>{const t=document.getElementById(a),bar=document.querySelector('.toolbar'),box=bar.getBoundingClientRect();
+                const cover=getComputedStyle(bar).position==='sticky'&&box.top<=0?box.bottom:0;
+                return (t.matches('details')?t.querySelector('summary'):t).getBoundingClientRect().top-cover}""",anchor)
+            assert gap>=0,f'{anchor} starts {-gap:.0f}px under the toolbar'
+    run('linked_headings_clear_sticky_toolbar',below_toolbar,reduced_motion='reduce')
     def proof(p):
         p.locator('.hero__cta .btn--primary').focus();p.keyboard.press('Enter');focused(p,'mencius-moldbug')
         style=p.evaluate("({width:getComputedStyle(document.activeElement).outlineWidth,style:getComputedStyle(document.activeElement).outlineStyle})")

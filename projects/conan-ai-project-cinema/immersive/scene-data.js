@@ -45,7 +45,7 @@ window.CP_IMMERSIVE_SCENES = [
     id: 'scene-03',
     title: 'Projects Become Artifacts',
     titleZh: '每个想法留下可运行的产物',
-    description: 'artifact cards · project stack',
+    description: '产物卡片 · 项目堆栈',
     // CP-5F: overhead gallery angle — looking down at exhibition floor
     camera: {
       desktop: { position: { x: 0, y: 6, z: 9 },  target: { x: 0, y: 1.5, z: 0 } },
@@ -60,7 +60,7 @@ window.CP_IMMERSIVE_SCENES = [
     id: 'scene-04',
     title: 'Agents Join the Workflow',
     titleZh: '每个阶段留下设计理由',
-    description: 'OpenClaw · Hermes · Codex · Phase Report',
+    description: 'OpenClaw · Hermes · Codex · 阶段报告',
     // CP-5F: pulled closer — hub fills more frame
     // CP-5G-HF1: camera adjusted to avoid workflow lines dominating view
     camera: {
@@ -76,7 +76,7 @@ window.CP_IMMERSIVE_SCENES = [
     id: 'scene-05',
     title: 'Control Tower',
     titleZh: '项目系统化，AI 进入工作流',
-    description: 'constellation · system nodes',
+    description: '星图 · 系统节点',
     // CP-5F: low-angle upward shot — dramatic tower composition
     camera: {
       desktop: { position: { x: -2, y: 1.5, z: -10 }, target: { x: 0, y: 4, z: -20 } },
@@ -91,7 +91,7 @@ window.CP_IMMERSIVE_SCENES = [
     id: 'scene-06',
     title: 'Artifact Archive',
     titleZh: '持续生长的个人 AI 档案馆',
-    description: 'archive gate · artifact wall',
+    description: '档案馆大门 · 产物墙',
     // CP-5F: central-axis perspective — portal depth emphasis
     camera: {
       desktop: { position: { x: 0, y: 3.5, z: -3 },  target: { x: 0, y: 2, z: -25 } },

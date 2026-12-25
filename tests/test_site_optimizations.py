@@ -88,7 +88,7 @@ class SiteOptimizationTests(unittest.TestCase):
         entry, scenes = page.split('<div class="hud" id="hud">')
         for part in (entry[entry.index('id="entryOverlay"'):], scenes):
             self.assertRegex(part, r'<a href="\.\./" class="hud-back[^"]*"')
-        self.assertIn('Back to Project Cinema', (folder / 'immersive.js').read_text(encoding='utf-8'))
+        self.assertIn('返回项目影院', (folder / 'immersive.js').read_text(encoding='utf-8'))
 
     def test_cinema_cards_follow_the_scene(self):
         # A rewrite in June 2026 lost the lines that mark the current card; five of the six cards were never seen again.

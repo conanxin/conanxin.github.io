@@ -14,9 +14,9 @@
   --accent: #7eb8f7;
   --text-primary: #d8e4f0;
   --text-secondary: #8a9ab8;
-  --text-muted: #4a5a78;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-  --font-sans: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --text-muted: #7f8fae;
+  --font-mono: 'IBM Plex Mono', 'Courier New', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', monospace; /* 中文字体要排在 monospace 前面，否则 Windows 上中文会变成宋体 */
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -143,7 +143,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 }
 .eo-note {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -179,7 +179,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   text-decoration: none;
   background: rgba(10,13,24,0.7);
@@ -217,7 +217,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   min-width: 5rem;
   text-align: center;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   letter-spacing: 0.04em;
 }
@@ -255,7 +255,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   border-radius: 4px;
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   padding: 0.35rem 0.7rem;
   cursor: pointer;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
@@ -276,7 +276,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 
 .hud-scene-desc {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
   text-align: center;
 }
@@ -319,7 +319,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   .eo-title { font-size: 1.2rem; }
   .eo-sub { font-size: 0.82rem; }
   .hud-scene-title { font-size: 0.78rem; }
-  .hud-scene-title-zh { font-size: 0.68rem; }
+  .hud-scene-title-zh { font-size: 0.75rem; }
 }
 
 /* ── Reduced motion ── */
@@ -397,7 +397,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 
 .ss-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   color: var(--accent, #7eb8f7);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -420,8 +420,8 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 }
 .ss-body {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-muted, #4a5a78);
+  font-size: 0.75rem;
+  color: var(--text-muted);
   line-height: 1.5;
 }
 
@@ -432,7 +432,9 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 /* 手机上卡片放在哪里都会挡住中间的 3D 物体，所以不显示；标题和副标题在顶栏，说明在底栏 */
 @media (max-width: 600px), (max-height: 500px) {
   .ss-inner { display: none; }
-  .hud-scene-desc { color: var(--text-secondary); }
+}
+@media (max-height: 500px) {
+  .eo-icon { display: none; }
 }
 
 /* Reduced motion */
@@ -457,7 +459,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   border-radius: 6px;
   padding: 0.4rem 1rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--text-secondary, #8a96b0);
   letter-spacing: 0.06em;
   pointer-events: none;
@@ -473,7 +475,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 @media (max-width: 600px) {
   .scene-cue {
     top: 1rem;
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     padding: 0.3rem 0.8rem;
   }
 }
@@ -489,7 +491,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   border-radius: 10px;
   padding: 0.9rem 1.2rem 0.8rem;
   font-family: var(--font-mono, monospace);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-secondary, #8a96b0);
   max-width: 340px;
   min-width: 260px;
@@ -517,7 +519,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   right: 0.7rem;
   background: none;
   border: none;
-  color: var(--text-muted, #4a5a78);
+  color: var(--text-muted);
   font-size: 1rem;
   cursor: pointer;
   padding: 0.1rem 0.3rem;
@@ -529,7 +531,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   color: var(--text-primary, #d8e4f0);
 }
 .control-hint__title {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-primary, #d8e4f0);
   letter-spacing: 0.1em;
@@ -552,23 +554,14 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   color: var(--accent, #7eb8f7);
   font-weight: 600;
 }
-.control-hint__cn {
-  font-size: 0.65rem;
-  color: var(--text-muted, #4a5a78);
-  border-top: 1px solid rgba(100, 140, 255, 0.12);
-  padding-top: 0.6rem;
-  margin-top: 0.4rem;
-  line-height: 1.5;
-}
-
 /* CP-4I: Scene Progress Hint */
 .scene-progress-hint {
   position: fixed;
   bottom: 1.2rem;
   right: 1.5rem;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
   letter-spacing: 0.08em;
   z-index: 90;
   pointer-events: none;
@@ -598,19 +591,15 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   min-width: 6rem;
   text-align: center;
 }
+.hud-back, .hud-sound { flex: none; white-space: nowrap; }
 
 /* Mobile adjustments for CP-4I hints */
 @media (max-width: 600px) {
   .control-hint {
     bottom: 4rem;
     min-width: 220px;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     padding: 0.75rem 1rem 0.7rem;
-  }
-  .scene-progress-hint {
-    bottom: 10.5rem;
-    right: 0.75rem;
-    font-size: 0.58rem;
   }
 }
 
@@ -653,8 +642,8 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 1.5rem;
   color: rgba(255, 255, 255, 0.6);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   letter-spacing: 0.04em;
   padding: 0.3rem 0.8rem;
   cursor: pointer;
@@ -691,15 +680,15 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
 }
 
 #sceneCtrlIndex {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
-  color: rgba(255, 255, 255, 0.38);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
   letter-spacing: 0.08em;
 }
 
 #sceneCtrlTitle {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.82);
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -747,9 +736,9 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   background: rgba(12, 12, 18, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 0.25rem;
-  color: rgba(255, 255, 255, 0.4);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   letter-spacing: 0.05em;
   padding: 0.3rem 0.5rem;
   cursor: pointer;
@@ -759,7 +748,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   position: relative;
   margin: 0 0.15rem;
   /* Slight film perforation feel */
-  box-shadow: inset0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
 }
 
 .dot-btn:hover {
@@ -794,12 +783,12 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 0.3rem;
   color: rgba(255, 255, 255, 0.85);
-  font-size: 0.55rem;
+  font-size: 0.75rem;
   white-space: nowrap;
   padding: 0.25rem 0.5rem;
   pointer-events: none;
   letter-spacing: 0.03em;
-  font-family: 'IBM Plex Mono', monospace;
+  font-family: var(--font-mono);
   z-index: 10;
 }
 
@@ -812,7 +801,7 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
     padding: 0.4rem 0.6rem;
   }
   .scene-control-panel {
-    bottom: 7.8rem;
+    bottom: 8.3rem;
     left: 0.75rem;
     right: 0.75rem;
     transform: none;
@@ -821,24 +810,17 @@ body > :is(.site-header, .site-breadcrumb, .site-footer) { display: none; }
     padding: 0.45rem 0.75rem;
   }
   .scene-ctrl-btn {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     padding: 0.3rem 0.55rem;
     min-width: 3.2rem;
   }
   .scene-ctrl-status {
     min-width: 6rem;
   }
-  #sceneCtrlTitle {
-    font-size: 0.65rem;
-  }
-  /* Progress hint — move higher to avoid overlap with control panel */
-  .scene-progress-hint {
-    bottom: 10.5rem;
-    right: 0.75rem;
-    font-size: 0.58rem;
-  }
+  /* 标题在顶栏已经有；窄屏上放进控制条会和按钮重叠 */
+  #sceneCtrlTitle, .scene-progress-hint { display: none; }
   .dot-btn {
-    font-size: 0.55rem;
+    font-size: 0.75rem;
     min-width: 1.7rem;
     padding: 0.25rem 0.4rem;
   }

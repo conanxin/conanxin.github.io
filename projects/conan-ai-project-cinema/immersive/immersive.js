@@ -26,7 +26,7 @@
     } catch (e) {
       console.error('[Immersive] THREE load failed:', e && e.message ? e.message.slice(0, 200) : String(e));
       showBootFallback(
-        'Three.js failed to load',
+        '3D 程序没有加载成功',
         e && e.message ? e.message.slice(0, 200) : String(e)
       );
       return;
@@ -53,7 +53,7 @@
       icon.textContent = '⚠';
 
       var title = document.createElement('h2');
-      title.textContent = reason || 'Failed to load the immersive experience';
+      title.textContent = reason || '沉浸模式没有打开';
 
       var message = document.createElement('p');
       message.style.cssText = 'font-size:0.8rem;color:#8a96b0;margin-top:0.5rem;';
@@ -61,7 +61,7 @@
         message.textContent = String(detail).slice(0, 200);
       } else {
         message.textContent =
-          'Try the standard page or use a browser with WebGL enabled.';
+          '可以先看普通页面，或换一个支持 3D 显示（WebGL）的浏览器。';
       }
 
       // CP-5D-Hotfix-1: Show detailed error info for runtime errors
@@ -80,27 +80,20 @@
         box.appendChild(errDetail);
 
         // Update title to reflect runtime error
-        title.textContent = 'Scene runtime error';
+        title.textContent = '场景运行出错';
         title.style.color = '#c05050';
       }
-
-      // CP-5D-Hotfix-1: Show phase/version hint
-      var hint = document.createElement('small');
-      hint.style.cssText = 'color:#4a5a7a;font-size:0.6rem;margin-top:0.4rem;display:block;';
-      hint.textContent = 'Phase CP-5D · v=cp5d-hotfix1';
-      box.appendChild(hint);
-
 
       var help = document.createElement('p');
       help.style.cssText = 'font-size:0.8rem;color:#8a96b0;margin-top:0.5rem;';
       help.textContent =
-        'Try: enabling WebGL, disabling privacy blockers, or using a different browser.';
+        '刷新一次；如果还不行，打开浏览器的“硬件加速”，或者换一个浏览器再试。';
 
 
       var link = document.createElement('a');
       link.href = '../';
       link.className = 'ifb-link';
-      link.textContent = '\u2190 Back to Project Cinema';
+      link.textContent = '\u2190 返回项目影院';
 
       box.appendChild(icon);
       box.appendChild(title);
@@ -119,14 +112,14 @@
         if (!gl) {
           return {
             available: false,
-            reason: 'WebGL disabled or blocked by browser/privacy settings'
+            reason: '这个浏览器没有打开 3D 显示（WebGL），或者被隐私设置拦住了。'
           };
         }
         return { available: true };
       } catch (err) {
         return {
           available: false,
-          reason: 'WebGL check failed: ' + (err.message || String(err))
+          reason: '检查 3D 显示时出错：' + (err.message || String(err))
         };
       }
     }
@@ -336,7 +329,7 @@
       var webgl = isWebGLAvailable();
 
       if (!webgl.available) {
-        showBootFallback('WebGL unavailable', webgl.reason);
+        showBootFallback('看不到 3D 画面', webgl.reason);
         return false;
       }
 
@@ -419,9 +412,9 @@
                   err.message.slice(0, 200) : String(err);
         // CP-5D-Hotfix-1: Pass err object for ReferenceError detection
         if (err instanceof ReferenceError || err instanceof TypeError || err.name === 'SyntaxError') {
-          showBootFallback('WebGL renderer failed', msg, err);
+          showBootFallback('3D 画面没有启动', msg, err);
         } else {
-          showBootFallback('WebGL renderer failed', msg);
+          showBootFallback('3D 画面没有启动', msg);
         }
         return false;
       }
@@ -1202,8 +1195,7 @@
       var cue = document.getElementById('scene-cue');
       if (!cue) return;
 
-      var label = 'Scene ' +
-        String(index + 1).padStart(2, '0') + ' \u00b7 ' + sceneData.title;
+      var label = '第' + '一二三四五六'.charAt(index) + '幕 \u00b7 ' + sceneData.title;
       cue.textContent = label;
       cue.classList.remove('cue-visible');
       void cue.offsetWidth;
@@ -1259,7 +1251,7 @@
         spIndex.textContent = String(idx + 1).padStart(2, '0');
       }
       if (spHint && sceneData) {
-        spHint.textContent = 'Scroll to continue';
+        spHint.textContent = idx < this.scenes.length - 1 ? '继续向下滚动' : '最后一幕';
       }
     };
 
@@ -1433,11 +1425,11 @@
       var el = document.getElementById('hud-sound');
       if (!el) return;
       if (this.soundUnavailable) {
-        el.textContent = '\ud83d\udd14 Muted';
+        el.textContent = '\ud83d\udd07 没有声音';
       } else if (!this.soundEnabled || this.muted) {
-        el.textContent = '\ud83d\udd14 Sound Off';
+        el.textContent = '\ud83d\udd07 声音：关';
       } else {
-        el.textContent = '\ud83d\udd0a Sound On';
+        el.textContent = '\ud83d\udd0a 声音：开';
       }
     };
 

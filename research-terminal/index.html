@@ -112,7 +112,11 @@ async function dashboard(){
     document.getElementById('login').onclick=startOAuth;
   }
 }
-dashboard();
+// ?signin=1 comes from the callback and consent pages: continue the sign-in without another click.
+if(new URLSearchParams(location.search).get('signin')==='1'){
+  history.replaceState(null,'',location.pathname);
+  getToken().then(t=>t?dashboard():startOAuth());
+}else dashboard();
 </script>
 </body>
 </html>

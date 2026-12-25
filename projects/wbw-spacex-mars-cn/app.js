@@ -223,34 +223,42 @@ function drawTimeline(cat) {
   `).join('');
 }
 
+// The source cards are part of index.html, so they can be read without
+// JavaScript. They are only built from background.json if they are missing.
 function renderSources(bg) {
   const grid = $('#sourcesGrid');
-  if (!bg?.sources) {
+  if (!grid || grid.querySelector('.source-card')) return;
+  const sources = Array.isArray(bg?.sources) ? bg.sources : [];
+  if (!sources.length) {
     grid.innerHTML = '<p class="loading">资料加载失败</p>';
     return;
   }
-  const blocks = [];
-  for (const [key, list] of Object.entries(bg.sources)) {
-    if (!Array.isArray(list) || !list.length) continue;
-    const title = {
-      primary: '原文与系列',
-      biography: '主要参考书',
-      official: '官方资料',
-      updates_2015_2026: '2015-2026 进展追踪',
-      academic: '学术资料'
-    }[key] || key;
-    blocks.push(`
-      <div class="source-block">
-        <h3>${esc(title)}</h3>
-        <ul>${list.map(item => `<li>${inlineLinks(item)}</li>`).join('')}</ul>
-      </div>
-    `);
-  }
-  grid.innerHTML = blocks.join('');
+  grid.innerHTML = sources.map(s => `
+    <article class="source-card">
+      <h3 class="source-card-title">${esc(s.title)}</h3>
+      <p>${esc(s.note || '')}</p>
+      <p class="source-card-link"><a href="${esc(s.url)}" target="_blank" rel="noopener">打开来源</a></p>
+    </article>
+  `).join('');
 }
 
-function inlineLinks(text) {
-  return esc(text).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+// ====== Footnotes ======
+// The notes are in closed <details>. Open the right group before the jump;
+// not every browser does that by itself.
+function openNoteGroup(hash) {
+  const note = hash.startsWith('#note-') && document.getElementById(hash.slice(1));
+  const group = note && note.closest('details');
+  if (!group || group.open) return null;
+  group.open = true;
+  return note;
+}
+
+function setupFootnotes() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('.footnote-ref a');
+    if (link) openNoteGroup(link.hash);
+  });
+  openNoteGroup(location.hash)?.scrollIntoView();
 }
 
 // ====== Theme + Reading Mode ======
@@ -310,19 +318,15 @@ function updateProgress() {
 
 // ====== TOC scroll spy ======
 function updateTOC() {
-  const headings = $$('.article h1, .article h2, .article h3');
-  if (!headings.length) return;
-  const scrollY = window.scrollY + 100;
+  // A chapter counts as reached once its heading is just under the toolbar,
+  // which is also where a click on the table of contents puts it.
+  const reached = 140;
   let active = null;
-  for (const h of headings) {
-    if (h.offsetTop <= scrollY) active = h;
-    else break;
+  for (const link of $$('.toc-link')) {
+    const target = document.getElementById(link.hash.slice(1));
+    if (target && target.getBoundingClientRect().top <= reached) active = link;
   }
-  $$('.toc-link').forEach(a => a.classList.remove('active'));
-  if (active && active.id) {
-    const link = $(`.toc-link[href="#${active.id}"]`);
-    if (link) link.classList.add('active');
-  }
+  $$('.toc-link').forEach(a => a.classList.toggle('active', a === active));
 }
 
 // ====== Starfield ======
@@ -380,7 +384,7 @@ function setupSearch() {
     overlay.hidden = true;
     setBodyScroll(true);
     input.value = '';
-    results.innerHTML = '';
+    say(HINT);
   };
 
   $('#searchToggle')?.addEventListener('click', open);
@@ -391,29 +395,52 @@ function setupSearch() {
     if (e.key === 'Escape' && !overlay.hidden) close();
   });
 
+  const HINT = '输入关键词后搜索全文、脚注与术语。';
+  const say = (text) => { results.innerHTML = `<div class="hit search-hint">${esc(text)}</div>`; };
+  say(HINT);
+
+  // The places that can be found, with their text but without the note numbers
+  let places = null;
+  const collect = () => [...$$('#article :is(h1, h2, p, li), .footnote-item, .glossary-item')]
+    .filter(el => !el.querySelector('p, li'))
+    .map(el => {
+      const copy = el.cloneNode(true);
+      copy.querySelectorAll('sup.footnote-ref, .footnote-backref, figure').forEach(x => x.remove());
+      return { el, text: copy.textContent.replace(/\s+/g, ' ').trim() };
+    })
+    .filter(p => p.text);
+
+  const goTo = (el) => {
+    close();
+    const group = el.closest('details');
+    if (group) group.open = true;
+    el.scrollIntoView({ block: 'center' });
+    el.classList.add('found');
+    setTimeout(() => el.classList.remove('found'), 3000);
+  };
+
   input.addEventListener('input', () => {
     const q = input.value.trim().toLowerCase();
-    if (!q) {
-      results.innerHTML = '<div class="hit search-hint">输入关键词后搜索全文、脚注与术语。</div>';
-      return;
-    }
-    const text = window._articleText || '';
-    const sentences = text.split(/(?<=[。！？\n])/);
-    const hits = sentences.filter(s => s.toLowerCase().includes(q)).slice(0, 20);
-    if (!hits.length) {
-      results.innerHTML = '<div class="hit">无结果</div>';
-      return;
-    }
-    results.innerHTML = hits.map(h => {
-      const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-      return `<div class="hit">${esc(h).replace(re, '<mark>$1</mark>').substring(0, 400)}${h.length > 400 ? '…' : ''}</div>`;
-    }).join('');
-  });
-
-  // Show hint when search is open with empty query
-  overlay.addEventListener('show', () => {
-    if (!input.value.trim()) {
-      results.innerHTML = '<div class="hit search-hint">输入关键词后搜索全文、脚注与术语。</div>';
+    if (!q) { say(HINT); return; }
+    places = places || collect();
+    const hits = places.filter(p => p.text.toLowerCase().includes(q));
+    if (!hits.length) { say('无结果'); return; }
+    results.innerHTML = '';
+    hits.slice(0, 50).forEach(({ el, text }) => {
+      const at = text.toLowerCase().indexOf(q);
+      const from = Math.max(0, at - 50);
+      const to = Math.min(text.length, at + q.length + 110);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'hit';
+      button.innerHTML = (from ? '…' : '') + esc(text.slice(from, at))
+        + `<mark>${esc(text.slice(at, at + q.length))}</mark>`
+        + esc(text.slice(at + q.length, to)) + (to < text.length ? '…' : '');
+      button.addEventListener('click', () => goTo(el));
+      results.append(button);
+    });
+    if (hits.length > 50) {
+      results.insertAdjacentHTML('beforeend', `<div class="hit search-hint">共 ${hits.length} 处，只列出前 50 处；多输入几个字可以缩小范围。</div>`);
     }
   });
 }
@@ -445,15 +472,19 @@ async function init() {
   // Theme buttons
   $$('[data-theme]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.theme)));
 
-  // TOC toggle (mobile)
-  $('#tocToggle')?.addEventListener('click', () => $('#toc').classList.toggle('open'));
+  // Contents: a sidebar on wide screens, a drawer on phones and in the immersive mode
+  const toc = $('#toc');
+  const tocToggle = $('#tocToggle');
+  const showToc = (open) => {
+    toc.classList.toggle('open', open);
+    tocToggle.setAttribute('aria-expanded', String(open));
+  };
+  tocToggle.addEventListener('click', () => showToc(!toc.classList.contains('open')));
   document.addEventListener('click', (e) => {
-    const toc = $('#toc');
-    if (window.innerWidth > 768) return;
-    if (!toc.contains(e.target) && !e.target.closest('#tocToggle')) {
-      toc.classList.remove('open');
-    }
+    if (e.target.closest('#tocToggle')) return;
+    if (!toc.contains(e.target) || e.target.closest('.toc-link')) showToc(false);
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') showToc(false); });
 
   // Load data
   const [md, bg] = await Promise.all([loadTranslation(), loadBackground()]);
@@ -462,7 +493,6 @@ async function init() {
   const articleEl = $('#article');
   const hasPrerendered = articleEl && articleEl.children.length > 1;
   if (md) {
-    window._articleText = md;
     if (!hasPrerendered) {
       renderArticle(md);
     }
@@ -511,6 +541,7 @@ async function init() {
 
   startStarfield();
   setupSearch();
+  setupFootnotes();
 }
 
 // Boot

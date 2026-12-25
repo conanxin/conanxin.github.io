@@ -48,6 +48,15 @@
   var DATA = window.CP_ARTIFACTS;
   var hasData = DATA && Array.isArray(DATA.projects) && Array.isArray(DATA.artifacts);
 
+  // 数据里的状态是英文键（样式按它选颜色），页面上显示中文
+  var STATUS = { shipped: '已上线', published: '已发布', active: '进行中', alpha: 'Alpha', private: '未公开' };
+  function statusText(status) { return STATUS[status] || status || ''; }
+
+  // 精选作品和预览墙用字符串拼 HTML，先把特殊字符转义
+  function esc(text) {
+    return String(text == null ? '' : text).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; });
+  }
+
   function statusClass(status) {
     switch (status) {
       case 'shipped':    return 'status-active';
@@ -81,7 +90,6 @@
         card = document.createElement('div');
       }
       card.className = 'project-card' + (proj.visibility === 'internal' ? ' private-card' : '');
-      card.setAttribute('data-desc', proj.description || '');
 
       var header = document.createElement('div');
       header.className = 'pc-header';
@@ -92,7 +100,7 @@
 
       var statusEl = document.createElement('span');
       statusEl.className = 'pc-status ' + statusClass(proj.status);
-      statusEl.textContent = proj.status || '';
+      statusEl.textContent = statusText(proj.status);
 
       header.appendChild(tagEl);
       header.appendChild(statusEl);
@@ -123,7 +131,7 @@
   // ══════════════════════════════════════════════════════════════
   function artifactMatches(art) {
     // Visibility filter
-    if (gActiveFilter === 'Internal') {
+    if (gActiveFilter === '内部') {
       if (art.visibility !== 'internal') return false;
     } else {
       if (art.visibility === 'internal') return false;
@@ -299,7 +307,7 @@
       el.style.cssText = '--cx:' + (node.cx || '50%') + ';--cy:' + (node.cy || '50%');
       el.setAttribute('tabindex', '0');
       el.setAttribute('role', 'button');
-      el.setAttribute('aria-label', (node.label || node.id) + (node.href ? ' — click to open' : ' — internal'));
+      el.setAttribute('aria-label', (node.label || node.id) + (node.href ? '，打开' : '，内部项目'));
       el.setAttribute('data-href', node.href || '');
       el.setAttribute('data-description', node.description || '');
       el.setAttribute('data-status', node.status || '');
@@ -317,11 +325,11 @@
       var status    = nodeEl.getAttribute('data-status') || '';
       var isInternal = !href;
 
-      var html = '<div class="ct-label">' + label + '</div>';
-      if (status) html += '<div class="ct-status">' + status + '</div>';
-      if (desc)   html += '<div class="ct-desc">' + desc + '</div>';
-      if (href)   html += '<div class="ct-open">Open ↗</div>';
-      else        html += '<div class="ct-internal">internal · no public link</div>';
+      var html = '<div class="ct-label">' + esc(label) + '</div>';
+      if (status) html += '<div class="ct-status">' + esc(statusText(status)) + '</div>';
+      if (desc)   html += '<div class="ct-desc">' + esc(desc) + '</div>';
+      if (href)   html += '<div class="ct-open">点击打开 ↗</div>';
+      else        html += '<div class="ct-internal">内部项目，没有公开链接</div>';
 
       tooltip.innerHTML = html;
       tooltip.setAttribute('aria-hidden', 'false');
@@ -390,43 +398,6 @@
   }
 
   // ══════════════════════════════════════════════════════════════
-  // PROJECT CARD EXPAND TOOLTIP
-  // ══════════════════════════════════════════════════════════════
-  function initProjectExpand() {
-    var tooltip = document.getElementById('expandTooltip');
-    var hideT;
-    document.addEventListener('click', function (e) {
-      var card = e.target.closest('.project-card');
-      if (card) {
-        var desc = card.getAttribute('data-desc') || '';
-        if (tooltip && desc) {
-          tooltip.textContent = desc;
-          tooltip.classList.add('show');
-          clearTimeout(hideT);
-          hideT = setTimeout(function () { tooltip.classList.remove('show'); }, 3000);
-        }
-      } else {
-        if (tooltip) tooltip.classList.remove('show');
-        clearTimeout(hideT);
-      }
-    });
-  }
-
-  // ══════════════════════════════════════════════════════════════
-  // AGENT STRIP HORIZONTAL SCROLL
-  // ══════════════════════════════════════════════════════════════
-  function initAgentStripScroll() {
-    var strip = document.getElementById('agentStrip');
-    if (!strip) return;
-    strip.addEventListener('wheel', function (e) {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        strip.scrollLeft += e.deltaY;
-        e.preventDefault();
-      }
-    }, { passive: false });
-  }
-
-  // ══════════════════════════════════════════════════════════════
   // SCENE NAVIGATOR
   // ══════════════════════════════════════════════════════════════
   function initSceneNavigator() {
@@ -446,28 +417,12 @@
     function setActive(sceneId) {
       var allItems = getAllNavItems();
       allItems.forEach(function (item) {
-        item.classList.remove('active');
-      });
-      allItems.forEach(function (item) {
-        var attr = item.getAttribute('data-scene') || item.getAttribute('data-scene-target');
-        if (attr === sceneId) {
-          item.classList.add('active');
-        }
+        var on = item.getAttribute('href') === '#' + sceneId;
+        item.classList.toggle('active', on);
+        if (on) item.setAttribute('aria-current', 'true'); else item.removeAttribute('aria-current');
       });
       document.documentElement.dataset.activeScene = sceneId;
     }
-
-    // Click navigation — unified for desktop + mobile
-    var allItems = getAllNavItems();
-    allItems.forEach(function (item) {
-      item.addEventListener('click', function () {
-        var target = item.getAttribute('data-scene') || item.getAttribute('data-scene-target');
-        var el = document.getElementById(target);
-        if (el) {
-          el.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        }
-      });
-    });
 
     // Scroll-driven active state
     var scrollHandler = function () {
@@ -558,15 +513,15 @@
           '<span class="fpv-icon">' + getFeaturedIcon(item.visual) + '</span>' +
         '</div>' +
         '<div class="featured-card__body">' +
-          '<div class="fp-label">' + escHtml(item.label) + '</div>' +
-          '<div class="fp-title">' + escHtml(item.title) + '</div>' +
-          '<div class="fp-desc">' + escHtml(item.description) + '</div>' +
+          '<div class="fp-label">' + esc(item.label) + '</div>' +
+          '<div class="fp-title">' + esc(item.title) + '</div>' +
+          '<div class="fp-desc">' + esc(item.description) + '</div>' +
           '<div class="fp-meta">' +
-            '<span class="fp-status status-' + item.status + '">' + escHtml(item.status) + '</span>' +
+            '<span class="fp-status status-' + item.status + '">' + esc(statusText(item.status)) + '</span>' +
           '</div>' +
           (item.href
-            ? '<a href="' + escAttr(item.href) + '" class="fp-open"' + linkAttrs + '>Open →</a>'
-            : '<span class="fp-open fp-open--none">no link</span>') +
+            ? '<a href="' + esc(item.href) + '" class="fp-open" aria-label="打开：' + esc(item.title) + '"' + linkAttrs + '>打开 →</a>'
+            : '<span class="fp-open fp-open--none">没有公开链接</span>') +
         '</div>';
 
 
@@ -617,22 +572,22 @@
           '<span class="pcc-dot"></span>' +
           '<span class="pcc-dot"></span>' +
           '<span class="pcc-dot"></span>' +
-          '<span class="pcc-url">' + escHtml(item.title) + '</span>' +
+          '<span class="pcc-url">' + esc(item.title) + '</span>' +
         '</div>' +
         '<div class="preview-card__screen">' +
           '<div class="pcs-motif pcs-motif--' + (item.motif || 'default') + '">' +
             '<span class="pcs-icon">' + getPreviewIcon(item.motif) + '</span>' +
           '</div>' +
-          '<div class="pcs-type">' + escHtml(item.type) + '</div>' +
+          '<div class="pcs-type">' + esc(item.type) + '</div>' +
         '</div>' +
         '<div class="preview-card__body">' +
-          '<div class="pct-title">' + escHtml(item.title) + '</div>' +
-          '<div class="pct-desc">' + escHtml(item.description) + '</div>' +
-          '<div class="pct-status status-' + item.status + '">' + escHtml(item.status) + '</div>' +
+          '<div class="pct-title">' + esc(item.title) + '</div>' +
+          '<div class="pct-desc">' + esc(item.description) + '</div>' +
+          '<div class="pct-status status-' + item.status + '">' + esc(statusText(item.status)) + '</div>' +
         '</div>' +
         (item.href
-          ? '<a href="' + escAttr(item.href) + '" class="preview-card__cta"' + linkAttrs + '>View →</a>'
-          : '<span class="preview-card__cta preview-card__cta--none">no link</span>');
+          ? '<a href="' + esc(item.href) + '" class="preview-card__cta" aria-label="查看：' + esc(item.title) + '"' + linkAttrs + '>查看 →</a>'
+          : '<span class="preview-card__cta preview-card__cta--none">没有公开链接</span>');
 
       wall.appendChild(card);
     });
@@ -707,7 +662,5 @@
   safeRun('scroll progress', initScrollProgress);
   safeRun('artifact search', initSearch);
   safeRun('artifact filters', initFilters);
-  safeRun('project expand', initProjectExpand);
-  safeRun('agent strip scroll', initAgentStripScroll);
 
 })();

@@ -8,7 +8,7 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="Conan AI Project Cinema">
-  <meta property="og:description" content="A cinematic archive of projects, agents, pages, and experiments. 把阅读，研究、代码、网页和 Agent 连接成一个人的 AI 创造系统。">
+  <meta property="og:description" content="A cinematic archive of projects, agents, pages, and experiments. 把阅读、研究、代码、网页和 Agent 连接成一个人的 AI 创造系统。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://conanxin.github.io/projects/conan-ai-project-cinema/">
   <meta property="og:image" content="https://conanxin.github.io/projects/conan-ai-project-cinema/og-image.png">
@@ -35,16 +35,6 @@
     <div class="depth-grid"></div>
   </div>
 
-  <!-- Public Status Badge -->
-  <div class="draft-badge">
-    <span class="badge-tag">Published</span>
-    <span class="badge-sep">·</span>
-    <span class="badge-phase">Conan AI Project Cinema</span>
-  </div>
-
-  <!-- Draft Watermark -->
-  <div class="draft-watermark">Interactive Project Archive · Public Release</div>
-
   <!-- Constellation Tooltip -->
   <div class="const-tooltip" id="constTooltip" role="tooltip" aria-hidden="true"></div>
 
@@ -54,29 +44,15 @@
   <!-- ═══════════════════════════════════════════
        SCENE NAVIGATOR (fixed left side)
   ═══════════════════════════════════════════ -->
-  <nav class="scene-nav" id="sceneNav" aria-label="Scene navigation">
+  <nav class="scene-nav" id="sceneNav" aria-label="六幕导航">
     <div class="scene-nav-inner">
-      <div class="sn-item active" data-scene="hero" data-title="Top">
-        <span class="sn-label">TOP</span>
-      </div>
-      <div class="sn-item" data-scene="scene-01" data-title="Complex Ideas · 把复杂内容讲清楚">
-        <span class="sn-label">01 · Ideas</span>
-      </div>
-      <div class="sn-item" data-scene="scene-02" data-title="AI Beyond Chat · AI 进入文档、网页、命令行">
-        <span class="sn-label">02 · Beyond Chat</span>
-      </div>
-      <div class="sn-item" data-scene="scene-03" data-title="Projects Become Artifacts · 每个想法留下可运行的产物">
-        <span class="sn-label">03 · Artifacts</span>
-      </div>
-      <div class="sn-item" data-scene="scene-04" data-title="Agents Join the Workflow · 阶段设计理由 + 影响分析">
-        <span class="sn-label">04 · Agents</span>
-      </div>
-      <div class="sn-item" data-scene="scene-05" data-title="Control Tower · 项目系统化，AI 进入工作流">
-        <span class="sn-label">05 · Tower</span>
-      </div>
-      <div class="sn-item" data-scene="scene-06" data-title="Artifact Archive · 持续生长的个人 AI 档案馆">
-        <span class="sn-label">06 · Archive</span>
-      </div>
+      <a class="sn-item active" href="#hero" data-title="回到开场"><span class="sn-label">开场</span></a>
+      <a class="sn-item" href="#scene-01" data-title="Complex Ideas · 把复杂内容讲清楚"><span class="sn-label">01 想法</span></a>
+      <a class="sn-item" href="#scene-02" data-title="AI Beyond Chat · AI 进入文档、网页、命令行"><span class="sn-label">02 聊天之外</span></a>
+      <a class="sn-item" href="#scene-03" data-title="Projects Become Artifacts · 每个想法留下可运行的产物"><span class="sn-label">03 产物</span></a>
+      <a class="sn-item" href="#scene-04" data-title="Agents Join the Workflow · 每个阶段留下设计理由"><span class="sn-label">04 Agent</span></a>
+      <a class="sn-item" href="#scene-05" data-title="Control Tower · 项目系统化，AI 进入工作流"><span class="sn-label">05 控制塔</span></a>
+      <a class="sn-item" href="#scene-06" data-title="Artifact Archive · 持续生长的个人 AI 档案馆"><span class="sn-label">06 档案馆</span></a>
       <div class="sn-progress" id="snProgress"></div>
     </div>
   </nav>
@@ -91,64 +67,62 @@
     <!-- Floating mini panels (command desk metaphor) -->
     <div class="command-desk" aria-hidden="true">
       <div class="cd-panel cd-panel--tl">
-        <div class="cdp-label">SYSTEM</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> AI Archive Active</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> 6 scenes loaded</div>
-        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> Phase CP-3E</div>
+        <div class="cdp-label">影院</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> 六幕故事</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> 项目星图</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> 产物档案</div>
       </div>
       <div class="cd-panel cd-panel--tr">
-        <div class="cdp-label">AGENTS</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> OpenClaw — active</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> Hermes — active</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> Codex — active</div>
+        <div class="cdp-label">AGENT</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> OpenClaw · 执行</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> Hermes · 编排</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> Codex · 代码</div>
       </div>
       <div class="cd-panel cd-panel--bl">
-        <div class="cdp-label">ARTIFACTS</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> 9 published</div>
-        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> 2 internal</div>
-        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> 1 alpha</div>
+        <div class="cdp-label">产物</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> 9 个公开</div>
+        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> 2 个内部</div>
       </div>
       <div class="cd-panel cd-panel--br">
-        <div class="cdp-label">SIGNAL</div>
-        <div class="cdp-line"><span class="cd-dot cd-green"></span> Archive — live</div>
-        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> Monitor — preview</div>
-        <div class="cdp-line"><span class="cd-dot cd-muted"></span> VPS — nominal</div>
+        <div class="cdp-label">状态</div>
+        <div class="cdp-line"><span class="cd-dot cd-green"></span> 档案馆 · 已公开</div>
+        <div class="cdp-line"><span class="cd-dot cd-yellow"></span> 控制塔 · 概念预览</div>
       </div>
     </div>
 
     <div class="hero-inner">
       <div class="hero-label">
         <span class="label-bracket">[</span>
-        AI Project Archive
+        AI 项目档案馆
         <span class="label-bracket">]</span>
       </div>
       <h1 class="hero-title">Conan AI Project Cinema</h1>
-      <p class="hero-sub-cn">把阅读，研究、代码、网页和 Agent 连接成一个人的 AI 创造系统。</p>
+      <p class="hero-sub-cn">把阅读、研究、代码、网页和 Agent 连接成一个人的 AI 创造系统。</p>
       <p class="hero-sub-en">A cinematic archive of projects, agents, pages, and experiments.</p>
       <div class="hero-meta">
         <span class="meta-item">conanxin.github.io</span>
         <span class="meta-sep">/</span>
-        <span class="meta-item">AI Control Tower</span>
+        <span class="meta-item">AI 控制塔</span>
         <span class="meta-sep">/</span>
         <span class="meta-item">2026</span>
       </div>
       <div class="hero-scroll-hint">
-        <span>↓ scroll to explore</span>
+        <span>↓ 向下滚动，看六幕</span>
       </div>
     </div>
   </section>
 
   <!-- Immersive Mode Entry -->
-  <section class="immersive-entry-section" aria-label="Immersive mode">
+  <section class="immersive-entry-section" aria-label="沉浸模式">
     <div class="immersive-entry-panel">
       <div class="iep-icon">🎮</div>
       <div class="iep-content">
-        <div class="iep-title">Immersive Mode</div>
-        <div class="iep-sub">Explore the project archive in 3D space with ambient sound.</div>
-        <div class="iep-note">Six scenes · Camera navigation · Spatial audio · Sound starts only on click</div>
+        <div class="iep-title">沉浸模式</div>
+        <div class="iep-sub">在 3D 空间里走一遍这六幕，配环境声。</div>
+        <div class="iep-note">镜头跟着滚动走 · 点击之后才会有声音</div>
       </div>
       <a href="/projects/conan-ai-project-cinema/immersive/" class="iep-btn">
-        Enter Immersive Mode
+        进入沉浸模式
       </a>
     </div>
   </section>
@@ -156,18 +130,18 @@
   <!-- Story Bridge: Hero → Featured → Story -->
   <div class="story-bridge" aria-hidden="true">
     <div class="sb-line"></div>
-    <div class="sb-label">AI Project Archive · 2026</div>
+    <div class="sb-label">AI 项目档案馆 · 2026</div>
     <div class="sb-line"></div>
   </div>
 
   <!-- ═══════════════════════════════════════════
        FEATURED PROJECT STRIP
   ═══════════════════════════════════════════ -->
-  <section class="featured-section" id="featuredSection" aria-label="Featured projects">
+  <section class="featured-section" id="featuredSection" aria-label="精选作品">
     <div class="featured-header">
-      <span class="fh-label">PROJECT CINEMA</span>
+      <span class="fh-label">项目影院</span>
       <span class="fh-sep">—</span>
-      <span class="fh-title">Featured Works</span>
+      <span class="fh-title">精选作品</span>
     </div>
     <div class="featured-strip" id="featuredStrip">
       <!-- JS-rendered -->
@@ -179,7 +153,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-01" data-scene-id="scene-01">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 01 · Ideas</div>
+      <div class="scene-kicker">第一幕 · 想法</div>
       <div class="scene-number">01</div>
       <div class="scene-text">
         <h2 class="scene-heading">Complex Ideas</h2>
@@ -197,45 +171,45 @@
       <!-- Visual Anchor: Idea Fragments -->
       <div class="scene-visual" aria-hidden="true">
         <div class="idea-fragment idea-fragment--1">
-          <div class="if-label">paper</div>
+          <div class="if-label">论文</div>
           <div class="if-content">Attention Is All You Need</div>
         </div>
         <div class="idea-fragment idea-fragment--2">
-          <div class="if-label">note</div>
-          <div class="if-content">...emergent behavior in large models...</div>
+          <div class="if-label">笔记</div>
+          <div class="if-content">……大模型里的涌现行为……</div>
         </div>
         <div class="idea-fragment idea-fragment--3">
-          <div class="if-label">screenshot</div>
-          <div class="if-content">[[ terminal output ]]</div>
+          <div class="if-label">截图</div>
+          <div class="if-content">终端输出</div>
         </div>
         <div class="idea-fragment idea-fragment--4">
-          <div class="if-label">book</div>
+          <div class="if-label">书</div>
           <div class="if-content">The Art of Doing Science and Engineering</div>
         </div>
         <div class="idea-pipeline" aria-hidden="true">
-          <span>paper</span>
+          <span>论文</span>
           <span class="pipe-arrow">→</span>
-          <span>note</span>
+          <span>笔记</span>
           <span class="pipe-arrow">→</span>
-          <span>concept</span>
+          <span>概念</span>
         </div>
       </div>
       <div class="scene-artifacts">
         <div class="artifact-card artifact-paper">
           <div class="artifact-icon">📄</div>
-          <div class="artifact-label">Paper</div>
+          <div class="artifact-label">论文</div>
         </div>
         <div class="artifact-card artifact-book">
           <div class="artifact-icon">📖</div>
-          <div class="artifact-label">Book</div>
+          <div class="artifact-label">书</div>
         </div>
         <div class="artifact-card artifact-screenshot">
           <div class="artifact-icon">🖼</div>
-          <div class="artifact-label">Screenshot</div>
+          <div class="artifact-label">截图</div>
         </div>
         <div class="artifact-card artifact-note">
           <div class="artifact-icon">🗒</div>
-          <div class="artifact-label">Note</div>
+          <div class="artifact-label">笔记</div>
         </div>
       </div>
     </div>
@@ -246,7 +220,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-02" data-scene-id="scene-02">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 02 · Beyond Chat</div>
+      <div class="scene-kicker">第二幕 · 聊天之外</div>
       <div class="scene-number">02</div>
       <div class="scene-text">
         <h2 class="scene-heading">AI Beyond Chat</h2>
@@ -266,26 +240,26 @@
         <div class="pipeline-flow">
           <div class="pf-node pf-chat">
             <div class="pfn-icon">💬</div>
-            <div class="pfn-label">Chat</div>
-            <div class="pfn-desc">AI stays here</div>
+            <div class="pfn-label">聊天</div>
+            <div class="pfn-desc">AI 原本停在这里</div>
           </div>
           <div class="pf-arrow">→</div>
           <div class="pf-node pf-terminal">
             <div class="pfn-icon">⌨</div>
-            <div class="pfn-label">Terminal</div>
-            <div class="pfn-desc">AI executes here</div>
+            <div class="pfn-label">终端</div>
+            <div class="pfn-desc">在这里执行</div>
           </div>
           <div class="pf-arrow">→</div>
           <div class="pf-node pf-web">
             <div class="pfn-icon">🌐</div>
-            <div class="pfn-label">Web</div>
-            <div class="pfn-desc">AI publishes here</div>
+            <div class="pfn-label">网页</div>
+            <div class="pfn-desc">在这里发布</div>
           </div>
           <div class="pf-arrow">→</div>
           <div class="pf-node pf-project">
             <div class="pfn-icon">📁</div>
-            <div class="pfn-label">Project</div>
-            <div class="pfn-desc">AI collaborates here</div>
+            <div class="pfn-label">项目</div>
+            <div class="pfn-desc">在这里协作</div>
           </div>
         </div>
       </div>
@@ -295,13 +269,13 @@
             <span class="tb-dot tb-red"></span>
             <span class="tb-dot tb-yellow"></span>
             <span class="tb-dot tb-green"></span>
-            <span class="tb-title">bash — ai-agent</span>
+            <span class="tb-title">bash — ai-agent（示例）</span>
           </div>
           <div class="terminal-body">
             <div class="tb-line"><span class="tb-prompt">$</span> <span class="tb-sample">ai research --query "attention mechanism"</span></div>
-            <div class="tb-line"><span class="tb-sample">→ fetching 3 papers...</span></div>
-            <div class="tb-line"><span class="tb-sample">→ summarizing...</span></div>
-            <div class="tb-line"><span class="tb-sample">✓ done. 2 outputs generated.</span></div>
+            <div class="tb-line"><span class="tb-sample">→ 找到 3 篇论文……</span></div>
+            <div class="tb-line"><span class="tb-sample">→ 正在整理摘要……</span></div>
+            <div class="tb-line"><span class="tb-sample">✓ 完成，生成 2 份产物。</span></div>
           </div>
         </div>
         <div class="terminal-window">
@@ -326,7 +300,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-03" data-scene-id="scene-03">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 03 · Artifacts</div>
+      <div class="scene-kicker">第三幕 · 产物</div>
       <div class="scene-number">03</div>
       <div class="scene-text">
         <h2 class="scene-heading">Projects Become Artifacts</h2>
@@ -342,22 +316,22 @@
         <div class="artifact-conveyor">
           <div class="ac-node ac-idea">
             <div class="acn-icon">💡</div>
-            <div class="acn-label">Idea</div>
+            <div class="acn-label">想法</div>
           </div>
           <div class="ac-arrow">→</div>
           <div class="ac-node ac-code">
             <div class="acn-icon">⌨</div>
-            <div class="acn-label">Code</div>
+            <div class="acn-label">代码</div>
           </div>
           <div class="ac-arrow">→</div>
           <div class="ac-node ac-doc">
             <div class="acn-icon">📄</div>
-            <div class="acn-label">Doc</div>
+            <div class="acn-label">文档</div>
           </div>
           <div class="ac-arrow">→</div>
           <div class="ac-node ac-artifact">
             <div class="acn-icon">◆</div>
-            <div class="acn-label">Artifact</div>
+            <div class="acn-label">产物</div>
           </div>
         </div>
       </div>
@@ -371,7 +345,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-04" data-scene-id="scene-04">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 04 · Agents</div>
+      <div class="scene-kicker">第四幕 · Agent</div>
       <div class="scene-number">04</div>
       <div class="scene-text">
         <h2 class="scene-heading">Agents Join the Workflow</h2>
@@ -391,7 +365,7 @@
           <div class="an-name">OpenClaw</div>
           <div class="an-desc">本地/云端 Agent 执行 · 项目推进 · 文件修改 · 阶段验收</div>
           <div class="an-status">
-            <span class="status-dot dot-green"></span> active
+            <span class="status-dot dot-green"></span> 使用中
           </div>
         </div>
         <div class="agent-arrow">→</div>
@@ -400,7 +374,7 @@
           <div class="an-name">Hermes</div>
           <div class="an-desc">项目编排 · 报告沉淀 · 工作区管理 · GitHub Pages 发布辅助</div>
           <div class="an-status">
-            <span class="status-dot dot-green"></span> active
+            <span class="status-dot dot-green"></span> 使用中
           </div>
         </div>
         <div class="agent-arrow">→</div>
@@ -409,16 +383,16 @@
           <div class="an-name">Codex</div>
           <div class="an-desc">代码级修改 · 测试 · 构建 · 局部实现 · 技术方案落地</div>
           <div class="an-status">
-            <span class="status-dot dot-green"></span> active
+            <span class="status-dot dot-green"></span> 使用中
           </div>
         </div>
         <div class="agent-arrow">→</div>
         <div class="agent-node">
           <div class="an-avatar">📋</div>
-          <div class="an-name">Phase Report</div>
+          <div class="an-name">阶段报告</div>
           <div class="an-desc">用人能理解的语言复述系统当前状态 · 设计理由 · 修改影响 · 验证结果</div>
           <div class="an-status">
-            <span class="status-dot dot-yellow"></span> review
+            <span class="status-dot dot-yellow"></span> 人工复核
           </div>
         </div>
       </div>
@@ -430,7 +404,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-05" data-scene-id="scene-05">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 05 · Control Tower</div>
+      <div class="scene-kicker">第五幕 · 控制塔</div>
       <div class="scene-number">05</div>
       <div class="scene-text">
         <h2 class="scene-heading">Control Tower</h2>
@@ -447,45 +421,45 @@
       </div>
       <div class="control-tower">
         <div class="tower-header">
-          <span class="tower-title">Personal AI Control Tower</span>
+          <span class="tower-title">个人 AI 控制塔</span>
           <span class="tower-status">
-            <span class="status-dot dot-yellow"></span> Concept Preview — Not Live Data
+            <span class="status-dot dot-yellow"></span> 概念预览 · 非实时数据
           </span>
         </div>
         <div class="tower-metrics">
           <div class="tm-item">
-            <div class="tm-label">Projects</div>
+            <div class="tm-label">项目</div>
             <div class="tm-value tm-sample">~26</div>
-            <div class="tm-note">concept count</div>
+            <div class="tm-note">示意数量</div>
           </div>
           <div class="tm-item">
-            <div class="tm-label">Articles</div>
+            <div class="tm-label">文章</div>
             <div class="tm-value tm-sample">~25</div>
-            <div class="tm-note">in archive</div>
+            <div class="tm-note">示意数量</div>
           </div>
           <div class="tm-item">
-            <div class="tm-label">Research</div>
+            <div class="tm-label">研究</div>
             <div class="tm-value tm-sample">~30</div>
-            <div class="tm-note">notes &amp; reports</div>
+            <div class="tm-note">笔记与报告，示意</div>
           </div>
           <div class="tm-item">
-            <div class="tm-label">Systems</div>
+            <div class="tm-label">系统</div>
             <div class="tm-value tm-sample">6</div>
-            <div class="tm-note">concept signals</div>
+            <div class="tm-note">概念信号</div>
           </div>
         </div>
         <div class="tower-log">
           <div class="log-entry log-sample">
-            <span class="log-time">sample</span>
-            <span class="log-msg">Example signal — Project system concept preview</span>
+            <span class="log-time">示例</span>
+            <span class="log-msg">项目系统：概念预览</span>
           </div>
           <div class="log-entry log-sample">
-            <span class="log-time">sample</span>
-            <span class="log-msg">Example signal — Reading + translation pipeline</span>
+            <span class="log-time">示例</span>
+            <span class="log-msg">阅读与翻译流水线</span>
           </div>
           <div class="log-entry log-sample">
-            <span class="log-time">sample</span>
-            <span class="log-msg">Example signal — Agent execution + VPS monitoring</span>
+            <span class="log-time">示例</span>
+            <span class="log-msg">Agent 执行与 VPS 监测</span>
           </div>
         </div>
         <div class="constellation" id="constellation"></div>
@@ -498,7 +472,7 @@
   ═══════════════════════════════════════════ -->
   <section class="scene" id="scene-06" data-scene-id="scene-06">
     <div class="scene-inner">
-      <div class="scene-kicker">Chapter 06 · Archive</div>
+      <div class="scene-kicker">第六幕 · 档案馆</div>
       <div class="scene-number">06</div>
       <div class="scene-text">
         <h2 class="scene-heading">Artifact Archive</h2>
@@ -511,10 +485,10 @@
       </div>
 
       <!-- Archive Console Header -->
-      <div class="archive-console-header" aria-label="Archive console">
+      <div class="archive-console-header" aria-label="产物档案概况">
         <div class="ach-bar">
-          <span class="ach-title">ARTIFACT ARCHIVE CONSOLE</span>
-          <span class="ach-status"><span class="status-dot dot-green"></span> 9 public · 2 internal · 1 alpha</span>
+          <span class="ach-title">产物档案</span>
+          <span class="ach-status"><span class="status-dot dot-green"></span> 9 个公开 · 2 个内部</span>
         </div>
       </div>
 
@@ -524,8 +498,8 @@
       ═══════════════════════════════════════════ -->
       <div class="preview-wall-wrap" id="previewWallWrap">
         <div class="preview-wall-header">
-          <span class="pwh-label">PREVIEW WALL</span>
-          <span class="pwh-sub">hover to preview · click to open</span>
+          <span class="pwh-label">预览墙</span>
+          <span class="pwh-sub">点“查看”打开</span>
         </div>
         <div class="preview-wall" id="previewWall">
           <!-- JS-rendered -->
@@ -539,24 +513,24 @@
             type="search"
             id="artifactSearch"
             class="artifact-search"
-            placeholder="Search artifacts, projects, status..."
-            aria-label="Search artifacts"
+            placeholder="搜索产物、类型、状态……"
+            aria-label="搜索产物"
             autocomplete="off"
             spellcheck="false"
           />
-          <button class="search-clear" id="searchClear" aria-label="Clear search" style="display:none;">✕</button>
+          <button class="search-clear" id="searchClear" aria-label="清空搜索" style="display:none;">✕</button>
         </div>
       </div>
 
       <!-- Interactive Filter Bar -->
       <div class="artifact-filters" id="artifactFilters">
-        <button data-filter="all" class="filter-chip active">All</button>
-        <button data-filter="Page" class="filter-chip">Page</button>
-        <button data-filter="Tool" class="filter-chip">Tool</button>
-        <button data-filter="Report" class="filter-chip">Report</button>
-        <button data-filter="Article" class="filter-chip">Article</button>
-        <button data-filter="Archive" class="filter-chip">Archive</button>
-        <button data-filter="Internal" class="filter-chip">Internal</button>
+        <button type="button" data-filter="all" class="filter-chip active">全部</button>
+        <button type="button" data-filter="网页" class="filter-chip">网页</button>
+        <button type="button" data-filter="工具" class="filter-chip">工具</button>
+        <button type="button" data-filter="报告" class="filter-chip">报告</button>
+        <button type="button" data-filter="文章" class="filter-chip">文章</button>
+        <button type="button" data-filter="档案" class="filter-chip">档案</button>
+        <button type="button" data-filter="内部" class="filter-chip">内部</button>
       </div>
 
       <!-- JS-rendered artifact grid -->
@@ -565,27 +539,27 @@
       <!-- Empty state -->
       <div id="artifactEmptyState" class="artifact-empty-state" style="display:none;">
         <div class="aes-icon">📭</div>
-        <div class="aes-text">No artifacts in this category yet.</div>
-        <div class="aes-sub">Try "All" to see everything.</div>
+        <div class="aes-text">没有符合条件的产物。</div>
+        <div class="aes-sub">清空搜索，或点“全部”再看。</div>
       </div>
 
       <!-- CTA Grid -->
       <div class="cta-grid">
-        <a href="https://conanxin.github.io/projects/" class="cta-card">
+        <a href="/projects/" class="cta-card">
           <div class="cta-icon">📁</div>
-          <div class="cta-label">Explore Projects</div>
+          <div class="cta-label">浏览全部项目</div>
         </a>
         <a href="https://github.com/conanxin/conanxin.github.io" class="cta-card" target="_blank" rel="noopener noreferrer">
           <div class="cta-icon">🐙</div>
-          <div class="cta-label">Visit GitHub</div>
+          <div class="cta-label">网站源码</div>
         </a>
-        <a href="https://conanxin.github.io/articles/" class="cta-card">
+        <a href="/posts/" class="cta-card">
           <div class="cta-icon">📝</div>
-          <div class="cta-label">Read Notes</div>
+          <div class="cta-label">读文章</div>
         </a>
         <a href="https://x.com/conanxin" class="cta-card" target="_blank" rel="noopener noreferrer">
           <div class="cta-icon">✖</div>
-          <div class="cta-label">Follow on X</div>
+          <div class="cta-label">在 X 上关注</div>
         </a>
       </div>
     </div>
@@ -595,43 +569,25 @@
        CREDITS
   ═══════════════════════════════════════════ -->
   <!-- Mobile Scene Strip (bottom fixed, 1099px and below) -->
-  <nav class="mobile-scene-strip" id="mobileSceneStrip" aria-label="Scene navigation">
+  <nav class="mobile-scene-strip" id="mobileSceneStrip" aria-label="六幕导航">
     <div class="mss-inner">
-      <div class="mss-item active" data-scene-target="hero">
-        <span>TOP</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-01">
-        <span>01</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-02">
-        <span>02</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-03">
-        <span>03</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-04">
-        <span>04</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-05">
-        <span>05</span>
-      </div>
-      <div class="mss-item" data-scene-target="scene-06">
-        <span>06</span>
-      </div>
+      <a class="mss-item active" href="#hero"><span>开场</span></a>
+      <a class="mss-item" href="#scene-01" aria-label="01 想法"><span>01</span></a>
+      <a class="mss-item" href="#scene-02" aria-label="02 聊天之外"><span>02</span></a>
+      <a class="mss-item" href="#scene-03" aria-label="03 产物"><span>03</span></a>
+      <a class="mss-item" href="#scene-04" aria-label="04 Agent"><span>04</span></a>
+      <a class="mss-item" href="#scene-05" aria-label="05 控制塔"><span>05</span></a>
+      <a class="mss-item" href="#scene-06" aria-label="06 档案馆"><span>06</span></a>
     </div>
   </nav>
 
   <footer class="credits">
     <div class="credits-inner">
-      <p class="credit-line">Designed by Conan Xin</p>
-      <p class="credit-line">Built with Agents</p>
-      <p class="credit-line credit-phase">Public Release · CP-3E Mobile Story Navigation</p>
-      <p class="credit-line credit-note">Conan AI Project Cinema · Public Project Archive</p>
+      <p class="credit-line">设计：Conan Xin</p>
+      <p class="credit-line">与 Agent 协作完成</p>
+      <p class="credit-line credit-note">Conan AI Project Cinema · 公开的项目档案</p>
     </div>
   </footer>
-
-  <!-- Expand Tooltip -->
-  <div class="expand-tooltip" id="expandTooltip"></div>
 
   <script src="./artifacts.js"></script>
   <script src="./app.js"></script>

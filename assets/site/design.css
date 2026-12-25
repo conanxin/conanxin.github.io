@@ -154,5 +154,13 @@ body.site-unified[data-site-column]{--site-gutter:max(20px,calc((100vw - var(--s
 body.site-unified[data-site-column]>:is(.site-header,.site-footer){margin-left:calc(-1*var(--site-gutter));margin-right:calc(-1*var(--site-gutter))}
 body.site-unified[data-site-column]>.site-breadcrumb{width:100%}
 
+/* Full-screen tools that lay <body> out as a row: header, breadcrumb and tool share the first screen, the footer follows below. */
+html:has(>body[data-site-layout="app"]),body[data-site-layout="app"]{display:block;height:auto;overflow:visible}
+.site-app-screen{display:flex;flex-direction:column;height:max(100vh,640px);height:max(100dvh,640px)}
+.site-app-screen>*{flex-shrink:0}
+.site-app-screen>.site-app{flex:1 1 0;min-height:0;display:flex}
+.site-app>*{max-height:100%}
+.site-app-screen>.site-breadcrumb,.site-app-screen>.site-breadcrumb :is(a,summary){color:inherit}
+
 /* Formulas carry an absolutely positioned text copy; keep it inside the scrolling table. */
 body.site-unified .site-table-scroll{position:relative}

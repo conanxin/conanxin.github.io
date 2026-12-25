@@ -51,6 +51,31 @@ class SiteOptimizationTests(unittest.TestCase):
                 self.assertEqual(f'data-site-column="{column}"' in built, column is not None, rule)
                 self.assertEqual('data-site-column' in built, column is not None, rule)
 
+    def test_header_and_footer_stay_out_of_a_body_laid_out_as_a_row(self):
+        path = 'projects/automata-little-archivist/x/index.html'
+        page = PAGE.replace('<main>', '<div id="ui"></div><main>')
+        with tempfile.TemporaryDirectory() as tmp:
+            css = Path(tmp) / path.replace('index.html', 'own.css')
+            css.parent.mkdir(parents=True)
+            for rule, app in (('html, body {height:100%}\nbody {display: flex; color:red}', True), ('body{display:block}', False),
+                              ('body{display:flex;flex-direction:column}', False), ('main{display:flex}', False)):
+                css.write_text(rule, encoding='utf-8')
+                built, _ = transform(page, path, Path(tmp))
+                self.assertEqual('data-site-layout="app"' in built, app, rule)
+                if app:
+                    order = [built.index(x) for x in ('class="site-app-screen"', '<header class="site-header"', 'class="site-app"',
+                                                      'id="ui"', '</main>', 'class="site-footer"')]
+                    self.assertEqual(order, sorted(order))
+                    self.assertIn('</main></div></div><div class="site-footer">', built)
+                else:
+                    self.assertNotIn('site-app', built)
+
+    def test_little_archivist_pages_use_the_app_layout(self):
+        for version in range(1, 7):
+            path = f'projects/automata-little-archivist/v0_{version}/index.html'
+            built, _ = transform((REPO / path).read_text(encoding='utf-8'), path, REPO)
+            self.assertIn('data-site-layout="app"', built, path)
+
     def test_404_exists_and_stays_out_of_directory(self):
         self.assertTrue((REPO / '404.html').is_file())
         self.assertFalse(public_route('404.html'))

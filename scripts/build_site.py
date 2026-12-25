@@ -146,20 +146,31 @@ def nav_header(path, skip_target='#site-main-start'):
 
 BODY_RULE = re.compile(r'(?:^|[}\s,])body(?:\.[\w-]+)?\s*\{([^}]*)\}')
 
-def body_column(html, path, root):
-    """Column width (px) of a page that uses <body> itself as its text column, else None.
-
-    The shared theme resets body width and padding so the header can span the page;
-    without this, such pages run their text into the edge of the screen."""
+def body_rules(html, path, root):
+    """Declarations of the page's own `body { ... }` rules, inline and in its local stylesheets."""
     css=' '.join(re.findall(r'<style[^>]*>(.*?)</style>',html,re.S|re.I))
     for href in re.findall(r'<link[^>]+href="([^"?#]+\.css)',html):
         if re.match(r'(?:https?:)?//',href): continue
         f=root/href.lstrip('/') if href.startswith('/') else (root/path).parent/href
         if f.is_file(): css+=' '+f.read_text(encoding='utf-8')
-    for rule in BODY_RULE.findall(re.sub(r'/\*.*?\*/','',css,flags=re.S)):
+    return BODY_RULE.findall(re.sub(r'/\*.*?\*/','',css,flags=re.S))
+
+def body_column(html, path, root):
+    """Column width (px) of a page that uses <body> itself as its text column, else None.
+
+    The shared theme resets body width and padding so the header can span the page;
+    without this, such pages run their text into the edge of the screen."""
+    for rule in body_rules(html,path,root):
         width=re.search(r'(?:^|[;\s])max-width\s*:\s*(\d+)px',rule)
         if width and re.search(r'(?:^|[;\s])padding[\w-]*\s*:[^;]*[1-9]',rule): return int(width[1])
     return None
+
+def body_is_row(html, path, root):
+    """Whether <body> itself is a row, as in full-screen tools (panel | canvas).
+
+    The added header and footer would become columns of that row and squeeze the canvas to nothing."""
+    return any(re.search(r'(?:^|[;\s])display\s*:\s*flex',rule) and not re.search(r'flex-direction\s*:\s*column',rule)
+               for rule in body_rules(html,path,root))
 
 def transform(html, path, root=None):
     parser=Structure(html)
@@ -241,6 +252,10 @@ def transform(html, path, root=None):
     footer=('<div class="site-footer"><div class="site-footer__inner"><span>Xin Conan · 记录思考与实验</span><div class="site-footer__links">'
       '<a href="/site-map/">站点目录</a><a href="/content-index/">内容索引</a><a href="/feed.xml">RSS 订阅</a><a href="mailto:hello@xin-conan.me">联系</a><a href="https://github.com/conanxin/conanxin.github.io">GitHub</a></div></div></div>')
     if kind=='utility':footer='</div>'+footer
+    app=bool(root) and kind=='special' and body_is_row(html,path,root)
+    if app:
+        top='<div class="site-app-screen">'+top+'<div class="site-app">'
+        footer='</div></div>'+footer
     # The SpaceX long-form reader owns its theme, layout and reading modes.
     # Keep the shared brand chrome and identity, but avoid site-unified's
     # !important overrides of the project's dark/light CSS variables.
@@ -251,6 +266,7 @@ def transform(html, path, root=None):
     if column:
         raw=attribute(raw,'data-site-column',str(column))
         raw=attribute(raw,'style',';'.join(filter(None,[(body.attrs.get('style') or '').strip().rstrip(';'),f'--site-column:{column}px'])))
+    if app: raw=attribute(raw,'data-site-layout','app')
     raw=attribute(raw,'data-site-kind',kind)
     raw=attribute(raw,'data-site-theme','project-native' if kind=='special' else 'unified-v1')
     patched[body.start]=raw

@@ -1,8 +1,10 @@
 # AI Makes Coding Easier
 
-**作者**: Aleksandar Turkovic  
-**发布时间**: 2024-2025年  
+**作者**: Ivan Turkovic  
+**发布时间**: 2026年2月25日  
 **主题**: AI 辅助编程的 burnout 危机，工程师的认知健康
+
+> 早期笔记：写作时没有附上原文，内容未经核对。依据原文《AI Made Writing Code Easier. It Made Being an Engineer Harder.》写的笔记见 [[ai-made-coding-easier-engineering-harder]]。
 
 ---
 

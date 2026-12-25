@@ -305,7 +305,7 @@ AI X 泡沫中的许多人说这些 AI 表现出意识的特征 —— 它们是
 - [[as-rocks-may-think]] — Eric Jang：推理模型与自动化研究
 - [[meaning-making-uncertainty]] — Cedric Chin：意义构建与不确定性
 - [[the-moat-is-money]] — Elliot Bonneville：唯一的护城河是钱
-- [[community-is-not-replicable]] — David Westenberg：社区不可替代
+- [[community-is-not-replicable]] — Joan Westenberg：社区不可替代
 - [[tool-shaped-objects]] — Will Manidis：工具形状的物体
 - [[ai-era-creator-synthesis]] — AI 时代创作者生存指南综合
 

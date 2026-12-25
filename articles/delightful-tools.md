@@ -1,8 +1,10 @@
 # Delightful Tools
 
-**作者**: Henry (通常与 Andy Matuschak 等工具思考者相关联)  
-**发布时间**: 2023-2024年  
+**作者**: Henry Desroches  
+**发布时间**: 2026年1月  
 **主题**: 愉悦工具的设计哲学，从功能到体验的升华
+
+> 早期笔记：写作时没有附上原文，内容未经核对。依据原文《A Website to Destroy All Websites》写的笔记见 [[convivial-web]]。
 
 ---
 

@@ -1,8 +1,10 @@
 # Community is Not Replicable
 
-**作者**: David Westenberg  
-**发布时间**: 2023-2024年  
+**作者**: Joan Westenberg  
+**发布时间**: 2026年2月11日  
 **主题**: 社区的本质、不可替代性，以及为什么社区是终极护城河
+
+> 早期笔记：写作时没有附上原文，内容未经核对。依据原文《Communities are not fungible》写的笔记见 [[communities-are-not-fungible]]。
 
 ---
 

@@ -44,6 +44,14 @@ class PublishScopeTests(unittest.TestCase):
             self.assertTrue(is_publishable(path), path)
 
 
+class PipelineTests(unittest.TestCase):
+    def test_checks_of_two_pull_requests_do_not_cancel_each_other(self):
+        flow = (REPO / '.github/workflows/pages.yml').read_text(encoding='utf-8')
+        group = next(line for line in flow.splitlines() if line.strip().startswith('group:'))
+        self.assertIn("'deploy' || github.ref", group)
+        self.assertIn("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}", flow)  # deploys wait, never stop
+
+
 class LatestTests(unittest.TestCase):
     def setUp(self):
         self.listing = (REPO / 'posts/index.html').read_text(encoding='utf-8')

@@ -19,6 +19,8 @@
     <meta name="twitter:title" content="术语简表">
     <meta name="twitter:description" content="Arrow (1962) 论文核心术语中英对照简表：干中学、生产函数、技术变迁、内生的、外生的、资本—劳动比、社会最优等重要概念速查。">
     <meta name="twitter:image" content="https://conanxin.github.io/projects/arrow-learning-by-doing-1962/assets/images/og-image.png">
+    <link rel="stylesheet" href="../assets/vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
@@ -39,7 +41,8 @@
         <div class="d-flex align-items-center gap-2 mb-4">
             <span class="badge bg-primary">📖 术语表</span>
             <a href="../index.html" class="small text-muted">← 返回首页</a>
-            <span class="badge bg-secondary ms-auto" id="resultCount"></span>
+            <input class="form-control form-control-sm ms-auto" id="searchInput" type="search" aria-label="搜索术语" placeholder="搜索术语…" style="width:170px;">
+            <span class="badge bg-secondary" id="resultCount"></span>
         </div>
         <h1 class="page-title">核心术语中英对照表</h1>
 
@@ -158,9 +161,9 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="../assets/vendor/bootstrap.bundle.min.js"></script>
+    <script src="../assets/vendor/katex/katex.min.js"></script>
+    <script src="../assets/vendor/katex/auto-render.min.js"></script>
     <script>
         function applyTheme(t) {
             document.documentElement.setAttribute('data-theme', t);
@@ -182,8 +185,6 @@
             });
             var badge=document.getElementById("resultCount");
             if(badge) badge.textContent=count>0?count+' 条结果':'';
-        });
-            document.getElementById('resultCount').textContent = count > 0 ? count + ' 条结果' : '';
         });
 
         document.addEventListener('DOMContentLoaded', function() {

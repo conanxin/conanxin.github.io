@@ -188,26 +188,26 @@
 
         <div class="draft-card-pane" id="sections-${d.draft_id}" hidden>
           <h5>sections · status + word_count + citation_ids_used</h5>
-          <table class="data-table">
+          <div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="data-table">
             <thead><tr><th>section_id</th><th>heading</th><th>status</th><th>paragraphs</th><th>word_count</th><th>citations_used (sample)</th></tr></thead>
             <tbody>${sectionsHtml}</tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="draft-card-pane" id="evidence-${d.draft_id}" hidden>
           <h5>evidence_links · citation topology</h5>
-          <table class="data-table">
+          <div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="data-table">
             <thead><tr><th>link_id</th><th>citation_id</th><th>use_count</th><th>first_used_section_id</th></tr></thead>
             <tbody>${evidenceLinksHtml}</tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="draft-card-pane" id="revisions-${d.draft_id}" hidden>
           <h5>revision_history · timeline-style</h5>
-          <table class="data-table">
+          <div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="data-table">
             <thead><tr><th>rev_id</th><th>at</th><th>author</th><th>summary_zh</th><th>sections_modified</th><th>paragraphs</th></tr></thead>
             <tbody>${revisionsHtml}</tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="draft-card-pane" id="archive-${d.draft_id}" hidden>

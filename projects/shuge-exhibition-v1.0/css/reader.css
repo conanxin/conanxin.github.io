@@ -28,7 +28,7 @@ body.shuge-reader main .objects-grid,body.shuge-reader main .cards-grid-3{displa
 body.shuge-reader main .object-card,body.shuge-reader main .card,body.shuge-reader main .public-page-block{background:#fcfbf8!important;border:1px solid #e4e0d8!important;border-radius:3px!important;box-shadow:none!important;padding:19px 21px!important;min-width:0}
 body.shuge-reader main .object-card-name,body.shuge-reader main .card-title{font:600 17px/1.6 "Noto Serif SC","Songti SC",serif!important;color:#333c33!important}
 body.shuge-reader main .object-card-desc{font:14px/1.85 "Noto Sans SC",sans-serif;color:#58635a}
-body.shuge-reader main .case-section .section-num{font:12px/1.4 sans-serif;color:#9a593b!important}
+body.shuge-reader main .case-section .section-num{display:block;position:static;width:auto;height:auto;background:none;font:600 13px/1.5 "Noto Sans SC",sans-serif;color:#9a593b!important;margin:0 0 4px}
 body.shuge-reader main .question-text{font:500 18px/1.9 "Noto Serif SC","Songti SC",serif!important}
 body.shuge-reader main .takeaway{background:#f2efe8!important;color:#485248!important;border:0!important;border-left:3px solid #b49c88!important;box-shadow:none!important;padding:19px 23px!important}
 body.shuge-reader main .takeaway-label{color:#9a593b!important;font:650 12px/1.6 sans-serif!important}
@@ -38,7 +38,7 @@ body.shuge-reader main th{background:#f3f1ea!important;font-weight:650!important
 body.shuge-reader main .data-table-wrapper,body.shuge-reader main .table-wrapper,body.shuge-reader main .reliability-tier-table{max-width:100%;overflow-x:auto!important}
 body.shuge-reader main .badge,body.shuge-reader main .status-badge,body.shuge-reader main [class*="badge-"]{font:11px/1.45 "Noto Sans SC",sans-serif!important;padding:3px 7px!important;border-radius:3px!important;box-shadow:none!important}
 .reader-details{background:#fff!important;border:1px solid #dedbd4!important;border-radius:4px!important;margin:23px 0!important;max-width:none!important;padding:0!important}
-.reader-details>summary{font:600 14px/1.8 "Noto Sans SC",sans-serif!important;color:#4d5a4f!important;cursor:pointer;padding:16px 22px;list-style:auto}
+.reader-details>summary{font:600 14px/1.8 "Noto Sans SC",sans-serif!important;color:#4d5a4f!important;cursor:pointer;padding:16px 22px}
 .reader-details>summary::marker{color:#9a593b}.reader-details[open]>summary{border-bottom:1px solid #e6e3db}
 .reader-detail-inner{padding:20px 22px;overflow-x:auto;max-width:100%}
 body.shuge-reader main .reader-details section{margin:0!important;padding:12px 0!important;border:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important}

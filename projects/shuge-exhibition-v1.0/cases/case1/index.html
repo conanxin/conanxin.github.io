@@ -108,11 +108,11 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
   var eHtml = '<p>' + e.summary + '</p>';
   if (e.evidence_ledger_samples && e.evidence_ledger_samples.length) {
     eHtml += '<h3 style="font-size:1rem;margin-top:1rem">Evidence ledger 样本</h3>';
-    eHtml += '<table class="meta-table"><thead><tr><th>citation_id</th><th>matched_terms</th><th>retrieval_score</th><th>text_reliability</th></tr></thead><tbody>';
+    eHtml += '<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="meta-table"><thead><tr><th>citation_id</th><th>matched_terms</th><th>retrieval_score</th><th>text_reliability</th></tr></thead><tbody>';
     e.evidence_ledger_samples.forEach(function(l) {
       eHtml += '<tr><td><span class="mono">' + l.citation_id + '</span></td><td><span class="mono">' + l.matched_terms + '</span></td><td><span class="mono">' + l.retrieval_score.toFixed(2) + '</span></td><td><span class="mono">' + l.text_reliability + '</span></td></tr>';
     });
-    eHtml += '</tbody></table>';
+    eHtml += '</tbody></table></div>';
   }
   document.getElementById('e1').innerHTML = eHtml;
 

@@ -177,7 +177,7 @@
     if (!host) return;
     var placeMap = {};
     places.forEach(function (p) { placeMap[p.place_id] = p; });
-    var html = '<table class="meta-table"><thead><tr><th>Place</th><th>Category</th><th>Status</th><th>Bound Cards</th><th>Citation IDs</th></tr></thead><tbody>';
+    var html = '<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="meta-table"><thead><tr><th>Place</th><th>Category</th><th>Status</th><th>Bound Cards</th><th>Citation IDs</th></tr></thead><tbody>';
     places.forEach(function (p) {
       var binding = placeEvidence.by_place[p.place_id];
       var cardList = (binding && binding.evidence_card_ids.length) ? binding.evidence_card_ids.join(', ') : '<span class="dim">—</span>';
@@ -192,7 +192,7 @@
         '<td>' + citeList + '</td>' +
       '</tr>';
     });
-    html += '</tbody></table>';
+    html += '</tbody></table></div>';
     host.innerHTML = html;
   }
 

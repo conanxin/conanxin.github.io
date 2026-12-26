@@ -67,7 +67,7 @@ body {
 
 .map-disclaimer {
   font-size: 0.8rem;
-  color: var(--accent-red);
+  color: #e3a9ae;
   background: rgba(139,64,73,0.12);
   border: 1px solid rgba(139,64,73,0.25);
   border-radius: 6px;
@@ -561,3 +561,5 @@ body {
     padding: 1rem 0.75rem;
   }
 }
+
+.stage-chip.active .chip-count { color: #fff; }

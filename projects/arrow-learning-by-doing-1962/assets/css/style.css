@@ -982,3 +982,6 @@ body[data-theme="dark"] .eq-star { color: #707080; }
 
 /* 公式自带的绝对定位文本要留在滚动面板内，否则页面底部会多出大片空白 */
 #ftMain { position: relative; }
+
+/* Bootstrap yellow cannot be read on this light page. */
+body:not([data-theme="dark"]) .text-warning { color: #8a5f00 !important; }

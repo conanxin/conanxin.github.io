@@ -1761,3 +1761,7 @@ section { padding: 80px 0; }
   .filter-tab { padding: 6px 8px; font-size: 0.74rem; }
   .emotion-tag { padding: 6px 10px; font-size: 0.78rem; }
 }
+
+/* The tag colours are pale: darker text on them. */
+.action-sell, .action-exchange, .action-giveaway, .action-donate, .action-keep { color: #4a4440; }
+.roadmap-phase { color: #2c2825; }

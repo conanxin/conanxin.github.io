@@ -325,6 +325,7 @@ section { padding: 4rem 0; }
 /* ==================== MAP ==================== */
 #map { background: #1a1814; color: #f5f0e8; }
 #map .section-title { color: #f5f0e8; }
+#source-notes .section-title { color: #f5f0e8; }
 #map .section-desc { color: #8a7f6a; }
 
 .map-layout {
@@ -1186,3 +1187,6 @@ section { padding: 4rem 0; }
   footer { display: none !important; }
   a[href]::after { content: none !important; }
 }
+
+.poem-filter-tab.is-active { color: #f5f0e8; }
+.detail-placeholder { color: #a3967e; }

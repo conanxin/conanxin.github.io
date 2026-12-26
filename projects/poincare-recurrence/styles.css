@@ -558,7 +558,7 @@ canvas { display: block; max-width: 100%; }
   font-size: 0.85rem;
   line-height: 1.8;
 }
-.footer-note { font-size: 0.75rem; color: #445; margin-top: 4px; }
+.footer-note { font-size: 0.75rem; color: #8d93b8; margin-top: 4px; }
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {

@@ -328,7 +328,8 @@ tbody tr:last-child td { border-bottom: none; }
   border-color: var(--c-accent);
 }
 .roadmap-switcher button .ttl { font-weight: 600; font-size: 0.95rem; }
-.roadmap-switcher button .meta { font-size: 0.78rem; opacity: 0.8; margin-top: 2px; }
+.roadmap-switcher button.active { background: #047857; border-color: #047857; }
+.roadmap-switcher button .meta { font-size: 0.78rem; opacity: 0.9; margin-top: 2px; }
 .roadmap-panel { display: none; }
 .roadmap-panel.active { display: block; }
 

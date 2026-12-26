@@ -4,9 +4,15 @@ html{scroll-behavior:smooth}
 html body.site-unified{--bg-primary:var(--site-bg);--bg-secondary:var(--site-paper);--bg-tertiary:#f0eee8;--text-primary:var(--site-ink);--text-secondary:#56645c;--text-muted:#69756e;--border-color:var(--site-line);--accent-green:#365e4c;--accent-blue:#365f72;--accent-orange:#995b3f;--accent-purple:#69566c;--accent-red:#a54338;--font-mono:var(--site-sans);--font-sans:var(--site-sans);--paper-white:#fff;--card-cream:#f7f5ef;--evidence-tint:#f2f0e9;--rule-gray:var(--site-line);--archival-brown:var(--site-muted);--ink-charcoal:var(--site-ink);--seal-red:var(--site-accent);--bg:var(--site-bg);--paper:#fff;--ink:var(--site-ink);--muted:var(--site-muted);--line:var(--site-line);--green:var(--site-green);--serif:var(--site-serif);--sans:var(--site-sans);margin:0!important;padding:0!important;width:auto!important;max-width:none!important;min-width:0!important;background:var(--site-bg)!important;color:var(--site-ink)!important;font:16px/1.9 var(--site-sans)!important;-webkit-font-smoothing:antialiased}
 body.site-unified *,body.site-unified *::before,body.site-unified *::after{box-sizing:border-box}
 body.site-unified [data-site-chrome]{display:none!important}
-body.site-unified a{color:var(--site-green);text-underline-offset:4px}
+/* Links that look like buttons keep the text colour that belongs to their own background. */
+body.site-unified a:where(:not(.btn,.btn-primary,.primary-link,.hero-cta,.nav-card,.skip,.skip-link)){color:var(--site-green);text-underline-offset:4px}
 body.site-unified a:hover{color:var(--site-accent)}
 body.site-unified a:focus-visible,body.site-unified summary:focus-visible,body.site-unified button:focus-visible{outline:2px solid var(--site-accent);outline-offset:4px}
+/* The shared header, breadcrumb and footer look the same on every page: what a page writes for header, nav, a or footer
+   stops here. These rules stand before the shared ones and have the same weight. */
+.site-skip,.site-header,.site-header__inner,.site-brand,.site-nav,.site-breadcrumb,.site-local,.site-local__links,.site-footer,.site-footer__inner,.site-footer__links{all:revert;box-sizing:border-box}
+.site-brand small,.site-nav a,.site-breadcrumb a,.site-breadcrumb span,.site-breadcrumb summary,.site-footer a,.site-footer span{all:revert;box-sizing:border-box}
+.site-header{font:16px/1.9 var(--site-sans);color:var(--site-ink)}
 .site-skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 15px;z-index:9999}.site-skip:focus{left:10px}
 .site-header{background:#fff;border-bottom:1px solid var(--site-line);position:relative;z-index:50}
 .site-header__inner{max-width:1176px;margin:auto;padding:22px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}

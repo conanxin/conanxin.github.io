@@ -1027,13 +1027,13 @@ a:hover{color:var(--accent-purple)}
     padding: 12px 16px;
     margin-bottom: 10px;
 }
-.reading-title {
+.lecture-notes-section .reading-title {
     font-size: 14px;
     font-weight: 600;
     color: #1a1a2e;
     margin-bottom: 6px;
 }
-.reading-why, .reading-how {
+.lecture-notes-section .reading-why, .lecture-notes-section .reading-how {
     font-size: 13px;
     color: #444;
     line-height: 1.5;
@@ -1667,3 +1667,8 @@ a:hover{color:var(--accent-purple)}
 .route-copy-btn { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; color: var(--text-secondary); }
 .route-copy-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
 @media (max-width: 640px) { .route-rs-row { flex-direction: column; gap: 2px; } .quiz-retry-mistakes-btn { display: block; margin: 4px 0 0; } }
+
+/* The reading list stands on the dark page, the lecture notes on light cards: each keeps text that can be read. */
+.lecture-notes-section .lecture-notes-title { color: #fff; }
+.lecture-notes-section .lecture-note-card, .lecture-notes-section .btn-outline { color: #333; }
+.session-week-badge { color: #c4c4e8; }

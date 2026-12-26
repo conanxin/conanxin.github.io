@@ -936,6 +936,14 @@ sup a[href^="#footnote"]:hover {
 
 .compare-table tr:hover { background: var(--bg-card); }
 
+/* 手机：四列放不下时横向滚动，不把“状态”挤成一字一行 */
+@media (max-width: 600px) {
+  .compare-table { min-width: 520px; }
+  .compare-table th, .compare-table td { padding: 0.7rem; }
+  .compare-table th:first-child, .compare-table td:first-child { width: 5.5em; }
+  .compare-table th:last-child, .compare-table td:last-child { white-space: nowrap; }
+}
+
 .compare-table td.ok { color: var(--status-ok); font-weight: 600; }
 .compare-table td.warn { color: var(--status-warn); font-weight: 600; }
 .compare-table td.fail { color: var(--status-fail); font-weight: 600; }

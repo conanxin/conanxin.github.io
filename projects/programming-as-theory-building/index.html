@@ -19,6 +19,7 @@ button.btn-primary:hover{background:#f0f0f0}
 button.btn-secondary{background:#c9a227;color:#2c2c2c}
 button.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.6);color:#fff}
 button.btn-outline:hover{background:rgba(255,255,255,0.15)}
+button.btn-outline[onclick^="copySection"]{color:#3d5a4c;border-color:#b9c6bf}
 .overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;padding:40px 0}
 .ov-card{background:#fff;border:1px solid #e0ddd5;border-radius:6px;padding:18px}
 .ov-card h3{color:#3d5a4c;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
@@ -192,7 +193,7 @@ body.show-pid .translation-paragraph::before{
 .sec-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .sec-title{font-size:1.2em;color:#3d5a4c;font-family:Georgia,serif;margin:0}
 .sec-title .en{font-size:11px;color:#aaa;font-weight:normal;margin-left:7px;font-family:inherit}
-.sec-num{font-size:11px;color:#bbb;margin-right:8px}
+.sec-num{font-size:11px;color:#767676;margin-right:8px}
 
 /* ── Cards / Grid ── */
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -308,7 +309,7 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#c9a227}
 <input type="checkbox" id="pidToggle">
 显示段落编号（用于引用，默认关闭）
 </label>
-<small style="color:#aaa">PID 作为内部锚点存储在 data-pid 属性中，不显示在正文阅读流中。</small>
+<small style="color:#767676">PID 作为内部锚点存储在 data-pid 属性中，不显示在正文阅读流中。</small>
 </div>
 </div>
 <!-- Search -->

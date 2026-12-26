@@ -806,7 +806,7 @@ section { padding: 72px 0; }
 }
 
 /* Footer */
-.site-footer {
+.page-footer {
   padding: 48px 24px;
   text-align: center;
   border-top: 1px solid var(--bg-paper);
@@ -1207,7 +1207,7 @@ a:focus-visible {
   .modal-overlay,
   .route-active-info,
   .graph-legend,
-  .site-footer { display: none !important; }
+  .page-footer { display: none !important; }
 
   body {
     background: #fff !important;

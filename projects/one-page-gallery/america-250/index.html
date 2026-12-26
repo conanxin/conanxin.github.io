@@ -50,7 +50,7 @@ button { color: inherit; }
 }
 .skip-link:focus { top: 1rem; }
 
-.site-header {
+.page-header {
   position: relative;
   z-index: 20;
   min-height: 88px;
@@ -387,7 +387,7 @@ button { color: inherit; }
 .source-band div { display: flex; gap: 1.2rem; white-space: nowrap; }
 .source-band a { color: white; text-underline-offset: 4px; }
 
-.site-footer {
+.page-footer {
   min-height: 420px;
   position: relative;
   display: grid; place-items: center;
@@ -397,8 +397,8 @@ button { color: inherit; }
   text-align: center;
 }
 .footer-250 { position: absolute; font: 900 clamp(16rem, 48vw, 48rem)/.7 Arial Black, Impact, sans-serif; letter-spacing: -.12em; opacity: .18; }
-.site-footer p { position: relative; max-width: 680px; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 4rem); line-height: 1.1; }
-.site-footer a { position: absolute; bottom: 2rem; right: 3rem; font-size: .75rem; }
+.page-footer p { position: relative; max-width: 680px; font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 4rem); line-height: 1.1; }
+.page-footer a { position: absolute; bottom: 2rem; right: 3rem; font-size: .75rem; }
 
 .drawer-backdrop {
   position: fixed; inset: 0; z-index: 80;
@@ -492,7 +492,7 @@ button { color: inherit; }
 }
 
 @media (max-width: 760px) {
-  .site-header { position: relative; min-height: 72px; grid-template-columns: 1fr auto; padding: .75rem 1rem; }
+  .page-header { position: relative; min-height: 72px; grid-template-columns: 1fr auto; padding: .75rem 1rem; }
   .main-nav { display: none; }
   .brand-name { display: inline; }
   .progress-pill span:last-child { display: none; }
@@ -527,8 +527,8 @@ button { color: inherit; }
   .method-grid article { border-right: 0; border-bottom: 1px solid var(--line); }
   .source-band { display: block; padding: 1.4rem; }
   .source-band div { margin-top: 1.4rem; display: grid; gap: .7rem; }
-  .site-footer { min-height: 340px; }
-  .site-footer a { right: 1rem; }
+  .page-footer { min-height: 340px; }
+  .page-footer a { right: 1rem; }
   .book-drawer { width: 100vw; }
   .drawer-scroll { padding: 1rem 1rem 2rem; }
   .drawer-topline { padding-right: 3rem; }
@@ -552,7 +552,7 @@ button { color: inherit; }
 <body>
   <a class="skip-link" href="#library">跳到书单</a>
 
-  <header class="site-header" id="top">
+  <header class="page-header" id="top">
     <a class="brand" href="../" aria-label="返回单页设计馆">
       <span class="brand-mark">250</span>
       <span class="brand-name">返回单页<br>设计馆</span>
@@ -700,7 +700,7 @@ button { color: inherit; }
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="page-footer">
     <div class="footer-250">250</div>
     <p>一张关于自由、矛盾、迁徙、城市与想象力的开放书架。</p>
     <a href="#top">返回顶部 ↑</a>

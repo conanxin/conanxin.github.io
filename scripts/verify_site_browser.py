@@ -25,6 +25,40 @@ RENDERED=r"""()=>{
   for(const e of document.body.querySelectorAll('*'))if(e instanceof HTMLUnknownElement)marks.push('swallowed <'+e.localName+'>');
   return [[...document.querySelectorAll('a[href]')].map(a=>a.href),[...document.querySelectorAll('[id]')].map(e=>e.id),marks.slice(0,3)];
 }"""
+# Text that cannot be told from its background: contrast below 1.8. The background is the nearest solid colour or the
+# mean of a gradient. Left out: text on a picture or in a box that floats over something else, switched-off controls and
+# faded parts (opacity below .5), and single numbers and numerals used as decoration.
+UNSEEN=r"""()=>{
+  for(const a of document.getAnimations())try{a.finish()}catch{}  // a colour on its way from one state to the next
+  const rgb=c=>{const v=(c.match(/[\d.]+/g)||[]).map(Number);return c.startsWith('color(')?[v[0]*255,v[1]*255,v[2]*255,v[3]??1]:[v[0],v[1],v[2],v[3]??1]};
+  const light=c=>{const [r,g,b]=c.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b};
+  const over=(a,b)=>[0,1,2].map(i=>a[i]*a[3]+b[i]*(1-a[3]));
+  const found=[],text=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(let n;n=text.nextNode();){
+    const t=n.data.trim(),e=n.parentElement;
+    if(t.length<2||!/[\p{L}\p{N}]/u.test(t)||/^[\dIVX.\s/+]+$/.test(t)||e.closest('script,style,noscript,template,textarea,option,svg,:disabled,[aria-hidden=true],[aria-disabled=true]'))continue;
+    if(!e.checkVisibility({visibilityProperty:true}))continue;
+    const s=getComputedStyle(e);if((s.webkitBackgroundClip||s.backgroundClip).includes('text'))continue;
+    const layers=[];let faded=1,known=true;
+    for(let p=e;p;p=p.parentElement){
+      const q=getComputedStyle(p),image=q.backgroundImage,own=rgb(q.backgroundColor);faded*=Number(q.opacity);
+      if(image!=='none'){
+        const stops=image.includes('url(')?null:image.match(/(?:rgba?|color)\([^()]*\)/g);
+        if(!stops){known=false;break}
+        const mean=stops.map(rgb).reduce((a,b)=>a.map((x,i)=>x+b[i]/stops.length),[0,0,0,0]);
+        layers.push(mean);if(mean[3]>.98)break;
+      }
+      if(own[3]>0)layers.push(own);
+      if(own[3]===1)break;
+      if(q.position==='absolute'||q.position==='fixed'){known=false;break}
+    }
+    if(!known||faded<.5)continue;
+    const back=layers.reverse().reduce((below,layer)=>over(layer,below),[255,255,255]),ink=rgb(s.webkitTextFillColor||s.color);ink[3]*=faded;
+    const [a,b]=[light(over(ink,back)),light(back)].sort((x,y)=>y-x);
+    if((a+.05)/(b+.05)<1.8)found.push(t.slice(0,24));
+  }
+  return found;
+}"""
 # A table column is crushed when its text stands about one character to the line: no room for two full-width
 # characters, and three lines or more. A column head must not break inside a word (PLACE/S). Folded and hidden
 # parts are opened first, readers open them too.
@@ -741,7 +775,8 @@ try:
   # that leads nowhere, or show readers the word undefined and other leftovers of templates and Markdown.
   # (check_links.py reads the pages as they are written; here their scripts have run.)
   # No table may have a crushed column, on a phone or on a wide screen (CRUSHED).
-  overflow=[];squeezed=[];crushed=[];broken=[];drawn=set()
+  # No text may have the colour of its background (UNSEEN).
+  overflow=[];squeezed=[];crushed=[];unseen=[];broken=[];drawn=set()
   listed=re.findall(r'<loc>https://conanxin\.github\.io([^<]*)</loc>',(root/'sitemap.xml').read_text(encoding='utf-8'))
   page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
@@ -752,6 +787,8 @@ try:
   assert page.evaluate(CRUSHED)==['PLACES'],'a word broken in a column head'
   page.set_content('<p>SHUGE:p<post_id>:<page_seq></p><circle r="5"/><code>[object Object]</code><p>&lt;post_id&gt;</p><svg><circle r="5"/></svg>')
   assert page.evaluate(RENDERED)[2]==['[object Object]','swallowed <post_id>','swallowed <page_seq>'],'texts that readers do not see'
+  page.set_content('<div style="background:#111"><p style="color:#222">dark on dark</p><p style="color:#ddd">fine</p></div><p style="background:linear-gradient(#000,#111);color:#222">dark on a gradient</p><p style="opacity:.3">switched off</p>')
+  assert page.evaluate(UNSEEN)==['dark on dark','dark on a gradient'],'text that cannot be told from its background'
   current='';site=Site(root)
   page.on('pageerror',lambda e:broken.append((current,'script error',str(e).split('\n')[0][:160])))
   page.on('response',lambda r:broken.append((current,r.status,r.url[len(base):])) if r.status>=400 and r.url.startswith(base) else None)
@@ -768,6 +805,7 @@ try:
    for width in (1280,1024,390):
     page.set_viewport_size({'width':width,'height':844})
     crushed+=[(path,width,text) for text in page.evaluate(CRUSHED)]
+   unseen+=[(path,text) for text in page.evaluate(UNSEEN)[:3]]
   page.close()
   archived=lambda path:path.lstrip('/').startswith(ARCHIVED)
   broken=[b for b in broken if not archived(b[0])]
@@ -776,10 +814,12 @@ try:
   print('PAGE_ERROR_SCAN',len(listed),'pages,',len(drawn),'links, broken:',broken or 'none')
   print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none',', squeezed header:',squeezed or 'none')
   print('TABLE_COLUMN_SCAN',len(listed),'pages, crushed columns:',crushed or 'none')
+  print('READABLE_TEXT_SCAN',len(listed),'pages, text like its background:',unseen or 'none')
   if os.environ.get('STRICT_PHONE_WIDTH')=='true':
    assert not overflow,('phone horizontal overflow',overflow)
    assert not squeezed,('header squeezed into a column',squeezed)
    assert not crushed,('table columns with one character to the line',crushed)
+   assert not unseen,('text that cannot be told from its background',unseen)
    assert not broken,('pages with errors or dead links',broken)
   browser.close()
 finally:server.terminate()

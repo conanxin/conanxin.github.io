@@ -38,7 +38,10 @@ SPECIAL_PROJECT_PATH = 'projects/wbw-spacex-mars-cn/index.html'
 # colours make their headings unreadable, so they keep their native theme.
 NATIVE_PROJECTS = {'dufu-luanli-route','poincare-recurrence','pompidou-color-summit','uap-files',
  'programming-as-theory-building','conan-ai-project-cinema','wwdc26-keynote','vonnegut-pbs-now-2005-interview',
- 'how-to-ai-almost-anything-cn','aftergift-prototype','letter-theme-page','automata-little-archivist'}
+ 'how-to-ai-almost-anything-cn','aftergift-prototype','letter-theme-page','automata-little-archivist',
+ 'yang-fudong-fragrant-river','yang-fudong-fragrant-river-public-candidate','one-page-gallery'}
+# Podcast sites made of several dark pages with a navigation of their own.
+NATIVE_PODCASTS = {'ep06-emotional-arena','ep08-scumbag-reflection'}
 WEB_FONT_LINK = re.compile(r'fonts\.(?:googleapis|gstatic)\.com')
 
 CHROME_CLASSES = {'terminal-header','terminal-nav','masthead','topnav','reader-global',
@@ -113,7 +116,7 @@ def attribute(raw, name, value):
 def classify(path):
     if path == SPECIAL_PROJECT_PATH: return 'special'
     parts = path.split('/')
-    if parts[0] == 'projects' and len(parts) > 2 and parts[1] in NATIVE_PROJECTS: return 'special'
+    if len(parts) > 2 and parts[1] in {'projects': NATIVE_PROJECTS, 'drafts': NATIVE_PROJECTS, 'podcast': NATIVE_PODCASTS}.get(parts[0], ()): return 'special'
     if '/oauth/' in '/'+path or path.startswith('connections/'): return 'utility'
     if path=='index.html': return 'home'
     if path in {'posts/index.html','projects/index.html','podcast/index.html','about.html'}: return 'listing'

@@ -28,7 +28,7 @@ a:hover{color:var(--accent-purple)}
 .nav-tabs{position:sticky;top:0;z-index:100;background:rgba(10,10,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color)}
 .nav-tabs-inner{display:flex;gap:4px;padding:12px 24px;max-width:1200px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
 .nav-tabs-inner::-webkit-scrollbar{display:none}
-.tab-btn{padding:7px 16px;border-radius:20px;font-size:13px;color:var(--text-secondary);white-space:nowrap;border:1px solid transparent;transition:var(--transition)}
+.tab-btn{padding:7px 16px;background:transparent;border-radius:20px;font-size:13px;color:var(--text-secondary);white-space:nowrap;border:1px solid transparent;transition:var(--transition)}
 .tab-btn:hover{color:var(--text-primary);background:rgba(102,126,234,.1)}
 .tab-btn.active{background:rgba(102,126,234,.15);border-color:rgba(102,126,234,.4);color:var(--accent-purple);font-weight:500}
 .main-container{max-width:1200px;margin:0 auto;padding:0 20px}
@@ -156,7 +156,7 @@ a:hover{color:var(--accent-purple)}
 .modal-close{position:absolute;top:12px;right:16px;font-size:24px;color:var(--text-muted);transition:var(--transition);line-height:1;z-index:1}
 .modal-close:hover{color:#fff}
 .modal-body{padding:28px}
-.site-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:48px 24px;margin-top:60px}
+.page-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:48px 24px;margin-top:60px}
 .footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .footer-disclaimer{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.15);border-radius:var(--radius-sm);padding:16px}
 .footer-disclaimer p{font-size:12px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6}
@@ -1027,13 +1027,13 @@ a:hover{color:var(--accent-purple)}
     padding: 12px 16px;
     margin-bottom: 10px;
 }
-.reading-title {
+.lecture-notes-section .reading-title {
     font-size: 14px;
     font-weight: 600;
     color: #1a1a2e;
     margin-bottom: 6px;
 }
-.reading-why, .reading-how {
+.lecture-notes-section .reading-why, .lecture-notes-section .reading-how {
     font-size: 13px;
     color: #444;
     line-height: 1.5;
@@ -1667,3 +1667,8 @@ a:hover{color:var(--accent-purple)}
 .route-copy-btn { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 4px; padding: 5px 12px; font-size: 0.8rem; cursor: pointer; color: var(--text-secondary); }
 .route-copy-btn:hover { border-color: var(--accent-color); color: var(--accent-color); }
 @media (max-width: 640px) { .route-rs-row { flex-direction: column; gap: 2px; } .quiz-retry-mistakes-btn { display: block; margin: 4px 0 0; } }
+
+/* The reading list stands on the dark page, the lecture notes on light cards: each keeps text that can be read. */
+.lecture-notes-section .lecture-notes-title { color: #fff; }
+.lecture-notes-section .lecture-note-card, .lecture-notes-section .btn-outline { color: #333; }
+.session-week-badge { color: #c4c4e8; }

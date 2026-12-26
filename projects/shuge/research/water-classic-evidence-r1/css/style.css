@@ -61,6 +61,8 @@
 }
 
 .v1-status-banner {
+  color: var(--ink-charcoal);
+  text-align: left;
   background: linear-gradient(135deg, #fdf6e3 0%, #f5ead3 100%);
   border: 2px solid var(--seal-red);
   border-radius: 4px;

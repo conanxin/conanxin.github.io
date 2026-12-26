@@ -536,7 +536,7 @@ list.innerHTML = routes.map(r => `
 <div class="route-header">
 <span class="route-name">${r.name}</span>
 <span class="route-name-en">${r.name_en || ''}</span>
-<span class="route-color-room" style="background:${COLOR_DOTS[r.color_room] || '#ccc'}">${COLOR_NAMES[r.color_room] || r.color_room}色</span>
+<span class="route-color-room" style="background:${COLOR_DOTS[r.color_room] || '#ccc'};color:${['yellow', 'white', 'pink'].includes(r.color_room) ? '#1a1a1a' : '#fff'}">${COLOR_NAMES[r.color_room] || r.color_room}色</span>
 </div>
 <p class="route-desc">${r.description}</p>
 <div class="route-artists">

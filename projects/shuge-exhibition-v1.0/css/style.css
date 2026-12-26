@@ -157,7 +157,7 @@ section h3 {
   letter-spacing: 0.05em;
 }
 .mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.85em; }
-.dim { color: var(--archival-brown); opacity: 0.85; font-size: 0.88rem; }
+.dim { color: var(--archival-brown); font-size: 0.88rem; }
 
 /* ============================================================
    BADGES
@@ -178,7 +178,7 @@ section h3 {
 .badge-status-open { color: var(--status-green); border-color: var(--status-green); }
 .badge-status-searching { color: var(--status-searching); border-color: var(--status-searching); }
 .badge-status-archived { color: var(--archival-brown); border-color: var(--rule-gray); }
-.badge-no-collection { color: var(--rule-gray); border-style: dashed; }
+.badge-no-collection { color: var(--archival-brown); border-style: dashed; }
 
 /* ============================================================
    CARDS GRID (3-column)
@@ -821,7 +821,7 @@ footer a { color: var(--archival-brown); border-bottom: 1px solid var(--rule-gra
 
 /* Status-specific colors */
 .badge-status-draft { color: var(--seal-red); border-color: var(--seal-red); }
-.badge-status-placeholder { color: var(--rule-gray); border-color: var(--rule-gray); border-style: dashed; }
+.badge-status-placeholder { color: var(--archival-brown); border-color: var(--rule-gray); border-style: dashed; }
 .badge-status-reviewed { color: var(--status-green); border-color: var(--status-green); }
 .badge-status-archived { color: var(--archival-brown); border-color: var(--rule-gray); }
 
@@ -1040,7 +1040,7 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
 .badge.badge-review-review { background: var(--archival-brown); color: var(--paper-white); border-color: var(--archival-brown); }
 .badge.badge-revised { background: var(--seal-red); color: var(--paper-white); border-color: var(--seal-red); }
 .badge.badge-publication { background: var(--status-green); color: var(--paper-white); border-color: var(--status-green); }
-.badge.disabled-badge { background: var(--paper-white); color: var(--rule-gray); border: 1px dashed var(--rule-gray); cursor: not-allowed; }
+.badge.disabled-badge { background: var(--paper-white); color: var(--archival-brown); border: 1px dashed var(--rule-gray); cursor: not-allowed; }
 .badge.badge-success { background: var(--status-green); color: var(--paper-white); border-color: var(--status-green); }
 .badge.badge-danger { background: var(--seal-red); color: var(--paper-white); border-color: var(--seal-red); }
 
@@ -1115,7 +1115,7 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
 /* ============================================================
    v0.9 NEW: Disabled Badge (BOUNDARY_FORBIDDEN visual marker)
    ============================================================ */
-.badge.disabled-badge { background: var(--paper-white); color: var(--rule-gray); border: 1px dashed var(--rule-gray); font-family: 'IBM Plex Mono', monospace; padding: 0.18rem 0.5rem; font-size: 0.7rem; }
+.badge.disabled-badge { background: var(--paper-white); color: var(--archival-brown); border: 1px dashed var(--rule-gray); font-family: 'IBM Plex Mono', monospace; padding: 0.18rem 0.5rem; font-size: 0.7rem; }
 
 /* ============================================================
    v1.0 Candidate CSS additions

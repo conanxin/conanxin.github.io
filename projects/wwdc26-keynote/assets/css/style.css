@@ -138,7 +138,7 @@ img { max-width: 100%; height: auto; display: block; }
 
 /* --- Sticky Nav --- */
 .sticky-nav {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   width: 100%;
@@ -496,7 +496,7 @@ img { max-width: 100%; height: auto; display: block; }
   border-radius: var(--radius);
   padding: 24px 28px;
 }
-.siri-notes h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.siri-notes h3 { color: var(--text); font-size: 16px; font-weight: 600; margin-bottom: 16px; }
 .siri-notes ul { list-style: disc; padding-left: 20px; }
 .siri-notes li { font-size: 15px; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.6; }
 .siri-notes strong { color: var(--text); }

@@ -206,9 +206,7 @@ img, svg { max-width: 100%; display: block; }
 }
 .stack-layer:hover { transform: translateY(-1px); box-shadow: var(--shadow); border-color: var(--ink-faint); }
 .stack-no {
-  font-family: var(--mono); font-size: .85rem; font-weight: 700;
-  color: var(--lc);
-}
+  font-family: var(--mono); font-size: .85rem; font-weight: 700; color: color-mix(in srgb, var(--lc) 50%, #1f2522); }
 .stack-name { font-weight: 600; color: var(--ink); font-size: 1rem; }
 .stack-en { font-family: var(--mono); font-size: .75rem; color: var(--ink-faint); }
 .stack-footnote {
@@ -308,7 +306,7 @@ img, svg { max-width: 100%; display: block; }
   font-family: var(--mono); font-size: .68rem; letter-spacing: .04em;
   padding: .15rem .5rem; border-radius: 99px;
   background: color-mix(in srgb, var(--badge) 18%, transparent);
-  color: var(--badge);
+  color: color-mix(in srgb, var(--badge) 50%, #1f2522);
   border: 1px solid color-mix(in srgb, var(--badge) 35%, transparent);
   white-space: nowrap;
 }
@@ -415,7 +413,7 @@ img, svg { max-width: 100%; display: block; }
 .bucket-count {
   font-family: var(--mono); font-size: .9rem;
   background: color-mix(in srgb, var(--bc) 22%, transparent);
-  color: var(--bc);
+  color: color-mix(in srgb, var(--bc) 50%, #1f2522);
   padding: .1rem .55rem; border-radius: 99px; min-width: 38px; text-align: center;
 }
 .bucket-example {

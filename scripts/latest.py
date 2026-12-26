@@ -51,10 +51,10 @@ def fill(html: str, name: str, body: str) -> str:
 
 
 def with_counts(html: str, posts: list[dict]) -> str:
-    research = sum(p['tag'] == 'RESEARCH' for p in posts)
-    essay = sum(p['tag'] == 'ESSAY' for p in posts)
-    for pattern, value in ((r'共 \d+ 篇', f'共 {len(posts)} 篇'), (r'Research \(\d+\)', f'Research ({research})'),
-                           (r'Essay \(\d+\)', f'Essay ({essay})'), (r'(ls \./research/ \| wc -l → )\d+', rf'\g<1>{research}'),
+    research = sum(p['tag'] in ('RESEARCH', '研究') for p in posts)  # the source, or the page with its Chinese labels
+    essay = sum(p['tag'] in ('ESSAY', '随笔') for p in posts)
+    for pattern, value in ((r'共 \d+ 篇', f'共 {len(posts)} 篇'), (r'研究 \d+ 篇', f'研究 {research} 篇'),
+                           (r'随笔 \d+ 篇', f'随笔 {essay} 篇'), (r'(ls \./research/ \| wc -l → )\d+', rf'\g<1>{research}'),
                            (r'(ls \./articles/ \| wc -l → )\d+', rf'\g<1>{essay}')):
         html = re.sub(pattern, value, html)
     return html

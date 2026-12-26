@@ -29,7 +29,10 @@ LABELS = {'HOME':'首页','POSTS':'文章','PROJECTS':'项目','PODCAST':'播客
  'Projects':'项目','Workspaces':'工作区','Drafts':'草稿','Bibliography':'文献',
  'Articles':'文章','Publications':'发表流程','Portfolio':'成果档案','Review':'模拟评审',
  'Export':'导出','Field Notes':'田野笔记','Timeline':'时间线','Evidence Explorer':'证据浏览',
- 'Places':'地点','Fieldwork':'田野','Research Writing':'写作','Archive':'档案'}
+ 'Places':'地点','Fieldwork':'田野','Research Writing':'写作','Archive':'档案',
+ 'OVERVIEW':'概览','PHILOSOPHY':'理念','START':'开始使用'}
+# On every page already, in the footer.
+FOOTER_LINKS = {'/feed.xml','https://github.com/conanxin','https://github.com/conanxin/conanxin.github.io'}
 SPECIAL_PROJECT_PATH = 'projects/wbw-spacex-mars-cn/index.html'
 # Restored projects that ship their own palette: site-unified's !important
 # colours make their headings unreadable, so they keep their native theme.
@@ -219,6 +222,7 @@ def transform(html, path, root=None):
                 patched[n.start]=attribute(n.raw,'data-site-chrome','command');continue
             label=next((v for k,v in label_by_parent.items() if k in ancestor_classes),'内容导览')
             if path=='projects/index.html': label='项目目录' if 'featured-section' in ancestor_classes else '项目简介'
+            if path=='posts/index.html': label=next(({'research':'研究','essay':'随笔'}[a.attrs['id']] for a in parser.ancestors(n) if a.attrs.get('id') in {'research','essay'}),label)
             patched[n.start]=attribute(n.raw,'data-site-chrome','command')
             additions.append((n.start,'<h2 class="site-section-label">'+label+'</h2>'))
     local=[];known=set(href for href,_ in NAV)
@@ -229,9 +233,9 @@ def transform(html, path, root=None):
         dest=urljoin('https://conanxin.github.io'+route(path),href)
         if dest.startswith('https://conanxin.github.io/'):
             u=urlsplit(dest);dest=u.path+('?' +u.query if u.query else '')+('#'+u.fragment if u.fragment else '')
-        if dest in known:continue
+        if dest in known or dest.startswith('mailto:') or dest.rstrip('/') in FOOTER_LINKS:continue
         known.add(dest)
-        label=text(n)
+        label=re.sub(r'^\d+\.\s*','',text(n))
         if not label:continue
         label=LABELS.get(label,label)
         local.append('<a href="'+escape(dest,quote=True)+'">'+escape(label)+'</a>')

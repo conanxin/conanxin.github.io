@@ -71,7 +71,7 @@
 </section>
 
 <section class="review-footer-disclaimer">
-  <p><strong>⚠ Demo-only warning.</strong> Peer review records on this page are static schema demos. <code>reviewer_id</code> is a placeholder (e.g. <code>revr-team-internal-01</code>), not a real person. Scores (<code>overall_score</code> · <code>score_band</code>) and decisions (<code>decision</code> · <code>next_state_recommendation</code>) are statically rendered from JSON, not auto-generated or computed by AI.</p>
+  <p><strong>⚠ 仅供演示。</strong>本页的评审记录是静态示例。<code>reviewer_id</code> 是占位编号（例如 <code>revr-team-internal-01</code>），不是真人。分数（<code>overall_score</code>、<code>score_band</code>）和决定（<code>decision</code>、<code>next_state_recommendation</code>）直接取自 JSON，不是自动生成，也不是 AI 计算的。</p>
 </section>
 
 <section>
@@ -181,7 +181,7 @@
       '</div>' +
       '<div class="review-tab-pane" data-pane="comments-' + idx + '" style="display:none">' + commentsHtml + '</div>' +
       '<div class="review-tab-pane" data-pane="links-' + idx + '" style="display:none">' + linksHtml + '</div>' +
-      '<div class="review-tab-pane" data-pane="warnings-' + idx + '" style="display:none"><ul>' + rev.boundary_warnings.map(w => '<li><span class="badge badge-danger">SHALL NOT</span> ' + w + '</li>').join('') + '</ul></div>' +
+      '<div class="review-tab-pane" data-pane="warnings-' + idx + '" style="display:none"><ul>' + rev.boundary_warnings.map(w => '<li><span class="badge badge-danger">SHALL NOT</span> ' + esc(w) + '</li>').join('') + '</ul></div>' +
       '</div>';
   }).join('');
 

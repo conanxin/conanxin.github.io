@@ -121,7 +121,7 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
   document.getElementById('e5').innerHTML = eHtml;
   var cit = c.citation;
   var cHtml = '<p>all_evidence_cards_have_v3_fields:<span class="verified mono">' + cit.all_evidence_cards_have_v3_fields + '</span></p>';
-  cHtml += '<p>citation_id_format:<span class="mono">' + cit.citation_id_format + '</span></p>';
+  cHtml += '<p>citation_id_format:<span class="mono">' + esc(cit.citation_id_format) + '</span></p>';
   cHtml += '<p>citation_ids_unchanged_since:<span class="verified mono">' + cit.citation_ids_unchanged_since + '</span></p>';
   document.getElementById('c5').innerHTML = cHtml;
   var ib = c.interpretation_boundary;

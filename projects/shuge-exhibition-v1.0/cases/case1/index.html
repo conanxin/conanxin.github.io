@@ -118,7 +118,7 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
 
   var cit = c.citation;
   var cHtml = '<p>总引用数:<span class="mono">' + cit.total_citations + '</span> · 唯一 work_ids:<span class="mono">[' + cit.unique_work_ids.join(', ') + ']</span></p>';
-  cHtml += '<p>引用格式:<span class="mono">' + cit.citation_format + '</span></p>';
+  cHtml += '<p>引用格式:<span class="mono">' + esc(cit.citation_format) + '</span></p>';
   cHtml += '<p>引用 ID 自 <span class="verified">' + cit.immutable_since + '</span> 保持不变。</p>';
   if (cit.sample_citation_ids && cit.sample_citation_ids.length) {
     cHtml += '<h3 style="font-size:1rem;margin-top:1rem">样本 citations</h3>';

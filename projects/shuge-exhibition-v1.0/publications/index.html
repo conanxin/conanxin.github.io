@@ -231,8 +231,8 @@
   const invariantsHtml = invariants.archive_bridge_invariants_v0_8.map(inv =>
     '<div class="bridge-namespace-card">' +
     '<div class="bridge-namespace-head"><code>' + inv.rule_id + '</code> · <span class="badge badge-' + (inv.constraint.includes('SHALL NOT') ? 'danger' : 'success') + '">' + inv.constraint + '</span></div>' +
-    '<p>' + inv.description + '</p>' +
-    '<p><em>' + inv.rationale + '</em></p>' +
+    '<p>' + esc(inv.description) + '</p>' +
+    '<p><em>' + esc(inv.rationale) + '</em></p>' +
     '</div>'
   ).join('');
   document.getElementById('invariants-list').innerHTML = invariantsHtml;

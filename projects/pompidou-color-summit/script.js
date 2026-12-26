@@ -32,10 +32,10 @@ const opacity = (r() * 0.2 + 0.05).toFixed(2);
 shapes += `<rect x="${x}%" y="${y}%" width="${w}%" height="${h}%" fill="white" opacity="${opacity}"/>`;
 }
 }
-return `<svg class="exhibit-svg-placeholder" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http:
+return `<svg class="exhibit-svg-placeholder" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
 <rect width="100" height="100" fill="${cfg.bg}"/>
 ${shapes}
-<text x="50" y="50" text-anchor="middle" dominant-baseline="middle" fill="white" opacity="0.9" font-size="6" font-family="Noto Sans SC, sans-serif" font-weight="900">COLOR</text>
+<text x="50" y="50" text-anchor="middle" dominant-baseline="middle" fill="${colorRoom === 'white' ? '#1D3557' : 'white'}" opacity="0.9" font-size="12" font-family="Noto Sans SC, sans-serif" font-weight="900">${COLOR_NAMES[colorRoom] || ''}</text>
 </svg>`;
 }
 async function loadData() {
@@ -74,13 +74,29 @@ modern_body: '💪 现代身体',
 abstraction_zero: '⬜ 抽象与零度',
 media_politics: '📺 媒体与政治',
 chinese_response: '🐉 中国当代回应',
-music_rhythm: '🎵 色彩与节奏'
+music_rhythm: '🎵 色彩与节奏',
+material_surface: '🧱 材料与表面',
+portrait_identity: '👤 肖像与身份'
 };
 const MOOD_ICONS = {
 spiritual: '✨', violent: '🔥', quiet: '🌿', dreamlike: '🌙',
 urban: '🏙', bodily: '💪', playful: '🎭', minimal: '⬜',
 tragic: '💧', lyrical: '🎶', romantic: '💕', ironic: '🎭',
 powerful: '⚡', mysterious: '🔮', contemplative: '🧘'
+};
+const MOOD_NAMES = {
+minimal: '极简', luminous: '明亮', meditative: '冥想', playful: '俏皮', ironic: '反讽', disquieting: '不安',
+powerful: '有力', quiet: '安静', earthy: '质朴', sensual: '感官', mysterious: '神秘', energetic: '充满活力',
+intimate: '亲密', lyrical: '抒情', melancholic: '忧郁', solitary: '孤独', tragic: '悲剧', spiritual: '精神性',
+political: '政治', romantic: '浪漫', organic: '有机', intellectual: '理智', systematic: '系统', critical: '批判',
+monumental: '宏大', dreamlike: '梦幻', turbulent: '动荡', elegant: '优雅', hypnotic: '催眠', sacred: '神圣',
+poetic: '诗意', violent: '暴烈', nostalgic: '怀旧', dynamic: '动感', optical: '光学', architectural: '建筑感',
+athletic: '运动感', hyperactive: '亢奋', cultural: '文化', gentle: '温柔', vivid: '鲜活', humorous: '幽默',
+autumnal: '秋意', magical: '魔幻', haunting: '萦绕不去', raw: '粗粝', rational: '理性', cosmic: '宇宙',
+geometric: '几何', alienating: '疏离', vibrant: '鲜艳', anxious: '焦虑', surreal: '超现实', harmonious: '和谐',
+reflective: '沉思', industrial: '工业', glamorous: '华丽', urban: '都市', wild: '狂野', surplus: '过剩',
+rebellious: '叛逆', delicate: '细腻', fragile: '脆弱', identical: '同一', precise: '精确', ritual: '仪式',
+musical: '音乐性', material: '物质', joyful: '欢乐', urgent: '紧迫', contemplative: '静观'
 };
 function renderColorAreaPanel(colorAreas, activeArea) {
 const panel = document.getElementById('areaPanel');
@@ -172,9 +188,9 @@ const isChineseContemporary = (w.route_tags || []).includes('chinese_response');
 const shortIntro = w.short_intro || '';
 const lookingPoints = w.looking_points || [];
 const artContext = w.art_context || '';
-const moodTags = (w.mood_tags || []).map(m => MOOD_ICONS[m] ? `${MOOD_ICONS[m]} ${m}` : m).join(' ');
+const moodTags = (w.mood_tags || []).map(m => `<span>${MOOD_ICONS[m] ? MOOD_ICONS[m] + ' ' : ''}${MOOD_NAMES[m] || m}</span>`).join('');
 const recMusic = w.recommended_music_ids || [];
-const routeTags = (w.route_tags || []).map(r => ROUTE_NAMES[r] || r).join('');
+const routeTags = (w.route_tags || []).map(r => `<span>${ROUTE_NAMES[r] || r}</span>`).join('');
 return `
 <article class="exhibit-card" id="work-${w.id}" data-area="${w.color_area}" data-routes="${(w.route_tags || []).join(',')}" data-artist="${w.artist}" data-title="${w.title}" data-title-en="${w.title_en || ''}" data-tags="${[(w.route_tags || []).join(','), (w.mood_tags || []).join(','), colorName + '色'].join(',')}">
 ${isSpeedView ? '<div class="speed-view-badge">⭐ 推荐停留</div>' : ''}
@@ -211,7 +227,7 @@ ${artContext ? `
 ${recMusic.length > 0 ? `
 <div class="exhibit-section">
 <div class="exhibit-section-title">🎧 推荐配乐</div>
-<div class="exhibit-music-ids">${recMusic.map(mid => `<span class="music-id-chip">${mid}</span>`).join('')}</div>
+<div class="exhibit-music-ids">${recMusic.map(mid => (window._allTracks || []).find(t => t.id === mid)).filter(Boolean).map(t => `<span class="music-id-chip">${t.title} · ${t.artist}</span>`).join('')}</div>
 </div>` : ''}
 </div>
 </div>
@@ -256,9 +272,8 @@ function setupGlobalSearch() {
 const input = document.getElementById('globalSearch');
 const count = document.getElementById('searchResultCount');
 if (!input) return;
-window._activeChipTag = '';
 input.addEventListener('input', () => {
-window._activeChipTag = '';
+window._randomRouteIds = null;
 applyAllFilters();
 });
 const sortSelect = document.getElementById('sortSelect');
@@ -271,7 +286,6 @@ applyAllFilters();
 function clearAllFilters() {
 const input = document.getElementById('globalSearch');
 if (input) input.value = '';
-window._activeChipTag = '';
 window._randomRouteIds = null;
 const sortSelect = document.getElementById('sortSelect');
 if (sortSelect) sortSelect.value = 'default';
@@ -286,7 +300,6 @@ if (speedBtn) {
 speedBtn.classList.remove('speed-active');
 speedBtn.textContent = '⚡ 速看模式';
 }
-document.querySelectorAll('.tag-chip').forEach(c => c.classList.remove('active'));
 const countEl = document.getElementById('searchResultCount');
 if (countEl) countEl.textContent = '';
 applyAllFilters();
@@ -301,43 +314,28 @@ const total = window._allWorks ? window._allWorks.length : 86;
 const visibleCards = document.querySelectorAll('.exhibit-card');
 let visible = 0;
 visibleCards.forEach(c => { if (c.style.display !== 'none') visible++; });
-let label = '';
-let chipsActive = document.querySelector('.tag-chip.active');
 const activeArea = document.querySelector('.ex-filter-btn.active')?.dataset.areaFilter || 'all';
 const activeRoute = document.querySelector('.route-filter-btn.active')?.dataset.route || 'all';
 const searchQ = document.getElementById('globalSearch')?.value.trim() || '';
-const speedActive = document.getElementById('speedModeBtn')?.classList.contains('speed-active');
-const chipTag = window._activeChipTag || '';
-const randomActive = window._randomRouteIds && window._randomRouteIds.size > 0;
-if (speedActive) {
-label = `速看模式 · ${visible} 件`;
-} else if (chipTag) {
-label = `${chipTag} · ${visible} 件`;
-} else if (searchQ) {
-label = `搜索"${searchQ}" · ${visible} 件`;
-} else if (activeArea !== 'all') {
-const areaName = activeArea === 'black' ? '黑色展区' :
-activeArea === 'blue' ? '蓝色展区' :
-activeArea === 'red' ? '红色展区' :
-activeArea === 'green' ? '绿色展区' :
-activeArea === 'yellow' ? '黄色展区' :
-activeArea === 'purple' ? '紫色展区' :
-activeArea === 'white' ? '白色展区' :
-activeArea === 'mixed' ? '多彩展区' : activeArea;
-label = `${areaName} · ${visible} 件`;
-} else if (activeRoute !== 'all') {
-const routeName = document.querySelector(`[data-route="${activeRoute}"]`)?.textContent?.trim() || activeRoute;
-label = `${routeName} · ${visible} 件`;
-} else {
-label = `全部作品 · ${visible} 件`;
-}
-statusEl.textContent = label;
+const parts = [];
+if (window._randomRouteIds) parts.push('随机观展路线');
+if (document.getElementById('speedModeBtn')?.classList.contains('speed-active')) parts.push('速看模式');
+if (activeArea !== 'all') parts.push(`${COLOR_NAMES[activeArea] || activeArea}色展区`);
+if (activeRoute !== 'all') parts.push(ROUTE_NAMES[activeRoute] || activeRoute);
+if (searchQ) parts.push(`搜索“${searchQ}”`);
+document.querySelectorAll('.tag-chip').forEach(c => {
+const tag = c.dataset.tag;
+const on = tag === 'speed_view' ? parts.includes('速看模式') : tag.endsWith('_area') ? activeArea + '_area' === tag : ROUTE_NAMES[tag] ? activeRoute === tag : searchQ === tag;
+c.classList.toggle('active', on);
+c.setAttribute('aria-pressed', String(on));
+});
+statusEl.textContent = `${parts.join(' + ') || '全部作品'} · ${visible} 件`;
 if (countEl) countEl.textContent = '';
 if (emptyEl) {
 emptyEl.style.display = visible === 0 ? '' : 'none';
 }
 if (clearBtnWrap) {
-clearBtnWrap.style.display = visible === 0 || searchQ || speedActive || chipTag || randomActive || activeArea !== 'all' || activeRoute !== 'all' ? '' : 'none';
+clearBtnWrap.style.display = visible === 0 || parts.length ? '' : 'none';
 }
 }
 function applyAllFilters() {
@@ -345,7 +343,6 @@ const activeArea = document.querySelector('.ex-filter-btn.active')?.dataset.area
 const activeRoute = document.querySelector('.route-filter-btn.active')?.dataset.route || 'all';
 const searchQ = (document.getElementById('globalSearch')?.value || '').trim().toLowerCase();
 const speedActive = document.getElementById('speedModeBtn')?.classList.contains('speed-active');
-const chipTag = window._activeChipTag || '';
 const randomActive = window._randomRouteIds && window._randomRouteIds.size > 0;
 const sortMode = document.getElementById('sortSelect')?.value || 'default';
 let works = window._allWorks || [];
@@ -365,7 +362,7 @@ works = works.filter(w => {
 const searchable = [
 w.title, w.title_en || '', w.artist, w.artist_en || '',
 COLOR_NAMES[w.color_area] || '', (w.route_tags || []).join(' '),
-(w.mood_tags || []).join(' ')
+(w.mood_tags || []).map(m => m + ' ' + (MOOD_NAMES[m] || '')).join(' ')
 ].join(' ').toLowerCase();
 return searchable.includes(searchQ);
 });
@@ -401,77 +398,18 @@ document.getElementById('exhibitsGrid')?.scrollIntoView({ behavior: 'smooth', bl
 }
 function setupQuickTagChips() {
 const chips = document.querySelectorAll('.tag-chip');
+const press = (key, value) => document.querySelectorAll(key === 'route' ? '.route-filter-btn[data-route]' : '.ex-filter-btn').forEach(b => b.classList.toggle('active', b.dataset[key] === value));
 chips.forEach(chip => {
 chip.addEventListener('click', () => {
 const tag = chip.dataset.tag;
-const input = document.getElementById('globalSearch');
 const wasActive = chip.classList.contains('active');
-chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
-if (!wasActive) {
-chip.classList.add('active');
-chip.setAttribute('aria-pressed', 'true');
-}
-if (tag === 'speed_view') {
-document.getElementById('speedModeBtn')?.click();
-window._activeChipTag = wasActive ? '' : '速看模式';
+clearAllFilters();
+if (wasActive) return;
+if (tag === 'speed_view') document.getElementById('speedModeBtn')?.click();
+else if (tag.endsWith('_area')) press('areaFilter', tag.replace('_area', ''));
+else if (ROUTE_NAMES[tag]) press('route', tag);
+else document.getElementById('globalSearch').value = tag;
 applyAllFilters();
-return;
-}
-if (tag === 'black_area') {
-document.querySelectorAll('.ex-filter-btn').forEach(b => b.classList.remove('active'));
-const btn = document.querySelector('[data-area-filter="black"]');
-if (btn) btn.classList.add('active');
-window._activeChipTag = '黑色展区';
-applyAllFilters();
-return;
-}
-if (tag === 'blue_area') {
-document.querySelectorAll('.ex-filter-btn').forEach(b => b.classList.remove('active'));
-const btn = document.querySelector('[data-area-filter="blue"]');
-if (btn) btn.classList.add('active');
-window._activeChipTag = '蓝色展区';
-applyAllFilters();
-return;
-}
-if (tag === '毕加索') {
-if (wasActive) {
-window._activeChipTag = '';
-if (input) input.value = '';
-applyAllFilters();
-} else {
-chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
-chip.classList.add('active');
-chip.setAttribute('aria-pressed', 'true');
-window._activeChipTag = '毕加索';
-if (input) { input.value = '毕加索'; input.dispatchEvent(new Event('input')); }
-}
-return;
-}
-if (tag === '夏加尔') {
-if (wasActive) {
-window._activeChipTag = '';
-if (input) input.value = '';
-applyAllFilters();
-} else {
-chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
-chip.classList.add('active');
-chip.setAttribute('aria-pressed', 'true');
-window._activeChipTag = '夏加尔';
-if (input) { input.value = '夏加尔'; input.dispatchEvent(new Event('input')); }
-}
-return;
-}
-if (wasActive) {
-window._activeChipTag = '';
-if (input) input.value = '';
-applyAllFilters();
-} else {
-chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
-chip.classList.add('active');
-chip.setAttribute('aria-pressed', 'true');
-window._activeChipTag = tag;
-if (input) { input.value = tag; input.dispatchEvent(new Event('input')); }
-}
 });
 });
 ['clearFiltersBtn','clearFiltersBtn2','clearFiltersBtn3'].forEach(id => {
@@ -531,6 +469,7 @@ ids.add(w.id);
 window._speedViewIds = ids;
 }
 function filterExhibitsByArea(area) {
+window._randomRouteIds = null;
 applyAllFilters();
 }
 function setupExhibitsFilter() {
@@ -549,6 +488,7 @@ routeBtns.forEach(btn => {
 btn.addEventListener('click', () => {
 routeBtns.forEach(b => b.classList.remove('active'));
 btn.classList.add('active');
+window._randomRouteIds = null;
 applyAllFilters();
 });
 });
@@ -571,7 +511,6 @@ if (!selected.includes(w)) selected.push(w);
 });
 }
 window._randomRouteIds = new Set(selected.map(s => s.id));
-window._activeChipTag = '随机观展路线';
 applyAllFilters();
 const areas = [...new Set(selected.map(s => s.color_area))].length;
 const countEl = document.getElementById('searchResultCount');
@@ -585,6 +524,7 @@ const btn = document.getElementById('speedModeBtn');
 btn.classList.toggle('speed-active');
 const active = btn.classList.contains('speed-active');
 btn.textContent = active ? '⚡ 速看模式（开启）' : '⚡ 速看模式';
+window._randomRouteIds = null;
 applyAllFilters();
 });
 }
@@ -702,6 +642,7 @@ try {
 const { exhibits, music } = await loadData();
 const allWorks = exhibits.confirmed_site_guide_photo || [];
 window._allWorks = allWorks;
+window._allTracks = music.tracks || music.playlist || [];
 const badge = document.getElementById('siteVersionBadge');
 if (badge) badge.textContent = SITE_VERSION;
 const footerV = document.getElementById('footerVersion');

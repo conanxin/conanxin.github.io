@@ -213,7 +213,7 @@
         <div class="draft-card-pane" id="archive-${d.draft_id}" hidden>
           <h5>linked_archive_* IDs (READ-ONLY ID LINK)</h5>
           <p>archive_note_ids: <code>[${d.linked_archive_note_ids.join(', ')}]</code></p>
-          <p>archive_rq_ids: <code>[${d.linked_archive_rq_ids.join(', ')}]</code></p>
+          <p>archive_rq_ids: <code>[${d.linked_archive_rq_ids.map(q => q.rq_id).join(', ')}]</code></p>
           <p>archive_gap_ids: <code>[${d.linked_archive_gap_ids.join(', ')}]</code></p>
           <p class="draft-card-note">⚠ 注: 这些字段仅是 ID 引用,不暴露 Archive 任何内容。详见 /archive-bridge/。</p>
         </div>

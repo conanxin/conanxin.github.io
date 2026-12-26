@@ -170,14 +170,14 @@
   document.getElementById('boundary-invariants-list').innerHTML = exportSpecs.boundary_invariants.map((inv, i) =>
     '<div class="bridge-namespace-card">' +
     '<div class="bridge-namespace-head"><code>inv-boundary-' + (i + 1) + '</code></div>' +
-    '<p>' + inv + '</p>' +
+    '<p>' + esc(inv) + '</p>' +
     '</div>'
   ).join('');
 
   // workflow
   const workflow = exportSpecs.export_workflow;
   document.getElementById('export-workflow-list').innerHTML = Object.entries(workflow).map(([k, v], i) =>
-    '<li><strong>Step ' + (i + 1) + ' · ' + k + ':</strong> ' + v + '</li>'
+    '<li><strong>Step ' + (i + 1) + ' · ' + k + ':</strong> ' + esc(v) + '</li>'
   ).join('');
 })();
 </script>

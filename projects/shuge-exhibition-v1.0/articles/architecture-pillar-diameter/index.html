@@ -291,7 +291,7 @@
   document.getElementById('linked-gaps').innerHTML = page.linked_archive_gap_ids.map(x => '<li><code>' + x + '</code></li>').join('');
 
   document.getElementById('boundary-warnings').innerHTML = page.boundary_warnings.map(w =>
-    '<li><span class="badge badge-danger">SHALL NOT</span> ' + w + '</li>'
+    '<li><span class="badge badge-danger">SHALL NOT</span> ' + esc(w) + '</li>'
   ).join('');
 })();
 </script>

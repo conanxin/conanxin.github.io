@@ -121,7 +121,7 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
   }
   document.getElementById('e4').innerHTML = eHtml;
   var cit = c.citation;
-  var cHtml = '<p>引用格式:<span class="mono">' + cit.format + '</span></p>';
+  var cHtml = '<p>引用格式:<span class="mono">' + esc(cit.format) + '</span></p>';
   cHtml += '<p>Unique work_ids:<span class="mono">' + cit.unique_work_ids.join(', ') + '</span></p>';
   cHtml += '<p>Citation ID immutable:<span class="verified mono">' + cit.citation_id_immutable + '</span></p>';
   document.getElementById('c4').innerHTML = cHtml;

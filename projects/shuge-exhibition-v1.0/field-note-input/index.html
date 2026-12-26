@@ -52,7 +52,7 @@
   <h2>Input Pipeline Status</h2>
   <div class="source-context-block">
     <div class="source-context-label">Current Status</div>
-    <p><span class="badge badge-status-draft">DESIGN_ONLY</span> — v0.6 only documents this schema.</p>
+    <p><span class="badge badge-status-draft">DESIGN_ONLY</span> — v0.6 只写明字段，不接收数据。</p>
   </div>
 </section>
 
@@ -63,19 +63,19 @@
     <tbody>
       <tr>
         <td><strong>manual_markdown_file</strong></td>
-        <td>Fieldworker drafts in MD with YAML frontmatter, commits to /data/field_notes/incoming/</td>
+        <td>记录人用 Markdown 写稿，附 YAML 头信息，提交到 /data/field_notes/incoming/</td>
         <td><span class="badge badge-status-reviewed">RECOMMENDED</span></td>
         <td>P5-E pipeline script</td>
       </tr>
       <tr>
         <td><strong>json_form_submission</strong></td>
-        <td>Web form posts JSON to /api/field_notes</td>
+        <td>网页表单把 JSON 提交到 /api/field_notes</td>
         <td><span class="badge badge-status-placeholder">PLANNED</span></td>
         <td>P5-E</td>
       </tr>
       <tr>
         <td><strong>csv_batch_import</strong></td>
-        <td>Batch CSV import for migration / bulk operations</td>
+        <td>批量导入 CSV，用于迁移或成批处理</td>
         <td><span class="badge badge-status-placeholder">PLANNED</span></td>
         <td>P5-E</td>
       </tr>
@@ -86,11 +86,11 @@
 <section>
   <h2>Manual Method · 5-Step Workflow</h2>
   <ol style="font-size:0.92rem; line-height:1.7; padding-left:1.2rem;">
-    <li><strong>Step 1:</strong> Fieldworker drafts note in Markdown with YAML frontmatter matching this schema.</li>
-    <li><strong>Step 2:</strong> Fieldworker or curator commits note to <span class="mono">/data/field_notes/incoming/</span> folder.</li>
-    <li><strong>Step 3:</strong> Pipeline script (P5-E only) validates schema, validates place_id, validates citation_ids.</li>
-    <li><strong>Step 4:</strong> On success, note moves to <span class="mono">/data/field_notes.json</span> and gets linked to workspace + research_questions.</li>
-    <li><strong>Step 5:</strong> v0.6+ site rebuilds; note appears on <a href="../field-notes/">/field-notes/</a> page.</li>
+    <li><strong>Step 1:</strong> 记录人用 Markdown 写笔记，YAML 头信息按本页的字段填写。</li>
+    <li><strong>Step 2:</strong> 记录人或策展人把笔记提交到 <span class="mono">/data/field_notes/incoming/</span> folder.</li>
+    <li><strong>Step 3:</strong> 流程脚本（P5-E 才有）检查字段、地点编号和引用编号。</li>
+    <li><strong>Step 4:</strong> 检查通过后，笔记移到 <span class="mono">/data/field_notes.json</span> ，并关联到工作区和研究问题。</li>
+    <li><strong>Step 5:</strong> 网站重新构建（v0.6 起），笔记出现在 <a href="../field-notes/">/field-notes/</a> page.</li>
   </ol>
 </section>
 
@@ -123,11 +123,11 @@
   <ol style="font-size:0.92rem; line-height:1.7; padding-left:1.2rem;">
     <li><strong>Unique ID:</strong> field_note_id must be globally unique across all field_notes.json records.</li>
     <li><strong>Valid Place:</strong> place_id must exist in places.json (canonical, no <span class="mono">place-</span> prefix).</li>
-    <li><strong>Citation Format:</strong> all linked_citation_ids must match <span class="mono">SHUGE:p&lt;post_id&gt;:&lt;page_seq&gt;</span> format and exist in citations.json.</li>
-    <li><strong>Optional IDs:</strong> linked_evidence_card_ids and research_question_ids are optional, but if present must exist.</li>
-    <li><strong>Enum Status:</strong> verification_status must be one of 4 enum values (UNVERIFIED / VERIFIED / CONTRADICTED / NEEDS_REVIEW).</li>
-    <li><strong>Photo Count:</strong> photos_count must be integer ≥0; actual photos not stored in v0.6.</li>
-    <li><strong>WGS84 Range:</strong> gps_lat/gps_lng must be valid WGS84 lat/lng range if provided.</li>
+    <li><strong>Citation Format:</strong> 每个 linked_citation_ids 都要符合 <span class="mono">SHUGE:p&lt;post_id&gt;:&lt;page_seq&gt;</span> format and exist in citations.json.</li>
+    <li><strong>Optional IDs:</strong> linked_evidence_card_ids 和 research_question_ids 可以不填；填了就必须真实存在。</li>
+    <li><strong>Enum Status:</strong> verification_status 只能是四个值之一：UNVERIFIED、VERIFIED、CONTRADICTED、NEEDS_REVIEW。</li>
+    <li><strong>Photo Count:</strong> photos_count 必须是不小于 0 的整数；v0.6 不保存照片本身。</li>
+    <li><strong>WGS84 Range:</strong> 填写 gps_lat、gps_lng 时，必须在 WGS84 的有效范围内。</li>
   </ol>
 </section>
 

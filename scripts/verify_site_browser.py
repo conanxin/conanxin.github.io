@@ -16,14 +16,18 @@ base='http://127.0.0.1:8765'
 RENDERED=r"""()=>{
   const text=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),marks=[];
   for(let n;n=text.nextNode();){
-    if(n.parentElement.closest('script,style,code,pre,textarea,template,noscript,kbd,samp'))continue;
+    if(n.parentElement.closest('script,style,textarea,template,noscript'))continue;
+    if(n.parentElement.closest('code,pre,kbd,samp')){if(n.data.includes('[object Object]'))marks.push(n.data.trim().slice(0,60));continue;}
     const m=n.data.match(/.{0,20}(?:\bundefined\b|\bNaN\b|\[object Object\]|\*\*(?=\S)[^*\n]{1,80}\*\*).{0,20}/);
     if(m)marks.push(m[0].trim());
   }
+  // <post_id> written without &lt; is taken for a tag, and a shape outside an <svg> is not drawn: readers see neither.
+  for(const e of document.body.querySelectorAll('*'))if(e instanceof HTMLUnknownElement)marks.push('swallowed <'+e.localName+'>');
   return [[...document.querySelectorAll('a[href]')].map(a=>a.href),[...document.querySelectorAll('[id]')].map(e=>e.id),marks.slice(0,3)];
 }"""
 # A table column is crushed when its text stands about one character to the line: no room for two full-width
-# characters, and three lines or more. Folded and hidden parts are opened first, readers open them too.
+# characters, and three lines or more. A column head must not break inside a word (PLACE/S). Folded and hidden
+# parts are opened first, readers open them too.
 CRUSHED=r"""()=>{
   document.querySelectorAll('details').forEach(d=>d.open=true);
   document.querySelectorAll('[hidden]').forEach(e=>{if(e.querySelector('table'))e.hidden=false});
@@ -33,7 +37,15 @@ CRUSHED=r"""()=>{
       return c.innerText.trim().length>3&&c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)<size*2
         &&text.getBoundingClientRect().height>size*3.6;
     });
-    return cell?[cell.innerText.trim().slice(0,20)]:[];
+    const broken=[...t.querySelectorAll('th')].flatMap(c=>{
+      const text=document.createTreeWalker(c,NodeFilter.SHOW_TEXT),found=[];
+      for(let n;n=text.nextNode();)for(const m of n.data.matchAll(/[A-Za-z0-9]{2,12}/g)){
+        const word=document.createRange();word.setStart(n,m.index);word.setEnd(n,m.index+m[0].length);
+        if(new Set([...word.getClientRects()].map(r=>Math.round(r.top))).size>1)found.push(m[0]);
+      }
+      return found;
+    });
+    return [...(cell?[cell.innerText.trim().slice(0,20)]:[]),...broken.slice(0,3)];
   });
 }"""
 paths=['/','/posts/','/projects/','/podcast/','/about.html','/projects/shuge/','/projects/shuge-exhibition-v1.0/','/projects/shuge-exhibition-v1.0/rooms/room2/','/projects/shuge-exhibition-v1.0/cases/case2/','/projects/shuge/research/water-classic/yishui/article/','/posts/chinese-ai-silicon-valley-power.html','/research-terminal/','/site-map/','/site-guide/','/podcast/education-broligarchy/','/projects/wbw-spacex-mars-cn/','/posts/site-design-evidence-layers.html','/projects/site-design-lab/','/content-index/','/projects/site-design-lab/shuge-evidence-exhibition/','/projects/site-design-lab/shuge-source-register/','/projects/site-design-lab/shuge-source-crosswalk/','/projects/site-design-lab/shuge-source-crosswalk/primary-catalog/','/projects/site-design-lab/shuge-source-crosswalk/scan-locator/','/projects/yarvin-moldbug-cn/']
@@ -736,6 +748,10 @@ try:
   for width,found in ((15,['远超预期']),(90,[])):  # the measure itself: a bad table inside a folded part, and a good one
    page.set_content(f'<details><table style="table-layout:fixed;width:300px"><tr><td style="width:{width}px;padding:0;overflow-wrap:anywhere">远超预期<td>x</table></details>')
    assert page.evaluate(CRUSHED)==found,('crushed column measure',width)
+  page.set_content('<table style="table-layout:fixed;width:300px"><tr><th style="width:40px;padding:0;overflow-wrap:anywhere">PLACES<th>PLACES</table>')
+  assert page.evaluate(CRUSHED)==['PLACES'],'a word broken in a column head'
+  page.set_content('<p>SHUGE:p<post_id>:<page_seq></p><circle r="5"/><code>[object Object]</code><p>&lt;post_id&gt;</p><svg><circle r="5"/></svg>')
+  assert page.evaluate(RENDERED)[2]==['[object Object]','swallowed <post_id>','swallowed <page_seq>'],'texts that readers do not see'
   current='';site=Site(root)
   page.on('pageerror',lambda e:broken.append((current,'script error',str(e).split('\n')[0][:160])))
   page.on('response',lambda r:broken.append((current,r.status,r.url[len(base):])) if r.status>=400 and r.url.startswith(base) else None)
@@ -749,7 +765,7 @@ try:
    scroll,header=page.evaluate("[document.documentElement.scrollWidth,document.querySelector('.site-header')?.getBoundingClientRect().width??390]")
    if scroll>395:overflow.append((path,scroll))
    if header<290:squeezed.append((path,round(header)))
-   for width in (1280,390):
+   for width in (1280,1024,390):
     page.set_viewport_size({'width':width,'height':844})
     crushed+=[(path,width,text) for text in page.evaluate(CRUSHED)]
   page.close()

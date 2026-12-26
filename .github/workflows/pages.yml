@@ -146,14 +146,19 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
+      # A second attempt keeps the package of the first one, and GitHub refuses to deploy when two have the
+      # same name. Each attempt has its own, so "Re-run failed jobs" works (it failed on 2026-12-26).
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: .site-build
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
       - name: Verify public reader pages
         env:

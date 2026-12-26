@@ -11,7 +11,12 @@ body.site-unified a:focus-visible,body.site-unified summary:focus-visible,body.s
 /* The shared header, breadcrumb and footer look the same on every page: what a page writes for header, nav, a or footer
    stops here. These rules stand before the shared ones and have the same weight. */
 .site-skip,.site-header,.site-header__inner,.site-brand,.site-nav,.site-breadcrumb,.site-local,.site-local__links,.site-footer,.site-footer__inner,.site-footer__links{all:revert;box-sizing:border-box}
-.site-brand small,.site-nav a,.site-breadcrumb a,.site-breadcrumb span,.site-breadcrumb summary,.site-footer a,.site-footer span{all:revert;box-sizing:border-box}
+.site-brand small,.site-breadcrumb a,.site-breadcrumb span,.site-breadcrumb summary,.site-footer a,.site-footer span{all:revert;box-sizing:border-box}
+/* The links weigh more: pages also write nav a:hover and nav a:not(:first-child){display:none}. */
+.site-header .site-nav a{all:revert;box-sizing:border-box;white-space:nowrap;padding:5px 0}
+.site-header .site-brand{all:revert;box-sizing:border-box;letter-spacing:.015em;white-space:nowrap}
+.site-breadcrumb .site-local__links a{all:revert;box-sizing:border-box;overflow-wrap:anywhere}
+.site-footer__inner .site-footer__links a{all:revert;box-sizing:border-box}
 .site-header{font:16px/1.9 var(--site-sans);color:var(--site-ink)}
 .site-skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px 15px;z-index:9999}.site-skip:focus{left:10px}
 .site-header{background:#fff;border-bottom:1px solid var(--site-line);position:relative;z-index:50}

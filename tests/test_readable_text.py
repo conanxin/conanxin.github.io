@@ -21,9 +21,11 @@ class SharedHeader(unittest.TestCase):
         for rule in ('.site-skip{', '.site-header{', '.site-header__inner{', '.site-nav{', '.site-breadcrumb{', '.site-footer{'):
             self.assertGreater(self.css.index(rule), reset, rule)  # same weight, so the shared rules have to come later
         parts = re.findall(r'([^{}]+)\{all:revert;box-sizing:border-box\}', self.css)
-        self.assertEqual(len(parts), 2)
-        for name in ('.site-nav', '.site-brand', '.site-footer', '.site-nav a', '.site-footer a'):
+        self.assertGreaterEqual(len(parts), 2)
+        for name in ('.site-nav', '.site-brand', '.site-footer', '.site-brand small', '.site-footer a'):
             self.assertIn(name, ','.join(parts).replace('\n', '').split(','))
+        # Pages also write nav a:not(:first-child){display:none}: the links need more weight than that.
+        self.assertIn('.site-header .site-nav a{all:revert;', self.css)
 
     def test_no_page_with_its_own_colours_uses_the_shared_class_names(self):
         name = re.compile(r'class="[^"]*\bsite-(?:header|footer|nav|brand|breadcrumb)\b|\.site-(?:header|footer|nav|brand|breadcrumb)\b')

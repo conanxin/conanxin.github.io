@@ -52,7 +52,7 @@
   <h2>Boundary Statement</h2>
   <div class="source-context-block">
     <div class="source-context-label">STRICTLY READ-ONLY SCHEMA</div>
-    <p>v0.6 defines ID naming conventions and contract fields ONLY. NO actual reading or writing of Conan Xin Archive content.</p>
+    <p>v0.6 只规定编号规则和约定字段，不读取也不写入 Conan Xin Archive 的内容。</p>
   </div>
 </section>
 
@@ -61,7 +61,7 @@
   <table class="meta-table">
     <tbody>
       <tr><td><strong>Name</strong></td><td><span class="mono">Conan Xin Archive</span></td></tr>
-      <tr><td><strong>Location</strong></td><td>(unknown — Xin Conan private archive, not gated by v0.6)</td></tr>
+      <tr><td><strong>Location</strong></td><td>（未知：Conan Xin 的私人档案库，不受 v0.6 管辖）</td></tr>
       <tr><td><strong>Format</strong></td><td>JSON / Markdown</td></tr>
       <tr><td><strong>Estimated Size</strong></td><td>private</td></tr>
       <tr><td><strong>Access Pattern</strong></td><td>xin's discretion; v0.6 has zero read access</td></tr>
@@ -78,7 +78,7 @@
         <td><span class="mono">field_note_id</span></td>
         <td><span class="mono">FN-YYYYMMDD-NNN</span></td>
         <td><span class="badge badge-status-reviewed">SHARED</span></td>
-        <td><span class="mono">FN-20261005-001</span> (could be v0.6 or Archive-issued)</td>
+        <td><span class="mono">FN-20261005-001</span> （可能由 v0.6 或档案库发出）</td>
       </tr>
       <tr>
         <td><span class="mono">research_question_id</span></td>
@@ -110,13 +110,13 @@
       <tr>
         <td><span class="mono">linked_archive_rq_ids</span></td>
         <td><span class="mono">array&lt;string&gt;</span></td>
-        <td>v0.6 → Archive (citation only)</td>
+        <td>v0.6 → 档案库（只作引用）</td>
         <td><span class="badge badge-status-archived">NONE</span></td>
       </tr>
       <tr>
         <td><span class="mono">linked_archive_note_ids</span></td>
         <td><span class="mono">array&lt;string&gt;</span></td>
-        <td>v0.6 → Archive (citation only)</td>
+        <td>v0.6 → 档案库（只作引用）</td>
         <td><span class="badge badge-status-archived">NONE</span></td>
       </tr>
       <tr>
@@ -132,12 +132,12 @@
 <section>
   <h2>Cross-Archive Invariants · 6</h2>
   <ol style="font-size:0.92rem; line-height:1.7; padding-left:1.2rem;">
-    <li>v0.6 SHALL NOT read content from Conan Xin Archive (no URL fetch / git clone / API call / iFrame).</li>
-    <li>v0.6 SHALL NOT write to Conan Xin Archive (no INSERT / UPDATE / git push).</li>
-    <li>v0.6 SHALL NOT introduce submodule / symlink / hardlink to Archive.</li>
-    <li>v0.6 SHALL NOT introduce Notion / Obsidian / Roam API integration.</li>
-    <li>v0.6 MAY reference Archive-issued IDs (rq-*, FN-*, gap-*) by string only.</li>
-    <li>v0.6 SHALL display 'Pending Archive Link' placeholder for any Archive-issued ID referenced but not resolvable.</li>
+    <li>v0.6 禁止读取 Conan Xin Archive 的内容（不抓取网址、不克隆仓库、不调用 API、不嵌入页面）。</li>
+    <li>v0.6 禁止写入 Conan Xin Archive（不插入、不更新、不推送）。</li>
+    <li>v0.6 禁止用子模块、符号链接或硬链接连到档案库。</li>
+    <li>v0.6 禁止接入 Notion、Obsidian 或 Roam 的 API。</li>
+    <li>v0.6 可以引用档案库发出的编号（rq-*、FN-*、gap-*），但只作为文字。</li>
+    <li>引用的档案库编号暂时查不到时，v0.6 必须显示“等待档案库链接”。</li>
   </ol>
 </section>
 
@@ -149,13 +149,13 @@
       <tr>
         <td><span class="mono">linked_archive_rq_ids</span></td>
         <td><span class="mono">research_questions.json → questions[].linked_archive_rq_ids</span></td>
-        <td>field reserved; populated by Archive endpoint (future)</td>
+        <td>预留字段，以后由档案库接口填写</td>
         <td><span class="badge mono">[]</span> (empty array)</td>
       </tr>
       <tr>
         <td><span class="mono">linked_archive_note_ids</span></td>
         <td><span class="mono">field_notes.json → demo_notes[].linked_archive_note_ids</span></td>
-        <td>field reserved; populated by Archive endpoint (future)</td>
+        <td>预留字段，以后由档案库接口填写</td>
         <td><span class="badge mono">[]</span> (empty array)</td>
       </tr>
     </tbody>
@@ -164,7 +164,7 @@
 
 <section>
   <h2>v0.6 Bridge Demo · 2 RQ</h2>
-  <p class="dim">v0.6 has no actual Archive data. These fields are reserved for P5-E+Archive integration.</p>
+  <p class="dim">v0.6 没有实际的档案库数据，这些字段留给 P5-E 与档案库对接时使用。</p>
   <table class="meta-table" id="demo-table">
     <thead><tr><th>v0.6 ID</th><th>Title</th><th>linked_archive_rq_ids</th><th>Note</th></tr></thead>
     <tbody id="demo-body"></tbody>

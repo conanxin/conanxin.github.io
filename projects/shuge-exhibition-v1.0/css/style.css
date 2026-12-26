@@ -1823,3 +1823,12 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
   scroll-margin-top: 5rem;
 }
 tr.is-linked-entry { outline-offset: -3px; }
+
+/* The same class on a list of names and values: one row each, not one line for the name and one for the value. */
+dl.meta-table {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.25rem;
+}
+dl.meta-table dt { color: var(--archival-brown); font-weight: 600; }
+dl.meta-table dd { margin: 0; }

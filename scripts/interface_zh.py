@@ -2,11 +2,16 @@
 
 Article templates and the daily Artvee refresh write fixed English labels (RESEARCH, 5 min, Latest Digest). They are
 replaced in the published copy, so a new article or the next refresh cannot bring them back. Only a text or an
-attribute that equals an entry as a whole is replaced: titles, names, prose, data and code stay as they are."""
+attribute that equals an entry as a whole is replaced: titles, names, prose, data and code stay as they are.
+
+The exhibition keeps its table in its own js/main.js, because most of its text is drawn in the browser."""
 from __future__ import annotations
 
+import json
 import re
+from functools import lru_cache
 from html import escape, unescape
+from pathlib import Path
 
 ARTICLE = {
     'RESEARCH': '研究', 'ESSAY': '随笔', 'FUTURE': '未来', 'ENGINEERING': '工程', 'LOCAL-AI': '本地 AI', 'WRITING': '写作',
@@ -63,22 +68,37 @@ ARTVEE_PATTERNS = [
 ]
 ARTVEE_PATHS = ('projects/artvee-gallery-digest/', 'projects/artvee-gallery-demo/')
 
+EXHIBITION = 'projects/shuge-exhibition-v1.0/'
+
 KEEP = re.compile(r'<(script|style|pre|code)\b.*?</\1\s*>|<!--.*?-->', re.S | re.I)
 TEXT = re.compile(r'(?:(?<=>)|\A)[^<>]+(?=<|\Z)')
+HEAD = re.compile(r'(<th\b[^>]*>)(.*?)(</th>)', re.S)
+TITLE = re.compile(r'(<title>)([^<]*)(</title>)')
 ATTRIBUTE = re.compile(r'\b(aria-label|placeholder)="([^"]*)"')
 
 
-def label(value: str, table: dict, patterns=()) -> str:
+@lru_cache
+def exhibition() -> tuple[dict, dict, list]:
+    script = (Path(__file__).resolve().parents[1] / EXHIBITION / 'js/main.js').read_text(encoding='utf-8')
+    names = json.loads(script.split('/* names:start */')[1].split('/* names:end */')[0])
+    keys = {mark + key + ':': mark + name + '：' for key, name in names['keys'].items() for mark in ('', '· ')}
+    patterns = [(re.compile(source, re.A), re.sub(r'\$(\d)', r'\\\1', to)) for source, to in names['patterns']]
+    return {**keys, **names['labels']}, names['heads'], patterns
+
+
+def label(value: str, table: dict, patterns=(), fold=False) -> str:
     """The Chinese label for a whole text, or the text itself."""
     key = ' '.join(unescape(value).split())
-    new = table.get(key)
+    new = table.get(key.lower() if fold else key)
     if new is None:
         new = next((to(m) if callable(to) else m.expand(to) for pattern, to in patterns if (m := pattern.fullmatch(key))), None)
     return value if new is None else value.replace(value.strip(), escape(new, quote=False), 1)
 
 
-def _labels(html: str, table: dict, patterns) -> str:
+def _labels(html: str, table: dict, patterns, heads: dict | None = None) -> str:
     def change(part: str) -> str:
+        if heads:
+            part = HEAD.sub(lambda th: th[1] + TEXT.sub(lambda m: label(m[0], heads, (), fold=True), th[2]) + th[3], part)
         part = TEXT.sub(lambda m: label(m[0], table, patterns), part)
         return ATTRIBUTE.sub(lambda m: f'{m[1]}="{escape(label(m[2], table, patterns))}"', part)
     out, end = [], 0
@@ -93,8 +113,16 @@ def chinese_interface(html: str, path: str) -> str:
         return ARTICLE_LABEL.sub(lambda m: m[1] + label(m[2], ARTICLE, MINUTES) + m[3], html)
     if path.startswith(ARTVEE_PATHS):
         return _labels(html, ARTVEE, ARTVEE_PATTERNS)
+    if path.startswith(EXHIBITION):
+        table, heads, patterns = exhibition()
+        html = TITLE.sub(lambda m: m[1] + chinese_title(m[2], path) + m[3], html)
+        return _labels(html, table, patterns, heads)
     return html
 
 
 def chinese_title(title: str, path: str) -> str:
-    return label(title, ARTVEE, ARTVEE_PATTERNS) if path.startswith(ARTVEE_PATHS) else title
+    if path.startswith(ARTVEE_PATHS):
+        return label(title, ARTVEE, ARTVEE_PATTERNS)
+    if path.startswith(EXHIBITION):  # Research Articles · 书格数字人文研究平台
+        return ''.join(part if i % 2 else label(part, exhibition()[0]) for i, part in enumerate(re.split(r'( ?[·｜|] ?)', title)))
+    return title

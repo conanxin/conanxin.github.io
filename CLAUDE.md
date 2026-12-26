@@ -52,6 +52,7 @@ push main 或 workflow_dispatch(main) → deploy:
 - **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。`drafts/` 与 `projects/` 下 `work/`、`reports/` 里的网页是工作记录，也不发布（其他类型的文件照常发布）。`source/` 目录里的网页抓取副本（`.html`）也不发布：它们会在本站域名下运行原网站的广告和统计脚本。
 - **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
 - **失效链接和页面错误**：`scripts/check_links.py .site-build` 检查站内死链、失效锚点和缺失图片，在 PR 里会拦住合并，部署时只报告；`scripts/verify_site_browser.py` 打开每个页面，检查脚本报错、站内 404，以及露出来的 `undefined`、`[object Object]`、`NaN`、`**`。
+- **表格列宽**：`scripts/verify_site_browser.py` 在 390 和 1280 两种宽度下逐页展开折叠内容，检查有没有被挤成一字一行的列，在 PR 里会拦住合并。直接写在页面里的表格，构建时自动套上横向滚动容器；脚本画的三列以上表格，以及放在自带 `overflow` 的框里的表格，要自己加 `site-table-scroll`，由 `tests/test_tables.py` 检查。表头宽度不要写百分比，除非列数固定。
 - **登录页脚本**：`research-terminal/` 的页面会接收密码和令牌，只能加载本站脚本，由 `tests/test_research_terminal_scripts.py` 检查；登录流程由 `scripts/verify_research_terminal_login.py` 在 CI 里用模拟服务重放。升级 supabase-js 时，从 npm 包取 `dist/umd/supabase.js`，以新版本号命名放进 `research-terminal/vendor/`，再更新页面引用和测试里的文件名与哈希。登录状态存在 localStorage，同一域名下任何页面运行的外部脚本都能读到，所以其他页面需要的库（如 three.js）也放在本站，不引用 CDN。
 - **全屏工具页**：自带样式的页面如果把 `<body>` 本身设为左右布局，构建时会把原内容放进 `.site-app`，导航在上、页脚在下，否则导航会挤占画面。CI 的手机宽度扫描会拦住导航被挤成一列的页面。
 

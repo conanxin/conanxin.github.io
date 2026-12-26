@@ -521,7 +521,8 @@
       "linked_project_id (rp-*)": "关联项目（rp-*）", "archive IDs": "档案库编号", "sub_questions": "子问题", "research_questions": "研究问题",
       "open_questions": "未解决问题", "places": "地点", "evidence_cards": "证据卡片", "field_notes": "田野笔记", "timeline_events": "时间线事件",
       "citations/evidence_cards/field_notes": "引用 / 证据卡片 / 田野笔记", "paragraph_ids": "段落", "rqs": "研究问题", "gaps": "缺口",
-      "rubric_dimensions_reviewed": "评审的维度"
+      "rubric_dimensions_reviewed": "评审的维度", "workspace_id": "工作区", "works_in_collection": "专题集内的著作",
+      "all_evidence_cards_have_v3_fields": "证据卡片字段齐全（v3）", "citation_ids_unchanged_since": "引用编号未变，起自"
     },
     "heads": {
       "type": "类型", "status": "状态", "field": "字段", "note": "说明", "count": "数量", "id": "编号", "label": "名称", "name": "名称",

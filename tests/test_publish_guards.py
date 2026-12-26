@@ -51,6 +51,12 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("'deploy' || github.ref", group)
         self.assertIn("cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}", flow)  # deploys wait, never stop
 
+    def test_a_failed_deployment_can_be_run_again(self):
+        # Two packages with one name in the same run make GitHub refuse the second attempt.
+        flow = (REPO / '.github/workflows/pages.yml').read_text(encoding='utf-8')
+        self.assertIn('          name: github-pages-${{ github.run_attempt }}\n', flow)
+        self.assertIn('          artifact_name: github-pages-${{ github.run_attempt }}\n', flow)
+
 
 class LatestTests(unittest.TestCase):
     def setUp(self):
@@ -72,7 +78,7 @@ class LatestTests(unittest.TestCase):
     def test_counts_match_listing(self):
         html = with_counts(self.listing, self.posts)
         self.assertIn(f'共 {len(self.posts)} 篇', html)
-        numbers = [int(n) for n in re.findall(r'(?:Research|Essay) \((\d+)\)', html)]
+        numbers = [int(n) for n in re.findall(r'(?:研究|随笔) (\d+) 篇', html)]
         self.assertEqual(sum(numbers), len(self.posts))
 
     def test_homepage_markers_and_rows(self):

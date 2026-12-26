@@ -14,6 +14,11 @@
 (function () {
   "use strict";
 
+  var CATEGORIES = {
+    "posters-design": "海报设计", "japanese-prints": "日本版画",
+    "book-illustrations": "书籍插画", "botanical-charts": "植物图谱"
+  };
+
   function uniq(values) {
     var seen = {};
     var out = [];
@@ -42,10 +47,10 @@
       var cardCategory = card.getAttribute("data-categories") || "";
       var cardSearch = card.getAttribute("data-search") || "";
       var match = true;
-      if (artist && (" " + cardArtist + " ").indexOf(" " + artist + " ") === -1) {
+      if (artist && ("|" + cardArtist + "|").indexOf("|" + artist + "|") === -1) {
         match = false;
       }
-      if (match && category && (" " + cardCategory + " ").indexOf(" " + category + " ") === -1) {
+      if (match && category && ("|" + cardCategory + "|").indexOf("|" + category + "|") === -1) {
         match = false;
       }
       if (match && search) {
@@ -73,7 +78,7 @@
     for (var i = 0; i < values.length; i++) {
       var opt = document.createElement("option");
       opt.value = values[i];
-      opt.textContent = values[i];
+      opt.textContent = CATEGORIES[values[i]] || values[i].replace(/_/g, " ");
       sel.appendChild(opt);
     }
   }
@@ -110,8 +115,9 @@
     var jump = $("jump-latest");
     if (jump) {
       jump.addEventListener("click", function () {
-        var first = document.querySelector(".day-card:not(.hidden)");
-        if (first) first.scrollIntoView({ behavior: "smooth", block: "start" });
+        // The cards run from the oldest day to the newest.
+        var shown = document.querySelectorAll(".day-card:not(.hidden)");
+        if (shown.length) shown[shown.length - 1].scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
     applyFilters();

@@ -559,7 +559,7 @@
         </div>
         
         <!-- Mobile Menu Toggle -->
-        <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-ink" aria-label="Toggle menu">
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-ink" aria-label="打开菜单">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
@@ -656,7 +656,7 @@
           </svg>
           <span class="hidden sm:inline" data-i18n="btn_export">导出笔记</span>
         </button>
-        <button onclick="window.print()" class="text-sm text-saddle hover:text-saddle/80 flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-saddle/5 transition-colors" title="Print">
+        <button onclick="window.print()" class="text-sm text-saddle hover:text-saddle/80 flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-saddle/5 transition-colors" title="打印">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
           </svg>
@@ -1690,7 +1690,7 @@
       if (hasTools) {
         html += `<div class="turn-tools">`;
         if (segment.annotation) {
-          html += `<button onclick="showAnnotation('${segment.id}')" class="turn-tool-btn" aria-label="View annotation">
+          html += `<button onclick="showAnnotation('${segment.id}')" class="turn-tool-btn" aria-label="查看注释">
             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>

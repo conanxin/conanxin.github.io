@@ -43,14 +43,14 @@
   const SUN_MIDDLE = 0.45;
   const SUN_HIGH   = 0.36;
   const SUN_STEPS  = [SUN_LOW, SUN_MIDDLE, SUN_HIGH];
-  const SUN_LABELS = ['Low', 'Middle', 'High'];
+  const SUN_LABELS = ['低', '中', '高'];
 
   // Glow 3 tiers (continuous fill between them)
   const GLOW_DIM    = 0.20;
   const GLOW_WARM   = 0.58;
   const GLOW_SUNSET = 0.95;
   const GLOW_TIERS  = [GLOW_DIM, GLOW_WARM, GLOW_SUNSET];
-  const GLOW_LABELS = ['Dim', 'Warm', 'Sunset'];
+  const GLOW_LABELS = ['暗', '暖', '落日'];
 
   // Default state
   const DEFAULT_SUN_IDX  = 1; // Middle
@@ -297,7 +297,7 @@
   function startAutoDemo() {
     cancelAutoDemo();
     btnAuto.disabled = true;
-    btnAuto.textContent = 'Demo…';
+    btnAuto.textContent = '演示中…';
     autoStart = performance.now();
     autoState = { phase: 'pullRed', cycle: 0, totalCycles: 3, t0: autoStart };
     autoTimer = requestAnimationFrame(tickAuto);
@@ -310,7 +310,7 @@
     }
     autoState = null;
     btnAuto.disabled = false;
-    btnAuto.textContent = 'Auto Demo';
+    btnAuto.textContent = '自动演示';
     // ensure beads are at rest
     state.pullRed = 0;
     state.pullBlack = 0;

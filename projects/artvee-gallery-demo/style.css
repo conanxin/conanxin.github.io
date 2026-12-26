@@ -33,9 +33,6 @@ code {
   padding: 20px 28px 14px;
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
-  position: sticky;
-  top: 0;
-  z-index: 10;
 }
 .brand h1 {
   margin: 0;
@@ -91,6 +88,10 @@ code {
   background: #fff;
   border-bottom: 1px solid #e5e7eb;
   align-items: center;
+  /* The filters stay in view while scrolling; the header above them does not, it used to cover them. */
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 .controls input[type="search"],
 .controls select {

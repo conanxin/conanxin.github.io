@@ -47,6 +47,12 @@
     return html;
   }
 
+  // ── Category name shown to readers ─────────────────────
+  function categoryLabel(id) {
+    var found = CATEGORIES.filter(function (c) { return c.id === id; })[0];
+    return found ? found.label : id;
+  }
+
   // ── Get category badge style ───────────────────────────
   function getBadgeStyle(categoryId) {
     var c = CAT_COLORS[categoryId] || { bg: 'rgba(255,255,255,0.06)', color: '#a0a0a0', border: 'rgba(255,255,255,0.1)' };
@@ -200,7 +206,7 @@
       '<article class="case-card" data-category="' + c.category + '" data-id="' + c.id + '" data-status="' + c.source_status + '">' +
         '<div class="card-header">' +
           '<span class="card-year">' + c.year + ' &mdash; ' + escapeHtml(c.location) + '</span>' +
-          '<span class="card-category-badge" style="' + badgeStyle + '">' + c.category + '</span>' +
+          '<span class="card-category-badge" style="' + badgeStyle + '">' + categoryLabel(c.category) + '</span>' +
         '</div>' +
         '<div class="card-body">' +
           '<h3 class="card-title">' + escapeHtml(c.title) + '</h3>' +
@@ -224,9 +230,9 @@
   // ── Source status filter config ────────────────────────
   var STATUS_FILTERS = [
     { id: 'all',       label: '全部来源' },
-    { id: 'verified',  label: '官方来源 Verified' },
-    { id: 'secondary_only', label: '二手来源 Secondary' },
-    { id: 'needs_review',   label: '待核实 Needs Review' }
+    { id: 'verified',  label: '官方来源' },
+    { id: 'secondary_only', label: '二手来源' },
+    { id: 'needs_review',   label: '待核实' }
   ];
 
   // ── Render filter bars ─────────────────────────────────

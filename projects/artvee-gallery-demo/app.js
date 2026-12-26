@@ -33,6 +33,17 @@ function fillStats() {
   });
 }
 
+// Chinese names for categories and tags; file names lose their underscores. Values without a name stay as they are.
+const NAMES = {
+  "posters-design": "海报设计", "japanese-prints": "日本版画", "book-illustrations": "书籍插画", "botanical-charts": "植物图谱",
+  book: "书籍", botanical: "植物", japanese: "日本", landscape: "风景", poster: "海报", "art-nouveau": "新艺术运动", pattern: "纹样",
+  "natural-history": "博物", educational: "教育", decoration: "装饰", illustration: "插画", "shin-hanga": "新版画", modern: "现代",
+  travel: "旅行", classic: "经典", fairytale: "童话", scandinavian: "北欧", ethereal: "空灵", dramatic: "戏剧性", epic: "史诗",
+  american: "美国", magazine: "杂志", decorative: "装饰性", flower: "花卉", garden: "花园", delicate: "细腻", scientific: "科学",
+  mushroom: "蘑菇", fungi: "真菌", fern: "蕨类", leaf: "叶", green: "绿色", bird: "鸟", standard: "标准",
+};
+const show = (value) => NAMES[value] || String(value ?? "").replace(/_/g, " ");
+
 function uniqueValues(key) {
   return Array.from(new Set(STATE.artworks.map((a) => a[key]).filter(Boolean))).sort((a, b) =>
     a.localeCompare(b)
@@ -42,7 +53,7 @@ function uniqueValues(key) {
 function fillSelect(sel, values, allLabel) {
   const cur = sel.value;
   sel.innerHTML = `<option value="">${allLabel}</option>` +
-    values.map((v) => `<option value="${escapeAttr(v)}">${escapeHtml(v)}</option>`).join("");
+    values.map((v) => `<option value="${escapeAttr(v)}">${escapeHtml(show(v))}</option>`).join("");
   if (cur && values.includes(cur)) sel.value = cur;
 }
 
@@ -61,7 +72,8 @@ function applyFilters() {
     if (f.artist && a.artist !== f.artist) return false;
     if (f.recent && daysSince(a.downloaded_at) > Number(f.recent)) return false;
     if (q) {
-      const hay = [a.title, a.artist, a.category, a.source_url, a.tags].join(" ").toLowerCase();
+      const names = [a.title, a.artist, a.category, ...(a.tags || "").split(";")].map((v) => show((v || "").trim()));
+      const hay = [a.title, a.artist, a.category, a.source_url, a.tags, ...names].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -102,15 +114,15 @@ function renderGrid() {
              onerror="this.onerror=null;this.src='${escapeAttr(a.image_path || a.thumb_256)}';"
              alt="${escapeAttr(a.title || a.id)}" />
         <div class="meta">
-          <div class="title">${escapeHtml(a.title || a.id)}</div>
-          <div class="artist">${escapeHtml(a.artist || "—")}</div>
+          <div class="title">${escapeHtml(show(a.title || a.id))}</div>
+          <div class="artist">${escapeHtml(show(a.artist || "—"))}</div>
           <div class="tags">
-            ${(a.category ? `<span class="tag">${escapeHtml(a.category)}</span>` : "")}
-            ${tags.map((t) => `<span class="tag">${escapeHtml(t.trim())}</span>`).join("")}
+            ${(a.category ? `<span class="tag">${escapeHtml(show(a.category))}</span>` : "")}
+            ${tags.map((t) => `<span class="tag">${escapeHtml(show(t.trim()))}</span>`).join("")}
           </div>
           <div class="foot">
             <span>${escapeHtml(date)}</span>
-            <span>${escapeHtml(a.download_variant || "")}</span>
+            <span>${escapeHtml(show(a.download_variant || ""))}</span>
           </div>
         </div>
       </article>
@@ -140,7 +152,7 @@ function openDetail(id) {
   // P9G+2 stats: surface the bundle's detail-thumb-policy so the user can
   // see which thumbnail set is shipped. POLICY_LABEL maps the policy string
   // to a human-friendly Chinese label.
-  const POLICY_LABEL = { all: "all（256 + 512）", none: "none（仅 256）" };
+  const POLICY_LABEL = { all: "256 和 512", none: "仅 256" };
   const policy = (STATE.stats && STATE.stats.detail_thumb_policy) || "all";
   const policyLabel = POLICY_LABEL[policy] || policy;
   // P9G+2: when 512 thumbs are not shipped, the row in the detail-meta
@@ -148,18 +160,18 @@ function openDetail(id) {
   // link or expect a 1024-resolution master that never existed.
   const thumb512Display = a.thumb_512 ? escapeHtml(a.thumb_512) : "—";
   $("#detail-meta").innerHTML = `
-    <h2>${escapeHtml(a.title || a.id)}</h2>
-    <div class="row"><span class="k">艺术家</span><span class="v">${escapeHtml(a.artist || "—")}</span></div>
-    <div class="row"><span class="k">分类</span><span class="v">${escapeHtml(a.category || "—")}</span></div>
-    <div class="row"><span class="k">变体</span><span class="v">${escapeHtml(a.download_variant || "—")}</span></div>
+    <h2>${escapeHtml(show(a.title || a.id))}</h2>
+    <div class="row"><span class="k">艺术家</span><span class="v">${escapeHtml(show(a.artist || "—"))}</span></div>
+    <div class="row"><span class="k">分类</span><span class="v">${escapeHtml(show(a.category || "—"))}</span></div>
+    <div class="row"><span class="k">版本</span><span class="v">${escapeHtml(show(a.download_variant || "—"))}</span></div>
     <div class="row"><span class="k">下载时间</span><span class="v">${escapeHtml(fmtDate(a.downloaded_at) || "—")}</span></div>
-    <div class="row"><span class="k">tags</span><span class="v">${escapeHtml(a.tags || "—")}</span></div>
-    <div class="row"><span class="k">usage</span><span class="v">${escapeHtml(a.usage_note || "—")}</span></div>
-    <div class="row"><span class="k">bundle policy</span><span class="v">${escapeHtml(policyLabel)}</span></div>
+    <div class="row"><span class="k">标签</span><span class="v">${escapeHtml((a.tags || "—").split(";").map((t) => show(t.trim())).join("、"))}</span></div>
+    <div class="row"><span class="k">用途</span><span class="v">${escapeHtml(a.usage_note || "—")}</span></div>
+    <div class="row"><span class="k">缩略图规格</span><span class="v">${escapeHtml(policyLabel)}</span></div>
     <div class="row"><span class="k">原图</span><span class="v path">${escapeHtml(a.image_path || "")}</span></div>
     <div class="row"><span class="k">512 缩略</span><span class="v path">${thumb512Display}</span></div>
     <div class="row"><span class="k">元数据</span><span class="v path">${escapeHtml(a.metadata_path || "—")}</span></div>
-    <div class="row"><span class="k">source</span><span class="v"><a href="${escapeAttr(a.source_url)}" target="_blank" rel="noopener">${escapeHtml(a.source_url || "—")}</a></span></div>
+    <div class="row"><span class="k">来源</span><span class="v"><a href="${escapeAttr(a.source_url)}" target="_blank" rel="noopener">${escapeHtml(a.source_url || "—")}</a></span></div>
   `;
   det.hidden = false;
 }

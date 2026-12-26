@@ -13,6 +13,8 @@ from pathlib import Path
 import re
 from urllib.parse import quote, unquote, urlsplit
 
+from interface_zh import chinese_interface, chinese_title
+
 NAME = 'Conan Xin'
 EMAIL = 'conanxin@gmail.com'
 IDENTITY = 'conan-xin-v1'
@@ -84,7 +86,7 @@ class IdentityEditor(HTMLParser):
         return out
 
 def personalize_html(source: str, path: str) -> str:
-    out = IdentityEditor(source).result()
+    out = chinese_interface(IdentityEditor(source).result(), path)
     if path in {'index.html', 'about.html', 'src/index.html', 'src/about.html'} and 'id="site-person"' not in out:
         schema = '<script type="application/ld+json" id="site-person">' + json.dumps(PROFILE, ensure_ascii=False).replace('<', '\\u003c') + '</script>'
         out = re.sub(r'</head\s*>', lambda m: schema+m.group(), out, count=1, flags=re.I)
@@ -128,8 +130,8 @@ def apply(root: Path) -> dict:
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
     groups = defaultdict(list)
     for row in manifest['pages']:
-        if 'title' in row: row['title'] = normalize_text(row['title'])
         path = row['path']
+        if 'title' in row: row['title'] = chinese_title(normalize_text(row['title']), path)
         if row['status'] != 'themed' or not public_route(path): continue
         if re.match(r'projects/shuge-exhibition-v0\.', path):
             if len(Path(path).parts) == 3: groups['历史展览版本'].append(row)

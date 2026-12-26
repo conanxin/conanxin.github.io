@@ -395,12 +395,12 @@ const UAP_CASES = [
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "全部 All", color: "#e0e0e0" },
+  { id: "all", label: "全部", color: "#e0e0e0" },
   { id: "NASA", label: "NASA", color: "#4fc3f7" },
-  { id: "Military", label: "Military", color: "#ef5350" },
-  { id: "Historical", label: "Historical", color: "#ffb74d" },
+  { id: "Military", label: "军方", color: "#ef5350" },
+  { id: "Historical", label: "历史档案", color: "#ffb74d" },
   { id: "FBI", label: "FBI", color: "#66bb6a" },
-  { id: "Visual", label: "Visual Evidence", color: "#ce93d8" }
+  { id: "Visual", label: "影像证据", color: "#ce93d8" }
 ];
 
 // Evidence strength labels

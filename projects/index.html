@@ -188,13 +188,12 @@
             </select>
             <select id="project-featured" aria-label="按精选状态筛选">
               <option value="">全部项目</option>
-              <option value="featured">只看 featured</option>
+              <option value="featured">只看精选</option>
             </select>
           </div>
           <div class="projects-meta-row">
-            <span id="project-count">loading...</span>
-            <span>source: projects/data.json</span>
-            <span>updated: live catalog</span>
+            <span id="project-count">正在载入…</span>
+            <span>数据来自 projects/data.json</span>
           </div>
           <div id="projects-grid" class="project-grid" aria-live="polite"></div>
           <noscript>
@@ -245,6 +244,15 @@
       }[ch]));
     }
 
+    // Chinese names for the values in data.json; a value without one is shown as it is.
+    const LABELS = {
+      "type": {"TRANSLATION READER": "译文阅读版", "INTERACTIVE PAGE": "互动页面", "INTERACTIVE ESSAY": "互动长文", "PIPELINE": "处理流程", "CURATED RESEARCH ARCHIVE": "精选研究档案", "RESEARCH PROTOTYPE": "研究原型", "INTERACTIVE GUIDE": "互动指南", "ARCHIVE": "档案", "COURSE GUIDE": "课程导读", "INTERACTIVE EXHIBITION GUIDE": "互动展览导览", "BRAND CASE STUDY": "品牌案例", "SYSTEM": "系统", "WRAPPER": "封装工具", "MVP": "产品雏形", "TOOL": "工具", "INTERACTIVE ARTIFACT": "互动作品", "PODCAST NOVEL": "播客小说", "FICTION": "小说", "EXHIBITION": "展览", "RESEARCH ARCHIVE": "研究档案", "PRODUCT PROTOTYPE": "产品原型", "AUDIO ARCHIVE": "音频档案", "static-site": "静态网页", "LEGACY ARCHIVE": "历史档案", "STUDY GUIDE": "学习指南", "PAPER STUDY": "论文研读", "INTERACTIVE LITERARY PAGE": "互动文学页面", "INTERACTIVE PROJECT ARCHIVE": "互动项目档案", "GALLERY": "图库", "DIGEST": "每日精选", "INTERACTIVE DEMO": "互动演示", "DESIGN GALLERY": "设计图库", "ENGINEERING RECORD": "工程记录", "DIGITAL EXHIBITION": "数字展览", "RESEARCH PORTAL": "研究入口", "PROJECT": "项目"},
+      "category": {"research": "研究", "creative": "创作", "systems": "系统", "translation": "翻译", "tools": "工具", "uncategorized": "未分类"},
+      "source_kind": {"static-site": "静态网页", "interactive": "互动网页", "interactive-page": "互动网页", "research": "研究资料", "repo-docs": "仓库文档", "pipeline": "处理流程", "system": "系统", "wrapper": "封装工具", "podcast-novel": "播客小说", "fiction": "小说", "local": "本机项目", "product-prototype": "产品原型", "audio-archive": "音频档案", "github-pages": "静态网页", "archive": "档案"},
+      "status": {"active": "运行中", "published": "已发布", "Final Candidate": "定稿候选", "L2 · L3 CONDITIONAL": "L2 通过 · L3 有条件"}
+    };
+    const zh = (field, value) => LABELS[field][value] || value;
+
     function normalizeProject(raw, index) {
       return {
         title: raw.title || raw.slug || `Project ${index + 1}`,
@@ -252,7 +260,7 @@
         slug: raw.slug || '',
         category: raw.category || 'uncategorized',
         type: raw.type || 'PROJECT',
-        status: raw.status || '',
+        status: zh('status', raw.status || ''),
         statusColor: raw.status_color || '#3fb950',
         updated: raw.updated || '',
         summary: raw.summary || '',
@@ -275,8 +283,8 @@
         project.title,
         project.subtitle,
         project.slug,
-        project.category,
-        project.type,
+        project.category, zh('category', project.category),
+        project.type, zh('type', project.type),
         project.status,
         project.summary,
         project.sourceKind,
@@ -292,14 +300,14 @@
       const select = $('#project-category');
       const categories = Array.from(new Set(state.projects.map((p) => p.category))).sort();
       select.innerHTML = '<option value="">全部分类</option>' + categories.map((cat) => (
-        `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`
+        `<option value="${escapeHtml(cat)}">${escapeHtml(zh('category', cat))}</option>`
       )).join('');
     }
 
     function renderProjects() {
       const grid = $('#projects-grid');
       const list = sortProjects(state.projects).filter(projectMatches);
-      $('#project-count').textContent = `${list.length} / ${state.projects.length} projects`;
+      $('#project-count').textContent = list.length === state.projects.length ? `共 ${list.length} 个项目` : `${list.length} / ${state.projects.length} 个项目`;
 
       if (!list.length) {
         grid.innerHTML = '<div class="empty-state">没有匹配的项目。试试清空搜索或切换分类。</div>';
@@ -315,18 +323,18 @@
         return `
           <a class="project-card" href="${escapeHtml(project.entryUrl)}"${target}>
             <div class="project-card__meta">
-              <span>${escapeHtml(project.type)}</span>
+              <span>${escapeHtml(zh('type', project.type))}</span>
               <span class="separator">//</span>
-              <span>${escapeHtml(project.category)}</span>
+              <span>${escapeHtml(zh('category', project.category))}</span>
               ${status}
-              ${project.featured ? '<span class="project-card__status">featured</span>' : ''}
+              ${project.featured ? '<span class="project-card__status">精选</span>' : ''}
             </div>
             <h2 class="project-card__title">${escapeHtml(project.title)}</h2>
             ${subtitle}
             <p class="project-card__summary">${escapeHtml(project.summary)}</p>
             <div class="project-card__meta" style="margin-top:0.9rem;margin-bottom:0;">
-              <span>updated: ${escapeHtml(project.updated || 'unknown')}</span>
-              ${project.sourceKind ? `<span>source: ${escapeHtml(project.sourceKind)}</span>` : ''}
+              <span>更新于 ${escapeHtml(project.updated || '未知日期')}</span>
+              ${project.sourceKind ? `<span>形式：${escapeHtml(zh('source_kind', project.sourceKind))}</span>` : ''}
             </div>
             ${tags ? `<div class="project-card__tags">${tags}</div>` : ''}
           </a>

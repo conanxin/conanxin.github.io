@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,15 +49,15 @@
 <body>
 <header>
   <h1>PDF to Markdown</h1>
-  <p class="subtitle">A small project to turn PDF documents into accessible, searchable online resources — HTML, Markdown, and Text.</p>
-  <span class="status">v1 first public release</span>
+  <p class="subtitle">把 PDF 文档变成可以在线阅读、搜索的 HTML、Markdown 和纯文本。</p>
+  <span class="status">v1 首次公开发布</span>
 </header>
 <nav>
-  <a href="../">Projects</a>
+  <a href="../">项目</a>
   <span class="sep">/</span>
-  <a href="about.html">About</a>
+  <a href="about.html">关于</a>
   <span class="sep">/</span>
-  <a href="methodology.html">Methodology</a>
+  <a href="methodology.html">处理方法</a>
 </nav>
 <div class="items" id="items"></div>
 <footer>
@@ -70,10 +70,10 @@ fetch("items.json").then(function(r){return r.json();}).then(function(items){
     var base = it.entry.replace("/index.html","");
     var d = document.createElement("div");
     d.className = "item";
-    d.innerHTML = '<div class="item-top"><span class="tag">digital</span><span class="pages">'+it.pages+' pages</span></div>'+
+    d.innerHTML = '<div class="item-top"><span class="tag">电子版</span><span class="pages">'+it.pages+' 页</span></div>'+
       '<h3><a href="'+it.entry+'">'+it.title+'</a></h3>'+
       '<div class="desc">'+it.summary_short+'</div>'+
-      '<div class="resources"><a href="'+it.entry+'">HTML</a><a href="'+base+'/sample.md">Markdown</a><a href="'+base+'/extracted.txt">Text</a></div>';
+      '<div class="resources"><a href="'+it.entry+'">HTML</a><a href="'+base+'/sample.md">Markdown</a><a href="'+base+'/extracted.txt">纯文本</a></div>';
     c.appendChild(d);
   });
 });

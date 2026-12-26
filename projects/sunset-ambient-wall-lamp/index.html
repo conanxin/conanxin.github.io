@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="theme-color" content="#efe7da" />
-  <meta name="description" content="An interactive demo of a sunset ambient art wall lamp. Pull the beads to move the sun and warm the room." />
-  <title>Sunset Time Ambient Art Wall Lamp</title>
+  <meta name="description" content="落日氛围壁灯的互动演示：拉动珠子，移动太阳，点亮房间。" />
+  <title>落日氛围壁灯</title>
   <link rel="stylesheet" href="styles.css?v=20260619-v4" />
 </head>
 <body>
@@ -19,17 +19,17 @@
     </div>
 
     <!-- 1) TOP compact header -->
-    <header class="topbar" aria-label="page title">
-      <p class="topbar__title">Sunset Time Ambient Art Wall Lamp</p>
-      <p class="topbar__subtitle">Pull the beads. Move the sun. Warm the room.</p>
+    <header class="topbar" aria-label="页面标题">
+      <p class="topbar__title">落日氛围壁灯</p>
+      <p class="topbar__subtitle">拉动珠子，移动太阳，点亮房间。</p>
     </header>
 
     <!-- 2) MIDDLE lamp stage: panel + cords + beads ONLY -->
-    <section class="stage" aria-label="Sunset ambient wall lamp simulator">
+    <section class="stage" aria-label="落日氛围壁灯模拟">
       <div class="lamp" id="lamp">
         <div class="bracket" aria-hidden="true"></div>
 
-        <div class="panel" id="panel" role="img" aria-label="Square sunset-gradient art panel mounted on a warm wall">
+        <div class="panel" id="panel" role="img" aria-label="挂在暖色墙面上的方形落日渐变画板">
           <div class="panel__sky" id="panelSky"></div>
           <div class="panel__sun" id="panelSun">
             <div class="panel__sunOuter"></div>
@@ -45,7 +45,7 @@
           <span class="screw screw--br" aria-hidden="true"></span>
         </div>
 
-        <div class="cords" id="cords" aria-label="Pull cords. Touch and drag a bead downward.">
+        <div class="cords" id="cords" aria-label="拉绳。按住珠子往下拖。">
           <!-- red cord -->
           <div class="cord" data-cord="red">
             <div class="cord__string" id="cordStringRed">
@@ -53,7 +53,7 @@
                 <line x1="10" y1="0" x2="10" y2="110" id="cordLineRed" stroke="#1a1310" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </div>
-            <div class="beadHit" id="beadHitRed" role="button" tabindex="0" aria-label="Red bead. Pull down to raise the sun.">
+            <div class="beadHit" id="beadHitRed" role="button" tabindex="0" aria-label="红珠。往下拉，太阳升高。">
               <span class="bead bead--red" id="beadRed"></span>
             </div>
           </div>
@@ -65,7 +65,7 @@
                 <line x1="10" y1="0" x2="10" y2="110" id="cordLineBlack" stroke="#1a1310" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </div>
-            <div class="beadHit" id="beadHitBlack" role="button" tabindex="0" aria-label="Black bead. Pull down to brighten the light.">
+            <div class="beadHit" id="beadHitBlack" role="button" tabindex="0" aria-label="黑珠。往下拉，灯光变亮。">
               <span class="bead bead--black" id="beadBlack"></span>
             </div>
           </div>
@@ -74,23 +74,23 @@
     </section>
 
     <!-- 3) BOTTOM control panel: hint, chips, buttons -->
-    <section class="control" aria-label="Lamp controls">
+    <section class="control" aria-label="壁灯控制">
       <p class="hint">下拉或轻点红色珠子切换太阳高度，下拉或轻点黑色珠子切换光线。</p>
 
       <div class="chips" id="chips" aria-live="polite">
         <span class="chip">
-          <span class="chip__key">Sun Height</span>
-          <span class="chip__val" id="readSun">Middle</span>
+          <span class="chip__key">太阳高度</span>
+          <span class="chip__val" id="readSun">中</span>
         </span>
         <span class="chip">
-          <span class="chip__key">Glow Level</span>
-          <span class="chip__val" id="readGlow">Warm</span>
+          <span class="chip__key">灯光亮度</span>
+          <span class="chip__val" id="readGlow">暖</span>
         </span>
       </div>
 
       <div class="controls">
-        <button class="btn btn--ghost" id="btnReset" type="button">Reset</button>
-        <button class="btn btn--primary" id="btnAuto" type="button">Auto Demo</button>
+        <button class="btn btn--ghost" id="btnReset" type="button">复位</button>
+        <button class="btn btn--primary" id="btnAuto" type="button">自动演示</button>
       </div>
     </section>
   </main>

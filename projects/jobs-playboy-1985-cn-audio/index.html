@@ -442,17 +442,17 @@
 <main>
  <section class="hero">
  <div class="card">
- <div class="meta">Formal project archive · Phase 7A public release</div>
+ <div class="meta">正式项目档案 · 第 7A 阶段公开发布</div>
  <h1>Steve Jobs 1985 Playboy Interview｜中文访谈音频档案</h1>
  <p>
  这是 1985 年《Playboy》对 Steve Jobs 的长访谈中文音频草稿版。当前版本完成了多轮 speaker 归属、缺段、重复段与删节修复，并生成可播放的完整中文对话音频。
  </p>
  <div class="badge-row">
  <span class="badge">完整音频约 102 分钟</span>
- <span class="badge">272 units</span>
- <span class="badge">1082 TTS segments</span>
- <span class="badge">0 failed segments</span>
- <span class="badge">public project</span>
+ <span class="badge">272 个单元</span>
+ <span class="badge">1082 段语音</span>
+ <span class="badge">合成失败 0 段</span>
+ <span class="badge">公开项目</span>
  </div>
  </div>
 
@@ -744,7 +744,7 @@
  <div id="qualityAudit">
  <div class="audit-item" data-static-fallback="quality">
  <h3>最终状态</h3>
- <p>272 units · 1082 TTS segments ·  failed</p>
+ <p>272 个单元 · 1082 段语音 · 合成失败 0 段</p>
  <p class="notice">final_draft_pass</p>
  </div>
  <div class="audit-item" data-static-fallback="quality">
@@ -778,21 +778,21 @@
  <li>修复 u0078–u0083：恢复 Edwin Land / Polaroid / Apple 公司使命段，消除重复问答。</li>
  <li>补回 u0096a–u0096f：IBM、Frito-Lay、computer Dark Ages 关键论述。</li>
  <li>补全 u0030：Macintosh 开发经历、Mac 团队前排、发布时全场鼓掌与团队落泪。</li>
- <li>最终音频由 1082 个 TTS segments 拼接，失败数为 0。</li>
+ <li>最终音频由 1082 段语音拼接，失败数为 0。</li>
  </ul>
  </section>
 
  <section class="card collapsible-card" id="transcriptSection">
  <h2 class="section-toggle">文稿预览与检索</h2>
- <p class="notice">支持关键词搜索、speaker 过滤和 unit id 跳转。完整版本可在下载区获取 TXT / Markdown / JSON。</p>
+ <p class="notice">支持关键词搜索、按说话人筛选和按单元编号跳转。完整版本可在下载区获取 TXT / Markdown / JSON。</p>
  <div class="search-toolbar">
  <input id="searchInput" type="search" placeholder="搜索关键词，例如 Macintosh、IBM、死亡、亚里士多德">
- <select id="speakerFilter" aria-label="Speaker filter">
- <option value="all">全部 speaker</option>
+ <select id="speakerFilter" aria-label="按说话人筛选">
+ <option value="all">全部说话人</option>
  <option value="乔布斯">只看乔布斯</option>
  <option value="Playboy">只看 Playboy</option>
  </select>
- <input id="unitJump" type="text" placeholder="跳转 unit，如 u0030">
+ <input id="unitJump" type="text" placeholder="跳到单元，如 u0030">
  <button id="jumpUnit" class="secondary">跳转</button>
  </div>
  <div id="resultCount" class="result-count">静态预览显示 12 / 272 个 unit；启用 JavaScript 后可搜索和过滤。</div>
@@ -873,7 +873,7 @@
  <small>u0030 选择性重跑与最终拼接报告</small>
  </div>
  <div class="download">
- <a href="assets/manifests/phase6k_u0030_selective_tts_manifest.json">Phase 6K manifest</a>
+ <a href="assets/manifests/phase6k_u0030_selective_tts_manifest.json">第 6K 阶段输出清单</a>
  <small>最终音频校验与输出清单</small>
  </div>
  <div class="download">
@@ -887,25 +887,19 @@
  </div>
  </section>
 
-<section class="source-note" id="phase6qDeployMarker">
- <b>部署自检：</b>
- <span>PHASE6Q_HARD_DEPLOY_MARKER_2026-05-16T05:25:47.260570+00:00</span>。
- 本标记用于确认 GitHub Pages 已加载 Phase 6Q 之后的新版页面。
-</section>
+<!-- PHASE6Q_HARD_DEPLOY_MARKER_2026-05-16T05:25:47.260570+00:00 -->
 
-<section class="source-note" id="phase6rStaticFallbackMarker">
+<section class="source-note" id="phase6rStaticFallbackMarker" data-marker="PHASE6R_STATIC_FALLBACK_MARKER_2026-05-16T05:45:27.749386+00:00">
  <b>静态回填：</b>
- <span>PHASE6R_STATIC_FALLBACK_MARKER_2026-05-16T05:45:27.749386+00:00</span>。
  本页已将样片、章节、金句、时间线、质量审计和前 12 个文稿单元预渲染进 HTML，以提升无 JavaScript 环境下的可读性。
 </section>
 
-<section class="source-note" id="phase6sMobileUxMarker">
+<section class="source-note" id="phase6sMobileUxMarker" data-marker="PHASE6S_MOBILE_LISTENING_MARKER_2026-05-16T06:07:44.635348+00:00">
  <b>移动端增强：</b>
- <span>PHASE6S_MOBILE_LISTENING_MARKER_2026-05-16T06:07:44.635348+00:00</span>。
  本页支持继续上次收听、固定迷你播放器、复制当前时间链接、回到顶部与 URL 时间跳转。
 </section>
 
-<div id="mobileUxBar" class="mobile-ux-bar" aria-label="Mini audio controls">
+<div id="mobileUxBar" class="mobile-ux-bar" aria-label="迷你播放器">
  <div class="mini-row">
  <button id="miniPlayPause" class="secondary">播放</button>
  <div class="mini-title">
@@ -925,15 +919,14 @@
 <div id="toast" class="toast">已复制</div>
 
  
-<section class="source-note" id="phase7aFormalReleaseMarker">
+<section class="source-note" id="phase7aFormalReleaseMarker" data-marker="PHASE7A_FORMAL_PUBLIC_RELEASE_MARKER_2026-05-16T06:27:26.354974+00:00">
   <b>正式发布：</b>
-  <span>PHASE7A_FORMAL_PUBLIC_RELEASE_MARKER_2026-05-16T06:27:26.354974+00:00</span>。
   本页已从 draft 迁移至 projects 路径，并加入正式项目列表。
 </section>
 
 
  <footer>
- <p>Generated as Phase 7A formal public release. Audio file is reused from Phase 6K; no TTS regenerated in this phase.</p>
+ <p>第 7A 阶段正式发布。音频沿用第 6K 阶段的文件，这一阶段没有重新合成。</p>
  </footer>
 </main>
 
@@ -1046,7 +1039,7 @@ async function loadQualityAudit() {
  const head = `
  <div class="audit-item">
  <h3>最终状态</h3>
- <p>${audit.unit_count} units · ${audit.tts_segments} TTS segments · ${audit.failed_segments} failed</p>
+ <p>${audit.unit_count} 个单元 · ${audit.tts_segments} 段语音 · 合成失败 ${audit.failed_segments || 0} 段</p>
  <p class="notice">${audit.status}</p>
  </div>
  `;

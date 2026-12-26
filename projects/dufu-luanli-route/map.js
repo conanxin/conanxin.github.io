@@ -350,9 +350,10 @@
     map = L.map('dufu-real-map', {
       center: [34.2, 107.5],
       zoom: 5,
-      zoomControl: true,
+      zoomControl: false,
       scrollWheelZoom: true
     });
+    L.control.zoom({ zoomInTitle: '放大', zoomOutTitle: '缩小' }).addTo(map);
 
     // Add a neutral dark tile layer (OpenStreetMap with dark style)
     // Use CartoDB Positron dark for clean neutral look (no API key needed)

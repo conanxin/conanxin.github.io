@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methodology — PDF to Markdown</title>
+<title>处理方法 — PDF to Markdown</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -37,58 +37,58 @@
 </head>
 <body>
 <header>
-  <h1>Methodology</h1>
-  <p class="subtitle">How PDFs are processed in this project.</p>
+  <h1>处理方法</h1>
+  <p class="subtitle">这个项目怎样处理 PDF。</p>
 </header>
 <nav>
-  <a href="index.html">&larr; Project index</a>
+  <a href="index.html">&larr; 项目首页</a>
   <span class="sep">/</span>
-  <a href="about.html">About</a>
+  <a href="about.html">关于</a>
 </nav>
 
-<h2>Pipeline Overview</h2>
-<p>Two separate routes depending on the nature of the input:</p>
+<h2>流程概览</h2>
+<p>按文档类型分两条路线：</p>
 <table>
-  <tr><th>Route</th><th>Input</th><th>Output</th></tr>
-  <tr><td><strong>Digital PDF</strong></td><td>Documents with embedded text layers</td><td>HTML / Markdown / Text</td></tr>
-  <tr><td><strong>Scanned PDF</strong></td><td>Image-only documents requiring OCR</td><td>Image-first HTML + OCR text</td></tr>
+  <tr><th>路线</th><th>输入</th><th>输出</th></tr>
+  <tr><td><strong>电子版 PDF</strong></td><td>自带文字层的文档</td><td>HTML / Markdown / 纯文本</td></tr>
+  <tr><td><strong>扫描版 PDF</strong></td><td>只有图像、需要文字识别的文档</td><td>以图像为主的 HTML，附识别文字</td></tr>
 </table>
 
-<h2>Digital PDF Pipeline</h2>
-<p>Digital PDFs are the most straightforward. The text is already present in the document, so extraction focuses on preserving structure.</p>
+<h2>电子版 PDF 的流程</h2>
+<p>电子版最简单：文字本来就在文档里，重点是保留结构。</p>
 <ul>
-  <li>Text extraction via <code>pdftotext</code> (layout mode) and <code>PyMuPDF</code></li>
-  <li>Table detection via <code>pdfplumber</code></li>
-  <li>Image extraction via <code>PyMuPDF</code></li>
-  <li>Markdown conversion with structure preservation</li>
-  <li>Single-file HTML with embedded images</li>
+  <li>提取文字： <code>pdftotext</code> （版面模式）和 <code>PyMuPDF</code></li>
+  <li>识别表格： <code>pdfplumber</code></li>
+  <li>提取图片： <code>PyMuPDF</code></li>
+  <li>转换为 Markdown，保留结构</li>
+  <li>生成内嵌图片的单文件 HTML</li>
 </ul>
-<p>This route produces high-quality, reliable output.</p>
+<p>这条路线的结果质量高，也稳定。</p>
 
-<h2>Scanned PDF Pipeline</h2>
-<p>Scanned PDFs require OCR because the pages are images, not text.</p>
+<h2>扫描版 PDF 的流程</h2>
+<p>扫描版的页面是图像，不是文字，所以要先做文字识别（OCR）。</p>
 <ul>
-  <li>OCR engine: Tesseract + OCRmyPDF</li>
-  <li>Image rendering: <code>pdftoppm</code> for page images</li>
-  <li>Output: image-first HTML with OCR text for search and copy</li>
-  <li>Font support: Noto CJK fonts for CJK rendering</li>
-</ul>
-
-<h2>Current Limitations</h2>
-<ul>
-  <li>Markdown alone cannot fully reproduce the layout of scanned book pages</li>
-  <li>Font optimization improves rendering quality, not OCR recognition accuracy</li>
-  <li>For older scanned Chinese documents, Tesseract may produce spacing and accuracy issues</li>
-  <li>Scanned document processing is still under active refinement</li>
+  <li>识别引擎：Tesseract + OCRmyPDF</li>
+  <li>页面转图像： <code>pdftoppm</code></li>
+  <li>输出：以图像为主的 HTML，附可搜索、可复制的识别文字</li>
+  <li>字体：用 Noto CJK 显示中日韩文字</li>
 </ul>
 
-<h2>Publishing Principles</h2>
+<h2>目前的限制</h2>
+<ul>
+  <li>只用 Markdown 无法完整还原扫描书页的版面</li>
+  <li>改进字体只能让显示更好，不能提高识别准确率</li>
+  <li>较老的中文扫描件，Tesseract 可能出现多余空格和识别错误</li>
+  <li>扫描件的处理还在改进</li>
+</ul>
+
+<h2>发布原则</h2>
 <div class="callout">
   <ul style="margin-bottom:0;">
-    <li><strong>Digital outputs first</strong> — reliable quality, ready for public use</li>
-    <li><strong>Scanned outputs are more cautious</strong> — reviewed internally before public release</li>
-    <li><strong>No internal paths leaked</strong> — published content avoids local file paths</li>
-    <li><strong>Single-file HTML</strong> — images embedded as data URIs, no external dependencies</li>
+    <li><strong>先发布电子版</strong>：质量可靠，可以直接公开使用</li>
+    <li><strong>扫描版更谨慎</strong>：先自己检查，再公开</li>
+    <li><strong>不泄露本机路径</strong>：发布的内容不含本地文件路径</li>
+    <li><strong>单文件 HTML</strong>：图片内嵌，不依赖外部资源</li>
   </ul>
 </div>
 </body>

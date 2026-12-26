@@ -140,7 +140,8 @@ body[data-site-theme="project-native"] > .site-breadcrumb{position:relative;z-in
 /* Phones: long URLs, IDs and file names wrap instead of widening the page. */
 @media(max-width:560px){
   body.site-unified{overflow-wrap:anywhere}
-  body.site-unified .site-table-scroll :is(th,td){overflow-wrap:break-word}
+  body.site-unified .site-table-scroll :is(th,td){min-width:4.5em}
+  body.site-unified .site-table-scroll :is(th,td,code,.mono){overflow-wrap:break-word}
 }
 
 /* Older posts wrap code-block lines in <p>; article text colour made them dark on dark. */

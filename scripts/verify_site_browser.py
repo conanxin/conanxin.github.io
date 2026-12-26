@@ -22,6 +22,20 @@ RENDERED=r"""()=>{
   }
   return [[...document.querySelectorAll('a[href]')].map(a=>a.href),[...document.querySelectorAll('[id]')].map(e=>e.id),marks.slice(0,3)];
 }"""
+# A table column is crushed when its text stands about one character to the line: no room for two full-width
+# characters, and three lines or more. Folded and hidden parts are opened first, readers open them too.
+CRUSHED=r"""()=>{
+  document.querySelectorAll('details').forEach(d=>d.open=true);
+  document.querySelectorAll('[hidden]').forEach(e=>{if(e.querySelector('table'))e.hidden=false});
+  return [...document.querySelectorAll('table')].filter(t=>t.offsetParent).flatMap(t=>{
+    const cell=[...t.querySelectorAll('th,td')].find(c=>{
+      const s=getComputedStyle(c),size=parseFloat(s.fontSize),text=document.createRange();text.selectNodeContents(c);
+      return c.innerText.trim().length>3&&c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)<size*2
+        &&text.getBoundingClientRect().height>size*3.6;
+    });
+    return cell?[cell.innerText.trim().slice(0,20)]:[];
+  });
+}"""
 paths=['/','/posts/','/projects/','/podcast/','/about.html','/projects/shuge/','/projects/shuge-exhibition-v1.0/','/projects/shuge-exhibition-v1.0/rooms/room2/','/projects/shuge-exhibition-v1.0/cases/case2/','/projects/shuge/research/water-classic/yishui/article/','/posts/chinese-ai-silicon-valley-power.html','/research-terminal/','/site-map/','/site-guide/','/podcast/education-broligarchy/','/projects/wbw-spacex-mars-cn/','/posts/site-design-evidence-layers.html','/projects/site-design-lab/','/content-index/','/projects/site-design-lab/shuge-evidence-exhibition/','/projects/site-design-lab/shuge-source-register/','/projects/site-design-lab/shuge-source-crosswalk/','/projects/site-design-lab/shuge-source-crosswalk/primary-catalog/','/projects/site-design-lab/shuge-source-crosswalk/scan-locator/','/projects/yarvin-moldbug-cn/']
 results=[]
 try:
@@ -714,10 +728,14 @@ try:
   # On the way: no page may stop with a script error, ask this site for a file that is not there, draw a link
   # that leads nowhere, or show readers the word undefined and other leftovers of templates and Markdown.
   # (check_links.py reads the pages as they are written; here their scripts have run.)
-  overflow=[];squeezed=[];broken=[];drawn=set()
+  # No table may have a crushed column, on a phone or on a wide screen (CRUSHED).
+  overflow=[];squeezed=[];crushed=[];broken=[];drawn=set()
   listed=re.findall(r'<loc>https://conanxin\.github\.io([^<]*)</loc>',(root/'sitemap.xml').read_text(encoding='utf-8'))
   page=browser.new_page(viewport={'width':390,'height':844},device_scale_factor=1)
   page.route('**/*',lambda r:r.continue_() if r.request.url.startswith(base) else r.abort())
+  for width,found in ((15,['远超预期']),(90,[])):  # the measure itself: a bad table inside a folded part, and a good one
+   page.set_content(f'<details><table style="table-layout:fixed;width:300px"><tr><td style="width:{width}px;padding:0;overflow-wrap:anywhere">远超预期<td>x</table></details>')
+   assert page.evaluate(CRUSHED)==found,('crushed column measure',width)
   current='';site=Site(root)
   page.on('pageerror',lambda e:broken.append((current,'script error',str(e).split('\n')[0][:160])))
   page.on('response',lambda r:broken.append((current,r.status,r.url[len(base):])) if r.status>=400 and r.url.startswith(base) else None)
@@ -731,15 +749,21 @@ try:
    scroll,header=page.evaluate("[document.documentElement.scrollWidth,document.querySelector('.site-header')?.getBoundingClientRect().width??390]")
    if scroll>395:overflow.append((path,scroll))
    if header<290:squeezed.append((path,round(header)))
+   for width in (1280,390):
+    page.set_viewport_size({'width':width,'height':844})
+    crushed+=[(path,width,text) for text in page.evaluate(CRUSHED)]
   page.close()
   archived=lambda path:path.lstrip('/').startswith(ARCHIVED)
   broken=[b for b in broken if not archived(b[0])]
+  crushed=[c for c in crushed if not archived(c[0])]
   broken+=[(path,wrong,a[len(base):]) for path,a in sorted(drawn) if a.startswith(base) and not archived(path) and (wrong:=site.problem(f'https://{SITE}'+a[len(base):]))]
   print('PAGE_ERROR_SCAN',len(listed),'pages,',len(drawn),'links, broken:',broken or 'none')
   print('PHONE_WIDTH_SCAN',len(listed),'pages, overflow:',overflow or 'none',', squeezed header:',squeezed or 'none')
+  print('TABLE_COLUMN_SCAN',len(listed),'pages, crushed columns:',crushed or 'none')
   if os.environ.get('STRICT_PHONE_WIDTH')=='true':
    assert not overflow,('phone horizontal overflow',overflow)
    assert not squeezed,('header squeezed into a column',squeezed)
+   assert not crushed,('table columns with one character to the line',crushed)
    assert not broken,('pages with errors or dead links',broken)
   browser.close()
 finally:server.terminate()

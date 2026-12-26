@@ -167,18 +167,18 @@
 
         <div class="article-card-pane active" id="sections-${a.article_id}">
           <h5>sections · 5 sections × 9 paragraphs</h5>
-          <table class="data-table">
+          <div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="data-table">
             <thead><tr><th>section_id</th><th>heading</th><th>status</th><th>paragraphs</th><th>word_count</th><th>claims</th><th>citations</th></tr></thead>
             <tbody>${sectionsHtml}</tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="article-card-pane" id="claims-${a.article_id}" hidden>
           <h5>claims index · all ${a.claims.length} claims across paragraphs</h5>
-          <table class="data-table">
+          <div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="data-table">
             <thead><tr><th>claim_id</th><th>paragraph_id</th><th>binding_state</th></tr></thead>
             <tbody>${claimsHtml}</tbody>
-          </table>
+          </table></div>
         </div>
 
         <div class="article-card-pane" id="biblio-${a.article_id}" hidden>

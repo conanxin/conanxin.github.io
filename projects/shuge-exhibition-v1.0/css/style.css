@@ -149,6 +149,7 @@ section h3 {
   vertical-align: top;
 }
 .meta-table thead th {
+  width: auto; /* 30% above is for a heading beside its value; six column heads at 30% crushed the last columns */
   background: var(--card-cream);
   font-family: 'Source Sans 3', sans-serif;
   text-transform: uppercase;
@@ -955,7 +956,7 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
 /* ============================================================
    v0.7 NEW: Draft Card + Tab System
    ============================================================ */
-.draft-card { background: var(--card-cream); border: 1px solid var(--rule-gray); padding: 1rem; margin-bottom: 1rem; }
+.draft-card { background: var(--card-cream); border: 1px solid var(--rule-gray); padding: 1rem; margin-bottom: 1rem; min-width: 0; }
 .draft-card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; }
 .draft-card-head h4 { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; color: var(--ink-charcoal); }
 .draft-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -1017,7 +1018,7 @@ main ol li { margin-bottom: 0.4rem; line-height: 1.6; }
 /* ============================================================
    v0.8 NEW: Article Card + Article Tabs
    ============================================================ */
-.article-card { background: var(--card-cream); border: 1px solid var(--rule-gray); padding: 1rem; margin-bottom: 1rem; }
+.article-card { background: var(--card-cream); border: 1px solid var(--rule-gray); padding: 1rem; margin-bottom: 1rem; min-width: 0; }
 .article-card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.4rem; }
 .article-card-head h4 { margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 1.05rem; color: var(--ink-charcoal); }
 .article-card-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }

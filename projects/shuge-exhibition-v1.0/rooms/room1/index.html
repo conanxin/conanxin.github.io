@@ -109,11 +109,11 @@ fetch('../../data/room_intros.json').then(r => r.json()).then(d => {
 // Timeline
 fetch('../../data/timeline.json').then(r => r.json()).then(d => {
   var t = document.getElementById('timeline');
-  var html = '<table class="meta-table"><thead><tr><th>#</th><th>阶段</th><th>主要任务</th><th>产出与状态</th></tr></thead><tbody>';
+  var html = '<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="meta-table"><thead><tr><th>#</th><th>阶段</th><th>主要任务</th><th>产出与状态</th></tr></thead><tbody>';
   d.milestones.forEach(function(m, i) {
     html += '<tr><td><span class="mono">' + (i+1) + '</span></td><td><span class="mono">' + m.stage + '</span></td><td>' + m.name + '</td><td>' + ((m.output || '') + ' · ' + (m.status || '待核对')) + '</td></tr>';
   });
-  html += '</tbody></table>';
+  html += '</tbody></table></div>';
   t.innerHTML = html;
 });
 

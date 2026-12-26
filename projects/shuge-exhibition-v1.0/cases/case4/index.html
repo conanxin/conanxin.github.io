@@ -109,13 +109,13 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
   eHtml += '<h3 style="font-size:1rem;margin-top:1rem">Cross-textual Grid</h3>';
   eHtml += '<p class="dim" style="font-size:0.82rem">summary: ' + xc.summary.total_terms_probed + ' terms probed · ' + xc.summary.terms_with_cross_work_hits + ' with cross-work hits</p>';
   if (xc.terms && Object.keys(xc.terms).length) {
-    eHtml += '<table class="meta-table"><thead><tr><th>term</th><th>cross-work hit count</th><th>示例</th></tr></thead><tbody>';
+    eHtml += '<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="meta-table"><thead><tr><th>term</th><th>cross-work hit count</th><th>示例</th></tr></thead><tbody>';
     Object.keys(xc.terms).forEach(function(term) {
       var t = xc.terms[term];
       var ex = t.examples[0] || {};
       eHtml += '<tr><td><span class="mono">' + term + '</span></td><td><span class="mono">' + t.total_hits_sample + '</span></td><td>' + ex.work_title + ' · <span class="mono">' + ex.citation_id + '</span> · «' + ex.excerpt + '»</td></tr>';
     });
-    eHtml += '</tbody></table>';
+    eHtml += '</tbody></table></div>';
   } else {
     eHtml += '<p class="dim" style="font-size:0.85rem">当前 cross-textual 查询样本为 0 hits (5 个 works 的 page_text_layers 中 12 个农业术语未命中 LIKE pattern — 详细 trace 见 <span class="mono">data/na_li_cross_textual.json</span>)。这是 <strong>v0.3 已知边界</strong> — 完整跨文本研究需要 document_units 表完整化(后续 v0.4+ 工作)。</p>';
   }

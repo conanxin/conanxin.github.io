@@ -91,7 +91,7 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
   document.getElementById('q5').textContent = c.question;
   var s = c.source;
   var sHtml = '<h3 style="font-size:1rem">System Layers</h3>';
-  sHtml += '<table class="meta-table"><thead><tr><th>#</th><th>name</th><th>tool</th><th>scale</th></tr></thead><tbody>';
+  sHtml += '<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0"><table class="meta-table"><thead><tr><th>#</th><th>name</th><th>tool</th><th>scale</th></tr></thead><tbody>';
   s.system_layers.forEach(function(l) {
     sHtml += '<tr><td><span class="mono">' + l.layer + '</span></td><td>' + l.name + '</td><td><span class="mono" style="font-size:0.78rem">' + l.tool + '</span></td><td>';
     if (l.pages) sHtml += '<span class="mono">' + l.pages + '</span> pages · ';
@@ -104,7 +104,7 @@ fetch('../../data/case_studies.json').then(r => r.json()).then(d => {
     if (l.pages) sHtml += '<span class="mono">' + l.pages + '</span> pages';
     sHtml += '</td></tr>';
   });
-  sHtml += '</tbody></table>';
+  sHtml += '</tbody></table></div>';
   sHtml += '<h3 style="font-size:1rem;margin-top:1rem">AI 不做的事</h3><ul>';
   s.ai_does_not_do.forEach(function(item) { sHtml += '<li>' + item + '</li>'; });
   sHtml += '</ul>';

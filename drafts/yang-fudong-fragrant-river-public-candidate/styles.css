@@ -231,10 +231,10 @@ a:hover { border-bottom-color: var(--accent-warm); }
 .audio-toggle.on { color: var(--accent-warm); border-color: var(--accent-warm); box-shadow: 0 0 12px var(--shadow-glow); }
 
 /* ========== FOOTER ========== */
-.site-footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; margin-top: 2rem; }
-.site-footer p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6em; }
-.site-footer a { color: var(--text-muted); border-bottom: 1px solid var(--border); }
-.site-footer a:hover { color: var(--accent-warm); border-bottom-color: var(--accent-warm); }
+.page-footer { border-top: 1px solid var(--border); padding: 3rem 0 2rem; margin-top: 2rem; }
+.page-footer p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.6em; }
+.page-footer a { color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.page-footer a:hover { color: var(--accent-warm); border-bottom-color: var(--accent-warm); }
 
 /* ========== MEDIA STATE BADGES ========== */
 .media-state-badge {

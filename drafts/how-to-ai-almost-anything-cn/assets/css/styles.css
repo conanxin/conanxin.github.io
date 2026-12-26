@@ -156,7 +156,7 @@ a:hover{color:var(--accent-purple)}
 .modal-close{position:absolute;top:12px;right:16px;font-size:24px;color:var(--text-muted);transition:var(--transition);line-height:1;z-index:1}
 .modal-close:hover{color:#fff}
 .modal-body{padding:28px}
-.site-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:48px 24px;margin-top:60px}
+.page-footer{background:var(--bg-secondary);border-top:1px solid var(--border-color);padding:48px 24px;margin-top:60px}
 .footer-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
 .footer-disclaimer{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.15);border-radius:var(--radius-sm);padding:16px}
 .footer-disclaimer p{font-size:12px;color:var(--text-secondary);margin-bottom:6px;line-height:1.6}

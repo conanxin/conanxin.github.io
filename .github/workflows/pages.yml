@@ -81,6 +81,42 @@ jobs:
           retention-days: 14
 
   # ------------------------------------------------------------------
+  # The same pages in Firefox and in WebKit, the engine of Safari and of every browser on an iPhone.
+  # Runs next to pr-checks, so that a pull request takes no longer.
+  # ------------------------------------------------------------------
+  other-browsers:
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Build site
+        run: |
+          python3 scripts/build_site.py --output .site-build
+          python3 scripts/personalize_site.py .site-build
+
+      - name: Install Playwright + ${{ matrix.browser }}
+        run: |
+          python3 -m pip install --quiet playwright==1.57.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+
+      - name: Every page in ${{ matrix.browser }}
+        run: |
+          python3 scripts/verify_other_browsers.py .site-build ${{ matrix.browser }}
+
+  # ------------------------------------------------------------------
   # Production deploy: only runs on push to main (or manual dispatch on main).
   # Pull requests are EXPLICITLY excluded — never publish a PR branch.
   # ------------------------------------------------------------------

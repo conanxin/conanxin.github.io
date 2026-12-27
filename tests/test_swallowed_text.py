@@ -34,9 +34,10 @@ class Placeholders(unittest.TestCase):
             self.assertIn('.map(q => q.rq_id)', read(f'{EXHIBITION}{page}/index.html'), page)
 
     def test_the_browser_check_looks_for_both(self):
-        check = read('scripts/verify_site_browser.py')
-        self.assertIn('HTMLUnknownElement', check)
-        self.assertIn("n.data.includes('[object Object]')", check)
+        measure = read('scripts/page_measures.py')
+        self.assertIn('HTMLUnknownElement', measure)
+        self.assertIn("n.data.includes('[object Object]')", measure)
+        self.assertIn('page.evaluate(RENDERED)', read('scripts/verify_site_browser.py'))
 
 
 class ColourExhibition(unittest.TestCase):

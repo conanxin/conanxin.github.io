@@ -174,7 +174,7 @@
 
     detail.innerHTML = [
       '<div class="map-detail-empty">',
-      '  <div class="detail-kicker">Map Ready</div>',
+      '  <div class="detail-kicker">地图就绪</div>',
       '  <h2>地图已加载</h2>',
       '  <p>左侧地图已载入 <strong>' + mapPoints.length + '</strong> 个今日地点参考点和 <strong>' + segCount + '</strong> 条路线示意线。</p>',
       '  <p>点击任一圆点，可查看对应地点、地点类型、相关诗歌与旅行提示。</p>',

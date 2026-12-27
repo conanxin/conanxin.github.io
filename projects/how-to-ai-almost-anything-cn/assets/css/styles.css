@@ -1,5 +1,5 @@
 /* How2AI 中文课程 — 全局样式 */
-:root{--bg-primary:#0a0a1a;--bg-secondary:#0f0f23;--bg-card:#13132b;--bg-card-hover:#1a1a3a;--border-color:#2a2a4a;--text-primary:#e8e8f0;--text-secondary:#9090b8;--text-muted:#6060a0;--accent-purple:#667eea;--accent-blue:#38bdf8;--accent-green:#34d399;--accent-red:#f87171;--accent-yellow:#fbbf24;--accent-indigo:#a78bfa;--font-sans:'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;--radius:12px;--radius-sm:8px;--transition:0.2s ease}
+:root{--bg-primary:#0a0a1a;--bg-secondary:#0f0f23;--bg-card:#13132b;--bg-card-hover:#1a1a3a;--border-color:#2a2a4a;--text-primary:#e8e8f0;--text-secondary:#9090b8;--text-muted:#6060a0;--accent-purple:#667eea;--accent-blue:#38bdf8;--accent-green:#34d399;--accent-red:#f87171;--accent-yellow:#fbbf24;--accent-indigo:#a78bfa;--font-sans:'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;--radius:12px;--radius-sm:8px;--transition:0.2s ease;--accent:var(--accent-purple);--accent-color:var(--accent-purple);--card-bg:var(--bg-card);--hover-bg:var(--bg-card-hover);--bg-tag:rgba(102,126,234,.14);--link-color:var(--accent-blue);--link-hover:var(--accent-indigo);--radius-lg:16px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;min-height:100vh}
@@ -1356,7 +1356,7 @@ a:hover{color:var(--accent-purple)}
 }
 .btn-export-route:hover { background: var(--hover-bg); }
 #glossary .glossary-item.highlight {
-    background: #fef9c3;
+    background: rgba(250, 204, 21, .14);
     outline: 2px solid #facc15;
     border-radius: 4px;
     transition: background 0.3s;
@@ -1652,14 +1652,14 @@ a:hover{color:var(--accent-purple)}
 .mistake-review-box { margin-top: 10px; }
 .mr-empty { font-size: 0.82rem; color: #16a34a; padding: 6px 0; }
 .mr-header { font-size: 0.85rem; font-weight: 700; color: #ef4444; margin-bottom: 8px; }
-.mr-item { background: #fff1f2; border: 1px solid #fecaca; border-radius: 4px; padding: 10px 12px; margin-bottom: 8px; }
+.mr-item { background: rgba(239, 68, 68, .08); border: 1px solid rgba(239, 68, 68, .35); border-radius: 4px; padding: 10px 12px; margin-bottom: 8px; }
 .mr-q { font-size: 0.85rem; margin-bottom: 4px; }
-.mr-wrong { font-size: 0.8rem; color: #dc2626; margin: 2px 0; }
-.mr-correct { font-size: 0.8rem; color: #16a34a; margin: 2px 0; }
-.mr-exp { font-size: 0.78rem; color: #6b7280; margin-top: 4px; font-style: italic; }
+.mr-wrong { font-size: 0.8rem; color: #fca5a5; margin: 2px 0; }
+.mr-correct { font-size: 0.8rem; color: #86efac; margin: 2px 0; }
+.mr-exp { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; font-style: italic; }
 .quiz-retry-mistakes-btn { background: #fff7ed; border: 1px solid #fb923c; border-radius: 4px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; color: #c2410c; margin-left: 6px; }
 .quiz-retry-mistakes-btn:hover { background: #ffedd5; }
-.route-rs-summary { font-size: 0.85rem; color: #374151; line-height: 1.6; margin: 8px 0; padding: 8px 12px; background: #f9fafb; border-left: 3px solid var(--accent-color); }
+.route-rs-summary { font-size: 0.85rem; color: var(--text-primary); line-height: 1.6; margin: 8px 0; padding: 8px 12px; background: var(--bg-tag); border-left: 3px solid var(--accent-color); }
 .route-rs-row { display: flex; gap: 8px; font-size: 0.8rem; margin: 4px 0; }
 .route-rs-lbl { font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
 .route-rs-val { color: var(--text-primary); }
@@ -1672,3 +1672,10 @@ a:hover{color:var(--accent-purple)}
 .lecture-notes-section .lecture-notes-title { color: #fff; }
 .lecture-notes-section .lecture-note-card, .lecture-notes-section .btn-outline { color: #333; }
 .session-week-badge { color: #c4c4e8; }
+
+/* Routes that fit the chosen learning mode; a reading or session reached from a route */
+.mode-route-recommendation { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 4px; font-size: 0.85rem; color: var(--text-secondary); }
+.mode-rec-btn { background: transparent; border: 1px solid var(--accent); border-radius: 999px; padding: 5px 14px; font-size: 0.82rem; color: var(--text-primary); cursor: pointer; }
+.mode-rec-btn:hover { background: rgba(102, 126, 234, .18); }
+.reading-card.highlight { outline: 2px solid #facc15; outline-offset: 3px; }
+.route-grid { align-items: start; }

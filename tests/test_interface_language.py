@@ -89,8 +89,14 @@ class Artvee(unittest.TestCase):
         # A day with several artists lists them as "A|B".
         self.assertIn('("|" + cardArtist + "|").indexOf("|" + artist + "|")', script)
         self.assertIn('("|" + cardCategory + "|").indexOf("|" + category + "|")', script)
-        # The cards run from the oldest day to the newest.
+        # The latest day is found by its date: the page lists the oldest day first and even calls it latest-day.
         self.assertNotIn('document.querySelector(".day-card:not(.hidden)")', script)
+        self.assertIn('if (date > day) { day = date; latest = shown[i]; }', script)
+        page = read('projects/artvee-gallery-digest/archive.html')
+        cards = re.findall(r'<section class="day-card"[^>]*>', page)
+        self.assertGreater(len(cards), 20)
+        for card in cards:
+            self.assertRegex(card, r'data-search="\d{4}-\d\d-\d\d ')
 
 
 class Exhibition(unittest.TestCase):

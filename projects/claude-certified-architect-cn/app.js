@@ -14,11 +14,11 @@
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
 
   /* ============================================================
-   * 1) Progress bar driven by #checklist-root checkboxes
+   * 1) Progress bar driven by every checkbox of the #checklist section
    *    Persist to localStorage (cca-cn-checklist).
    * ============================================================ */
   function updateProgress() {
-    const root = $('#checklist-root');
+    const root = $('#checklist');
     if (!root) return;
     const boxes = $$('input[type="checkbox"]', root);
     const total = boxes.length;
@@ -34,7 +34,7 @@
   }
 
   function bindChecklist() {
-    const root = $('#checklist-root');
+    const root = $('#checklist');
     if (!root) return;
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem('cca-cn-checklist') || 'null'); } catch (e) {}
@@ -110,20 +110,27 @@
     const fType = $('#flt-type');
     if (!table) return;
     const rows = $$('tr[data-domain]', table);
+    const none = document.createElement('tr');
+    none.innerHTML = '<td colspan="6">没有符合这些条件的资源，请换一个筛选。</td>';
+    (table.tBodies[0] || table).appendChild(none);
     const apply = () => {
-      const dv = fDomain ? fDomain.value : 'all';
-      const pv = fPriority ? fPriority.value : 'all';
-      const tv = fType ? fType.value : 'all';
+      // The option 全部 has an empty value: no limit.
+      const dv = fDomain ? fDomain.value : '';
+      const pv = fPriority ? fPriority.value : '';
+      const tv = fType ? fType.value : '';
+      let shown = 0;
       rows.forEach(r => {
-        const d = r.getAttribute('data-domain') || '';
+        const d = r.getAttribute('data-domain') + ' ' + r.cells[2].textContent;   // a row can belong to two: D3 / D5
         const p = r.getAttribute('data-priority') || '';
         const t = r.getAttribute('data-type') || '';
         const ok =
-          (dv === 'all' || d === dv) &&
-          (pv === 'all' || p === pv) &&
-          (tv === 'all' || t === tv);
+          (!dv || d.includes(dv)) &&
+          (!pv || p === pv) &&
+          (!tv || t === tv);
         r.style.display = ok ? '' : 'none';
+        if (ok) shown++;
       });
+      none.hidden = shown > 0;
     };
     [fDomain, fPriority, fType].forEach(sel => {
       if (sel) sel.addEventListener('change', apply);

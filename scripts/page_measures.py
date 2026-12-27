@@ -72,3 +72,8 @@ CRUSHED=r"""()=>{
     return [...(cell?[cell.innerText.trim().slice(0,20)]:[]),...broken.slice(0,3)];
   });
 }"""
+# A table or list that readers see empty although the page holds its rows: a script has hidden every one of them.
+EMPTIED=r"""()=>[...document.querySelectorAll('tbody,ul,ol')].filter(box=>{
+  const rows=[...box.children],seen=box.tagName==='TBODY'?box.closest('table'):box;
+  return rows.length>2&&seen.checkVisibility()&&!rows.some(r=>r.getClientRects().length)&&box.textContent.trim().length>20;
+}).map(box=>box.textContent.trim().replace(/\s+/g,' ').slice(0,30))"""

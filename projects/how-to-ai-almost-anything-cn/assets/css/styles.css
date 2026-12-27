@@ -1,5 +1,5 @@
 /* How2AI 中文课程 — 全局样式 */
-:root{--bg-primary:#0a0a1a;--bg-secondary:#0f0f23;--bg-card:#13132b;--bg-card-hover:#1a1a3a;--border-color:#2a2a4a;--text-primary:#e8e8f0;--text-secondary:#9090b8;--text-muted:#6060a0;--accent-purple:#667eea;--accent-blue:#38bdf8;--accent-green:#34d399;--accent-red:#f87171;--accent-yellow:#fbbf24;--accent-indigo:#a78bfa;--font-sans:'Noto Sans SC',sans-serif;--font-mono:'JetBrains Mono',monospace;--radius:12px;--radius-sm:8px;--transition:0.2s ease}
+:root{--bg-primary:#0a0a1a;--bg-secondary:#0f0f23;--bg-card:#13132b;--bg-card-hover:#1a1a3a;--border-color:#2a2a4a;--text-primary:#e8e8f0;--text-secondary:#9090b8;--text-muted:#6060a0;--accent-purple:#667eea;--accent-blue:#38bdf8;--accent-green:#34d399;--accent-red:#f87171;--accent-yellow:#fbbf24;--accent-indigo:#a78bfa;--font-sans:'Noto Sans CJK SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;--radius:12px;--radius-sm:8px;--transition:0.2s ease}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-size:16px}
 body{font-family:var(--font-sans);background:var(--bg-primary);color:var(--text-primary);line-height:1.7;min-height:100vh}

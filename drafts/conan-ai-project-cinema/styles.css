@@ -28,7 +28,7 @@
   --status-green: #7ee8a0;
   --status-yellow: #f7e07e;
   --status-red: #f77e7e;
-  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, 'Courier New', monospace;
   --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-size-base: 16px;
   --scene-padding: clamp(4rem, 8vw, 8rem);

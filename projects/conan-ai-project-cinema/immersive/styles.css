@@ -15,7 +15,7 @@
   --text-primary: #d8e4f0;
   --text-secondary: #8a9ab8;
   --text-muted: #7f8fae;
-  --font-mono: 'IBM Plex Mono', 'Courier New', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', monospace; /* 中文字体要排在 monospace 前面，否则 Windows 上中文会变成宋体 */
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, 'Courier New', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', monospace; /* 中文字体要排在 monospace 前面，否则 Windows 上中文会变成宋体 */
   --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
 }
 

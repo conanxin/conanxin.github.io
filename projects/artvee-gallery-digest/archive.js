@@ -115,9 +115,13 @@
     var jump = $("jump-latest");
     if (jump) {
       jump.addEventListener("click", function () {
-        // The cards run from the oldest day to the newest.
-        var shown = document.querySelectorAll(".day-card:not(.hidden)");
-        if (shown.length) shown[shown.length - 1].scrollIntoView({ behavior: "smooth", block: "start" });
+        // By date, not by position: data-search starts with the day, and the order of the cards has changed before.
+        var shown = document.querySelectorAll(".day-card:not(.hidden)"), latest = null, day = "";
+        for (var i = 0; i < shown.length; i++) {
+          var date = (shown[i].getAttribute("data-search") || "").slice(0, 10);
+          if (date > day) { day = date; latest = shown[i]; }
+        }
+        if (latest) latest.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     }
     applyFilters();

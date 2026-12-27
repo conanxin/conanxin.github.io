@@ -45,10 +45,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     try { renderReadingRouteBadges(); } catch(e) { _err('renderReadingRouteBadges FAILED:', e); }
     try { renderGlossaryRouteBadges(); } catch(e) { _err('renderGlossaryRouteBadges FAILED:', e); }
     try { handleRouteHash(); } catch(e) { _err('handleRouteHash FAILED:', e); }
-    // setupLearningModeRouteRecommend: safe guard, noop if missing
-    if (typeof setupLearningModeRouteRecommend === 'function') {
-        try { setupLearningModeRouteRecommend(); } catch(e) { _err('setupLearningModeRouteRecommend FAILED:', e); }
-    }
     try { loadProgress(); } catch(e) { _err('loadProgress FAILED:', e); }
     try { loadNotes(); } catch(e) { _err('loadNotes FAILED:', e); }
     try { animateProgress(); } catch(e) { _err('animateProgress FAILED:', e); }
@@ -434,7 +430,17 @@ function setReadingStatus(id, status) {
     s[id] = status;
     saveReadingStatus(s);
     showToast('阅读状态已更新');
+    renderCuratedReadings();
     animateProgress();
+}
+function openReading(id) {
+    switchReadingSource('curated');
+    document.querySelector('.filter-btn[data-cat="all"]')?.click();
+    const card = document.querySelector('.reading-card[data-id="' + id + '"]');
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('highlight');
+    setTimeout(function() { card.classList.remove('highlight'); }, 2500);
 }
 
 function getAllNotes() {
@@ -442,29 +448,30 @@ function getAllNotes() {
 }
 
 function exportAllNotes() {
-  var sessionNotes = (typeof getSessionNotes !== 'undefined') ? getSessionNotes() : {};
-  var readingStatus = (typeof getReadingStatus !== 'undefined') ? getReadingStatus() : {};
-  var projectProgress = (typeof getProjectProgress !== 'undefined') ? getProjectProgress() : {};
-  var projectMilestones = (typeof getProjectMilestones !== 'undefined') ? getProjectMilestones() : [];
-  var workbenchNotes = (typeof getWorkbenchNotes !== 'undefined') ? getWorkbenchNotes() : {};
-  var learningMode = localStorage.getItem('how2ai_mode') || '未选择';
+  var sessionNotes = getAllNotes();
+  var readingStatus = getReadingStatus();
+  var projectProgress = getProjectProgress();
+  var projectMilestones = getProjectMilestones();
+  var workbenchNotes = getWorkbenchNotes();
+  var statusNames = { unread: '待读', reading: '在读', done: '已读', skip: '跳过' };
+  var learningMode = LEARNING_MODE_NAMES[currentLearningMode] || '未选择';
   var lines = [];
-  lines.push('# How2AI 中文课程学习笔记\n\n导出时间：' + new Date().toLocaleString('zh-CN') + '\n当前学习模式：' + learningMode + '\n\n## Session 笔记\n');
+  lines.push('# How2AI 中文课程学习笔记\n\n导出时间：' + new Date().toLocaleString('zh-CN') + '\n当前学习模式：' + learningMode + '\n\n## 课程笔记\n');
   var hasSessionNotes = false;
   Object.keys(sessionNotes).forEach(function(sessionId) {
     var note = (sessionNotes[sessionId] || '').trim();
     if (!note) return;
     hasSessionNotes = true;
-    var session = (state.sessions || []).find(function(s) { return s.id === sessionId; });
+    var session = courseData.find(function(s) { return s.id === sessionId; });
     lines.push('### ' + (session ? (session.zh_title || session.original_title || sessionId) : sessionId) + '\n\n' + note + '\n\n');
   });
-  if (!hasSessionNotes) lines.push('（尚无 session 笔记）\n\n');
+  if (!hasSessionNotes) lines.push('（尚无课程笔记）\n\n');
   lines.push('## 阅读状态\n');
   var hasReadingStatus = false;
   Object.keys(readingStatus).forEach(function(readingId) {
     hasReadingStatus = true;
-    var reading = (state.curatedReadings || []).find(function(r) { return r.id === readingId; });
-    lines.push('- ' + (reading ? (reading.zh_title || reading.title || readingId) : readingId) + '：' + readingStatus[readingId] + '\n');
+    var reading = curatedReadings.find(function(r) { return r.id === readingId; });
+    lines.push('- ' + (reading ? (reading.zh_title || reading.title || readingId) : readingId) + '：' + (statusNames[readingStatus[readingId]] || readingStatus[readingId]) + '\n');
   });
   if (!hasReadingStatus) lines.push('（尚无阅读状态记录）\n');
   lines.push('\n## 讲义阅读进度\n');
@@ -473,7 +480,7 @@ function exportAllNotes() {
     lectureNotes.forEach(function(n) {
       var st = getLectureNoteStatus(n.session_id);
       if (st === 'read') lnRead++;
-      var c = (state.sessions || []).find(function(s) { return s.id === n.session_id; });
+      var c = courseData.find(function(s) { return s.id === n.session_id; });
       lines.push('- [' + (st === 'read' ? 'x' : ' ') + '] ' + (c ? (c.zh_title || c.original_title || n.session_id) : n.session_id) + '\n');
     });
     lines.push('\n**进度：' + lnRead + ' / ' + lectureNotes.length + ' 已读**\n');
@@ -487,15 +494,13 @@ function exportAllNotes() {
   });
   lines.push('\n## 七角色论文工作台笔记\n');
   var hasWorkbench = false;
-  Object.keys(workbenchNotes).forEach(function(paperId) {
-    var paperNotes = workbenchNotes[paperId] || {};
-    var paper = (state.curatedReadings || []).find(function(r) { return r.id === paperId; });
-    lines.push('### ' + (paper ? (paper.zh_title || paper.title || paperId) : paperId) + '\n\n');
-    Object.keys(paperNotes).forEach(function(role) {
-      var note = (paperNotes[role] || '').trim();
-      if (!note) return;
-      hasWorkbench = true;
-      lines.push('#### ' + role + '\n\n' + note + '\n\n');
+  curatedReadings.forEach(function(paper) {
+    var written = Object.keys(WORKBENCH_ROLES).filter(function(role) { return (workbenchNotes[paper.id + '_' + role] || '').trim(); });
+    if (!written.length) return;
+    hasWorkbench = true;
+    lines.push('### ' + (paper.zh_title || paper.title) + '\n\n');
+    written.forEach(function(role) {
+      lines.push('#### ' + WORKBENCH_ROLES[role] + '\n\n' + workbenchNotes[paper.id + '_' + role].trim() + '\n\n');
     });
   });
   if (!hasWorkbench) lines.push('（尚无七角色工作台笔记）\n\n');
@@ -513,6 +518,7 @@ function exportAllNotes() {
   }
   lines.push('\n## 下一步建议\n\n- [ ] 选择一个学习模式并完成对应路线\n- [ ] 至少完成 3 个课程节点\n- [ ] 至少用七角色工作台读完 1 篇论文\n- [ ] 写出一个 Project Proposal\n- [ ] 准备 Final Presentation 和 Final Report\n');
   downloadMarkdown(lines.join(''), 'how2ai-full-learning-notes.md');
+  showToast('完整学习笔记已导出', 'success');
 }
 
 function exportNote(sessionId) {
@@ -599,7 +605,7 @@ function animateProgress() {
     if (numEl) numEl.textContent = completed + '/' + total;
     // Hero readings progress
     const readTotal = curatedReadings.length;
-    const readDone = Object.keys(JSON.parse(localStorage.getItem('how2ai_reading_status') || '{}')).length;
+    const readDone = Object.values(getReadingStatus()).filter(function(v) { return v === 'done'; }).length;
     const rEl = document.getElementById('heroProgressReadings');
     if (rEl) rEl.textContent = readDone + '/' + readTotal;
     // Module progress bar
@@ -694,9 +700,19 @@ function setupEventListeners() {
 // ============================================================ */
 
 let currentLearningMode = localStorage.getItem('how2ai_mode') || null;
+const LEARNING_MODE_NAMES = { general: '快速通识模式', paper: '论文精读模式', project: '项目实战模式' };
 let currentWorkbenchPaper = null;
 let currentWorkbenchRole = 'Peer Reviewer';
 const WORKBENCH_NOTES_KEY = 'how2ai_workbench_notes';
+const WORKBENCH_ROLES = {
+    'Peer Reviewer': 'Peer Reviewer · 评审',
+    'Archaeologist': 'Archaeologist · 考古',
+    'Academic Researcher': 'Academic Researcher · 后续研究',
+    'Industry Practitioner': 'Industry Practitioner · 工业落地',
+    'Hacker': 'Hacker · 快速原型',
+    'Private Investigator': 'Private Investigator · 作者路径',
+    'Social Impact Assessor': 'Social Impact Assessor · 社会影响'
+};
 const PROJECT_PROGRESS_KEY = 'how2ai_project_progress';
 const READING_STATUS_KEY = 'how2ai_reading_status';
 const PROJECT_STEPS = ['topic','proposal','lit-review','data-task','baseline',
@@ -784,8 +800,8 @@ function clearModeHighlights() {
 function updateModeStatus() {
     var el = document.getElementById('modeStatus');
     if (!el) return;
-    var names = { general: '快速通识模式', paper: '论文精读模式', project: '项目实战模式' };
-    el.textContent = currentLearningMode && names[currentLearningMode] ? '当前：' + names[currentLearningMode] : '';
+    el.textContent = LEARNING_MODE_NAMES[currentLearningMode] ? '当前：' + LEARNING_MODE_NAMES[currentLearningMode] : '';
+    refreshRouteRecommendation();
 }
 
 // --- Seven Roles Workbench ---
@@ -814,7 +830,11 @@ function setupWorkbench() {
         });
     }
     var saveBtn = document.getElementById('saveWorkbenchBtn');
-    if (saveBtn) saveBtn.addEventListener('click', function(){ saveWorkbenchNote(); showToast('笔记已保存','success'); });
+    if (saveBtn) saveBtn.addEventListener('click', function() {
+        if (!currentWorkbenchPaper) { showToast('请先选择一篇论文，再保存笔记', 'error'); return; }
+        saveWorkbenchNote();
+        showToast('笔记已保存', 'success');
+    });
     var exportBtn = document.getElementById('exportWorkbenchBtn');
     if (exportBtn) exportBtn.addEventListener('click', exportWorkbenchMarkdown);
 }
@@ -889,28 +909,18 @@ function loadWorkbenchNote() {
 }
 
 function exportWorkbenchMarkdown() {
-  var paperSelect = document.getElementById('workbench-paper-select');
-  var paperId = paperSelect ? paperSelect.value : '';
-  var paper = (state.curatedReadings || []).find(function(r) { return r.id === paperId; });
-  if (!paper) { alert('请先选择一篇论文。'); return; }
-  var roleLabels = {
-    peer: 'Peer Reviewer · 评审',
-    arch: 'Archaeologist · 考古',
-    academic: 'Academic Researcher · 后续研究',
-    industry: 'Industry Practitioner · 工业落地',
-    hacker: 'Hacker · 快速原型',
-    investigator: 'Private Investigator · 作者路径',
-    social: 'Social Impact Assessor · 社会影响'
-  };
+  var paper = currentWorkbenchPaper;
+  if (!paper) { showToast('请先选择一篇论文，再导出', 'error'); return; }
+  saveWorkbenchNote();
   var notes = getWorkbenchNotes();
-  var paperNotes = notes[paperId] || {};
   var lines = [];
   lines.push('# 七角色论文阅读笔记\n\n导出时间：' + new Date().toLocaleString('zh-CN') + '\n\n## 论文信息\n\n- 英文标题：' + (paper.title || '') + '\n- 中文标题：' + (paper.zh_title || '') + '\n- 分类：' + (paper.category || '') + '\n- 难度：' + (paper.difficulty || '') + '\n- 推荐顺序：' + (paper.recommended_order || '') + '\n\n## 七角色笔记\n');
-  Object.keys(roleLabels).forEach(function(roleKey) {
-    lines.push('### ' + roleLabels[roleKey] + '\n\n' + ((paperNotes[roleKey] || '').trim() || '（尚未填写）') + '\n\n');
+  Object.keys(WORKBENCH_ROLES).forEach(function(role) {
+    lines.push('### ' + WORKBENCH_ROLES[role] + '\n\n' + ((notes[paper.id + '_' + role] || '').trim() || '（尚未填写）') + '\n\n');
   });
   lines.push('## 下一步行动建议\n\n- [ ] 用一句话总结这篇论文的核心贡献\n- [ ] 补充至少 2 篇前史或后续论文\n- [ ] 思考一个最小可运行 demo\n- [ ] 思考是否有 follow-up research question\n');
-  downloadMarkdown('how2ai-paper-workbench-' + sanitizeFilename(paper.zh_title || paper.title || paperId) + '.md', lines.join(''));
+  var name = (paper.zh_title || paper.title || paper.id).replace(/[\\/:*?"<>|\s]+/g, '-');
+  downloadMarkdown(lines.join(''), 'how2ai-paper-workbench-' + name + '.md');
 }
 
 // --- Project Progress System ---
@@ -1375,6 +1385,8 @@ function exportLectureNotesMarkdown() {
 
 var _routeProgress = {};
 var ROUTE_PROGRESS_KEY = 'how2ai_route_progress';
+var ROUTE_DIFFICULTY = { beginner: '入门', intermediate: '进阶', advanced: '深入' };
+var ROUTE_TYPES = { conceptual: '概念', technical: '技术', application: '应用', research: '研究' };
 
 function getRouteProgress() {
     try { return JSON.parse(localStorage.getItem(ROUTE_PROGRESS_KEY) || '{}'); } catch { return {}; }
@@ -1413,7 +1425,7 @@ function updateRouteCardProgress(routeId) {
     var badge = card.querySelector('.route-completion-badge');
     if (badge) {
         if (done === milestones.length && milestones.length > 0) {
-            badge.textContent = 'done';
+            badge.textContent = '✓ 完成';
             badge.className = 'route-completion-badge badge-complete';
         } else {
             badge.textContent = done + ' / ' + milestones.length;
@@ -1434,7 +1446,7 @@ function renderThematicRoutes() {
     var container = document.getElementById('thematicRoutesContainer');
     if (!container) return;
     if (!thematicRoutes || thematicRoutes.length === 0) {
-        container.innerHTML = '<p class="text-muted">&#x4E13;&#x9898;&#x8DEF;&#x7EBF;&#x6570;&#x636E;&#x6682;&#x4E0D;&#x53EF;&#x7528;&#x3002;</p>';
+        container.innerHTML = '<p class="text-muted">专题路线数据暂不可用。</p>';
         return;
     }
     var html = renderRouteTabs();
@@ -1444,20 +1456,20 @@ function renderThematicRoutes() {
         var done = prog.done;
         var total = prog.total;
         var pct = total > 0 ? (done / total * 100) : 0;
-        var difficultyLabel = { beginner: '&#x5165;&#x95E8;', intermediate: '&#x8FDB;&#x9636;', advanced: '&#x6DF1;&#x5165;' }[route.difficulty] || route.difficulty;
+        var difficultyLabel = ROUTE_DIFFICULTY[route.difficulty] || route.difficulty;
         var difficultyClass = 'diff-' + route.difficulty;
         var isComplete = (done === total && total > 0);
         html += '<div class="route-card' + (isComplete ? ' route-card-complete' : '') + '" data-route-id="' + route.id + '">';
         html += '<div class="route-card-header" onclick="toggleRouteCard(\'' + route.id + '\')">';
         html += '<div class="route-title-row">';
         html += '<h3 class="route-title">' + escHtml(route.title) + '</h3>';
-        html += '<span class="route-completion-badge' + (isComplete ? ' badge-complete' : '') + '">' + (isComplete ? '&#x2713; &#x5B8C;&#x6210;' : (done + ' / ' + total)) + '</span>';
+        html += '<span class="route-completion-badge' + (isComplete ? ' badge-complete' : '') + '">' + (isComplete ? '✓ 完成' : (done + ' / ' + total)) + '</span>';
         html += '</div>';
         html += '<p class="route-subtitle">' + escHtml(route.subtitle) + '</p>';
         html += '<div class="route-meta">';
         html += '<span class="route-difficulty ' + difficultyClass + '">' + difficultyLabel + '</span>';
         html += '<span class="route-time">' + escHtml(route.estimated_time) + '</span>';
-        html += '<span class="route-type">' + escHtml(route.route_type) + '</span>';
+        html += '<span class="route-type">' + escHtml(ROUTE_TYPES[route.route_type] || route.route_type) + '</span>';
         html += '</div>';
         html += '<div class="route-progress">';
         html += '<div class="route-progress-bar"><div class="route-progress-bar-fill" style="width:' + pct + '%"></div></div>';
@@ -1472,7 +1484,7 @@ function renderThematicRoutes() {
         html += '<div class="route-copy-row"><button class="route-copy-btn" onclick="copyRouteLink(\'' + route.id + '\')">\u2B07 \u590D\u5236\u8DEF\u7EBF\u94FE\u63A5</button></div>';
 
         // Session list
-        html += '<div class="route-section-label">&#x8BFE;&#x7A0B;&#x8282;&#x70B9;</div>';
+        html += '<div class="route-section-label">课程节点</div>';
         html += '<ul class="route-session-list">';
         route.session_ids.forEach(function(sid) {
             var session = courseData.find(function(s) { return s.id === sid; });
@@ -1489,13 +1501,13 @@ function renderThematicRoutes() {
 
         // Readings
         if (route.reading_ids && route.reading_ids.length > 0) {
-            html += '<div class="route-section-label">&#x63A8;&#x8350;&#x9605;&#x8BFB;</div>';
+            html += '<div class="route-section-label">推荐阅读</div>';
             html += '<ul class="route-reading-list">';
             route.reading_ids.forEach(function(rid) {
                 var reading = curatedReadings.find(function(r) { return r.id === rid; });
                 if (reading) {
-                    html += '<li><a href="#readings" class="route-reading-link" onclick="switchReadingSource(\'curated\'); setTimeout(function(){ openReading(\'' + rid + '\'); }, 100);">';
-                    html += escHtml(reading.title_zh || reading.title || rid) + '</a></li>';
+                    html += '<li><a href="#readings" class="route-reading-link" onclick="event.preventDefault(); openReading(\'' + rid + '\')">';
+                    html += escHtml(reading.zh_title || reading.title || rid) + '</a></li>';
                 }
             });
             html += '</ul>';
@@ -1503,7 +1515,7 @@ function renderThematicRoutes() {
 
         // Glossary terms
         if (route.glossary_terms && route.glossary_terms.length > 0) {
-            html += '<div class="route-section-label">&#x76F8;&#x5173;&#x672F;&#x8BED;</div>';
+            html += '<div class="route-section-label">相关术语</div>';
             html += '<div class="route-glossary-list">';
             route.glossary_terms.forEach(function(term) {
                 var gEntry = glossaryData.find(function(g) { return g.term_en === term || g.term_zh === term; });
@@ -1518,7 +1530,7 @@ function renderThematicRoutes() {
 
         // Milestones
         if (route.milestones && route.milestones.length > 0) {
-            html += '<div class="route-section-label">&#x91CC;&#x7A0B;&#x7891;&#x7387;&#x6807;</div>';
+            html += '<div class="route-section-label">里程碑</div>';
             html += '<ul class="route-milestones">';
             var prog2 = getRouteProgressData(route.id);
             route.milestones.forEach(function(m) {
@@ -1539,8 +1551,8 @@ function renderThematicRoutes() {
 
         // Actions
         html += '<div class="route-actions">';
-        html += '<button class="btn-export-route" onclick="exportRouteMarkdown(\'' + route.id + '\')">&#x1F4E4; &#x5BFC;&#x51FA;&#x8DEF;&#x7EBF; Markdown</button>';
-        html += '<button class="btn-route-report" onclick="exportRouteLearningReport(\'' + route.id + '\')">&#x1F4CA; &#x751F;&#x6210;&#x8DEF;&#x7EBF;&#x5B66;&#x4E60;&#x62A5;&#x544A;</button>';
+        html += '<button class="btn-export-route" onclick="exportRouteMarkdown(\'' + route.id + '\')">📤 导出路线 Markdown</button>';
+        html += '<button class="btn-route-report" onclick="exportRouteLearningReport(\'' + route.id + '\')">📊 生成路线学习报告</button>';
         html += '</div>';
         html += '</div>';
         html += '</div>';
@@ -1567,9 +1579,11 @@ function scrollToSessionFromRoute(sessionId) {
     var tabAll = document.querySelector('.tab-btn[data-filter="all"]');
     if (tabAll) tabAll.classList.add('active');
     currentFilter = 'all';
-    closeAllSessions();
     renderSessions();
-    setTimeout(function() { openSession(sessionId); }, 100);
+    setTimeout(function() {
+        openSession(sessionId);
+        document.querySelector('.session-card[data-id="' + sessionId + '"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 100);
 }
 function exportRouteMarkdown(routeId) {
     var route = thematicRoutes.find(function(r) { return r.id === routeId; });
@@ -1578,11 +1592,11 @@ function exportRouteMarkdown(routeId) {
     var lines = [];
     lines.push('# ' + route.title + '\n\n');
     lines.push('> ' + route.subtitle + '\n\n');
-    lines.push('**' + '&#x9002;&#x5408;&#x5BF9;&#x8C61;：** ' + route.audience + '\n\n');
-    lines.push('**' + '&#x5B66;&#x4E60;&#x76EE;&#x6807;：** ' + route.goal + '\n\n');
-    lines.push('**' + '&#x96BE;&#x5EA6;：** ' + route.difficulty + ' | **' + '&#x9884;&#x8BA1;&#x65F6;&#x95F4;：** ' + route.estimated_time + '\n\n');
+    lines.push('**' + '适合对象：** ' + route.audience + '\n\n');
+    lines.push('**' + '学习目标：** ' + route.goal + '\n\n');
+    lines.push('**' + '难度：** ' + (ROUTE_DIFFICULTY[route.difficulty] || route.difficulty) + ' | **' + '预计时间：** ' + route.estimated_time + '\n\n');
     lines.push('---\n\n');
-    lines.push('## ' + '&#x8BFE;&#x7A0B;&#x8282;&#x70B9;' + '\n\n');
+    lines.push('## ' + '课程节点' + '\n\n');
     route.session_ids.forEach(function(sid) {
         var session = courseData.find(function(s) { return s.id === sid; });
         if (session) {
@@ -1590,44 +1604,44 @@ function exportRouteMarkdown(routeId) {
         }
     });
     if (route.reading_ids && route.reading_ids.length > 0) {
-        lines.push('\n## ' + '&#x63A8;&#x8350;&#x9605;&#x8BFB;' + '\n\n');
+        lines.push('\n## ' + '推荐阅读' + '\n\n');
         route.reading_ids.forEach(function(rid) {
             var reading = curatedReadings.find(function(r) { return r.id === rid; });
             if (reading) {
-                lines.push('- ' + (reading.title_zh || reading.title || rid) + '\n');
+                lines.push('- ' + (reading.zh_title || reading.title || rid) + '\n');
             }
         });
     }
     if (route.glossary_terms && route.glossary_terms.length > 0) {
-        lines.push('\n## ' + '&#x76F8;&#x5173;&#x672F;&#x8BED;' + '\n\n');
+        lines.push('\n## ' + '相关术语' + '\n\n');
         route.glossary_terms.forEach(function(term) {
             var gEntry = glossaryData.find(function(g) { return g.term_en === term || g.term_zh === term; });
             lines.push('- ' + term + (gEntry ? ' (' + gEntry.term_zh + ')' : '') + '\n');
         });
     }
     if (route.milestones && route.milestones.length > 0) {
-        lines.push('\n## ' + '&#x91CC;&#x7A0B;&#x7891;&#x7387;&#x6807;（' + prog.done + ' / ' + prog.total + '）\n\n');
+        lines.push('\n## ' + '里程碑（' + prog.done + ' / ' + prog.total + '）\n\n');
         route.milestones.forEach(function(m) {
             var done = prog.milestones && prog.milestones[m.id] ? '[x]' : '[ ]';
             lines.push('- ' + done + ' **' + m.label + '**\n');
             lines.push('  ' + m.description + '\n');
         });
     }
-    lines.push('\n## ' + '&#x6700;&#x7EC8;&#x4EA7;&#x51FA;' + '\n\n' + route.final_output + '\n\n');
-    lines.push('## ' + '&#x9879;&#x76EE; prompt\n\n' + route.project_prompt + '\n');
+    lines.push('\n## ' + '最终产出' + '\n\n' + route.final_output + '\n\n');
+    lines.push('## ' + '项目 prompt\n\n' + route.project_prompt + '\n');
     downloadMarkdown(lines.join(''), route.id + '-learning-route.md');
-    showToast('&#x8DEF;&#x7EBF;&#x5DF2;&#x5BFC;&#x51FA;&#x4E3A; Markdown &#x1F4E4;');
+    showToast('路线已导出为 Markdown 📤');
 }
 function exportAllRoutesMarkdown() {
     var lines = [];
-    lines.push('# How2AI ' + '&#x4E13;&#x9898;&#x5B66;&#x4E60;&#x8DEF;&#x7EBF; ' + '&#x2014; ' + '&#x5168;&#x90E8;&#x5BFC;&#x51FA;' + '\n\n');
-    lines.push('' + '&#x5BFC;&#x51FA;&#x65F6;&#x95F4;：** ' + new Date().toLocaleString('zh-CN') + '\n\n');
+    lines.push('# How2AI ' + '专题学习路线 ' + '— ' + '全部导出' + '\n\n');
+    lines.push('**' + '导出时间：** ' + new Date().toLocaleString('zh-CN') + '\n\n');
     thematicRoutes.forEach(function(route) {
         var prog = getRouteProgressData(route.id);
         lines.push('## ' + route.title + '\n\n');
         lines.push('> ' + route.subtitle + '\n\n');
-        lines.push('**' + '&#x96BE;&#x5EA6;：** ' + route.difficulty + ' | **' + '&#x9884;&#x8BA1;&#x65F6;&#x95F4;：** ' + route.estimated_time + '\n\n');
-        lines.push('**' + '&#x5B8C;&#x6210;&#x5EA6;：** ' + prog.done + ' / ' + prog.total + ' ' + '&#x91CC;&#x7A0B;&#x7891;&#x7387;&#x6807;' + '\n\n');
+        lines.push('**' + '难度：** ' + (ROUTE_DIFFICULTY[route.difficulty] || route.difficulty) + ' | **' + '预计时间：** ' + route.estimated_time + '\n\n');
+        lines.push('**' + '完成度：** ' + prog.done + ' / ' + prog.total + ' ' + '里程碑' + '\n\n');
         if (route.milestones && route.milestones.length > 0) {
             route.milestones.forEach(function(m) {
                 var done = prog.milestones && prog.milestones[m.id] ? '[x]' : '[ ]';
@@ -1637,7 +1651,7 @@ function exportAllRoutesMarkdown() {
         lines.push('\n---\n\n');
     });
     downloadMarkdown(lines.join(''), 'how2ai-all-routes-progress.md');
-    showToast('&#x6240;&#x6709;&#x8DEF;&#x7EBF;&#x8FC7;&#x5EA6;&#x5DF2;&#x5BFC;&#x51FA; &#x1F4E4;');
+    showToast('所有路线进度已导出 📤');
 }
 
 /* ========== Phase 8B: Route Learning System ========== */
@@ -1669,6 +1683,11 @@ function handleRouteHash() {
     if (routeId && routeId !== 'all') {
         var btn = document.querySelector('[data-route-tab="' + routeId + '"]');
         if (btn) btn.click();
+        if (btn && window.location.hash === '#route-' + routeId) {  // a copied route link: show that route
+            var card = document.querySelector('[data-route-id="' + routeId + '"]');
+            if (card && !card.classList.contains('expanded')) toggleRouteCard(routeId);
+            scrollToThematicRoutes();
+        }
     }
 }
 
@@ -1752,6 +1771,7 @@ function renderQuizForRoute(routeId) {
     var route = thematicRoutes.find(function(r){ return r.id === routeId; });
     if (!route || !route.quiz || !route.quiz.length) return '';
     var scoreData = getRouteQuizScoreData(routeId);
+    var saved = getRouteQuizAnswers(routeId);
     var html = '<div class="quiz-container" id="quiz-' + routeId + '">';
     html += '<div class="quiz-header">';
     html += '<span class="quiz-title">\u2714 Mini Quiz</span>';
@@ -1761,26 +1781,39 @@ function renderQuizForRoute(routeId) {
         html += '</span>';
     }
     html += '<button class="quiz-retake-btn" onclick="resetQuizForRoute(\'' + routeId + '\')">\u21BA \u91CD\u505A</button>';
-    html += '<button class="quiz-retry-mistakes-btn" onclick="retryRouteMistakes(\'' + routeId + '\')">\u21BA \u5355\u91CD\u505A\u9519\u9898</button>';
+    html += '<button class="quiz-retry-mistakes-btn" onclick="retryRouteMistakes(\'' + routeId + '\')">\u21BA \u53EA\u91CD\u505A\u9519\u9898</button>';
     html += '</div>';
-    html += '<div class="quiz-disclaimer">\u2757 \u672C Quiz \u4E3A\u672C\u4E2D\u6587\u5BFC\u89C8\u81EA\u5236\u7EC3\u4E60\uFF0C\u4EE3\u8868\u4E0D\u4E86 MIT \u5B98\u65B9\u4F5C\u4E1A\u3002</div>';
+    html += '<div class="quiz-disclaimer">\u2757 \u672C Quiz \u4E3A\u672C\u4E2D\u6587\u5BFC\u89C8\u81EA\u5236\u7EC3\u4E60\uFF0C\u4E0D\u4EE3\u8868 MIT \u5B98\u65B9\u4F5C\u4E1A\u3002</div>';
     route.quiz.forEach(function(q, idx) {
         html += '<div class="quiz-question" id="qq-' + routeId + '-' + idx + '">';
         html += '<p class="quiz-q-text"><strong>Q' + (idx+1) + '.</strong> ' + escHtml(q.question) + '</p>';
         html += '<div class="quiz-options">';
+        var answer = saved[routeId + '_' + idx];
+        var answered = answer !== undefined && answer !== null;
         q.options.forEach(function(opt, oi) {
             html += '<label class="quiz-option-label">';
-            html += '<input type="radio" name="q-' + routeId + '-' + idx + '" value="' + oi + '" onchange="handleQuizAnswer(\'' + routeId + '\', ' + idx + ', ' + oi + ', ' + q.answer + ')">';
+            html += '<input type="radio" name="q-' + routeId + '-' + idx + '" value="' + oi + '"' + (answered ? ' disabled' : '') + (answer === oi ? ' checked' : '') + ' onchange="handleQuizAnswer(\'' + routeId + '\', ' + idx + ', ' + oi + ', ' + q.answer + ')">';
             html += '<span class="quiz-option-text">' + escHtml(opt) + '</span>';
             html += '</label>';
         });
         html += '</div>';
-        html += '<div class="quiz-feedback" id="qf-' + routeId + '-' + idx + '" style="display:none"></div>';
+        html += '<div class="quiz-feedback' + (answered ? (answer === q.answer ? ' quiz-correct' : ' quiz-incorrect') : '') + '" id="qf-' + routeId + '-' + idx + '"' + (answered ? '' : ' style="display:none"') + '>' + (answered ? quizFeedback(q, answer) : '') + '</div>';
         html += '</div>';
     });
     html += '</div>';
-    html += '<div class="mistake-review-box" id="mistake-review-' + routeId + '"></div>';
+    var complete = route.quiz.every(function(q, idx) { return saved[routeId + '_' + idx] !== undefined; });
+    html += '<div class="mistake-review-box" id="mistake-review-' + routeId + '">' + (complete ? renderRouteMistakeReview(route) : '') + '</div>';
     return html;
+}
+
+function quizFeedback(q, selected) {
+    return selected === q.answer
+        ? '✔ 正确！ ' + escHtml(q.explanation)
+        : '✘ 错误，正确答案是：' + escHtml(q.options[q.answer] || '') + '。 ' + escHtml(q.explanation);
+}
+function redrawQuiz(routeId) {
+    document.getElementById('mistake-review-' + routeId)?.remove();
+    document.getElementById('quiz-' + routeId).outerHTML = renderQuizForRoute(routeId);
 }
 
 function handleQuizAnswer(routeId, qIdx, selected, correctAnswer) {
@@ -1791,10 +1824,7 @@ function handleQuizAnswer(routeId, qIdx, selected, correctAnswer) {
     feedbackEl.className = 'quiz-feedback ' + (isCorrect ? 'quiz-correct' : 'quiz-incorrect');
     var route = thematicRoutes.find(function(r){ return r.id === routeId; });
     var q = route.quiz[qIdx];
-    var optText = q.options[correctAnswer] || '';
-    feedbackEl.innerHTML = isCorrect
-        ? '\u2714 \u6B63\u786E\uFF01 ' + escHtml(q.explanation)
-        : '\u2718 \u9519\u8BEF\uFF0C\u6B63\u786E\u7B54\u6848\u662F\uFF1A' + escHtml(optText) + '\u3002 ' + escHtml(q.explanation);
+    feedbackEl.innerHTML = quizFeedback(q, selected);
     var inputs = feedbackEl.parentElement.querySelectorAll('input[type="radio"]');
     inputs.forEach(function(inp){ inp.disabled = true; });
     var correctCount = 0;
@@ -1817,13 +1847,12 @@ function handleQuizAnswer(routeId, qIdx, selected, correctAnswer) {
 }
 
 function resetQuizForRoute(routeId) {
-    var quizEl = document.getElementById('quiz-' + routeId);
-    if (!quizEl) return;
-    var keysToRemove = [];
-    for (var i = 0; i < localStorage.length; i++) { var key = localStorage.key(i); if (key && key.indexOf('how2ai_route_' + routeId) === 0) keysToRemove.push(key); }
-    keysToRemove.forEach(function(k){ localStorage.removeItem(k); });
-    var newHtml = renderQuizForRoute(routeId);
-    quizEl.outerHTML = newHtml;
+    if (!document.getElementById('quiz-' + routeId)) return;
+    var answers = getRouteQuizAnswers(routeId);
+    Object.keys(answers).forEach(function(k) { if (k.indexOf(routeId + '_') === 0) delete answers[k]; });
+    setLS('how2ai_route_quiz_answers', JSON.stringify(answers));
+    saveRouteQuizScore(routeId, 0);
+    redrawQuiz(routeId);
 }
 
 
@@ -1836,7 +1865,7 @@ function getRouteQuizMistakes(routeId){
 }
 function renderRouteMistakeReview(route){
     var mistakes=getRouteQuizMistakes(route.id);var html='';
-    if(mistakes.length===0){html+='<div class="mr-empty">\u2714 \u5F53\u524D\u6CA1\u6709\u9519\u9898\uFF0C\u5B8C\u70B9\uFF01</div>';}
+    if(mistakes.length===0){html+='<div class="mr-empty">\u2714 \u5F53\u524D\u6CA1\u6709\u9519\u9898\uFF0C\u6EE1\u5206\uFF01</div>';}
     else{html+='<div class="mr-header">\u9519\u9898\u56DE\u987E\uFF08'+mistakes.length+'\u9898\uFF09</div>';
     mistakes.forEach(function(m){var q=m.question;html+='<div class="mr-item">';
     html+='<p class="mr-q"><strong>Q'+(m.idx+1)+'.</strong> '+escHtml(q.question)+'</p>';
@@ -1845,16 +1874,19 @@ function renderRouteMistakeReview(route){
     html+='<p class="mr-exp">\u89E3\u91CA\uFF1A'+escHtml(q.explanation)+'</p>';html+='</div>';});}
     return html;
 }
-function retryRouteMistakes(routeId){
-    var quizEl=document.getElementById('quiz-'+routeId);if(!quizEl)return;
-    var route=thematicRoutes.find(function(r){return r.id===routeId;});
-    var a=getRouteQuizAnswers(routeId);var na={};
-    for(var k in a){var idx=parseInt(k.split('_').pop());if(a[k]===route.quiz[idx].answer)na[k]=a[k];}
-    setLS('how2ai_route_quiz_answers',JSON.stringify(na));saveRouteQuizScore(routeId,0);
-    quizEl.outerHTML=renderQuizForRoute(routeId);
+function retryRouteMistakes(routeId) {
+    var route = thematicRoutes.find(function(r) { return r.id === routeId; });
+    if (!route || !document.getElementById('quiz-' + routeId)) return;
+    var mistakes = getRouteQuizMistakes(routeId);
+    if (!mistakes.length) { showToast('目前没有错题'); return; }
+    var answers = getRouteQuizAnswers(routeId);
+    mistakes.forEach(function(m) { delete answers[routeId + '_' + m.idx]; });
+    setLS('how2ai_route_quiz_answers', JSON.stringify(answers));
+    saveRouteQuizScore(routeId, route.quiz.filter(function(q, idx) { return answers[routeId + '_' + idx] === q.answer; }).length);
+    redrawQuiz(routeId);
 }
 function copyRouteLink(routeId){
-    var url=window.location.origin+window.location.pathname+'#'+routeId;
+    var url=window.location.origin+window.location.pathname+'#route-'+routeId;
     var cb=function(){showToast('\u5DF2\u590D\u5236\u8DEF\u7EBF\u94FE\u63A5','success');};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(cb).catch(function(){fallbackCopy(url,cb);});else fallbackCopy(url,cb);
 }
@@ -1862,17 +1894,19 @@ function fallbackCopy(text,cb){var ta=document.createElement('textarea');ta.valu
 function generateRouteNextWeekPlan(routeId){
     var route=thematicRoutes.find(function(r){return r.id===routeId;});if(!route)return[];
     var prog=getRouteProgressData(routeId);var quizSc=getRouteQuizScoreData(routeId);var mistakes=getRouteQuizMistakes(routeId);
-    var rsDone=0;(route.session_ids||[]).forEach(function(sid){var s2=courseData.find(function(c){return c.id===sid;});if(s2)rsDone++;});
-    var rrDone=0;(route.reading_ids||[]).forEach(function(rid){var r2=curatedReadings.find(function(c){return c.id===rid;});if(r2)rrDone++;});
+    var status=getReadingStatus();
+    var nextSession=(route.session_ids||[]).map(function(id){return courseData.find(function(c){return c.id===id;});}).filter(function(x){return x&&!isSessionCompleted(x.id);})[0];
+    var nextReading=(route.reading_ids||[]).map(function(id){return curatedReadings.find(function(c){return c.id===id;});}).filter(function(x){return x&&status[x.id]!=='done';})[0];
     var plan=[];var pct=prog.total>0?prog.done/prog.total:0;
-    if(pct<0.3)plan.push('\u5148\u5B8C\u6210\u8DEF\u7EBF\u7684\u524D2\u4E2A\u91CC\u7A0B\u7891\u7387\u6807\uFF0C\u6253\u597D\u57FA\u7840');
+    if(pct<0.3)plan.push('\u5148\u5B8C\u6210\u8DEF\u7EBF\u7684\u524D2\u4E2A\u91CC\u7A0B\u7891\uFF0C\u6253\u597D\u57FA\u7840');
     if(quizSc&&quizSc.score<3)plan.push('\u91CD\u505A\u9519\u9898\uFF0C\u6DF1\u5165\u7406\u89E3\u76F8\u5173\u672F\u8BED');
-    if(rrDone<2){var nrid=(route.reading_ids||[])[rrDone];if(nrid){var r3=curatedReadings.find(function(c){return c.id===nrid;});if(r3)plan.push('\u9605\u8BFB\u63A8\u8350\u8BFB\u6587\uFF1A'+(r3.title_zh||r3.title||nrid));}}
-    if(rsDone<2){var nsid=(route.session_ids||[])[rsDone];if(nsid){var s3=courseData.find(function(c){return c.id===nsid;});if(s3)plan.push('\u5B8C\u6210\u63A8\u8350\u8BFE\u7A0B\u8282\u70B9\uFF1AWeek '+(s3.week||'')+' '+(s3.zh_title||s3.original_title||''));}}
+    if(nextReading)plan.push('阅读推荐文献：'+(nextReading.zh_title||nextReading.title));
+    if(nextSession)plan.push('完成推荐课程节点：Week '+(nextSession.week||'')+' '+(nextSession.zh_title||nextSession.original_title||''));
     if(plan.length===0)plan.push('\u7EC3\u4E60\u5DF2\u5B66\u5185\u5BB9\uFF0C\u5C1D\u8BD5\u5199\u4E00\u4E2A\u9879\u76EE\u63D0\u6848\u6216\u5B9E\u9A8C demo');
     return plan;
 }
 function setLS(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function getLS(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 
 
 /* ---- Route Learning Report Export ---- */
@@ -1881,34 +1915,28 @@ function exportRouteLearningReport(routeId) {
     if (!route) return;
     var prog = getRouteProgressData(routeId);
     var quiz = getRouteQuizScoreData(routeId);
-    var completedSessions = [];
-    (route.session_ids || []).forEach(function(sid) {
-        var sess = courseData.find(function(c){ return c.id === sid; });
-        if (sess) completedSessions.push(sess);
-    });
-    var completedReadings = [];
-    (route.reading_ids || []).forEach(function(rid) {
-        var r = curatedReadings.find(function(c){ return c.id === rid; });
-        if (r) completedReadings.push(r);
-    });
+    var sessions = (route.session_ids || []).map(function(sid) { return courseData.find(function(c) { return c.id === sid; }); }).filter(Boolean);
+    var readings = (route.reading_ids || []).map(function(rid) { return curatedReadings.find(function(r) { return r.id === rid; }); }).filter(Boolean);
+    var readingStatus = getReadingStatus();
+    var sessionDone = function(sess) { return isSessionCompleted(sess.id); };
+    var readingDone = function(r) { return readingStatus[r.id] === 'done'; };
     var lines = [];
     lines.push('# How2AI \u4E13\u9898\u8DEF\u7EBF\u5B66\u4E60\u62A5\u544A\uFF1A' + route.title + '\n\n');
     var now = new Date().toLocaleString('zh-CN');
-    var curMode = (typeof getCurrentMode === 'function' ? getCurrentMode() : 'overview');
-    var modeNames = { overview: '\u5FEB\u901F\u901A\u5FD7\u6A21\u5F0F', deep_dive: '\u8BBA\u6587\u7CBE\u8BFB\u6A21\u5F0F', project: '\u9879\u76EE\u5B9E\u6218\u6A21\u5F0F' };
-    lines.push('**\u5BFC\u51FA\u65F6\u95F4\uFF1A**' + now + '  |  **\u8DEF\u7EBF\u94FE\u63A5\uFF1A**https://conanxin.github.io/projects/how-to-ai-almost-anything-cn/#' + routeId + '  |  **\u5B66\u4E60\u6A21\u5F0F\uFF1A**' + (modeNames[curMode]||curMode) + '\n\n');
+    var modeName = LEARNING_MODE_NAMES[currentLearningMode] || '未选择';
+    lines.push('**\u5BFC\u51FA\u65F6\u95F4\uFF1A**' + now + '  |  **\u8DEF\u7EBF\u94FE\u63A5\uFF1A**https://conanxin.github.io/projects/how-to-ai-almost-anything-cn/#route-' + routeId + '  |  **\u5B66\u4E60\u6A21\u5F0F\uFF1A**' + modeName + '\n\n');
     lines.push('---\n\n## 1. \u8DEF\u7EBF\u76EE\u6807\n\n' + (route.route_summary || route.goal || '') + '\n\n');
     lines.push('**\u9002\u5408\u4EBA\u7FA4\uFF1A**' + (route.target_learners || route.audience || '') + '  |  **\u9884\u8BA1\u65F6\u95F4\uFF1A**' + (route.estimated_time || '') + '  |  **\u6700\u7EC8\u4EA7\u51FA\uFF1A**' + (route.final_output || '') + '\n\n');
     lines.push('---\n\n## 2. \u5F53\u524D\u8FDB\u5EA6\n\n');
     var quizSc = getRouteQuizScoreData(routeId);
     var mistakes = getRouteQuizMistakes(routeId);
-    var rsDone = 0; (route.session_ids||[]).forEach(function(sid){var s2=courseData.find(function(c){return c.id===sid;});if(s2)rsDone++;});
-    var rrDone = 0; (route.reading_ids||[]).forEach(function(rid){var r2=curatedReadings.find(function(c){return c.id===rid;});if(r2)rrDone++;});
-    lines.push('- **Milestones:** ' + prog.done + '/' + prog.total + '\n');
+    var rsDone = sessions.filter(sessionDone).length;
+    var rrDone = readings.filter(readingDone).length;
+    lines.push('- **里程碑：** ' + prog.done + '/' + prog.total + '\n');
     lines.push('- **Quiz\u5F97\u5206:** ' + (quizSc ? quizSc.score + '/5 (\u6700\u4F73: ' + (quizSc.best||quizSc.score) + '/5, \u9519\u9898: ' + mistakes.length + '\u9898)' : '\u6682\u672A\u5B58\u5728') + '\n');
     lines.push('- **\u63A8\u8350\u8BFE\u7A0B\u8282\u70B9:** ' + rsDone + '/' + (route.session_ids||[]).length + '\n');
-    lines.push('- **\u63A8\u8350\u8BFB\u6587:** ' + rrDone + '/' + (route.reading_ids||[]).length + '\n\n');
-    lines.push('---\n\n## 3. \u5DF2\u5B8C\u6210\u91CC\u7A0B\u7891\u7387\u6807\n\n');
+    lines.push('- **\u63A8\u8350\u9605\u8BFB:** ' + rrDone + '/' + (route.reading_ids||[]).length + '\n\n');
+    lines.push('---\n\n## 3. \u5DF2\u5B8C\u6210\u91CC\u7A0B\u7891\n\n');
     (route.milestones || []).forEach(function(m) {
         var done = prog.milestones && prog.milestones[m.id] ? '[x]' : '[ ]';
         lines.push('- ' + done + ' **' + m.label + '**  ' + m.description + '\n');
@@ -1922,18 +1950,18 @@ function exportRouteLearningReport(routeId) {
                 lines.push('- **Q'+(m.idx+1)+':** ' + m.question.question + '\n  \u6211\u7684\u7B54\u6848: ' + (m.question.options[m.userAnswer]||'N/A') + '  \u6B63\u786E\u7B54\u6848: ' + m.question.options[m.question.answer] + '\n  \u89E3\u91CA: ' + m.question.explanation + '\n');
             });
         } else {
-            lines.push('\u2714 \u5168\u90E8\u6B63\u786E\uFF0C\u5B8C\u70B9\uFF01\n');
+            lines.push('\u2714 \u5168\u90E8\u6B63\u786E\uFF0C\u6EE1\u5206\uFF01\n');
         }
     } else {
         lines.push('\u6682\u65E0\u5B66\u4E60\u8BB0\u5F55\u3002\n');
     }
-    lines.push('\n---\n\n## 5. \u5DF2\u5B66\u4E60\u8BFE\u7A0B\u8282\u70B9 (' + completedSessions.length + ' \u63A8\u8350/' + (route.session_ids||[]).length + ')\n\n');
-    completedSessions.forEach(function(sess) {
-        lines.push('- **Week ' + (sess.week||'') + '** ' + (sess.zh_title||sess.original_title||'') + '\n');
+    lines.push('\n---\n\n## 5. 推荐课程节点（已学 ' + rsDone + ' / ' + sessions.length + '）\n\n');
+    sessions.forEach(function(sess) {
+        lines.push('- [' + (sessionDone(sess) ? 'x' : ' ') + '] **Week ' + (sess.week||'') + '** ' + (sess.zh_title||sess.original_title||'') + '\n');
     });
-    lines.push('\n---\n\n## 6. \u5DF2\u9605\u8BFB\u8BBA\u6587 (' + completedReadings.length + ' \u63A8\u8350/' + (route.reading_ids||[]).length + ')\n\n');
-    completedReadings.forEach(function(r) {
-        lines.push('- ' + (r.title_zh||r.title||'') + ' ' + (r.authors?'\u2014 '+r.authors:'') + '\n');
+    lines.push('\n---\n\n## 6. 推荐阅读（已读 ' + rrDone + ' / ' + readings.length + '）\n\n');
+    readings.forEach(function(r) {
+        lines.push('- [' + (readingDone(r) ? 'x' : ' ') + '] ' + (r.zh_title||r.title||'') + (r.authors ? ' — ' + r.authors : '') + '\n');
     });
     lines.push('\n---\n\n## 7. \u6838\u5FC3\u672F\u8BED\n\n');
     (route.glossary_terms||[]).forEach(function(t) {
@@ -1950,28 +1978,27 @@ function exportRouteLearningReport(routeId) {
     lines.push('\u6211\u8BA4\u4E3A\u8FD9\u8DEF\u7EBF\u7684\u6838\u5FC3\u95EE\u9898\u662F\uFF1A\u2014\n\n\n');
     lines.push('\u6211\u6700\u60F3\u7EE7\u7EED\u6DF1\u5165\u7684\u662F\uFF1A\u2014\n\n\n');
     lines.push('\u6211\u53EF\u4EE5\u505A\u7684\u4E00\u4E2A demo/proposal \u662F\uFF1A\u2014\n\n\n');
-    lines.push('\n---\n\n*\u672C\u62A5\u544A\u7531 How2AI \u4E2D\u6587\u5BFC\u89C8\u81EA\u52A8\u751F\u6210\uFF0C\u4EE3\u8868\u4E86\u5B66\u4E60\u8BB0\u5F55\uFF0C\u4E0D\u662F MIT \u5B98\u65B9\u6587\u6863\u3002*\n');
+    lines.push('\n---\n\n*\u672C\u62A5\u544A\u7531 How2AI \u4E2D\u6587\u5BFC\u89C8\u81EA\u52A8\u751F\u6210\uFF0C\u53EA\u662F\u5B66\u4E60\u8BB0\u5F55\uFF0C\u4E0D\u662F MIT \u5B98\u65B9\u6587\u6863\u3002*\n');
     downloadMarkdown(lines.join(''), route.id + '-learning-report.md');
     showToast('\u8DEF\u7EBF\u5B66\u4E60\u62A5\u544A\u5DF2\u5BFC\u51FA', 'success');
 }
 
 /* ---- Learning Mode Route Recommendations ---- */
 var LEARNING_MODE_RECOMMENDATIONS = {
-    overview: ['multisensory-ai', 'multimodal-foundation-models'],
-    deep_dive: ['multimodal-foundation-models', 'interactive-agents'],
+    general: ['multisensory-ai', 'multimodal-foundation-models'],
+    paper: ['multimodal-foundation-models', 'interactive-agents'],
     project: ['research-project-track', 'interactive-agents']
 };
 
 function getRouteRecommendationHTML() {
-    var mode = typeof currentMode !== 'undefined' ? currentMode : null;
-    if (!mode || !LEARNING_MODE_RECOMMENDATIONS[mode]) return '';
-    var recRouteIds = LEARNING_MODE_RECOMMENDATIONS[mode];
+    var recRouteIds = LEARNING_MODE_RECOMMENDATIONS[currentLearningMode];
+    if (!recRouteIds) return '';
     var html = '<div class="mode-route-recommendation">';
     html += '<span class="mode-rec-label">\u2705 \u63A8\u8350\u7ED9\u4F60\u7684\u8DEF\u7EBF\uFF1A</span>';
     recRouteIds.forEach(function(rid) {
         var route = thematicRoutes.find(function(r){ return r.id === rid; });
         if (route) {
-            html += '<button class="mode-rec-btn" onclick="setActiveRoute(\'' + route.id + '\'); scrollToThematicRoutes();">';
+            html += '<button class="mode-rec-btn" onclick="switchRouteTab(\'' + route.id + '\')">';
             html += escHtml(route.title) + '</button>';
         }
     });
@@ -1987,7 +2014,7 @@ function renderRouteTabs() {
         html += '<button class="route-tab-btn' + (getActiveRoute() === route.id ? ' active' : '') + '" data-route-tab="' + route.id + '" onclick="switchRouteTab(\'' + route.id + '\')">' + escHtml(route.title) + '</button>';
     });
     html += '</div>';
-    html += getRouteRecommendationHTML();
+    html += '<div id="routeRecommendation">' + getRouteRecommendationHTML() + '</div>';
     return html;
 }
 
@@ -2003,11 +2030,11 @@ function switchRouteTab(routeId) {
             card.style.display = card.getAttribute('data-route-id') === routeId ? '' : 'none';
         }
     });
-    var recEl = document.querySelector('.mode-route-recommendation');
-    if (recEl) {
-        var newRecHtml = getRouteRecommendationHTML();
-        recEl.outerHTML = newRecHtml;
-    }
+}
+
+function refreshRouteRecommendation() {
+    var el = document.getElementById('routeRecommendation');
+    if (el) el.innerHTML = getRouteRecommendationHTML();
 }
 
 
@@ -2052,7 +2079,7 @@ function exportProjectMarkdown() {
     lines.push('- [' + done + '] ' + item.title + '：' + item.desc + '\n');
   });
   lines.push('\n## 下一步建议\n\n- [ ] 明确研究问题和模态边界\n- [ ] 整理数据来源与评估指标\n- [ ] 实现 baseline\n- [ ] 规划 error analysis 与 ablation study\n- [ ] 准备 Final Presentation 与 Final Report\n');
-  downloadMarkdown('how2ai-project-progress.md', lines.join(''));
+  downloadMarkdown(lines.join(''), 'how2ai-project-progress.md');
 }
 
 function downloadMarkdown(content, filename) {
@@ -2060,72 +2087,8 @@ function downloadMarkdown(content, filename) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url; a.download = filename; a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 10000);  // Safari still reads the file after the click
 }
-
-// Enhanced exportAllNotes with Phase 5D data
-window.exportAllNotes = function() {
-    var modeNames = { general: '快速通识模式', paper: '论文精读模式', project: '项目实战模式' };
-    var mode = localStorage.getItem('how2ai_mode');
-    var modeName = mode ? modeNames[mode] : '未选择';
-    var sessionNotes = JSON.parse(localStorage.getItem('how2ai_notes')||'{}');
-    var sessionLines = Object.entries(sessionNotes).map(function(kv) {
-        var s = (window.courseData||[]).find(function(c){return c.id===kv[0];});
-        return '### ' + (s?(s.zh_title||s.original_title):kv[0]) + '\n\n' + (kv[1]||'_（未记录）_');
-    }).join('\n\n');
-    var readingStatus = JSON.parse(localStorage.getItem(window.READING_STATUS_KEY||'how2ai_reading_status')||'{}');
-    var readingLines = (window.curatedReadings||[]).map(function(r) {
-        var done = readingStatus[r.id]==='completed';
-        var note = readingStatus[r.id+'_note']||'';
-        return '- [' + (done?'x':' ') + '] **' + (r.zh_title||r.title) + '**' + (note?'\n  '+note:'');
-    }).join('\n');
-    var projState = JSON.parse(localStorage.getItem(window.PROJECT_PROGRESS_KEY||'how2ai_project_progress')||'{}');
-    var stepLabels = {
-        'topic':'选题方向','proposal':'Proposal 草案','lit-review':'Literature Review',
-        'data-task':'数据与任务定义','baseline':'Baseline','midterm':'Midterm Report',
-        'error-analysis':'Error Analysis','ablation':'Ablation Study',
-        'final-presentation':'Final Presentation','final-report':'Final Report'
-    };
-    var projLines = (window.PROJECT_STEPS||[]).map(function(s) {
-        return '- [' + (projState[s]?'x':' ') + '] ' + stepLabels[s];
-    }).join('\n');
-    var now = new Date().toLocaleString('zh-CN');
-    var md = [
-        '# How2AI 中文课程 \u2014 完整学习笔记',
-        '',
-        '**\u5bfc\u51fa\u65f6\u95f4\uff1a** ' + now + '  ',
-        '**\u5b66\u4e60\u6a21\u5f0f\uff1a** ' + modeName + '  ',
-        '**\u9875\u9762\u7248\u672c\uff1a** Phase 6B-R2 Polish',
-        '',
-        '---',
-        '',
-        '## \u5b66\u4e60\u6a21\u5f0f',
-        '',
-        modeName,
-        '',
-        '---',
-        '',
-        '## \u8bfe\u7a0b\u7b14\u8bb0',
-        '',
-        sessionLines||'_(\u65e0\u8bfe\u7a0b\u7b14\u8bb0) _',
-        '',
-        '---',
-        '',
-        '## \u9605\u8bfb\u72b6\u6001',
-        '',
-        readingLines||'_(\u65e0\u9605\u8bfb\u72b6\u6001) _',
-        '',
-        '---',
-        '',
-        '## \u9879\u76ee\u8fdb\u5ea6',
-        '',
-        projLines||'_(\u65e0\u9879\u76ee\u8fdb\u5ea6) _',
-        '',
-        '*\u7531 How2AI \u4e2d\u6587\u8bfe\u7a0b\u5bfc\u89a8\u9875\u5bfc\u51fa | https://conanxin.github.io/projects/how-to-ai-almost-anything-cn/*'
-    ].join('\n');
-    downloadMarkdown(md, 'How2AI\u5b8c\u6574\u7b14\u8bb0_'+now.split(' ')[0].replace(/\//g,'-')+'.md');
-    showToast('\u5b8c\u6574\u7b14\u8bb0\u5df2\u5bfc\u51fa','success');
-};
 
 function exportProjectProposalTemplate() {
   var md = [
@@ -2152,7 +2115,7 @@ function exportProjectProposalTemplate() {
     '## 10. Final 目标',
     ''
   ].join('\n');
-  downloadMarkdown('how2ai-project-proposal-template.md', md);
+  downloadMarkdown(md, 'how2ai-project-proposal-template.md');
 }
 
 
@@ -2183,5 +2146,5 @@ function exportFinalReportTemplate() {
     '## 10. Conclusion',
     ''
   ].join('\n');
-  downloadMarkdown('how2ai-final-report-template.md', md);
+  downloadMarkdown(md, 'how2ai-final-report-template.md');
 }

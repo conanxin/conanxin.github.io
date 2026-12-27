@@ -128,6 +128,7 @@ main.container > section {
 select,
 input[type="text"] {
   flex: 1;
+  min-width: 0;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -1341,3 +1342,8 @@ input[type="text"]:focus {
   .path-sequence-item { flex-direction: column; gap: 12px; }
   .path-step-number { width: 30px; height: 30px; font-size: 0.85rem; }
 }
+
+/* ---- 嵌入视频 ---- */
+.item-embed { margin-top: 16px; }
+.item-embed iframe { display: block; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-sm); background: #f0eee8; }
+.item-embed-link { margin: 8px 0 0; font-size: 0.875rem; }

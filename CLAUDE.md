@@ -59,6 +59,7 @@ push main 或 workflow_dispatch(main) → deploy:
 - **文字要看得清**：`scripts/verify_site_browser.py` 逐页计算文字和底色的对比度，低于 1.8 会拦住合并；图片上的文字、停用的控件和装饰数字不算。全站样式会把标题、正文和链接改成深色字，页面里写死的深色方框要改用 `var(--bg-secondary)`、`var(--text-primary)` 等变量。整页是深色设计的项目，加进 `scripts/build_site.py` 的 `NATIVE_PROJECTS`（播客用 `NATIVE_PODCASTS`），保留原配色。做成按钮的链接用 `btn` 类名。
 - **公共导航**：顶栏、面包屑和页脚由构建加上，`assets/site/design.css` 会先还原它们，页面里的 `header{}`、`nav{}`、`a{}` 影响不到。页面自己的顶栏和页脚不要叫 `site-header`、`site-footer`；自带的吸顶导航用 `position:sticky`，用 `fixed` 会盖住公共导航。
 - **界面文字用中文**：按钮、标签、筛选、栏目名一律写中文；书名、人名、产品名、代码和引文保留原文。文章页的 `RESEARCH`、`5 min` 和 Artvee 每次刷新带来的英文标签，由 `scripts/interface_zh.py` 在构建时换成中文，源文件不用改；出现新标签时在表里加一行，漏加会让 `tests/test_interface_language.py` 失败。书格展览 v1.0 的对照表在它自己的 `js/main.js` 里（`names:start` 到 `names:end`，必须是合法 JSON），构建和浏览器共用；数据、编号、字段名和 `_en` 字段保留原文。`projects/data.json` 新增类型时，在 `projects/index.html` 的 `LABELS` 里补中文名。
+- **书格展览的更正**：`projects/shuge-exhibition-v1.0/data/` 的原始数据已冻结，不要改。更正写进同目录的 `label_corrections.json`，页面先显示更正后的名称，再注明原始记录；冻结文件的哈希、更正和 `shuge-source-crosswalk` 的核对结果是否一致，由 `tests/test_label_corrections.py` 检查。
 - **登录页脚本**：`research-terminal/` 的页面会接收密码和令牌，只能加载本站脚本，由 `tests/test_research_terminal_scripts.py` 检查；登录流程由 `scripts/verify_research_terminal_login.py` 在 CI 里用模拟服务重放。升级 supabase-js 时，从 npm 包取 `dist/umd/supabase.js`，以新版本号命名放进 `research-terminal/vendor/`，再更新页面引用和测试里的文件名与哈希。登录状态存在 localStorage，同一域名下任何页面运行的外部脚本都能读到，所以其他页面需要的库（如 three.js）也放在本站，不引用 CDN。
 - **全屏工具页**：自带样式的页面如果把 `<body>` 本身设为左右布局，构建时会把原内容放进 `.site-app`，导航在上、页脚在下，否则导航会挤占画面。CI 的手机宽度扫描会拦住导航被挤成一列的页面。
 

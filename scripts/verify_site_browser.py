@@ -8,7 +8,8 @@ from verify_research_terminal_login import check_research_terminal_login
 from verify_project_cinema import check_project_cinema
 from verify_spacex_reader import check_spacex_reader
 from check_links import ARCHIVED,SITE,Site,locate
-from page_measures import CRUSHED,RENDERED,UNSEEN
+from page_measures import CRUSHED,EMPTIED,RENDERED,UNSEEN
+from verify_course_page import check_course_page
 root=Path(sys.argv[1] if len(sys.argv)>1 else '.site-build').resolve()
 out=Path(os.environ.get('RUNNER_TEMP',tempfile.gettempdir()))/'site-ui-check'
 out.mkdir(parents=True,exist_ok=True)
@@ -700,12 +701,14 @@ try:
   check_research_terminal_login(browser,root)
   check_project_cinema(browser,base)
   check_spacex_reader(browser,base)
+  check_course_page(browser,base)
   # Every page in the sitemap must fit a phone screen. PR checks fail on this;
   # a production deploy only reports it, so a cosmetic issue cannot block publishing.
   # A squeezed header means it became a column of a page whose <body> is a row (body_is_row in build_site.py).
   # On the way: no page may stop with a script error, ask this site for a file that is not there, draw a link
   # that leads nowhere, or show readers the word undefined and other leftovers of templates and Markdown.
   # No page may need a style sheet, script or font of another site: it would stay blank until that site answers.
+  # No table or list may lose all its rows to a script (EMPTIED).
   # (check_links.py reads the pages as they are written; here their scripts have run.)
   # No table may have a crushed column, on a phone or on a wide screen (CRUSHED).
   # No text may have the colour of its background (UNSEEN).
@@ -727,6 +730,8 @@ try:
   assert page.evaluate(CRUSHED)==['verified'],'a word broken in a cell; a long file name may break'
   page.set_content('<p>SHUGE:p<post_id>:<page_seq></p><circle r="5"/><code>[object Object]</code><p>&lt;post_id&gt;</p><svg><circle r="5"/></svg>')
   assert page.evaluate(RENDERED)[2]==['[object Object]','swallowed <post_id>','swallowed <page_seq>'],'texts that readers do not see'
+  page.set_content('<table><tr hidden><td>the first of the hidden rows<tr hidden><td>2<tr hidden><td>3</table><ul><li>one<li hidden>two<li hidden>three of the list</ul>')
+  assert page.evaluate(EMPTIED)==['the first of the hidden rows23'],'a table without a visible row'
   page.set_content('<div style="background:#111"><p style="color:#222">dark on dark</p><p style="color:#ddd">fine</p></div><p style="background:linear-gradient(#000,#111);color:#222">dark on a gradient</p><p style="opacity:.3">switched off</p>')
   assert page.evaluate(UNSEEN)==['dark on dark','dark on a gradient'],'text that cannot be told from its background'
   site=Site(root)
@@ -737,7 +742,7 @@ try:
    page.goto(base+path,wait_until='load',timeout=25000)
    page.wait_for_timeout(200)
    links,ids,marks=page.evaluate(RENDERED)
-   broken+=[(path,'shown to readers',m) for m in marks]
+   broken+=[(path,'shown to readers',m) for m in marks]+[(path,'every row is hidden',t) for t in page.evaluate(EMPTIED)]
    drawn.update((path,a) for a in links);site.page(locate(root,path)).ids.update(ids)
    scroll,header=page.evaluate("[document.documentElement.scrollWidth,document.querySelector('.site-header')?.getBoundingClientRect().width??390]")
    if scroll>395:overflow.append((path,scroll))

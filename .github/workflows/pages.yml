@@ -59,6 +59,11 @@ jobs:
         run: |
           python3 scripts/check_links.py .site-build
 
+      - name: Every name that a script uses exists
+        run: |
+          npm install --silent --no-fund --no-audit --prefix "$RUNNER_TEMP/lint" eslint@9.39.5 globals@17.15.1
+          python3 scripts/check_script_names.py .site-build "$RUNNER_TEMP/lint"
+
       - name: Install Playwright + Chromium
         run: |
           python3 -m pip install --quiet playwright==1.57.0

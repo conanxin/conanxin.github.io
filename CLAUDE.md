@@ -30,7 +30,7 @@
 pull_request → pr-checks（不发布到 Pages）:
 1) python3 -m unittest discover -s tests -p 'test_*.py' -v
 2) python3 scripts/build_site.py --output .site-build
-3) python3 scripts/personalize_site.py .site-build
+3) python3 scripts/personalize_site.py .site-build，再检查站内链接和脚本里的名字
 4) 安装 Playwright/Chromium 和 Noto CJK 字体
 5) python3 scripts/verify_site_browser.py .site-build（1440 / 390）
 6) 上传 screenshots + checks.json 工件
@@ -52,7 +52,8 @@ push main 或 workflow_dispatch(main) → deploy:
 - **由 Markdown 生成的文章**：55 篇的原稿在 `articles/` 和 `research/`。改正文先改原稿，再同步网页；`tests/test_post_pages.py`、`tests/test_post_code_blocks.py` 逐一比对编号和代码块。读书笔记的原文网址要写成看得见的“原文”链接：`$ curl …` 那一行会被全站样式隐藏。
 - **发布范围**：`build_site.py` 的 `is_publishable()` 不发布 `src/` `tests/` `scripts/` `tools/` `docs/` `reports/`、根目录说明文件，以及 `drafts/` 与 `projects/` 下的 `backups/`、`*.bak.*`。`drafts/` 与 `projects/` 下 `work/`、`reports/` 里的网页是工作记录，也不发布（其他类型的文件照常发布）。`source/` 目录里的网页抓取副本（`.html`）也不发布：它们会在本站域名下运行原网站的广告和统计脚本。
 - **防误删**：`scripts/check_mass_deletion.py` 在 PR 和部署前运行；删除已发布页面，或一次删除超过 20 个内容文件会失败。确需删除时在 PR 标题加入 `[allow-delete]`。
-- **失效链接和页面错误**：`scripts/check_links.py .site-build` 检查站内死链、失效锚点和缺失图片，在 PR 里会拦住合并，部署时只报告；`scripts/verify_site_browser.py` 打开每个页面，检查脚本报错、站内 404，露出来的 `undefined`、`[object Object]`、`NaN`、`**`，以及被当成标签吞掉的文字和图形：正文里写 `&lt;post_id&gt;`，不写 `<post_id>`；脚本把数据写进 `innerHTML` 时先转义（书格展览用 `js/main.js` 里的 `esc()`）。
+- **失效链接和页面错误**：`scripts/check_links.py .site-build` 检查站内死链、失效锚点和缺失图片，在 PR 里会拦住合并，部署时只报告；`scripts/verify_site_browser.py` 打开每个页面，检查脚本报错、站内 404，露出来的 `undefined`、`[object Object]`、`NaN`、`**`，被脚本整张藏起来的表格和列表，以及被当成标签吞掉的文字和图形：正文里写 `&lt;post_id&gt;`，不写 `<post_id>`；脚本把数据写进 `innerHTML` 时先转义（书格展览用 `js/main.js` 里的 `esc()`）。
+- **按钮和脚本**：缺少的函数要等读者点到才报错，页面打开时看不出来。`scripts/check_script_names.py` 用 ESLint 核对每个页面的脚本和 `onclick` 里用到的名字都存在，在 PR 里会拦住合并；本地先 `npm install --prefix <目录> eslint globals`，再运行 `python3 scripts/check_script_names.py .site-build <目录>`。课程页（`projects/how-to-ai-almost-anything-cn/`）的导出、测验、笔记和路线由 `scripts/verify_course_page.py` 逐项操作检查。
 - **表格列宽**：`scripts/verify_site_browser.py` 在 390、1024 和 1280 三种宽度下逐页展开折叠内容，检查有没有被挤成一字一行的列、有没有从中间断开的短词和编号（如 `p000/1`），在 PR 里会拦住合并。直接写在页面里的表格，构建时自动套上横向滚动容器；脚本画的三列以上表格，以及放在自带 `overflow` 的框里的表格，要自己加 `site-table-scroll`，由 `tests/test_tables.py` 检查。表头宽度不要写百分比，除非列数固定。
 - **Firefox 和 Safari**：`scripts/verify_other_browsers.py` 在 PR 里用 Firefox 和 WebKit（Safari 和 iPhone 上所有浏览器的内核）打开每个页面，检查脚本报错、手机上横向溢出、被挤成一字一行的列和看不清的文字，会拦住合并。`flex` 或 `grid` 里的输入框、长内容要写 `min-width:0`；手机上的窄列要写 `min-width`，Safari 会把没写的列挤成一字一行。
 - **文字要看得清**：`scripts/verify_site_browser.py` 逐页计算文字和底色的对比度，低于 1.8 会拦住合并；图片上的文字、停用的控件和装饰数字不算。全站样式会把标题、正文和链接改成深色字，页面里写死的深色方框要改用 `var(--bg-secondary)`、`var(--text-primary)` 等变量。整页是深色设计的项目，加进 `scripts/build_site.py` 的 `NATIVE_PROJECTS`（播客用 `NATIVE_PODCASTS`），保留原配色。做成按钮的链接用 `btn` 类名。

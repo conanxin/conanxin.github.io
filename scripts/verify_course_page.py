@@ -1,8 +1,9 @@
 """Course page "How to AI (Almost) Anything": what a reader writes, ticks and answers is kept and can be taken away.
 
 Until December 2026 the page loaded without any script error, yet of its nine exports one failed, three saved a file
-that held nothing but its own name, two lacked most of the reader's work; wrong quiz answers were never remembered,
-a copied route link did not open the route, and links from a route to a session or a reading did nothing."""
+that held nothing but its own name, one left out most of the reader's work, one called everything done and one was
+garbled; wrong quiz answers were never remembered, a copied route link did not open the route, and links from a route
+to a session or a reading did nothing."""
 
 URL = '/projects/how-to-ai-almost-anything-cn/'
 

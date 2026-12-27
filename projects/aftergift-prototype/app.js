@@ -40,7 +40,7 @@
   var excerptCount  = document.getElementById('excerptCount');
   var fullStoryInput = document.getElementById('fullStory');
   var fullStoryCount = document.getElementById('fullStoryCount');
-  var precheckBtn   = document.getElementById('precheckBtn');
+  var precheckBtn   = document.getElementById('aiReviewBtn');
   var precheckCard  = document.getElementById('precheckCard');
   var previewBtn    = document.getElementById('previewBtn');
   var loadMoreBtn   = document.getElementById('loadMoreBtn');
@@ -493,6 +493,10 @@
     var excerpt = (document.getElementById('excerpt') || {}).value || '';
     var fullStory = (document.getElementById('fullStory') || {}).value || '';
     var combined = excerpt + '\n' + fullStory;
+    if (!combined.trim()) {
+      showToast('请先写下故事，再运行检查');
+      return;
+    }
 
     var mode = window.__AF_MODE || 'static';
 
@@ -558,6 +562,7 @@
   }
 
   function runLocalReview(combined) {
+    var fullStory = (document.getElementById('fullStory') || {}).value || '';
 
     // Gather findings
     var identityFindings = [];
@@ -570,7 +575,7 @@
       { pattern: /[qqQ]{2}[\s\-]?[0-9]{5,}/g, msg: '检测到 QQ 号格式' },
       { pattern: /[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/g, msg: '检测到邮箱地址' },
       { pattern: /\d{3}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{2}[\s\-]?\d{2}[\s\-]?\d{3}[\s\-]?\d/g, msg: '检测到身份证格式数字' },
-      { pattern: /[小区楼栋单元门牌住址家宅搬家公司宿舍学校医院街道路号弄]/g, msg: '检测到地址关键词' },
+      { pattern: /小区|楼栋|单元楼|门牌|住址|宿舍|街道|\d+\s*(?:号楼|号院|弄|单元|室)|[\u4e00-\u9fa5]路\s*\d+/g, msg: '检测到地址关键词' },
       { pattern: /微博账号|抖音号|小红书号|Instagram|Twitter|X账号|Telegram|电报群/g, msg: '检测到社交平台账号' },
       { pattern: /[省市县区街路道][a-zA-Z0-9\u4e00-\u9fa5]{2,10}(?:大厦|广场|中心|大楼|花园|公寓|学校|医院|公司)/g, msg: '检测到具体场所名称' }
     ];

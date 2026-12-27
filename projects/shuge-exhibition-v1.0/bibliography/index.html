@@ -50,6 +50,16 @@
   </dl>
 </section>
 
+<section class="provenance-box">
+  <h3>更正（2026-12-27）</h3>
+  <ul class="methods-box-list">
+    <li>书格提供古籍扫描件，是来源平台，不是出版社。引文简称里的“书海”同样指书格。</li>
+    <li>P168491 是《园冶》，属明代，不是《水经注》；《水经注》的编号是 P124575。</li>
+    <li>P211203 是《天工开物》，属明代，不是宋代。</li>
+  </ul>
+  <p>下面先显示更正后的名称，再注明原始记录。原始数据和引用编号没有改。依据：<a href="/projects/site-design-lab/shuge-source-crosswalk/">来源核对</a>、<a href="../data/label_corrections.json">更正记录</a>。</p>
+</section>
+
 <section>
   <h3>Filter Bar</h3>
   <p class="section-lead">按 dynasty / language / collection_slug 过滤。drafts 引用计数实时统计。</p>
@@ -73,6 +83,7 @@
   <h3>Works</h3>
   <p class="section-lead">所有 v0.7 draft 引用的书籍/典籍。仅记录 work_id + title + dynasty + institution_id + collection_slug。原文绝不复制。</p>
   <div class="cards-grid-3" id="works-list"></div>
+  <p class="section-lead" id="works-empty" hidden>没有这个朝代的著作。</p>
 </section>
 
 <section>
@@ -114,6 +125,7 @@
 <script>
 (async function() {
   const biblio = await fetch('../data/bibliography.json').then(r => r.json());
+  const fix = await fetch('../data/label_corrections.json').then(r => r.json());
 
   // meta
   document.getElementById('meta-works-count').textContent = biblio.total_works;
@@ -121,22 +133,25 @@
   document.getElementById('meta-cites-count').textContent = biblio.total_citations;
 
   // institutions
-  document.getElementById('institutions-list').innerHTML = biblio.institutions.map(inst => `
+  document.getElementById('institutions-list').innerHTML = biblio.institutions.map(inst => [inst, fix.institutions[inst.institution_id]]).map(([inst, right]) => `
     <article class="place-profile-card">
       <h4><code>${inst.institution_id}</code></h4>
-      <p class="place-meta-row"><strong>${inst.name_zh}</strong> · <em>${inst.name_en}</em></p>
-      <p>type: <code>${inst.type}</code></p>
+      <p class="place-meta-row"><strong>${right.name}</strong></p>
+      <p>类型：${right.kind}</p>
+      <p>原始记录：${inst.name_zh} · ${inst.name_en}（${inst.type}）</p>
       <p>url: <code>${inst.url}</code> <span class="badge badge-status">READ-ONLY</span></p>
       <p class="archive-field-note">${inst.note}</p>
     </article>
   `).join('');
 
   // works
-  document.getElementById('works-list').innerHTML = biblio.works.map(w => `
-    <article class="place-profile-card" data-dynasty="${w.dynasty}" data-lang="${w.language}" data-coll="${w.collection_slug}">
+  document.getElementById('works-list').innerHTML = biblio.works.map(w => [w, fix.works[w.work_id]]).map(([w, right]) => `
+    <article class="place-profile-card" data-dynasty="${right.dynasty}" data-lang="${w.language}" data-coll="${w.collection_slug}">
       <h4><code>${w.work_id}</code></h4>
-      <p class="place-meta-row"><strong>${w.title_zh}</strong> · <em>${w.title_en}</em></p>
-      <p>dynasty: <code>${w.dynasty}</code> · language: <code>${w.language}</code></p>
+      <p class="place-meta-row"><strong>${right.name}</strong></p>
+      <p>${right.author} · ${right.edition}</p>
+      <p>朝代：${right.kind} · 语言：<code>${w.language}</code></p>
+      <p>原始记录：${w.title_zh}（${w.dynasty}）</p>
       <p>collection_slug: <code>${w.collection_slug}</code></p>
       <p>institution_id: <code>${w.institution_id}</code></p>
       <p>page_count_estimate: <code>${w.page_count_estimate}</code></p>
@@ -182,6 +197,7 @@
         const visible = value === 'ALL' || card.dataset.dynasty === value;
         card.style.display = visible ? 'block' : 'none';
       });
+      document.getElementById('works-empty').hidden = [...document.querySelectorAll('.place-profile-card[data-dynasty]')].some(card => card.style.display !== 'none');
     });
   });
 })();

@@ -1,0 +1,57 @@
+{
+  "version": "2026-12-27",
+  "approved_by": "Conan Xin",
+  "note": "只追加更正，冻结数据不改。页面先显示更正后的名称，再注明原始记录；原始记录直接读自冻结文件。",
+  "institutions": {
+    "inst-shuge": {
+      "name": "书格",
+      "kind": "来源平台",
+      "reason": "书格提供古籍扫描件，不是出版社。引文简称里的“书海”同样指书格。",
+      "corrects": "data/bibliography.json",
+      "evidence": ["data/institution_roles_v1.0.json"]
+    }
+  },
+  "works": {
+    "work-shuge-168491": {
+      "name": "《园冶》",
+      "kind": "明",
+      "dynasty": "Ming",
+      "author": "计成著",
+      "edition": "明崇祯七年（1634）刊本",
+      "reason": "不是《水经注》。《水经注》的编号是 P124575。",
+      "corrects": "data/bibliography.json",
+      "evidence": ["/projects/site-design-lab/shuge-source-crosswalk/crosswalk.json", "https://www.shuge.org/view/yuan_ye/"]
+    },
+    "work-shuge-211203": {
+      "name": "《天工开物》",
+      "kind": "明",
+      "dynasty": "Ming",
+      "author": "宋应星著",
+      "edition": "明崇祯十年（1637）刊本",
+      "reason": "作者姓宋，书属明代，不是宋代。",
+      "corrects": "data/bibliography.json",
+      "evidence": ["/projects/site-design-lab/shuge-source-crosswalk/crosswalk.json", "https://www.shuge.org/view/tian_gong_kai_wu/"]
+    },
+    "work-shuge-44159": {
+      "name": "《工程做法》",
+      "kind": "清",
+      "dynasty": "Qing",
+      "author": "清代工部纂修",
+      "edition": "清雍正十二年（1734）武英殿刊本",
+      "reason": "朝代没有错，只是题名里带着误记的“书海出版社”。",
+      "corrects": "data/bibliography.json",
+      "evidence": ["/projects/site-design-lab/shuge-source-crosswalk/crosswalk.json", "https://www.shuge.org/view/gong_cheng_zuo_fa/"]
+    }
+  },
+  "audit_files": [
+    {
+      "file": "data/institution_roles_v1.0.json",
+      "institution_id": "inst-ndl-implicit",
+      "field": "name_en",
+      "recorded": "National Diet Library (Japan)",
+      "corrected": "National Archives of Japan",
+      "reason": "记录的中文名是国立公文书馆，扫描件上也印着“国立公文書館”。National Diet Library 是国立国会图书馆，两家是不同的机构。",
+      "evidence": ["https://www.archives.go.jp/jad/repository/JP-3000001.html"]
+    }
+  ]
+}

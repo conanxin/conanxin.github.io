@@ -9,6 +9,11 @@
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   };
 
+  // An entry of data/label_corrections.json: the right name first, then what the frozen file says. That file is not changed.
+  window.correctedLabel = function(right, recorded) {
+    return right ? esc(right.name + '（' + right.kind + '）') + '<br><small>原始记录：' + esc(recorded) + '</small>' : esc(recorded);
+  };
+
   // ============================================================
   // v0.3 NEW: renderEvidenceCardV3 — 4 个新字段:
   //   source_context / citation_path / collection / related_workspace

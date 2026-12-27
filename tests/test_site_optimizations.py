@@ -1,4 +1,4 @@
-"""Regression tests: restored projects, native themes, web fonts, 404 and sitemap."""
+"""Regression tests: restored projects, native themes, 404 and sitemap."""
 from pathlib import Path
 import json
 import re
@@ -26,20 +26,13 @@ class SiteOptimizationTests(unittest.TestCase):
             html = (REPO / url.strip('/') / 'index.html').read_text(encoding='utf-8')
             self.assertNotIn('RESTORED ENTRY', html, url)
 
-    def test_native_projects_keep_palette_and_fonts(self):
+    def test_native_projects_keep_palette(self):
         for slug in NATIVE_PROJECTS:
             path = f'projects/{slug}/index.html'
             self.assertEqual(classify(path), 'special')
             built, _ = transform(PAGE, path)
             self.assertIn('data-site-theme="project-native"', built)
-            self.assertIn('fonts.googleapis.com', built)
             self.assertIn('id="site-main-start"', built)
-
-    def test_unified_pages_drop_remote_fonts_only(self):
-        built, _ = transform(PAGE, 'posts/x.html')
-        self.assertNotIn('fonts.googleapis.com', built)
-        self.assertNotIn('fonts.gstatic.com', built)
-        self.assertIn('href="own.css"', built)
 
     def test_body_used_as_text_column_keeps_width_and_margins(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -42,7 +42,9 @@ NATIVE_PROJECTS = {'dufu-luanli-route','poincare-recurrence','pompidou-color-sum
  'yang-fudong-fragrant-river','yang-fudong-fragrant-river-public-candidate','one-page-gallery'}
 # Podcast sites made of several dark pages with a navigation of their own.
 NATIVE_PODCASTS = {'ep06-emotional-arena','ep08-scumbag-reflection'}
+# Fonts taken from Google keep a page blank until Google answers. No page may use them (CLAUDE.md, rule 2).
 WEB_FONT_LINK = re.compile(r'fonts\.(?:googleapis|gstatic)\.com')
+WEB_FONT_IMPORT = re.compile(r'''@import\s+(?:url\(\s*)?(["']?)(?:https?:)?//fonts\.googleapis\.com/[^"')]*\1\s*\)?[^;{}]*;[ \t]*\n?''')
 
 CHROME_CLASSES = {'terminal-header','terminal-nav','masthead','topnav','reader-global',
  'reader-site-header','reader-footer','reader-site-nav','site-header','site-nav',
@@ -286,11 +288,12 @@ def transform(html, path, root=None):
         ancestors=list(parser.ancestors(n))
         if any('overflow' in (a.attrs.get('style') or '') or classes(a)&{'table-wrap','tablebox','data-table-wrapper','site-table-scroll'} for a in ancestors):continue
         additions.extend([(n.start,'<div class="site-table-scroll" role="region" aria-label="可横向滚动的数据表" tabindex="0">'),(n.end,'</div>')])
-    if kind!='special':
-        # The unified theme uses system fonts; remote font CSS only delays first paint.
-        for n in parser.nodes:
-            if n.tag=='link' and not n.attrs.get('id') and WEB_FONT_LINK.search(n.attrs.get('href') or ''):patched[n.start]=''
+    for n in parser.nodes:
+        if n.tag=='link' and not n.attrs.get('id') and WEB_FONT_LINK.search(n.attrs.get('href') or ''):patched[n.start]=''
     edits=[(n.start,n.open_end,patched[n.start]) for n in parser.nodes if n.start in patched]
+    for n in parser.nodes:
+        if n.tag=='style' and n.close_start is not None:
+            edits.extend((n.open_end+m.start(),n.open_end+m.end(),'') for m in WEB_FONT_IMPORT.finditer(html[n.open_end:n.close_start]))
     edits.extend((p,p,s) for p,s in additions)
     out=html
     for start,end,part in sorted(edits,key=lambda e:(e[0],e[1]),reverse=True):out=out[:start]+part+out[end:]
@@ -337,6 +340,8 @@ def build(root,output):
             html=p.read_text(encoding='utf-8')
             content,record=transform(html,rel.as_posix(),root)
             dest.write_text(content,encoding='utf-8');records.append(record)
+        elif p.suffix.lower()=='.css' and WEB_FONT_LINK.search(css:=p.read_text(encoding='utf-8')):
+            dest.write_text(WEB_FONT_IMPORT.sub('',css),encoding='utf-8');assets+=1
         else:shutil.copyfile(p,dest);assets+=1
     groups=defaultdict(list)
     for r in records:

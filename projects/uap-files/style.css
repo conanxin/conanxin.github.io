@@ -1190,6 +1190,10 @@ footer p {
   .hero-subtitle { font-size: 0.85rem; }
   .conclusion-box { padding: 24px 20px; }
   .evidence-table { font-size: 0.78rem; }
+  .evidence-table :is(th, td) { padding-inline: 8px; }
+  .evidence-table th { letter-spacing: 0.08em; }
+  /* Safari shrinks this column to one character per line. */
+  .evidence-table :is(th:nth-child(2), .level-name) { min-width: 6em; }
   .info-grid { grid-template-columns: 1fr 1fr; }
   .reasons-grid { grid-template-columns: 1fr; }
   .routes-grid { grid-template-columns: 1fr; }

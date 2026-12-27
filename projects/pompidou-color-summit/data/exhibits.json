@@ -1,11 +1,27 @@
 {
   "meta": {
     "version": "3.0-phase3",
-    "last_updated": "2026-05-10",
+    "last_updated": "2026-12-27",
     "curation_note": "Phase 3 - 导览册数据导入版。所有展品来源为用户现场拍摄《色彩之巅！法国蓬皮杜中心馆藏艺术大师特展》导览册（2026-05-10）。verification_status = confirmed_site_guide_photo，source_quality = site_guide，publish_safe = true。以现场展签为最终依据。",
     "data_source": "site_guide_photo",
     "data_source_date": "2026-05-10",
-    "phase2_note": "Phase 2（2026-05-10）对外网10个来源核验尝试：0个含本展展品信息，已由Phase 3导览册数据替代。"
+    "phase2_note": "Phase 2（2026-05-10）对外网10个来源核验尝试：0个含本展展品信息，已由Phase 3导览册数据替代。",
+    "corrections": [
+      {
+        "date": "2026-12-27",
+        "works": [
+          "sg037",
+          "sg081"
+        ],
+        "change": "去掉“中国当代回应”标签",
+        "reason": "李禹焕生于韩国，巴斯奎特是美国艺术家。展览纳入 16 位中国当代艺术家，与本文件路线 route-china 的名单一致，两人都不在其中。",
+        "sources": [
+          "https://m.sfccn.com/2026/4-25/3NMDE1MDZfMjEzNDk3Nw.html",
+          "https://www.nga.gov/press/acquisitions/2022/lee-ufan.html",
+          "https://www.centrepompidou.fr/en/ressources/oeuvre/rPROJIS"
+        ]
+      }
+    ]
   },
   "exhibition": {
     "title": "色彩之巅！法国蓬皮杜中心馆藏艺术大师特展",
@@ -1770,8 +1786,7 @@
       ],
       "art_context": "李禹焕（1936年生）是韩日“单色画”运动（Dansaekhwa）核心人物，这一运动强调身体行为、物质性与亚洲传统美学的对话。单色画并非极简主义的复制，而是在亚洲哲学框架内对绘画本质的重新思考。",
       "route_tags": [
-        "abstraction_zero",
-        "chinese_response"
+        "abstraction_zero"
       ],
       "mood_tags": [
         "meditative",
@@ -3677,8 +3692,7 @@
       "art_context": "让-米歇尔·巴斯奎特（1960–1988）是美国艺术家，纽约苏豪区街头涂鸦艺术家出身，1980年代以“新纽约画派”代表人物身份进入主流艺术界。他的作品融合涂鸦、文学、历史和自传，探索种族、阶级和权力的议题。",
       "route_tags": [
         "media_politics",
-        "modern_body",
-        "chinese_response"
+        "modern_body"
       ],
       "mood_tags": [
         "political",

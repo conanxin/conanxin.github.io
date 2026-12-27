@@ -57,7 +57,7 @@
   </div>
 </header>
 
-<main class="container"><div class="reader-hero"><div class="reader-crumb"><a href="/projects/shuge/">SHUGE 研究首页</a>　/　<a href="../../../index.html">数字展览</a>　/　研究资料 · 历史档案</div><p class="reader-kicker">研究资料 · 历史档案</p><h1>《水经注》研究证据附录</h1><p class="reader-lead">查看原研究文章所依据的引文、证据等级与审计记录。部分旧版引用尚需校核，不能据此推断已经完成专家终审。</p><div class="reader-actions"><a href="../../../index.html">返回展览首页 →</a><a href="../index.html">返回研究文章 →</a></div><p class="reader-notice">这是一份带有版本记录的研究稿。早期扫描识读、自动引用和资料元数据可能存在未完成的核验，不能视为经过专家终审的学术定稿。</p></div>
+<main class="container"><div class="reader-hero"><div class="reader-crumb"><a href="/projects/shuge/">SHUGE 研究首页</a>　/　<a href="../../../index.html">数字展览</a>　/　研究资料 · 历史档案</div><p class="reader-kicker">研究资料 · 历史档案</p><h1>《水经注》研究证据附录</h1><p class="reader-lead">查看原研究文章所依据的引文、证据等级与审计记录。部分旧版引用尚需校核，不能据此推断已经完成专家终审。</p><div class="reader-actions"><a href="../../../index.html">返回展览首页 →</a><a href="../index.html">返回研究文章 →</a></div><p class="reader-notice">这是一份带有版本记录的研究稿。早期扫描识读、自动引用和资料元数据可能存在未完成的核验，不能视为经过专家终审的学术定稿。</p><p class="reader-notice"><strong>更正（2026-12-27）</strong>　书格是提供扫描件的来源平台，不是出版社。P168491 是《园冶》，属明代，不是《水经注》；P211203 是《天工开物》，属明代，不是宋代。原文的 6 条引文出自《园冶》《天工开物》和《工程做法》，没有一条出自《水经注》，能否支持正文还没有核对。引用编号没有改。依据：<a href="/projects/site-design-lab/shuge-source-crosswalk/">来源核对</a>、<a href="../../../data/label_corrections.json">更正记录</a>。</p></div>
 
 <!-- ===== RELIABILITY TIER ===== -->
 <section class="appendix-section">
@@ -106,7 +106,7 @@
         <th>claim text (excerpt)</th>
         <th>citation_id</th>
         <th>page_id (work.page)</th>
-        <th>source / work</th>
+        <th>source / work<br><small>更正见页首</small></th>
         <th>reliability</th>
         <th>limitation</th>
       </tr>
@@ -251,7 +251,7 @@
   <h2 class="appendix-heading">3 · Citation Manifest (全部 6 来自 v0.7,verbatim)</h2>
   <table class="evidence-table">
     <thead>
-      <tr><th>#</th><th>citation_id</th><th>work_id</th><th>dynasty</th><th>page_seq</th><th>短引用</th><th>引用计数</th><th>完整文本可用?</th></tr>
+      <tr><th>#</th><th>citation_id</th><th>work_id</th><th>dynasty<br><small>更正见页首</small></th><th>page_seq</th><th>短引用</th><th>引用计数</th><th>完整文本可用?</th></tr>
     </thead>
     <tbody>
       <tr><td>1</td><td><code>SHUGE:p168491:68</code></td><td><code>work-shuge-168491</code></td><td>Northern Wei</td><td>68</td><td>书海 168491:68</td><td>3 drafts</td><td>NO (full_text_unavailable=true)</td></tr>
@@ -270,7 +270,7 @@
   <h2 class="appendix-heading">4 · Work Manifest (全部 3 来自 v0.7,verbatim)</h2>
   <table class="evidence-table">
     <thead>
-      <tr><th>#</th><th>work_id</th><th>v0.7 title_zh (placeholder)</th><th>dynasty</th><th>原初作者/机构 (v1.0 校正)</th><th>page_count_estimate</th></tr>
+      <tr><th>#</th><th>work_id</th><th>v0.7 title_zh (placeholder)</th><th>dynasty<br><small>更正见页首</small></th><th>原初作者/机构 (v1.0 校正)</th><th>page_count_estimate</th></tr>
     </thead>
     <tbody>
       <tr><td>1</td><td><code>work-shuge-168491</code></td><td>书海出版社文献 P168491</td><td>Northern Wei</td><td>(类 architecture 相关,具体作者不详)</td><td>50</td></tr>
@@ -278,7 +278,7 @@
       <tr><td>3</td><td><code>work-shuge-44159</code></td><td>书海出版社文献 P44159</td><td>Qing</td><td>《工程做法》by <strong>清代工部</strong> (~1734)</td><td>64</td></tr>
     </tbody>
   </table>
-  <p class="appendix-footnote">v0.7 bibliography.json 使用「书海出版社文献 P&lt;post_id&gt;」作为 placeholder 标题;v1.0 校正<strong>原初作者归属</strong>以 <code>dynasty</code> 字段为锚(已知的情况下)。书格角色校正见 <a href="../../../data/institution_roles_v1.0.json"><code>data/institution_roles_v1.0.json</code></a>。</p>
+  <p class="appendix-footnote">v0.7 bibliography.json 使用「书海出版社文献 P&lt;post_id&gt;」作为 placeholder 标题;v1.0 校正<strong>原初作者归属</strong>以 <code>dynasty</code> 字段为锚(已知的情况下)。书格角色校正见 <a href="../../../data/institution_roles_v1.0.json"><code>data/institution_roles_v1.0.json</code></a>。勘误：该文件把国立公文书馆的英文名写成 National Diet Library（国立国会图书馆），应为 National Archives of Japan。</p>
 </section></div></details>
 
 <!-- ===== FIELD NOTE MANIFEST ===== -->

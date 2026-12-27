@@ -44,7 +44,7 @@
   <a href="../../timeline/">Timeline</a>
 </nav>
 
-<main><div class="reader-hero"><div class="reader-crumb"><a href="/projects/shuge/">SHUGE 研究首页</a>　/　<a href="../../index.html">数字展览</a>　/　专题文章 · 审阅稿</div><p class="reader-kicker">专题文章 · 审阅稿</p><h1>应县木塔柱径研究</h1><p class="reader-lead">从应县木塔构件尺度的问题出发，展示古代建筑文献的检索、引文与证据整理方法。</p><div class="reader-actions"><a href="../../index.html">返回展览首页 →</a></div><p class="reader-notice">这是一份带有版本记录的研究稿。早期扫描识读、自动引用和资料元数据可能存在未完成的核验，不能视为经过专家终审的学术定稿。</p></div>
+<main><div class="reader-hero"><div class="reader-crumb"><a href="/projects/shuge/">SHUGE 研究首页</a>　/　<a href="../../index.html">数字展览</a>　/　专题文章 · 审阅稿</div><p class="reader-kicker">专题文章 · 审阅稿</p><h1>应县木塔柱径研究</h1><p class="reader-lead">从应县木塔构件尺度的问题出发，展示古代建筑文献的检索、引文与证据整理方法。</p><div class="reader-actions"><a href="../../index.html">返回展览首页 →</a></div><p class="reader-notice">这是一份带有版本记录的研究稿。早期扫描识读、自动引用和资料元数据可能存在未完成的核验，不能视为经过专家终审的学术定稿。</p><p class="reader-notice"><strong>更正（2026-12-27）</strong>　书格是提供扫描件的来源平台，不是出版社。P168491 是《园冶》，属明代，不是《水经注》；P211203 是《天工开物》，属明代，不是宋代。引用编号没有改。依据：<a href="/projects/site-design-lab/shuge-source-crosswalk/">来源核对</a>、<a href="../../data/label_corrections.json">更正记录</a>。</p></div>
 <section class="hero">
   <h2>应县木塔柱径研究 · Public Article Page</h2>
   <p class="hero-lead">8 段语义结构对外呈现:title / abstract / methods / evidence / claims / citations / limitations / bibliography。所有字段均从 v0.7 evidence-backed 草稿与 v0.8 article 静态派生,无 LLM 自动扩写。</p>
@@ -241,6 +241,7 @@
 (async function() {
   const pages = await fetch('../../data/public_article_pages.json').then(r => r.json());
   const biblio = await fetch('../../data/bibliography.json').then(r => r.json());
+  const fix = await fetch('../../data/label_corrections.json').then(r => r.json());
   const page = pages.public_article_pages.find(p => p.issue_id === 'papa-architecture-pillar-diameter');
   if (!page) return;
 
@@ -277,9 +278,9 @@
   document.getElementById('limitations-en').textContent = page.limitations_en;
 
   const works = {};
-  biblio.works.forEach(w => works[w.work_id] = w.title_zh);
+  biblio.works.forEach(w => works[w.work_id] = correctedLabel(fix.works[w.work_id], w.title_zh + '（' + w.dynasty + '）'));
   const insts = {};
-  biblio.institutions.forEach(i => insts[i.institution_id] = i.name_zh);
+  biblio.institutions.forEach(i => insts[i.institution_id] = correctedLabel(fix.institutions[i.institution_id], i.name_zh + '（' + i.type + '）'));
   let bibRows = '';
   page.bibliography_section.works.forEach(wid => bibRows += '<tr><td>work</td><td><code>' + wid + '</code></td><td>' + (works[wid] || '—') + '</td></tr>');
   page.bibliography_section.institutions.forEach(iid => bibRows += '<tr><td>institution</td><td><code>' + iid + '</code></td><td>' + (insts[iid] || '—') + '</td></tr>');
